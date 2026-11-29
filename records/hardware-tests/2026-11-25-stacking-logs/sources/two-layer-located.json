@@ -1,0 +1,216 @@
+{
+ "scan_dir": "/root/arm-app-codex-08b5070/data/ops/codex_20261125/two-layer-scan",
+ "registration": {
+  "method": "bundle",
+  "views": 4,
+  "map_origin_base_cm": [
+   -0.45,
+   6.59,
+   -1.55
+  ],
+  "yaw_deg": 3.19,
+  "spread_cm": [
+   0.29,
+   0.15,
+   0.35
+  ],
+  "bundle": {
+   "views": 4,
+   "with_codes": 4,
+   "codes": 17,
+   "reprojection_px_median": 1.13,
+   "correction_rot_deg_median": 1.07,
+   "correction_t_mm_median": 2.5,
+   "bias_rot_deg": [
+    1.77,
+    -1.09,
+    1.13
+   ],
+   "bias_t_mm": [
+    -3.7,
+    -5.6,
+    3.2
+   ],
+   "origin_cm": [
+    -1.18,
+    8.09,
+    -1.55
+   ],
+   "yaw_deg": 3.05
+  }
+ },
+ "placed_by": "scan registration",
+ "registration_yaw_applied": false,
+ "table_z_m": -0.0087,
+ "objects": [
+  {
+   "id": 1,
+   "name": "b1",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    0.0214,
+    0.2351
+   ],
+   "yaw_deg": -2.2,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.0058,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.631,
+   "colour": "red",
+   "sticker": {
+    "label": "Syringe",
+    "category": "hazardous",
+    "conf": 0.942,
+    "view": "view_00.jpg"
+   },
+   "views": 4,
+   "map_cm": [
+    2.59,
+    16.92
+   ],
+   "source": "colour, detector agrees",
+   "roi": {
+    "n": 2,
+    "map_cm": [
+     2.59,
+     16.92
+    ],
+    "yaw_deg": -2.2,
+    "spread_cm": 0.0,
+    "views": [
+     0,
+     1
+    ]
+   },
+   "checks": {
+    "roi_vs_square_cm": 0.09,
+    "roi_vs_square_deg": 0.8,
+    "detector_vs_roi_cm": 0.05,
+    "detector_vs_square_cm": 0.09,
+    "result": "roi agrees"
+   }
+  },
+  {
+   "id": 2,
+   "name": "b2",
+   "kind": "block",
+   "class": "other",
+   "centre_m": [
+    0.0853,
+    0.2582
+   ],
+   "yaw_deg": 0.5,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.0058,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.6,
+   "colour": "yellow",
+   "sticker": {
+    "label": "Fish_bone",
+    "category": "kitchen",
+    "conf": 0.873,
+    "view": "view_03.jpg"
+   },
+   "views": 3,
+   "map_cm": [
+    8.98,
+    19.23
+   ],
+   "source": "colour, detector agrees",
+   "roi": {
+    "n": 2,
+    "map_cm": [
+     8.98,
+     19.23
+    ],
+    "yaw_deg": 0.5,
+    "spread_cm": 0.06,
+    "views": [
+     3,
+     2
+    ]
+   },
+   "checks": {
+    "roi_vs_square_cm": 0.19,
+    "roi_vs_square_deg": 0.5,
+    "detector_vs_roi_cm": 0.13,
+    "detector_vs_square_cm": 0.17,
+    "result": "roi agrees"
+   }
+  },
+  {
+   "id": 3,
+   "name": "b3",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    0.1175,
+    0.1549
+   ],
+   "yaw_deg": -27.0,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.0058,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.104,
+   "colour": null,
+   "sticker": null,
+   "views": 1,
+   "map_cm": [
+    12.2,
+    8.9
+   ],
+   "source": "detector",
+   "roi": null,
+   "checks": {
+    "result": "no roi"
+   },
+   "noise": true
+  },
+  {
+   "id": 4,
+   "name": "b4",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    0.0405,
+    0.2039
+   ],
+   "yaw_deg": -3.0,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.0058,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.065,
+   "colour": null,
+   "sticker": null,
+   "views": 1,
+   "map_cm": [
+    4.5,
+    13.8
+   ],
+   "source": "detector",
+   "roi": null,
+   "checks": {
+    "result": "no roi"
+   },
+   "noise": true
+  }
+ ],
+ "t": 1795629763.5819812
+}

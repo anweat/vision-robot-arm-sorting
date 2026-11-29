@@ -1,0 +1,4 @@
+# Preserve evidence bytes and manifest hashes across Git line-ending conversion.
+sources/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+steps/*.jsonl -text
+manifest.json -text

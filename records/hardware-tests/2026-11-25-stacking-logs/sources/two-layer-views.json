@@ -1,0 +1,222 @@
+[
+ {
+  "image": "view_00.jpg",
+  "readback": [
+   99,
+   125,
+   0,
+   1,
+   92,
+   30
+  ],
+  "markers": [
+   7,
+   8,
+   42,
+   46,
+   47
+  ],
+  "official": [
+   {
+    "label": "Syringe",
+    "category": "hazardous",
+    "conf": 0.942,
+    "bbox": [
+     466,
+     196,
+     594,
+     306
+    ]
+   }
+  ],
+  "t": 1795629412.6018353,
+  "frame": {
+   "stamp": 1795629410.338,
+   "seq": 18157
+  },
+  "command": [
+   100,
+   125,
+   0,
+   0,
+   92
+  ],
+  "name": "high_j1_100",
+  "script": "two_layer_after_place"
+ },
+ {
+  "image": "view_01.jpg",
+  "readback": [
+   80,
+   121,
+   0,
+   1,
+   92,
+   30
+  ],
+  "markers": [
+   9,
+   42,
+   48,
+   49
+  ],
+  "official": [
+   {
+    "label": "Syringe",
+    "category": "hazardous",
+    "conf": 0.936,
+    "bbox": [
+     141,
+     108,
+     280,
+     224
+    ]
+   },
+   {
+    "label": "Fish_bone",
+    "category": "kitchen",
+    "conf": 0.864,
+    "bbox": [
+     366,
+     4,
+     510,
+     103
+    ]
+   }
+  ],
+  "t": 1795629428.2801797,
+  "frame": {
+   "stamp": 1795629426.062,
+   "seq": 18254
+  },
+  "command": [
+   80,
+   120,
+   0,
+   0,
+   92
+  ],
+  "name": "high_j1_80",
+  "script": "two_layer_after_place"
+ },
+ {
+  "image": "view_02.jpg",
+  "readback": [
+   70,
+   125,
+   0,
+   1,
+   92,
+   30
+  ],
+  "markers": [
+   9,
+   10,
+   48,
+   49
+  ],
+  "official": [
+   {
+    "label": "Syringe",
+    "category": "hazardous",
+    "conf": 0.918,
+    "bbox": [
+     2,
+     189,
+     118,
+     325
+    ]
+   },
+   {
+    "label": "Fish_bone",
+    "category": "kitchen",
+    "conf": 0.865,
+    "bbox": [
+     184,
+     62,
+     327,
+     172
+    ]
+   },
+   {
+    "label": "Newspaper",
+    "category": "recyclable",
+    "conf": 0.541,
+    "bbox": [
+     185,
+     61,
+     327,
+     170
+    ]
+   }
+  ],
+  "t": 1795629437.8914442,
+  "frame": {
+   "stamp": 1795629436.506,
+   "seq": 18319
+  },
+  "command": [
+   70,
+   125,
+   0,
+   0,
+   92
+  ],
+  "name": "high_j1_70",
+  "script": "two_layer_after_place"
+ },
+ {
+  "image": "view_03.jpg",
+  "readback": [
+   72,
+   115,
+   14,
+   1,
+   92,
+   30
+  ],
+  "markers": [
+   9,
+   48,
+   49
+  ],
+  "official": [
+   {
+    "label": "Syringe",
+    "category": "hazardous",
+    "conf": 0.931,
+    "bbox": [
+     26,
+     324,
+     153,
+     439
+    ]
+   },
+   {
+    "label": "Fish_bone",
+    "category": "kitchen",
+    "conf": 0.873,
+    "bbox": [
+     220,
+     194,
+     363,
+     312
+    ]
+   }
+  ],
+  "t": 1795629661.4432573,
+  "frame": {
+   "stamp": 1795629659.158,
+   "seq": 19742
+  },
+  "command": [
+   72,
+   115,
+   15,
+   0,
+   92
+  ],
+  "name": "yellow_extra_look",
+  "script": "yellow_extra_look"
+ }
+]

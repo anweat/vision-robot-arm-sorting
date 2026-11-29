@@ -1,0 +1,12 @@
+{"t":1795642239.50386,"event":"readback","target":[90,107,17,6,93,30],"observed":[89,106,18,7,93,29],"problems":[],"kind":"trajectory"}
+{"t":1795642239.5912597,"event":"command","target":[91,110,15,5,92,30],"kind":"trajectory"}
+{"t":1795642241.0427606,"event":"readback","target":[91,110,15,5,92,30],"observed":[90,110,15,6,92,29],"problems":[],"kind":"trajectory"}
+{"t":1795642255.9382083,"event":"trajectory","waypoints":[[90,109,15,6,92,55],[90,109,15,6,92,30]]}
+{"t":1795642257.812862,"event":"command","target":[91,110,15,5,92,33],"kind":"trajectory"}
+{"t":1795642258.96063,"event":"readback","target":[91,110,15,5,92,33],"observed":[90,109,15,6,92,29],"problems":[],"kind":"trajectory"}
+{"t":1795642259.0444243,"event":"command","target":[91,110,15,5,92,36],"kind":"trajectory"}
+{"t":1795642260.1922312,"event":"readback","target":[91,110,15,5,92,36],"observed":[90,110,15,6,92,29],"problems":[],"kind":"trajectory"}
+{"t":1795642260.2743118,"event":"command","target":[91,110,15,5,92,38],"kind":"trajectory"}
+{"t":1795642261.4294155,"event":"readback","target":[91,110,15,5,92,38],"observed":[90,110,15,6,92,29],"problems":["servo 6: expected 38, read 29"],"kind":"trajectory"}
+{"t":1795642261.4316769,"event":"hold_at_readback","hold":[90,110,15,6,92,29]}
+{"t":1795642261.4319668,"event":"fault","error":"遇到阻力或偏差，已停在当前读回位置：servo 6: expected 38, read 29"}
