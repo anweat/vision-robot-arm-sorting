@@ -14,5 +14,5 @@ blocks:
   - {tag: R, category: recyclable, map_cm: [7.5, 11.5], yaw: 15.0}
   - {tag: O, category: other, map_cm: [3.5, 17.5], yaw: 0.0}
 cases:
-  - {name: kitchen, pick: K, to: {table_m: [-0.065, 0.27]}, expect: {on: table}}
-  - {name: other, pick: O, to: {table_m: [-0.10, 0.17]}, expect: {on: table}}
+  - {name: kitchen, pick: K, to: {table_m: [-0.065, 0.27]}, expect: {"on": table}}
+  - {name: other, pick: O, to: {table_m: [-0.10, 0.17]}, expect: {"on": table}}

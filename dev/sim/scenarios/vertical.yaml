@@ -14,8 +14,8 @@ blocks:
   - {tag: C, category: kitchen, map_cm: [0.0, 21.0], yaw: -12.0}
   - {tag: D, category: hazardous, map_cm: [-12.0, 17.0], yaw: 5.0}
 cases:
-  - {name: stack, pick: A, to: {stack_on: B}, expect: {on: B}}
-  - {name: stack2, pick: C, to: {stack_on: A}, expect: {on: A}}
-  - {name: unstack, pick: C, to: {table_m: [0.10, 0.25]}, expect: {on: table}}
+  - {name: stack, pick: A, to: {stack_on: B}, expect: {"on": B}}
+  - {name: stack2, pick: C, to: {stack_on: A}, expect: {"on": A}}
+  - {name: unstack, pick: C, to: {table_m: [0.10, 0.25]}, expect: {"on": table}}
   - {name: bin_set, pick: D, to: {bin: auto, mode: set}, expect: {inside: true}}
   - {name: bin_drop, pick: C, to: {bin: auto, mode: drop}, expect: {inside: true}}
