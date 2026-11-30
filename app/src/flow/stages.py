@@ -31,6 +31,7 @@ from planning.release import Destination          # noqa: E402
 
 from . import moves as MV                          # noqa: E402
 from .session import FlowSession, load_json       # noqa: E402
+from .timing import Meter, stage                 # noqa: E402
 
 OBSERVE = [90, 105, 5, 5, 92]
 SIM_CONSOLE = "http://127.0.0.1:8770"
@@ -72,6 +73,7 @@ def _confirm_onsite(url: str, confirm: Callable[[str], str] | None, what: str) -
 
 # ------------------------------------------------------------------------------------------------ scan
 
+@stage("scan")
 def scan(sess: FlowSession, console: str | None = None, bins_design: str | None = None, really: bool = False,
          confirm: Callable[[str], str] | None = None, refine: bool = False,
          refine_near: Sequence[float] | None = None, observe: str | dict = "field") -> dict:
@@ -125,6 +127,7 @@ def scan(sess: FlowSession, console: str | None = None, bins_design: str | None 
 
 # ---------------------------------------------------------------------------------------------- locate
 
+@stage("locate")
 def locate(sess: FlowSession, scan_dir: str | Path | None = None, bins_design: str | None = None,
            apply_registration_yaw: bool = False, tuning=None) -> dict:
     """Views -> located.json: blocks (and bins) in the base frame with a position sigma.
@@ -180,6 +183,7 @@ def locate(sess: FlowSession, scan_dir: str | Path | None = None, bins_design: s
 
 # ------------------------------------------------------------------------------------------------- map
 
+@stage("map")
 def build_map(sess: FlowSession, located=None, extra_boxes: Sequence[dict] = (), cell_m: float | None = None,
               tuning=None) -> CollisionMap:
     """located.json (+ extra boxes {name, centre_m, size_m, yaw_deg}) -> collision_map.json.
@@ -218,6 +222,7 @@ def build_map(sess: FlowSession, located=None, extra_boxes: Sequence[dict] = (),
 
 # ------------------------------------------------------------------------------------------------ plan
 
+@stage("plan")
 def plan(sess: FlowSession, task, cmap=None) -> dict:
     """Collision map + task -> plan.json (pick, place, return MotionPlans).
 
@@ -235,13 +240,14 @@ def plan(sess: FlowSession, task, cmap=None) -> dict:
     start = list(task.get("start") or OBSERVE)
     target = Target.from_map(m, task["pick"], t.table_z)
     dest = destination(m, t, task["to"], target)
+    timing = {}
     pick, place = PP.plan_pick_and_place(w, start, target, dest, float(task.get("start_j6", 30)),
-                                         avoid_j5=[float(v) for v in task.get("avoid_j5", ())])
+                                         avoid_j5=[float(v) for v in task.get("avoid_j5", ())], timing=timing)
     out = dict(task=task, ok=False, tuning=t.to_dict(), map=dict(objects=len(m.objects), shape=list(m.shape),
                                                                  source=m.source,
                                                                  file=str(cmap) if isinstance(cmap, (str, Path))
                                                                  else str(sess.file("collision_map.json"))),
-               plans=[pick.to_dict()])
+               plans=[pick.to_dict()], timing=timing)
     if pick.ok:
         wp = w.without(target.label)
         out["plans"].append(place.to_dict())
@@ -370,6 +376,13 @@ class Console:
         import console_step
         self.cs = console_step
         self.session = console_step.Session(owner="flow-execute").__enter__()
+        self.motion_timings = []
+
+    def _capture(self, response):
+        timing = response.get("motion_timing") if isinstance(response, dict) else None
+        if timing is not None:
+            self.motion_timings.append(timing)
+        return response
 
     def readback(self) -> list:
         return list(self.cs.status()["pose"])
@@ -378,23 +391,23 @@ class Console:
         target = [int(round(v)) for v in cmd5]
         if all(abs(a - b) <= 1 for a, b in zip(self.readback()[:5], target)):
             return                       # already there: the console refuses a preview of no motion
-        self.session.pose(target)
+        self._capture(self.session.pose(target))
 
     def gripper(self, action: str | None, j6: float) -> str:
         if action in self.ACTIONS:
-            self.session.grip(action)
+            self._capture(self.session.grip(action))
             return action
         left = int(round(j6 - self.readback()[5]))
         while left:
             d = next(s for s in (10, 5, 2, 1) if abs(left) >= s) * (1 if left > 0 else -1)
-            self.session.jog(6, d)
+            self._capture(self.session.jog(6, d))
             left -= d
         return f"jog J6 to {round(j6)}"
 
     def trajectory(self, waypoints, stops=()) -> list:
         """/api/trajectory: the console checks the whole chain, then moves through it, stopping at `stops`.
         The readback at the end of every waypoint (None where the arm was already there)."""
-        r = self.session.trajectory(waypoints, stops)
+        r = self._capture(self.session.trajectory(waypoints, stops))
         return list((r.get("trajectory") or {}).get("reached") or [])
 
     def grip_result(self) -> str | None:
@@ -433,6 +446,7 @@ def _settle(backend, cmd5: Sequence[float], rb: list, st: dict) -> tuple[list, l
     return rb, done
 
 
+@stage("execute")
 def execute(sess: FlowSession, plan_src=None, console: str | None = None, really: bool = False,
             confirm: Callable[[str], str] | None = None, backend=None, tolerance_deg: float = 4.0,
             start_tolerance_deg: float = 3.0, stop_after: int | None = None, settle: dict | bool | None = None,
@@ -482,6 +496,7 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
     groups = MV.runs(p["steps"], chosen, motion, correct)
     rows = []
     grip_rb = None
+    backend = Meter(backend)
     try:
         rb = backend.readback()
         off = max(abs(a - b) for a, b in zip(rb[:5], start))
@@ -498,6 +513,7 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
                 break
             if stop_after is not None:
                 group = group[:stop_after - n]
+            backend.reset()
             if len(group) > 1:
                 rows_g, rb = _run_continuous(backend, p, group, st, correct, grip_rb, tolerance_deg)
                 for row in rows_g:
@@ -544,6 +560,9 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
                 row["grip_result"] = g
                 if g not in ("holding", "dry-run") and grip_must_hold:
                     row["problem"] = f"grip reads {g!r}, not holding"
+            retries = len(fixes) + sum(len(n.get("settle", [])) for n in (fix or {}).get("nudges", []))
+            row["timing"] = backend.finish(retries)
+            row["seconds"] = row["timing"]["total_s"]
             sess.append(log_name, row)
             rows.append(row)
             if "problem" in row:
@@ -553,6 +572,12 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
             result["done"] = n
         else:
             result["ok"] = result["stopped"] is None
+    except Exception as exc:
+        result["stopped"] = f"{type(exc).__name__}: {exc}"
+        sess.append(log_name, dict(event="execution_fault", reason=result["stopped"],
+                                   timing=backend.finish(), ok=False))
+        sess.append(log_name, dict(event="end", **result))
+        raise
     finally:
         backend.close()
     sess.append(log_name, dict(event="end", **result))
@@ -594,6 +619,12 @@ def _run_continuous(backend, p: dict, group: Sequence[int], st: dict | None, cor
             if dev > tol:
                 row["problem"] = f"readback {dev:.0f} deg off the command"
         rows.append(row)
+    retries = len(fixes) + sum(len(n.get("settle", [])) for n in (fix or {}).get("nudges", []))
+    if isinstance(backend, Meter):
+        rows[-1]["timing"] = backend.finish(retries)
+        rows[-1]["seconds"] = rows[-1]["timing"]["total_s"]
+        for row in rows:
+            row["timing_run"] = [group[0], group[-1]]
     return rows, rb
 
 

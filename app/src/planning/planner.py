@@ -11,6 +11,7 @@ Every step carries its own checks (full point set); a failed plan lists why each
 from __future__ import annotations
 
 from typing import Sequence
+import time
 
 from . import checks as K
 from . import config as C
@@ -211,15 +212,30 @@ def _pick_plans(w: K.World, wl: K.World, tier: str, start5, target: Target, star
 
 def plan_pick_and_place(w: K.World, start5: Sequence[float], target: Target, dest: Destination,
                         start_j6: float = 30, prefer: float | None = None,
-                        avoid_j5: Sequence[float] = ()) -> tuple[MotionPlan, MotionPlan]:
+                        avoid_j5: Sequence[float] = (), timing: dict | None = None) -> tuple[MotionPlan, MotionPlan]:
     """The best grasp whose carried block can also be released at `dest` (the grasp fixes the block's pose
     in the fingers, and with it which release poses keep it level). Returns (pick, place)."""
     why: list = []
+    timing = {} if timing is None else timing
+    timing.update(pick_s=0.0, place_s=0.0, place_attempts=0)
     first = None
-    for pick in pick_plans(w, start5, target, start_j6, prefer, why, avoid_j5):
+    candidates = iter(pick_plans(w, start5, target, start_j6, prefer, why, avoid_j5))
+    while True:
+        began = time.perf_counter()
+        try:
+            pick = next(candidates)
+        except StopIteration:
+            break
+        finally:
+            timing["pick_s"] += time.perf_counter() - began
         first = first or pick
-        place = plan_place(w.without(target.label) if target.label else w, pick.end, pick.held, dest,
-                           from_tier=pick.summary.get("grasp_tier", "full"))
+        began = time.perf_counter()
+        timing["place_attempts"] += 1
+        try:
+            place = plan_place(w.without(target.label) if target.label else w, pick.end, pick.held, dest,
+                               from_tier=pick.summary.get("grasp_tier", "full"))
+        finally:
+            timing["place_s"] += time.perf_counter() - began
         if place.ok:
             pick.summary["chosen_for_place"] = True
             return pick, place

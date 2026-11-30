@@ -1,0 +1,144 @@
+{
+  "evidence": [
+    {
+      "file": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence\\2026-11-25-stacking-logs\\steps\\gripper-fault-events.jsonl",
+      "sha256": "9fa32a9feaa0f682f172594981170d69a067388b591faa5fcb05c4660fe0c5b4"
+    },
+    {
+      "file": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence\\2026-11-25-stacking-logs\\steps\\initial-red-place.jsonl",
+      "sha256": "8c2f2a74afd72a5d088b0b4252ab767d70e8414e4c5500c3d20c8a45b50edec2"
+    },
+    {
+      "file": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence\\2026-11-25-stacking-logs\\steps\\reconnected-red-pick.jsonl",
+      "sha256": "fafd638af8c8d87058e46817ac89490aeb18e3c42b05854b5573c537297350e9"
+    },
+    {
+      "file": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence\\2026-11-25-stacking-logs\\steps\\reconnected-red-place.jsonl",
+      "sha256": "0fc3ea35daa9a9835f7133691ffa4211d1517343479fda69c32aaf7688e46510"
+    },
+    {
+      "file": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence\\2026-11-25-stacking-logs\\steps\\reconnected-yellow-pick.jsonl",
+      "sha256": "02a4254d45f22cd14b2276356832d3e854c22b004919fbe9bdcf368506afe955"
+    },
+    {
+      "file": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence\\2026-11-25-stacking-logs\\steps\\two-layer-yellow-pick.jsonl",
+      "sha256": "fa0248909fa5606261b6b473152b90f54e2a6f02d726ad6d1d47c51cd715de1b"
+    },
+    {
+      "file": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence\\2026-11-25-stacking-logs\\steps\\two-layer-yellow-place.jsonl",
+      "sha256": "758e1a566d251bbaf467784f54a4623bd02e8cde0389c0786f525ca3994d613d"
+    }
+  ],
+  "warnings": [],
+  "attempts": [
+    {
+      "file": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence\\2026-11-25-stacking-logs\\steps\\reconnected-red-pick.jsonl",
+      "step": 3,
+      "result": "holding",
+      "backend": null,
+      "complete": true,
+      "pick_seconds": 70.08,
+      "partial_pick_seconds": 70.08
+    },
+    {
+      "file": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence\\2026-11-25-stacking-logs\\steps\\reconnected-yellow-pick.jsonl",
+      "step": 3,
+      "result": "not_closed",
+      "backend": null,
+      "complete": false,
+      "pick_seconds": null,
+      "partial_pick_seconds": 59.38
+    },
+    {
+      "file": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence\\2026-11-25-stacking-logs\\steps\\two-layer-yellow-pick.jsonl",
+      "step": 3,
+      "result": "holding",
+      "backend": null,
+      "complete": true,
+      "pick_seconds": 70.29,
+      "partial_pick_seconds": 70.29
+    }
+  ],
+  "grip": {
+    "attempts": 3,
+    "classified": 3,
+    "holding": 2,
+    "unknown": 0,
+    "rate": 0.6666666666666666,
+    "note": "Recorded verdicts only; holding does not prove a successful placement."
+  },
+  "finger_offset": {
+    "model_xy_mm": {
+      "n": 3,
+      "median": 4.051827,
+      "p90": 4.508093,
+      "max": 4.508093
+    },
+    "rows": [
+      {
+        "file": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence\\2026-11-25-stacking-logs\\steps\\initial-red-place.jsonl",
+        "step": 6,
+        "error_mm": [
+          0.27,
+          4.5,
+          7.34
+        ],
+        "xy_mm": 4.50809272309255,
+        "source": "readback held-block model; not a visual measurement"
+      },
+      {
+        "file": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence\\2026-11-25-stacking-logs\\steps\\reconnected-red-place.jsonl",
+        "step": 6,
+        "error_mm": [
+          -0.06,
+          -0.0,
+          -0.0
+        ],
+        "xy_mm": 0.06,
+        "source": "readback held-block model; not a visual measurement"
+      },
+      {
+        "file": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence\\2026-11-25-stacking-logs\\steps\\two-layer-yellow-place.jsonl",
+        "step": 7,
+        "error_mm": [
+          4.03,
+          -0.42,
+          -0.01
+        ],
+        "xy_mm": 4.051826748517266,
+        "source": "readback held-block model; not a visual measurement"
+      }
+    ],
+    "note": "Readback/model proxy; no missing visual or physical offset is inferred."
+  },
+  "neighbour_contact": {
+    "observed": 0,
+    "touched": 0,
+    "rate": null
+  },
+  "landing_error_mm": null,
+  "pick_seconds": {
+    "n": 2,
+    "median": 70.185,
+    "p90": 70.29,
+    "max": 70.29
+  },
+  "incomplete_picks": 1,
+  "limits": [
+    "Partial source logs are not all experiment attempts.",
+    "No data is null, never zero. Dry-run verdicts are not measured grips.",
+    "Neighbour contacts and landings require verified measurement evidence."
+  ],
+  "analysis_metadata": {
+    "date": "2026-11-30",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.4",
+    "opencv": "4.14.0",
+    "base_revision": "5aa457f5210afc010cdf9802af7d82d06e2ae95f",
+    "hardware_connected": false
+  },
+  "input_origin": "real_arm_2026-11-25_preserved_partial_logs; no new hardware test",
+  "source_pr": "https://github.com/anweat/vision-robot-arm-sorting/pull/8",
+  "source_commit": "6d86de7dcc89c6b0c15ec8f895f42e1008e32219"
+}

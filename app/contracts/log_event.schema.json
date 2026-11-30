@@ -25,6 +25,43 @@
    "if": {
     "properties": {
      "event": {
+      "const": "phase_timing"
+     }
+    },
+    "required": [
+     "event"
+    ]
+   },
+   "then": {
+    "description": "[stable] 流程阶段的本机单调时钟耗时；details 为分项，仿真不代表板上性能",
+    "properties": {
+     "phase": {
+      "type": "string"
+     },
+     "seconds": {
+      "type": "number"
+     },
+     "ok": {
+      "type": "boolean"
+     },
+     "session": {
+      "type": "string"
+     },
+     "details": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "phase",
+     "seconds",
+     "ok"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "event": {
       "const": "pipeline_start"
      }
     },

@@ -29,6 +29,9 @@ VERSION = 1
 GRIP = "obj"   # {action, command, readback, at, holding, result}; result: holding / empty / not_closed
 
 EVENTS: dict[str, dict] = {
+    "phase_timing": dict(status="stable", meaning="流程阶段的本机单调时钟耗时；details 为分项，仿真不代表板上性能",
+                         required=dict(phase="str", seconds="num", ok="bool"),
+                         optional=dict(session="str", details="obj")),
     # ---- one sorting round
     "pipeline_start": dict(status="stable", meaning="一轮分拣开始；列出扫描找到的全部物块",
                            required=dict(run="str", cubes="list", registration="obj")),

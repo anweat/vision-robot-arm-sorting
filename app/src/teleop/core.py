@@ -458,7 +458,7 @@ class Controller:
             self.grip = dict(action=action, command=targets[action], readback=reading, at=time.time(),
                              holding=result == 'holding', result=result)
             self.log('gripper', **self.grip)
-        return self.status()
+        return dict(self.status(), motion_timing=status.get('motion_timing'))
 
     # ---- stick driving --------------------------------------------------------------------------------
     def drive(self, owner, mode, v, wrist=0):
@@ -694,6 +694,8 @@ class Controller:
         between two drive segments is never undone by the next segment taking control again.
         `flow` (trajectory): the segments not in flow['stops'] are passed through -- motion.pass_settle_ms instead of
         the settle, readback held to motion.pass_tolerance_deg; flow['reached'][waypoint] gets each waypoint's readback."""
+        began = time.perf_counter()
+        trace = dict(clock='controller perf_counter', time_scale=self.time_scale, segments=[])
         with self.gate:
             if self.busy:
                 raise ValueError('正在运动；指令不排队')
@@ -726,7 +728,8 @@ class Controller:
                     goal[joint-1] += delta
                     goals = safe_arm.plan_segments(base, goal, motion['max_step_deg']) or [goal]
                 if not goals:
-                    return self.status()
+                    trace.update(total_s=time.perf_counter() - began, other_s=time.perf_counter() - began)
+                    return dict(self.status(), motion_timing=trace)
                 # check the whole chain before sending anything, so a later segment cannot strand the arm midway;
                 # a start already inside an enforced keep-out may only move so the margin does not get worse
                 previous = list(current)
@@ -758,10 +761,21 @@ class Controller:
                             raise ValueError('画面过期')
                         self.target = goal
                         self.log('command', current=current, target=goal, margin_cm=margin*100, kind=kind)
+                        sent_at = time.perf_counter()
                         self.arm.write6(goal, int(seg_ms / self.time_scale))
+                        sent_s = time.perf_counter() - sent_at
                         self.command = list(goal)
+                    wait_at = time.perf_counter()
                     time.sleep((seg_ms+settle_ms)/1000/self.time_scale)
+                    wait_s = time.perf_counter() - wait_at
+                    read_at = time.perf_counter()
                     observed = self.arm.read()
+                    read_s = time.perf_counter() - read_at
+                    segment_timing = dict(index=n, speed_deg_s=motion.get('speed_deg_s', self.speed), send_s=sent_s,
+                                          wait_s=wait_s, readback_s=read_s, segment_ms=seg_ms, settle_ms=settle_ms)
+                    if flow is not None:
+                        segment_timing['waypoint'] = next(i for end, i in sorted(flow['ends'].items()) if end >= n)
+                    trace['segments'].append(segment_timing)
                     if len(observed) != 6 or any(v is None or not math.isfinite(v) for v in observed):
                         raise ValueError('动作后回读失败；停止后续指令，不自动退回')
                     problems = safe_arm.check_reached(observed, goal, motion.get('pass_tolerance_deg', 2*tolerance)
@@ -769,7 +783,7 @@ class Controller:
                     with self.gate:
                         self.pose, self.observed_at = list(observed), time.time()
                     self.log('readback', target=goal, observed=observed, problems=problems, kind=kind,
-                             **(dict(passing=passing) if flow is not None else {}))
+                             timing=segment_timing, **(dict(passing=passing) if flow is not None else {}))
                     if flow is not None and n in flow['ends']:
                         flow['reached'][flow['ends'][n]] = list(observed)
                     if problems:
@@ -789,9 +803,12 @@ class Controller:
             with self.gate:
                 self.error, self.deadline = str(exc), 0
                 self.observed_at = 0
-                self.log('fault', error=str(exc))
+                self.log('fault', error=str(exc), motion_timing=trace)
             raise
         finally:
             with self.gate:
                 self.busy = False
-        return self.status()
+        trace['total_s'] = time.perf_counter() - began
+        trace['other_s'] = max(0, trace['total_s'] - sum(s[k] for s in trace['segments']
+                                                       for k in ('send_s', 'wait_s', 'readback_s')))
+        return dict(self.status(), motion_timing=trace)

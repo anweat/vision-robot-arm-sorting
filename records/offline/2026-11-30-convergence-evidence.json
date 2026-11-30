@@ -1,0 +1,239 @@
+{
+  "environment": {
+    "date": "2026-11-30",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.4",
+    "opencv": "4.14.0",
+    "base_revision": "5aa457f5210afc010cdf9802af7d82d06e2ae95f",
+    "hardware_connected": false
+  },
+  "source_sha256": {
+    "app/src/planning/body.py": "1d6f3f457d0369f8ad757d61f2758272d4f98035586058a02d5dface7c23d285",
+    "app/src/planning/checks.py": "812a8860fae2fba56f715a291cb0b8cc3a0f73c55df1f0bc92f6163f76bcb3c6",
+    "app/src/planning/collision_map.py": "6f22f3612eeee8cc7094f3bd50614b4de23f7681029498807e1ba733c84a418a",
+    "app/src/planning/config.py": "81707dfb1ae271c158d3009fbf28fb70d46ef0010a9bc86e87d6197467318148",
+    "app/src/planning/correct.py": "11ba33f364f5f96c79361ce70e16dd2bfc5c508119b2e9f7ab4c134f33ada3bf",
+    "app/src/planning/grasp.py": "6c9c4f11fd1eac927e7588b4c522b1a35f326b69a946a1d342929c29771b5509",
+    "app/src/planning/gripper.py": "77072f05ed4068339294095d0fa78e89b02b25465e42993df1bfc1e74893002b",
+    "app/src/planning/motion.py": "3f2b724244698749d45d35d98bd054f377993c5c4a37c0bd99cc0fff11f4cafe",
+    "app/src/planning/planner.py": "74395ce2d9db6d0e72f930ba0bb7ce2ffb9cd93e0e7c95dffb3820eb66c7bb5c",
+    "app/src/planning/release.py": "4644e9c991abd40dab208c68499f2b3bac4d6215d2cfa82a8b582c867aa22462",
+    "app/src/planning/route.py": "fb33a85aebada38867ace61fc7c0801161f202009767b61a3ee66c057954af44",
+    "app/src/planning/scene.py": "d92ce0f0a3345c854dbfc4e5033e707c1fdf210594d58799310a42405f57f531",
+    "app/src/planning/solver.py": "40b3b5249841e50547132792cd05264c99231ba86034620c56ce26cc635100b0",
+    "app/src/planning/tuning.py": "f7d591eb0b1bdf2f2ce25b072c87b3d19738d670cbd67f25e18447527e933776",
+    "app/src/planning/__init__.py": "c8bc03f2224b2dda9028c49492394921dd6a8cb51f58b2c8ae509e785ce141a4",
+    "app/src/teleop/core.py": "fe951e82a8f864878e506a9686ac9e590e3862d147ca83705cf582ed2ae5f62d",
+    "app/src/teleop/server.py": "6a995a01454e16d83d01eebf28838b6e8e27f63b134b8c03471b57856e3c5120",
+    "app/src/flow/timing.py": "a8ea111a9f7d73401e01c9536a14f0c2f5e5642d813739d776bca7682f087256",
+    "app/src/flow/stages.py": "d37d2969a7abf180a1f414a5347c948224d8c91dc74087069ea08bbcfc0934ef",
+    "app/src/tools/log_contract.py": "16ce57e431f86a75cf915b3ed5cad9f044aca18414ad93a76f0665c110a158dd",
+    "app/contracts/log_event.schema.json": "5c9ecae1edc3d771384b68648069811e71775d53b6fcf75d73ec07f5f2ee594e",
+    "dev/tools/grasp_stats.py": "e2ea7c01cf5cfdddbfb89395473cbfed5eb7ba5382d85ff66b6bb8bc381e9fec",
+    "dev/tools/timing_stats.py": "2d25901b285c27515bcb50e402f9501531637a19e75f90dc5a0ba484daeb8b41",
+    "dev/tools/tower_reach.py": "2cbf7385a698ec6c811c56c3a60fdcb6a724df0bcf0d5b3befff19e0ab75eb1b",
+    "dev/tools/readback_stats.py": "58958c93536fb9f7261a339c7c9d04d09f3b9b193911487903c6198e72a4adeb",
+    "dev/tools/offline_logs.py": "a5a5937957b8fc87a628196eeb7d362365696636d025208f444d656588711bd0",
+    "app/config/planning_tuning.json": "87fa0466482754dc84cb330d35df29a7d2116565ed9d0bc639e16e917f70545f",
+    "app/config/motion_planning.json": "cbdfb557671253083482d499237a2740c08afd27fcf0340a023ea8a7f5b72513",
+    "app/config/arm_limits.json": "6a20edd0a522aea4e8c42132ebec57fb19c217a5deda3c9c71ff57e3b7c577b5",
+    "app/config/map_a4_v4.json": "b399629a5977778c501defc08685825fda839978727fe08f0e93ad40f50e7595",
+    "app/src/spatial/dofbot_kinematics.py": "ba43d11027c199e6e9ef6fef45fe31a31b66d1248a8cc657067ef2e8bec116ba",
+    "app/src/spatial/gripper_geometry.py": "d34ab35d31a0d21d38568ee73183aa6f987a0239c1b2240b0cb8af2562f23e57",
+    "app/src/spatial/platform_model.py": "4d110c04cf4cb37318baaa6a92c0a44ff36d527f23d6715ef4b9558fb38462a8"
+  },
+  "raw_logs": [
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/steps/bin_drop/execution.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical/bin_drop/execution.jsonl",
+      "bytes": 17884,
+      "sha256": "ce297ddbca1a5f2f03e18a7f15d5249f3f384c1e3dd8d568518a6dcdbe7c3b88"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/steps/bin_drop/flow.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical/bin_drop/flow.jsonl",
+      "bytes": 1115,
+      "sha256": "b2b6d60538a52f4ad0b9f01609b7697121e29ca0b7f372f100d15c7d5d8c862e"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/steps/bin_set/execution.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical/bin_set/execution.jsonl",
+      "bytes": 20048,
+      "sha256": "12a5363fffecc33e0feac7e97f20655a5aa3467887d2ce6b768e21d83b039e4e"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/steps/bin_set/flow.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical/bin_set/flow.jsonl",
+      "bytes": 1110,
+      "sha256": "c91495c4d21ec12ca2ae375d3df8a9fbaf71b562cfca671fa51b644d8b852fb2"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/steps/stack/execution.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical/stack/execution.jsonl",
+      "bytes": 14389,
+      "sha256": "41c8f1408369c0abeac1d34b2088cc39c2e6c1ae7978e3279de1fbb64fd44771"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/steps/stack/flow.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical/stack/flow.jsonl",
+      "bytes": 1094,
+      "sha256": "37912213b0456087540fb4593457324fd7ca234387326d9cab435b4a8399e1ce"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/steps/stack2/execution.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical/stack2/execution.jsonl",
+      "bytes": 19474,
+      "sha256": "4b2d1b40b9e9481c0e9bada1866e9a64ed92ab21ed342391ec02447f86a47c76"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/steps/stack2/flow.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical/stack2/flow.jsonl",
+      "bytes": 1096,
+      "sha256": "8bfef717311b6c55668f26f8ac96aaaf5a7892477ba1c87ddd3c70518953ff71"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/steps/summary.json",
+      "original_local_path": "data/convergence/sp1-vertical/summary.json",
+      "bytes": 1848,
+      "sha256": "fe093f35d3846d8878acaeb1426b96cef23859780003e6b8bc83dae43fe34081"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/steps/unstack/execution.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical/unstack/execution.jsonl",
+      "bytes": 20264,
+      "sha256": "fe56ac861e15b5a38e45dc8f7275104716de3fdf89d38d9ab2e2a5effb920dcc"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/steps/unstack/flow.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical/unstack/flow.jsonl",
+      "bytes": 1104,
+      "sha256": "0b22de74854744bd35f8cd039fa081ff210459ed02456c58516577ae4726d710"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/continuous/bin_drop/execution.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical-continuous/bin_drop/execution.jsonl",
+      "bytes": 21252,
+      "sha256": "453e19991b912245e88e866ad1ec5133c316fded5cfc0cb2d9ce664293501b79"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/continuous/bin_drop/flow.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical-continuous/bin_drop/flow.jsonl",
+      "bytes": 1153,
+      "sha256": "f857d5ace1e912f8d312215000e1ead14b3c534a5f8deda2662be725ea0ce55a"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/continuous/bin_set/execution.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical-continuous/bin_set/execution.jsonl",
+      "bytes": 21621,
+      "sha256": "b213bff78c0647d1207f3cfd092c913065ea9b6931991b832656a465238cf1fa"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/continuous/bin_set/flow.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical-continuous/bin_set/flow.jsonl",
+      "bytes": 1150,
+      "sha256": "22e00499edd9f96bbb9db956647fa216626a50bc9c5dbb7cd4f2abdffc281ae5"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/continuous/stack/execution.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical-continuous/stack/execution.jsonl",
+      "bytes": 14860,
+      "sha256": "deb6c1165e183eb861e2917832019170de9251b0d73e599c7023232007aecb24"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/continuous/stack/flow.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical-continuous/stack/flow.jsonl",
+      "bytes": 1132,
+      "sha256": "241e461a2ce83785e5d3db3cbd7db7379df17a6e298f9477aa80a3b7e3c8d862"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/continuous/stack2/execution.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical-continuous/stack2/execution.jsonl",
+      "bytes": 20136,
+      "sha256": "2142903d806c0025c8c2d24883b7cdb15ed59db69994d5dd1f0aab12f9b62521"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/continuous/stack2/flow.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical-continuous/stack2/flow.jsonl",
+      "bytes": 1136,
+      "sha256": "945347904f98674a58590bebf902484cecc37f557fc4147c33c8d178805d3968"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/continuous/summary.json",
+      "original_local_path": "data/convergence/sp1-vertical-continuous/summary.json",
+      "bytes": 1955,
+      "sha256": "4fab23bfb34e7ee3e75cf82e477f22d9f8d8a6ddf378907ae43cbb17ee4af483"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/continuous/unstack/execution.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical-continuous/unstack/execution.jsonl",
+      "bytes": 18107,
+      "sha256": "3079971f91c65188b414c1912d6e8708655e8b9410b4dd6a2ad360f765f2fc24"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-logs/continuous/unstack/flow.jsonl",
+      "original_local_path": "data/convergence/sp1-vertical-continuous/unstack/flow.jsonl",
+      "bytes": 1143,
+      "sha256": "201ca9f544a9ae7cf0a6c662e640ca476f45546b06efaf834586f2d60fd63a42"
+    }
+  ],
+  "reports": [
+    {
+      "file": "records/offline/2026-11-30-gr1-stacking-stats.json",
+      "bytes": 5288,
+      "sha256": "4d2a7484483ae1a2fe33cbc14e9e117c68bee135a2afeddbf1fc9598472f739f"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-continuous-timing.json",
+      "bytes": 9051,
+      "sha256": "fc29863575b4dfa9ffb26ef76bcb99970e36263fc71b7324a211ea0e60517af4"
+    },
+    {
+      "file": "records/offline/2026-11-30-sp1-vertical-timing.json",
+      "bytes": 23042,
+      "sha256": "45c7afafa23560a701105baff9ca5605d462174d8b495450c947c08ae61e42f9"
+    },
+    {
+      "file": "records/offline/2026-11-30-st2-tower-reach.json",
+      "bytes": 120159,
+      "sha256": "0528524adad752a222cae1b4f21edd05da33cfd852a595a1450efb5824a43963"
+    }
+  ],
+  "complete_hardware_round_available": false,
+  "tests": "Final test logs added after completion; Windows-only skips are not hardware validation.",
+  "verification": [
+    {
+      "suite": "app",
+      "tests": 428,
+      "seconds": 105.172,
+      "result": "OK (skipped=9)",
+      "file": "records/offline/2026-11-30-app-tests.log",
+      "sha256": "ccb4a9eae88168b2a49c7492cd738b6112a0dc234a1a7780e6743ab9aa806cf6"
+    },
+    {
+      "suite": "dev",
+      "tests": 114,
+      "seconds": 15.686,
+      "result": "OK",
+      "file": "records/offline/2026-11-30-dev-tests.log",
+      "sha256": "ca0c55d81463511fc11772b5af46228fe45700830b55bdf3b80dfa19dca6eafc"
+    }
+  ],
+  "source_hash_scope": "Final reviewed local worktree bytes, not a historical runtime attestation; simulation captures were generated during development. Source line endings can differ across platforms.",
+  "historical_failures": [
+    {
+      "stage": "first app/tests run",
+      "errors": 32,
+      "cause": "Windows symlink placeholder app/data prevented session creation; repaired per root README",
+      "raw_output": "tool output only; not reconstructed"
+    },
+    {
+      "stage": "captured app/tests run before portability fixes",
+      "errors": 3,
+      "failures": 2,
+      "file": "records/offline/2026-11-30-app-tests-before-portability-fixes.log",
+      "sha256": "c35a6b520f2a110a56c5386aa5e7ec2285edc6dce117bde37ffe5d28d1d3151c",
+      "cause": "schema exported using default non-UTF8 locale; two POSIX fcntl tests; two Windows path assertions"
+    }
+  ]
+}
