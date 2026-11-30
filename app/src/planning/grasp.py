@@ -124,7 +124,7 @@ def candidates(w: K.World, target: Target, prefer: float | None = None, explain:
     dx, dy, dz = offset(target.x, target.y, t.trims["grasp_offset_m"])
     base = [target.x + dx, target.y + dy, t.table_z + target.bottom + float(t.trims["pad_centre_height_m"]) + dz]
     out: list[Grasp] = []
-    sc = C.G["pitch_scan"]
+    sc = V.pitch_scan(t)
     max_tilt = float(C.G.get("max_grasp_tilt_deg", 90.0))      # a jaw tilted further meets the block's edges
     feasible = V.pitch_range(base, C.ROLL_ZERO, c_delta, sc["from_deg"], sc["to_deg"], sc["resolution_deg"])
     if not feasible:

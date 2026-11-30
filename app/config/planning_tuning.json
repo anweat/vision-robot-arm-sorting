@@ -46,6 +46,10 @@
   "prefer_pitch_deg": 150
  },
  "search": {
+  "pitch_step_deg": null,
+  "pitch_max_tried": null,
+  "grasp_candidate_limit": 8,
+  "fine_retry": {"enabled": false, "pitch_step_deg": 2, "pitch_max_tried": 200, "grasp_candidate_limit": 128},
   "_note": "A* over a lattice of FK tip positions; each node is an IK pose. cell: lattice spacing; z range above the table; costs: metres of tip travel + joint_cost per degree of the largest joint change; clearance_cost adds cost near obstacles (metres at zero clearance, falls off linearly over clearance_band_m). coarse_stride / coarse_pad_m: the lattice checks use every n-th point with the clearances grown by the pad; the final legs are re-checked with all points, and a leg that fails there is barred and A* runs again (up to `repairs` times). heuristic_weight > 1 trades optimality for speed.",
   "cell_m": 0.015,
   "z_min_above_table_m": 0.02,

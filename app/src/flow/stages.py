@@ -7,6 +7,7 @@ src/spatial/dofbot_kinematics.py). Map coordinates (map_cm) are only kept alongs
 from __future__ import annotations
 
 import json
+import copy
 import math
 import urllib.request
 import sys
@@ -224,6 +225,30 @@ def build_map(sess: FlowSession, located=None, extra_boxes: Sequence[dict] = (),
 
 @stage("plan")
 def plan(sess: FlowSession, task, cmap=None) -> dict:
+    """Normal search, then an explicitly enabled finer pitch search on failure; checks stay identical."""
+    requested = copy.deepcopy(load_json(task))
+    first = _plan_once(sess, requested, cmap)
+    fine = first["tuning"]["values"].get("search", {}).get("fine_retry", {})
+    if first["ok"] or not fine.get("enabled", False):
+        return first
+    sess.save("plan.normal.json", first)
+    refined = copy.deepcopy(requested)
+    from planning.tuning import _merge
+    search = dict(pitch_step_deg=fine["pitch_step_deg"], pitch_max_tried=fine["pitch_max_tried"],
+                  grasp_candidate_limit=fine["grasp_candidate_limit"], fine_retry=dict(enabled=False))
+    refined["tuning"] = _merge(refined.get("tuning", {}), dict(search=search))
+    out = _plan_once(sess, refined, cmap)
+    sess.save("plan.fine.json", out)
+    out["requested_task"] = requested
+    out["planning_attempts"] = [dict(search="normal", ok=first["ok"], reasons=first["reasons"], timing=first["timing"]),
+                                dict(search="fine_pitch", ok=out["ok"], reasons=list(out["reasons"]), timing=dict(out["timing"]))]
+    out["timing"] = {key: first["timing"].get(key, 0) + out["timing"].get(key, 0)
+                     for key in set(first["timing"]) | set(out["timing"])}
+    sess.save("plan.json", out)
+    return out
+
+
+def _plan_once(sess: FlowSession, task, cmap=None) -> dict:
     """Collision map + task -> plan.json (pick, place, return MotionPlans).
 
     task: {"pick": <object id or name>,

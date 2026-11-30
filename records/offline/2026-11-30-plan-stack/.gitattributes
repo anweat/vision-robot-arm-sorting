@@ -1,0 +1,3 @@
+# Archived diff contains literal context-line spaces; preserve its bytes.
+source.patch.txt -text -whitespace
+replay-exact.py -text

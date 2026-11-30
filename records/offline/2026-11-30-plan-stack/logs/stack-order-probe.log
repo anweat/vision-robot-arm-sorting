@@ -1,0 +1,6 @@
+floor_blue removed [] full pick True
+floor_green removed [] full pick False
+floor_green removed ['tower_yellow'] full pick True
+floor_green removed ['tower_red'] full pick False
+floor_green removed ['tower_red', 'tower_yellow'] full pick True
+buffer [0.03, 0.17] {'spot_m': [0.03, 0.17], 'transfer_plan_ok': True, 'reasons': [], 'executed': False, 'green_pick_after_transfer_model_ok': True}

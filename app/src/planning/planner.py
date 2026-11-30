@@ -159,7 +159,10 @@ def _pick_plans(w: K.World, wl: K.World, tier: str, start5, target: Target, star
     """Pick plans for one tier: grasp-local checks in `wl`; the way to the hover in `w` for the full tier, else
     in the touching world (neighbours as exact boxes -- never ignored on the way, only at the grasp)."""
     t = w.tuning
-    cands = GP.candidates(wl, target, prefer, why)
+    limit = t.search.get("grasp_candidate_limit", 8)
+    if type(limit) is not int or not 1 <= limit <= 128:
+        raise ValueError("grasp_candidate_limit must be an integer in 1..128")
+    cands = GP.candidates(wl, target, prefer, why, limit=limit)
     wt = GP.world_for(w if tier == "full" else touching(w, skip=(target.label,)), target)
     w_held = wl.without(target.label) if target.label else wl
     if target.support is not None:        # lifted off a block: it starts on it (corners of a block held with a
