@@ -35,18 +35,18 @@ class Meter:
         self.began = time.perf_counter()
         self.calls = []
 
-    def _call(self, method, *args):
+    def _call(self, method, *args, **kwargs):
         began = time.perf_counter()
         try:
-            return getattr(self.backend, method)(*args)
+            return getattr(self.backend, method)(*args, **kwargs)
         finally:
             self.calls.append(dict(method=method, seconds=time.perf_counter() - began))
 
     def move(self, cmd):
         return self._call("move", cmd)
 
-    def gripper(self, action, j6):
-        return self._call("gripper", action, j6)
+    def gripper(self, action, j6, **kwargs):
+        return self._call("gripper", action, j6, **kwargs)
 
     def trajectory(self, waypoints, stops):
         return self._call("trajectory", waypoints, stops)

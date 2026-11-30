@@ -151,6 +151,9 @@ class App:
         elif path == '/api/cartesian':
             c.cartesian(owner, body.get('axis'), body.get('amount'), body.get('revision'))
         elif path == '/api/gripper':
+            if body.get('preclose_deg') is not None:
+                return self.motion_response(c.gripper(owner, body.get('action'), body.get('revision'),
+                                                       preclose_deg=body['preclose_deg']))
             return self.motion_response(c.gripper(owner, body.get('action'), body.get('revision')))
         elif path == '/api/record':
             if type(body.get('on')) is not bool:

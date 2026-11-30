@@ -1,0 +1,1166 @@
+{
+  "date": "2026-11-30",
+  "evidence_type": "offline_and_simulation_only",
+  "hardware_trials": 0,
+  "base_commit": "3588f9fe1efcd09f55b0b75013720f38d47c2853",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+  "conditions": {
+    "simulator_speed": 4,
+    "nominal_console_speed": 20,
+    "air_speed": 40,
+    "fault_stop_short_deg": 1.5,
+    "single_factor_comparison": true
+  },
+  "default_candidate_flags": {
+    "two_step_grip": false,
+    "grasp_openings": false,
+    "air": false
+  },
+  "tests": [
+    {
+      "suite": "app",
+      "count": 440,
+      "seconds": 79.236,
+      "result": "OK (skipped=9)"
+    },
+    {
+      "suite": "dev",
+      "count": 115,
+      "seconds": 15.358,
+      "result": "OK"
+    }
+  ],
+  "source_sha256": {
+    "app/config/planning_tuning.json": "fbfd15a53448086f94db5b91e154d0f8b0ea8280356550ab84e8c03bb62e0053",
+    "app/src/flow/moves.py": "8bb9694051c6db2239c6e757223f9b1bc806634a5c38128aaca0416d189ef35f",
+    "app/src/flow/stages.py": "320d61cd6029213a1b86a80ad382c8fab15f5c079bcf5fc070f18c9643bfaf99",
+    "app/src/flow/timing.py": "9628bd8ccf93efff1fbcca6438b6e064c12e3b01f65ce5fba4505237950f5020",
+    "app/src/planning/grasp.py": "6738d94446364a77e4b0c4ebf9b06800b76ec7c5dafc533ce722b20bfde95a99",
+    "app/src/planning/gripper.py": "9901c236d4666e48f14621b0fd38c1c2c85be6df39c5d459689c6430eef8de71",
+    "app/src/planning/motion.py": "404c2472c61c682b889fa591244c00a1bbfa14f2fefe34c75b5c004624e62a2c",
+    "app/src/planning/planner.py": "a4c60b9d7227765032109984fa266df1f5796974086dc7e4aa974dfa13836edd",
+    "app/src/teleop/core.py": "d18b5924cfb2567e5cd602950fc50c553451f3bf4b2c1616bc57532edc2e2514",
+    "app/src/teleop/server.py": "7414fcf59608da2556dd7c5686eedff21817b8df812d691f2512c1b0305e51b1",
+    "app/src/tools/console_step.py": "86a4e24cc530c771433e52751ccf53c7ad71d5312721131ddc36514e00684680",
+    "app/tests/test_convergence_grip_air.py": "1ce84188abbdce246d6390a2168167aaa5421fb5f2640b7c0a862a008d2ed8dc",
+    "dev/tools/convergence_audit.py": "c7001455bdbd3754d04f9a397601281688a86759bf05d55a95524b6edbb8ef6a",
+    "dev/tools/grasp_opening_replay.py": "c795cc25cdd0afb66bb68272b6ce15d0669698be243b54ec0bbd32586f94873e",
+    "dev/sim/scenarios/gr3_tower_20261125.yaml": "3d52b9d0435ad20269278702102c766c8c0827bbd16fe03aff0d64d7f2db257a",
+    "dev/tests/test_convergence_audit.py": "ed1a2625ffa4b4f4fa44ff550f73ca08354c942eabcb4e9854e294df3c316da6"
+  },
+  "files": [
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/bin_drop/execution.jsonl",
+      "original": "data/convergence-batch2/vertical-baseline/bin_drop/execution.jsonl",
+      "bytes": 18141,
+      "sha256": "c92854742cd3c700ed33092cbecf48fbced297f65a0cb61a07a64eef016235d3"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/bin_drop/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-baseline/bin_drop/flow.jsonl",
+      "bytes": 1148,
+      "sha256": "9c612959fb482a767f5d30e7788f2c5bc582cee078c89e95409dc3ea9841b396"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/bin_drop/located.json",
+      "original": "data/convergence-batch2/vertical-baseline/bin_drop/located.json",
+      "bytes": 1731,
+      "sha256": "24517687a165a20ad79f16fdb83f8ea72315c05b154e15b5cf1aaa26fb647b1e"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/bin_drop/plan.json",
+      "original": "data/convergence-batch2/vertical-baseline/bin_drop/plan.json",
+      "bytes": 24112,
+      "sha256": "f70c03b0b208411a69a04e909525006124fff0cfd33b7548765a33bdc172f04d"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/bin_drop/task.json",
+      "original": "data/convergence-batch2/vertical-baseline/bin_drop/task.json",
+      "bytes": 280,
+      "sha256": "036019857b54c2fe1ee47fb280b7c06b09e336a893503acb30b656f5f655d2f0"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/bin_set/execution.jsonl",
+      "original": "data/convergence-batch2/vertical-baseline/bin_set/execution.jsonl",
+      "bytes": 20394,
+      "sha256": "6fdc42dd0abd210fa94be8057bac9636af0e054181ba4085b3c02d83c279278b"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/bin_set/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-baseline/bin_set/flow.jsonl",
+      "bytes": 1145,
+      "sha256": "58e4dbd184baede156016655f512d55a81076dad10c1003432d384a2b6fb7af9"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/bin_set/located.json",
+      "original": "data/convergence-batch2/vertical-baseline/bin_set/located.json",
+      "bytes": 1715,
+      "sha256": "42157631bf3e2121ca3b4246e4739ca8799ba4771b294ebc2abb5b902f4552aa"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/bin_set/plan.json",
+      "original": "data/convergence-batch2/vertical-baseline/bin_set/plan.json",
+      "bytes": 27115,
+      "sha256": "8743163f36f60cd75c4fc81a259be077742b590742d4e4fbd89adfdd83c52e5e"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/bin_set/task.json",
+      "original": "data/convergence-batch2/vertical-baseline/bin_set/task.json",
+      "bytes": 279,
+      "sha256": "38e2f21e10ee7a18ad6e02bb89c6d97339287c24fea39a656221511de3daec83"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/report.json",
+      "original": "data/convergence-batch2/vertical-baseline/report.json",
+      "bytes": 9622,
+      "sha256": "5942995bb7050ad48609b7bbd76eb6e86312a02cf079f94a0e0f0a1aa40de3af"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/stack/execution.jsonl",
+      "original": "data/convergence-batch2/vertical-baseline/stack/execution.jsonl",
+      "bytes": 14708,
+      "sha256": "c9b8b4e9e4c0a9c86c7e9aa2f29d7af2715fa971726075e610deb95490cf6ce6"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/stack/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-baseline/stack/flow.jsonl",
+      "bytes": 1128,
+      "sha256": "a2c86aeeee8d0fe22f7f06041e23baab7b9faeb53822f7b116ea2728a573d800"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/stack/located.json",
+      "original": "data/convergence-batch2/vertical-baseline/stack/located.json",
+      "bytes": 1730,
+      "sha256": "10ccf34674c3ecc5cc7b411f2e066864038df89f9a7ec51e5fa358bf299b1103"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/stack/plan.json",
+      "original": "data/convergence-batch2/vertical-baseline/stack/plan.json",
+      "bytes": 24863,
+      "sha256": "1cb5d9c8f1da98c9e02fcad7c0bd8fd017235d8bc1475518af8701c01d4493c1"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/stack/task.json",
+      "original": "data/convergence-batch2/vertical-baseline/stack/task.json",
+      "bytes": 186,
+      "sha256": "a35788a862f08b92bbc39a9805a8e521213e22d48e3f72bfb281fa10c6689a68"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/stack2/execution.jsonl",
+      "original": "data/convergence-batch2/vertical-baseline/stack2/execution.jsonl",
+      "bytes": 19814,
+      "sha256": "8b77fe182076f9a2c200bc705f7f93896293c2b26b225664cb4f13a8557dbc0c"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/stack2/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-baseline/stack2/flow.jsonl",
+      "bytes": 1132,
+      "sha256": "6a08c8600ce908bca341d9b2b2c724d82430d812b7f7f7e371a2cceef3c236b2"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/stack2/located.json",
+      "original": "data/convergence-batch2/vertical-baseline/stack2/located.json",
+      "bytes": 1717,
+      "sha256": "21da96967a5ed32c54aae562faccf1b148f3b50dd88512c9a6eee3e532a46ebc"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/stack2/plan.raw-json.txt",
+      "original": "data/convergence-batch2/vertical-baseline/stack2/plan.json",
+      "bytes": 27041,
+      "sha256": "6147ad5db051474c33bcefa7e4e62ece3fc15d93e85aaff89df681609b41bf34",
+      "format": "original Python JSON with nonfinite token; preserved unchanged"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/stack2/task.json",
+      "original": "data/convergence-batch2/vertical-baseline/stack2/task.json",
+      "bytes": 263,
+      "sha256": "48fed2c707b82cc706829abc71bf364ed525e3bc2f841503264eaa55a09bee24"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/summary.json",
+      "original": "data/convergence-batch2/vertical-baseline/summary.json",
+      "bytes": 1848,
+      "sha256": "349e697707f829a2cee5a5c890126d4140439da4bcd75628b8ed7d6f94e3d76b"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/unstack/execution.jsonl",
+      "original": "data/convergence-batch2/vertical-baseline/unstack/execution.jsonl",
+      "bytes": 20614,
+      "sha256": "86c59fa2de499116f22fcc7b52c6022196f5ee17cb968fee80bfbe26ff0a11ab"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/unstack/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-baseline/unstack/flow.jsonl",
+      "bytes": 1143,
+      "sha256": "14e9e6eae29b16d02e4b1b10510be63109173e3ef7137cac96b72b944a7ffcf9"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/unstack/located.json",
+      "original": "data/convergence-batch2/vertical-baseline/unstack/located.json",
+      "bytes": 1716,
+      "sha256": "cdc0ca43ce66cd91ea464994691c6e8ff115cb816610e16fe5b35a3c9fade54e"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/unstack/plan.raw-json.txt",
+      "original": "data/convergence-batch2/vertical-baseline/unstack/plan.json",
+      "bytes": 27811,
+      "sha256": "c1128e5c5e8af36281c24daab96c1e8d8a1242ac8140e1175789ca0762995994",
+      "format": "original Python JSON with nonfinite token; preserved unchanged"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/unstack/task.json",
+      "original": "data/convergence-batch2/vertical-baseline/unstack/task.json",
+      "bytes": 281,
+      "sha256": "547a0be3ae3a29e08aadd47b9c9c8e3e3622210fc82633025f566446074dc185"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/logs/vertical-baseline.log",
+      "original": "data/convergence-batch2/vertical-baseline.log",
+      "bytes": 6525,
+      "sha256": "bfed59310ec33d17ef13bc3b9e196bf6945e7201679e1ff6659e40d0bde2f9c1"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/bin_drop/execution.jsonl",
+      "original": "data/convergence-batch2/vertical-gr2/bin_drop/execution.jsonl",
+      "bytes": 18201,
+      "sha256": "71bcbf2bd2483a2f45feb38d08aa9f31e1697d43600dd47e6a8c12533483ce15"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/bin_drop/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-gr2/bin_drop/flow.jsonl",
+      "bytes": 1132,
+      "sha256": "b8bfb3d8e3a2d9825c430da70eee02b3bc8a81905a9a77be519d3a1ae3a5d10f"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/bin_drop/located.json",
+      "original": "data/convergence-batch2/vertical-gr2/bin_drop/located.json",
+      "bytes": 1707,
+      "sha256": "ebfd120995c507e3665f9c561659d910878b9a0d6f0875e6a0a8505dfd8af7f4"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/bin_drop/plan.json",
+      "original": "data/convergence-batch2/vertical-gr2/bin_drop/plan.json",
+      "bytes": 24230,
+      "sha256": "9ac6456e32673621bb5b0250489c9d2d7bce3ef7a6c54fc1c3a2ecf50215bd26"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/bin_drop/task.json",
+      "original": "data/convergence-batch2/vertical-gr2/bin_drop/task.json",
+      "bytes": 351,
+      "sha256": "cab4ed6fd3ceaee1ed724911d373bc4f192ff1713103418d426116d08935d137"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/bin_set/execution.jsonl",
+      "original": "data/convergence-batch2/vertical-gr2/bin_set/execution.jsonl",
+      "bytes": 20239,
+      "sha256": "3df8a94b6b3a74e804da382bbf4a8815690c92c57935f79c2b68c54b421ced93"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/bin_set/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-gr2/bin_set/flow.jsonl",
+      "bytes": 1133,
+      "sha256": "5b14c01ad4934820929935ab5c8aa5ff29bafa661236049a82c8cf107ed15bfa"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/bin_set/located.json",
+      "original": "data/convergence-batch2/vertical-gr2/bin_set/located.json",
+      "bytes": 1704,
+      "sha256": "0c46ca8fcce645804804d0177fa24a77fcd093d14056fd69b2f057bdc3ebfc9d"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/bin_set/plan.json",
+      "original": "data/convergence-batch2/vertical-gr2/bin_set/plan.json",
+      "bytes": 27247,
+      "sha256": "dafbf07a65e2cebdfbcb681eb262fc3cfae5ceeccfc412e6b9476fadd172bce1"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/bin_set/task.json",
+      "original": "data/convergence-batch2/vertical-gr2/bin_set/task.json",
+      "bytes": 352,
+      "sha256": "e4326f640c40128e43af1db8d8ffc018c86a22b96aef9ebb45ea3992f87b4321"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/report.json",
+      "original": "data/convergence-batch2/vertical-gr2/report.json",
+      "bytes": 11710,
+      "sha256": "c92dfab26d3fded9c9caa6ee6f06c82fd6124d8f55e024800d71842b6d1bb869"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/stack/execution.jsonl",
+      "original": "data/convergence-batch2/vertical-gr2/stack/execution.jsonl",
+      "bytes": 16084,
+      "sha256": "c480a6d63e4e870b396654a48826f18dd990654cf09e372b3884ecba2331cbe5"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/stack/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-gr2/stack/flow.jsonl",
+      "bytes": 1115,
+      "sha256": "ecb578457135a7605ce30e4fceefd428a3c55ace90e181fc6fec42dfc138c0b0"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/stack/located.json",
+      "original": "data/convergence-batch2/vertical-gr2/stack/located.json",
+      "bytes": 1733,
+      "sha256": "8bac2c428edad39f63fb5fd175c445650fdf28cd95c390dce3e6a3750c8b8e6d"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/stack/plan.json",
+      "original": "data/convergence-batch2/vertical-gr2/stack/plan.json",
+      "bytes": 25071,
+      "sha256": "ae4097b0b48c1e1b67ef7cb1c3e28a67dc94b194146f9e6c749894fc7c54fc3d"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/stack/task.json",
+      "original": "data/convergence-batch2/vertical-gr2/stack/task.json",
+      "bytes": 335,
+      "sha256": "3c650ecff4aebf204f1206597c8754e926618bf4b9f8baecf1ec7516dfd9ab81"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/stack2/execution.jsonl",
+      "original": "data/convergence-batch2/vertical-gr2/stack2/execution.jsonl",
+      "bytes": 21009,
+      "sha256": "46ec6b19647c2bab8e69b0ceccce2a24c3a520309ff69648a16aeca29cd6716e"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/stack2/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-gr2/stack2/flow.jsonl",
+      "bytes": 1119,
+      "sha256": "4395d619ce94af4916bb69e61397361078f8cef65f8b64eaedcd9f35d755cb91"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/stack2/located.json",
+      "original": "data/convergence-batch2/vertical-gr2/stack2/located.json",
+      "bytes": 1719,
+      "sha256": "3d6520bca9ec574077d9cca01e8a1cd1d27f1f043277fde122add8084c0b6c13"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/stack2/plan.raw-json.txt",
+      "original": "data/convergence-batch2/vertical-gr2/stack2/plan.json",
+      "bytes": 27385,
+      "sha256": "7f89c97eb2d75573e99e4fcdf830026bad1b867eeabf8d2a3d57e4af076ae102",
+      "format": "original Python JSON with nonfinite token; preserved unchanged"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/stack2/task.json",
+      "original": "data/convergence-batch2/vertical-gr2/stack2/task.json",
+      "bytes": 336,
+      "sha256": "73768c498876d6c4a23420ff35a3a763ef7c30d5fb01a22461b74ab9cba1e9cb"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/summary.json",
+      "original": "data/convergence-batch2/vertical-gr2/summary.json",
+      "bytes": 2065,
+      "sha256": "f5612513afa632fc8dba6911931a98a620eb474f38084126551c4fff79de60c8"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/unstack/execution.jsonl",
+      "original": "data/convergence-batch2/vertical-gr2/unstack/execution.jsonl",
+      "bytes": 19741,
+      "sha256": "6a5665e738a6088b31a4a3a0610f4e657029fe90d7ca4c2a2337e9f8ec2893a7"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/unstack/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-gr2/unstack/flow.jsonl",
+      "bytes": 1128,
+      "sha256": "097baa678c50278d22b08931bcbfbca43c0695ab4b70df44507eb257ffa938ee"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/unstack/located.json",
+      "original": "data/convergence-batch2/vertical-gr2/unstack/located.json",
+      "bytes": 1732,
+      "sha256": "7e2853123680057a61936429565185aa403555dc7dd6a786ca73ef0bebc1c63f"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/unstack/plan.raw-json.txt",
+      "original": "data/convergence-batch2/vertical-gr2/unstack/plan.json",
+      "bytes": 24825,
+      "sha256": "335f2e67578f8596701f7e42e4332b59772127ad3f791b5db087c69033de6208",
+      "format": "original Python JSON with nonfinite token; preserved unchanged"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/unstack/task.json",
+      "original": "data/convergence-batch2/vertical-gr2/unstack/task.json",
+      "bytes": 355,
+      "sha256": "e10443bc2e5d2db16bf692918bf16f39d22c0de19977d9b84332e8cd89ead3a4"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/logs/vertical-gr2.log",
+      "original": "data/convergence-batch2/vertical-gr2.log",
+      "bytes": 7485,
+      "sha256": "e3f2e6559fae6accb19e4351299c3c3c32cf3ab29442c97ec57f16b0f36853c9"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/bin_drop/execution.jsonl",
+      "original": "data/convergence-batch2/vertical-gr3/bin_drop/execution.jsonl",
+      "bytes": 19007,
+      "sha256": "de636942f03023d171ed993f36f43e8342b14ebb922f4580d329f1d7395ce196"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/bin_drop/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-gr3/bin_drop/flow.jsonl",
+      "bytes": 1137,
+      "sha256": "beb7df6fd06858a87e50c3f085915fccff02cd4c834e008fe2f45bb90afe61b5"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/bin_drop/located.json",
+      "original": "data/convergence-batch2/vertical-gr3/bin_drop/located.json",
+      "bytes": 1708,
+      "sha256": "3c0a8e84e9127b2c426204f1dfadc12d9b42fe5140ed6a7c1c0c73410b72e467"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/bin_drop/plan.json",
+      "original": "data/convergence-batch2/vertical-gr3/bin_drop/plan.json",
+      "bytes": 25733,
+      "sha256": "83602ded897ccf8d3c56252d80a14d85e7a6ab854e7faf60663455fe5bcdd393"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/bin_drop/task.json",
+      "original": "data/convergence-batch2/vertical-gr3/bin_drop/task.json",
+      "bytes": 355,
+      "sha256": "a6d935023e50ea4956a9033d3d231eb4189d3ca8d5ffc9e091fb95c0eb691952"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/bin_set/execution.jsonl",
+      "original": "data/convergence-batch2/vertical-gr3/bin_set/execution.jsonl",
+      "bytes": 20847,
+      "sha256": "aeec35e3733d29bed54faf17575b3718399f7d30201e7bc74d0ccebf072d8651"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/bin_set/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-gr3/bin_set/flow.jsonl",
+      "bytes": 1132,
+      "sha256": "f7cec8d3bd6c7477d6c361ccb563b7004fe0c76c6638c80ecc8c18115c6f5e3b"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/bin_set/located.json",
+      "original": "data/convergence-batch2/vertical-gr3/bin_set/located.json",
+      "bytes": 1705,
+      "sha256": "648ab0e5143e2f53fe9fa0700e1f3c33fd2e0eafb86c1a0e357bdfc0345b03e3"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/bin_set/plan.json",
+      "original": "data/convergence-batch2/vertical-gr3/bin_set/plan.json",
+      "bytes": 27192,
+      "sha256": "2a954e85d71991454d3b4b8917bad4a78da3b580dbbc7740ac30d97feadb44e3"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/bin_set/task.json",
+      "original": "data/convergence-batch2/vertical-gr3/bin_set/task.json",
+      "bytes": 353,
+      "sha256": "ff019a496b916e3fa7075aaa120ab7d3b1f26f2879c4b7042ba545f15bdb953f"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/report.json",
+      "original": "data/convergence-batch2/vertical-gr3/report.json",
+      "bytes": 12464,
+      "sha256": "410ed6748565f7dd6813c4e8a27691a83424a6ff89c42fd8687222022533cbf5"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/stack/execution.jsonl",
+      "original": "data/convergence-batch2/vertical-gr3/stack/execution.jsonl",
+      "bytes": 14868,
+      "sha256": "11db8b94b483a315d4f767c13e2278fa81d95c8c06e18bb27906afec0cb33ba7"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/stack/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-gr3/stack/flow.jsonl",
+      "bytes": 1115,
+      "sha256": "eed8d3bfe4ed45b95bb0a27123b6cfdebd83b7a2b2667efc416a8fbe4a79e43f"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/stack/located.json",
+      "original": "data/convergence-batch2/vertical-gr3/stack/located.json",
+      "bytes": 1734,
+      "sha256": "0c525ddba784c56a66cfe8f42735d62e2256f07858bedbd70e18c70316a3cccc"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/stack/plan.json",
+      "original": "data/convergence-batch2/vertical-gr3/stack/plan.json",
+      "bytes": 25181,
+      "sha256": "1cef3622f85c3092ac4f637dc2a6131f4472fa98c41437aaa4c338963a4a0fdc"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/stack/task.json",
+      "original": "data/convergence-batch2/vertical-gr3/stack/task.json",
+      "bytes": 339,
+      "sha256": "f417f5ec869a890bab36235974d52711d07c586d9cbb83f07e07872365ccf3c5"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/stack2/execution.jsonl",
+      "original": "data/convergence-batch2/vertical-gr3/stack2/execution.jsonl",
+      "bytes": 24075,
+      "sha256": "b33b60df487afa307c9918c8ef55af8992faff29c6438c898bd88574999acec7"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/stack2/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-gr3/stack2/flow.jsonl",
+      "bytes": 1121,
+      "sha256": "ee8f65a32a7bcde5a467019d07459de762c852160aac6ca053197a6c10ca5fee"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/stack2/located.json",
+      "original": "data/convergence-batch2/vertical-gr3/stack2/located.json",
+      "bytes": 1720,
+      "sha256": "279f4b269eb08154fee5e9337562df04342b381267d0dced6884022c340beaa8"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/stack2/plan.raw-json.txt",
+      "original": "data/convergence-batch2/vertical-gr3/stack2/plan.json",
+      "bytes": 27303,
+      "sha256": "35321a7f75ccbba6c282441c649ce3c367713f61bc8c87f13ed21af9fd048310",
+      "format": "original Python JSON with nonfinite token; preserved unchanged"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/stack2/task.json",
+      "original": "data/convergence-batch2/vertical-gr3/stack2/task.json",
+      "bytes": 338,
+      "sha256": "27816b42099718f6f75a6f5dfb7de8e6c79ebe4e24147f39c42d5313f73710b8"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/summary.json",
+      "original": "data/convergence-batch2/vertical-gr3/summary.json",
+      "bytes": 2069,
+      "sha256": "2d6fd3fae4ac31a8f6783e6ddce1ffc787548d93a26f3c51a23d2e853ff2eddf"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/unstack/execution.jsonl",
+      "original": "data/convergence-batch2/vertical-gr3/unstack/execution.jsonl",
+      "bytes": 19692,
+      "sha256": "56724fc57124c5569bc00fe5d49f685eae3a9b690a395a17333d8dd12f4a957b"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/unstack/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-gr3/unstack/flow.jsonl",
+      "bytes": 1128,
+      "sha256": "6979d148a8acf016eb74d92d319a540e7e2e4b2d0b3067a1bb738a153a9b7c8f"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/unstack/located.json",
+      "original": "data/convergence-batch2/vertical-gr3/unstack/located.json",
+      "bytes": 1719,
+      "sha256": "d68a1cae9a4a759651080ea28f8e0f3b6161d58e9e0a277ad2aa7ba93a04501e"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/unstack/plan.raw-json.txt",
+      "original": "data/convergence-batch2/vertical-gr3/unstack/plan.json",
+      "bytes": 26457,
+      "sha256": "4b2e2d2076ddc20834c27145de1f4a7b74818eab4ed1ec28a9619b8949f2597e",
+      "format": "original Python JSON with nonfinite token; preserved unchanged"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/unstack/task.json",
+      "original": "data/convergence-batch2/vertical-gr3/unstack/task.json",
+      "bytes": 357,
+      "sha256": "d2b35426e3bed94c1fcacd3532113bb989a20f0d60df2c0e393f0dbf89fc5c14"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/logs/vertical-gr3.log",
+      "original": "data/convergence-batch2/vertical-gr3.log",
+      "bytes": 7863,
+      "sha256": "c58d10ae9fed3163ad428d588a06148a90f356686ab001844cdeeeb5421f44af"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/bin_drop/execution.jsonl",
+      "original": "data/convergence-batch2/vertical-sp3/bin_drop/execution.jsonl",
+      "bytes": 11788,
+      "sha256": "f2f274d40d31faaecfd0de85bb6c02aec5cebc9ee70fda12ed8453116d0aac39"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/bin_drop/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-sp3/bin_drop/flow.jsonl",
+      "bytes": 1136,
+      "sha256": "b05a5739d36d47296db1ad6ae4992ccc79f1a71cb856cd6a1bc019450f03927d"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/bin_drop/located.json",
+      "original": "data/convergence-batch2/vertical-sp3/bin_drop/located.json",
+      "bytes": 1737,
+      "sha256": "927717b7a34cd850be660aec33d1fd4cf24d5fdf62c9fe83a0eba89fdda0950c"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/bin_drop/plan.raw-json.txt",
+      "original": "data/convergence-batch2/vertical-sp3/bin_drop/plan.json",
+      "bytes": 24285,
+      "sha256": "6506a9ba7243509dd88bfbb42f58ce8ca44afebff8433d6270416efa87ea8b98",
+      "format": "original Python JSON with nonfinite token; preserved unchanged"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/bin_drop/task.json",
+      "original": "data/convergence-batch2/vertical-sp3/bin_drop/task.json",
+      "bytes": 344,
+      "sha256": "3f58e4ab1b9a24cd2b829cb637164e63270f497e9e8dd85147e19526b25a965e"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/bin_set/execution.jsonl",
+      "original": "data/convergence-batch2/vertical-sp3/bin_set/execution.jsonl",
+      "bytes": 20853,
+      "sha256": "fcb044ffafcb1b07082c68a4ea53b80c992c8927d71547767d08827ccd5ea0a4"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/bin_set/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-sp3/bin_set/flow.jsonl",
+      "bytes": 1135,
+      "sha256": "926d8e4a94baa870604ed86cef054cafff8e7063c14cc6783550c6632c48993e"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/bin_set/located.json",
+      "original": "data/convergence-batch2/vertical-sp3/bin_set/located.json",
+      "bytes": 1721,
+      "sha256": "26bc02524d4a1a4f98c4559f7351520cfc003ab0fc1fafa44ffcc20a7b7e9534"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/bin_set/plan.json",
+      "original": "data/convergence-batch2/vertical-sp3/bin_set/plan.json",
+      "bytes": 28901,
+      "sha256": "c32a11b4ca22aa12f646d6d508cdb5eb3b3e4ad51af1dba394fdd8465d1cf5cd"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/bin_set/task.json",
+      "original": "data/convergence-batch2/vertical-sp3/bin_set/task.json",
+      "bytes": 342,
+      "sha256": "56e443497e1ab10699415e1fd0d47c9ac2cefe32d8195dd1874b7402f0798615"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/report.json",
+      "original": "data/convergence-batch2/vertical-sp3/report.json",
+      "bytes": 11177,
+      "sha256": "4d09472660c1796418e3502b60590b42799a89d5389d286f5e244901809d29d9"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/stack/execution.jsonl",
+      "original": "data/convergence-batch2/vertical-sp3/stack/execution.jsonl",
+      "bytes": 13313,
+      "sha256": "af0820222e749acd1dfe8ba325fe2fc07ed547791c3d40f4d06e3f4b004e00e1"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/stack/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-sp3/stack/flow.jsonl",
+      "bytes": 1116,
+      "sha256": "6a0c4a62d87a73589d018e28c043261b2f103a4408ddf359d9c2b8e37927ad7c"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/stack/located.json",
+      "original": "data/convergence-batch2/vertical-sp3/stack/located.json",
+      "bytes": 1734,
+      "sha256": "d06ee1748a267a6344fce8b1de46f7bcbdaaecd3cf89f7d78bdc6321b0074ec4"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/stack/plan.json",
+      "original": "data/convergence-batch2/vertical-sp3/stack/plan.json",
+      "bytes": 25034,
+      "sha256": "8368b386d1d471131f60f761ea911159eea373ef22482eb4710b9e30e3eacc1f"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/stack/task.json",
+      "original": "data/convergence-batch2/vertical-sp3/stack/task.json",
+      "bytes": 327,
+      "sha256": "53f06bbc97517ca1e6f5c9247f2f4526133db7b8f459344ed808e7502c08c5c4"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/stack2/execution.jsonl",
+      "original": "data/convergence-batch2/vertical-sp3/stack2/execution.jsonl",
+      "bytes": 18434,
+      "sha256": "08521266111661bbc483f9f33fe0af50c4c71adfd7ae08f2d4b9a4645eddd3cf"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/stack2/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-sp3/stack2/flow.jsonl",
+      "bytes": 1119,
+      "sha256": "fd602e394f35b20c8ce8a993baf662ee4d6d0b50b6fdbc804d9ca43674d4b54f"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/stack2/located.json",
+      "original": "data/convergence-batch2/vertical-sp3/stack2/located.json",
+      "bytes": 1735,
+      "sha256": "9b3cc7ee389f0412d56efd1a375432d270635e21a878665331b904fe611652c3"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/stack2/plan.raw-json.txt",
+      "original": "data/convergence-batch2/vertical-sp3/stack2/plan.json",
+      "bytes": 27164,
+      "sha256": "bd7e2cb5cabf68bda54e957b88f78e1e28d00acd7f399f137a0d0acee02176e3",
+      "format": "original Python JSON with nonfinite token; preserved unchanged"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/stack2/task.json",
+      "original": "data/convergence-batch2/vertical-sp3/stack2/task.json",
+      "bytes": 328,
+      "sha256": "09b2dfd5860f7decbd37cc003d16aababdc412110e3bc2fdf5c42e7efc43cc8a"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/summary.json",
+      "original": "data/convergence-batch2/vertical-sp3/summary.json",
+      "bytes": 2045,
+      "sha256": "ebeb9cd82ad96533fd403b6e801fa43c99c39ceacc20fe0471c5b2843dc1bf2a"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/unstack/flow.jsonl",
+      "original": "data/convergence-batch2/vertical-sp3/unstack/flow.jsonl",
+      "bytes": 1036,
+      "sha256": "8212b8fd8728523cee0cd2ae213b27e43cb32f39b9c81340de381bc64e3608c9"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/unstack/located.json",
+      "original": "data/convergence-batch2/vertical-sp3/unstack/located.json",
+      "bytes": 1721,
+      "sha256": "26bc02524d4a1a4f98c4559f7351520cfc003ab0fc1fafa44ffcc20a7b7e9534"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/unstack/plan.raw-json.txt",
+      "original": "data/convergence-batch2/vertical-sp3/unstack/plan.json",
+      "bytes": 17440,
+      "sha256": "d823d3341bbdf0a631524edd9cd8aa0fae5384ff0af31eb299924677010a6567",
+      "format": "original Python JSON with nonfinite token; preserved unchanged"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/unstack/task.json",
+      "original": "data/convergence-batch2/vertical-sp3/unstack/task.json",
+      "bytes": 346,
+      "sha256": "530c33c1bee99b85dccea1b7ec646043f518021d71abcda891c3f181be9df0ce"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/logs/vertical-sp3.log",
+      "original": "data/convergence-batch2/vertical-sp3.log",
+      "bytes": 7172,
+      "sha256": "aeb355bc46f78337357d0030d819181451ba265519363d543aeef9ca60230dce"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-baseline/kitchen/execution.jsonl",
+      "original": "data/convergence-batch2/scan-place-baseline/kitchen/execution.jsonl",
+      "bytes": 13067,
+      "sha256": "45608dcde071a45933ddeb95b107f1396aeb2acf5a24fde9424df234f32e0954"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-baseline/kitchen/flow.jsonl",
+      "original": "data/convergence-batch2/scan-place-baseline/kitchen/flow.jsonl",
+      "bytes": 2112,
+      "sha256": "2ce1bd2e5719c5bb325ef8ca8721e177b01ff3e6942a339bb936b9acbd73d23d"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-baseline/kitchen/located.json",
+      "original": "data/convergence-batch2/scan-place-baseline/kitchen/located.json",
+      "bytes": 2565,
+      "sha256": "358293066e5712a5ab77b81deaefb0a03b7f04a22a23c93bfdbcc4a7de82c4a8"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-baseline/kitchen/plan.json",
+      "original": "data/convergence-batch2/scan-place-baseline/kitchen/plan.json",
+      "bytes": 25005,
+      "sha256": "60d4c5ecd22e9d68678db91a11f96ebc8314bd788ad42fab9b79424c74bb8342"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-baseline/kitchen/scan/views.json",
+      "original": "data/convergence-batch2/scan-place-baseline/kitchen/scan/views.json",
+      "bytes": 3406,
+      "sha256": "496dd0fcbfe74868a23f1f7c89185873581d82052528e882feb5ca7a8930f04a"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-baseline/kitchen/task.json",
+      "original": "data/convergence-batch2/scan-place-baseline/kitchen/task.json",
+      "bytes": 239,
+      "sha256": "108eacfbe0dc97bcdc16f4a91155c0eae311066136c82d0c48356946ddd9e771"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-baseline/other/execution.jsonl",
+      "original": "data/convergence-batch2/scan-place-baseline/other/execution.jsonl",
+      "bytes": 13770,
+      "sha256": "892c9bdbe5d4d0e718130da6268b623293781ae8fed23c8c689113be8383e13b"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-baseline/other/flow.jsonl",
+      "original": "data/convergence-batch2/scan-place-baseline/other/flow.jsonl",
+      "bytes": 2097,
+      "sha256": "798f065dae270ef1666f85614677fb631c6e7d8f0677e4e71df39457de8450b2"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-baseline/other/located.json",
+      "original": "data/convergence-batch2/scan-place-baseline/other/located.json",
+      "bytes": 2578,
+      "sha256": "4743cd2c54a91eac045b4d29090146acbcacb08e04c77669df7b38dc210c61c7"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-baseline/other/plan.raw-json.txt",
+      "original": "data/convergence-batch2/scan-place-baseline/other/plan.json",
+      "bytes": 26578,
+      "sha256": "1695b028476509776ff674b2771baede93a25bb4063665c3aff143fefc2ae72c",
+      "format": "original Python JSON with nonfinite token; preserved unchanged"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-baseline/other/scan/views.json",
+      "original": "data/convergence-batch2/scan-place-baseline/other/scan/views.json",
+      "bytes": 3400,
+      "sha256": "71fa1bd62a73bb675c563c7eef498b0684819a6b3cebd0a7925cb1bc2d37c4d0"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-baseline/other/task.json",
+      "original": "data/convergence-batch2/scan-place-baseline/other/task.json",
+      "bytes": 238,
+      "sha256": "3074d50fd51021ad5b5cc35f2dc576ac130a3c6a0de92380d5c3beb3a0c19431"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-baseline/report.json",
+      "original": "data/convergence-batch2/scan-place-baseline/report.json",
+      "bytes": 2901,
+      "sha256": "63b7473cab1e68c9745fb43ef6f74dddabc86236215aa495e8a7a0577125d322"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-baseline/summary.json",
+      "original": "data/convergence-batch2/scan-place-baseline/summary.json",
+      "bytes": 1320,
+      "sha256": "b7c06424d3a3e28dbfdb363fc354bb03cad1f75ffccd1c92a65f3ffe598e9e5a"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/logs/scan-place-baseline.log",
+      "original": "data/convergence-batch2/scan-place-baseline.log",
+      "bytes": 7645,
+      "sha256": "f17efa6ce1547ff516fed9dd1ab5a691ef2cabeb13e2aa2839525714fa566de8"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-sp3/kitchen/execution.jsonl",
+      "original": "data/convergence-batch2/scan-place-sp3/kitchen/execution.jsonl",
+      "bytes": 11922,
+      "sha256": "b10326edbf77bae76b5151cce56127e581e0f8ea27e4e5b05390850fe82c9eb0"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-sp3/kitchen/flow.jsonl",
+      "original": "data/convergence-batch2/scan-place-sp3/kitchen/flow.jsonl",
+      "bytes": 2078,
+      "sha256": "cffd7c8382e7b174a7679fa4a1203a98614ab641815b3494755800fe97e76415"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-sp3/kitchen/located.json",
+      "original": "data/convergence-batch2/scan-place-sp3/kitchen/located.json",
+      "bytes": 2564,
+      "sha256": "9852dee541d295f7ab6a4d202fbed96cef626815eaabcea591b4084bc5403e0b"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-sp3/kitchen/plan.json",
+      "original": "data/convergence-batch2/scan-place-sp3/kitchen/plan.json",
+      "bytes": 25088,
+      "sha256": "7518dfeb9486d88cd3e0a107c4bb8840db7cab61460f255f34aae93e81bd8813"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-sp3/kitchen/scan/views.json",
+      "original": "data/convergence-batch2/scan-place-sp3/kitchen/scan/views.json",
+      "bytes": 3417,
+      "sha256": "e77d855b0963429fc0884d6fccb471641d042a5e9217c56e8d199dce06c9de12"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-sp3/kitchen/task.json",
+      "original": "data/convergence-batch2/scan-place-sp3/kitchen/task.json",
+      "bytes": 306,
+      "sha256": "b4972c9cd3409f5197827ec740b14410fc034ff5a4501b036ca2e652b56d5cf8"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-sp3/other/execution.jsonl",
+      "original": "data/convergence-batch2/scan-place-sp3/other/execution.jsonl",
+      "bytes": 12600,
+      "sha256": "c6f8c825a4a1dc4f8cbea57af8070b9edbcdfbf91a4b2f9b64fdad733dd06f6a"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-sp3/other/flow.jsonl",
+      "original": "data/convergence-batch2/scan-place-sp3/other/flow.jsonl",
+      "bytes": 2061,
+      "sha256": "0495acf9c12e0e0f08ae2c7d75cbcca1f5703e7a1a8502df9f6826ea68e48d78"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-sp3/other/located.json",
+      "original": "data/convergence-batch2/scan-place-sp3/other/located.json",
+      "bytes": 2578,
+      "sha256": "c59275eeb9d06434c2c241eaa7ae83d783cb747ff2a79aef0e34ef42ff4d7fb2"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-sp3/other/plan.raw-json.txt",
+      "original": "data/convergence-batch2/scan-place-sp3/other/plan.json",
+      "bytes": 26639,
+      "sha256": "725f737beaf8f544764a65fd8bd72377c8dc1ce77fe7e59bd1d6364a6edb160e",
+      "format": "original Python JSON with nonfinite token; preserved unchanged"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-sp3/other/scan/views.json",
+      "original": "data/convergence-batch2/scan-place-sp3/other/scan/views.json",
+      "bytes": 3402,
+      "sha256": "632c64d13ed965ba7af30fab513339ab8a5822f0c94fee0ada6cc5c58822c02d"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-sp3/other/task.json",
+      "original": "data/convergence-batch2/scan-place-sp3/other/task.json",
+      "bytes": 302,
+      "sha256": "2b2c0f269a4f504a547abced85c6e2f96cae861812e8324be5c42f8cae814634"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-sp3/report.json",
+      "original": "data/convergence-batch2/scan-place-sp3/report.json",
+      "bytes": 2982,
+      "sha256": "bad7cc1cd24713f927d2795782d8efa2a64be5f08dacbeda5b2c0d20a84828e3"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-sp3/summary.json",
+      "original": "data/convergence-batch2/scan-place-sp3/summary.json",
+      "bytes": 1505,
+      "sha256": "a3133071c78bc5bcc3f9341a11c0ec239aeed1ea522b86d0a74f64dd8efab444"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/logs/scan-place-sp3.log",
+      "original": "data/convergence-batch2/scan-place-sp3.log",
+      "bytes": 7577,
+      "sha256": "01474123da2a54c291e95d97adf54606c9c0b80b710e8a1935e466c6528411ac"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/gr3-tower-legacy/green/flow.jsonl",
+      "original": "data/convergence-batch2/gr3-tower-legacy/green/flow.jsonl",
+      "bytes": 966,
+      "sha256": "ea968fc0e97603e2c339397526e87c4add0fc5ceee322590a40afbbe4978bcb5"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/gr3-tower-legacy/green/located.json",
+      "original": "data/convergence-batch2/gr3-tower-legacy/green/located.json",
+      "bytes": 1210,
+      "sha256": "ecbc790e1b34784592fe811211eed2bc099ce6bf89b490d8954ac281f8c3de0c"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/gr3-tower-legacy/green/plan.json",
+      "original": "data/convergence-batch2/gr3-tower-legacy/green/plan.json",
+      "bytes": 17984,
+      "sha256": "6fd011ceb11f1d6987a9d90f96413b791d8dfd8f6a2aa058817b00c0ef385402"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/gr3-tower-legacy/green/task.json",
+      "original": "data/convergence-batch2/gr3-tower-legacy/green/task.json",
+      "bytes": 288,
+      "sha256": "f0e6f90c569271a90c351074b735adcb9488d395e25d5ba2201e9ee1ec3ca33e"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/gr3-tower-legacy/report.json",
+      "original": "data/convergence-batch2/gr3-tower-legacy/report.json",
+      "bytes": 1020,
+      "sha256": "a5862e24c62e24cbb5c1dddf1e1d785d51cbecc777ec434e8d5039752acbfb6d"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/gr3-tower-legacy/summary.json",
+      "original": "data/convergence-batch2/gr3-tower-legacy/summary.json",
+      "bytes": 1178,
+      "sha256": "557f9341edff6ae38bbb572609d3a012c40897eeaa173364d922dabe2ac2cb51"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/logs/gr3-tower-legacy.log",
+      "original": "data/convergence-batch2/gr3-tower-legacy.log",
+      "bytes": 706,
+      "sha256": "73170143839aa9882ba30a4cba2bc26a111c89118737441c2bb11dc7be1d4fa3"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/gr3-tower-dense/green/flow.jsonl",
+      "original": "data/convergence-batch2/gr3-tower-dense/green/flow.jsonl",
+      "bytes": 961,
+      "sha256": "a4b033ca542da7b05cbe5e16564e47e9d274817dea7536a8cf9cc3c70889cbcd"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/gr3-tower-dense/green/located.json",
+      "original": "data/convergence-batch2/gr3-tower-dense/green/located.json",
+      "bytes": 1210,
+      "sha256": "41c67fe2a1d7815775d8b3487b9a87ad60df4fad0dcb8a8e5a0850d3279e553e"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/gr3-tower-dense/green/plan.json",
+      "original": "data/convergence-batch2/gr3-tower-dense/green/plan.json",
+      "bytes": 60000,
+      "sha256": "1cf2ab44dfb73675664a35f654b04ac1bccdf49642973c8ea44d64bac0521503"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/gr3-tower-dense/green/task.json",
+      "original": "data/convergence-batch2/gr3-tower-dense/green/task.json",
+      "bytes": 361,
+      "sha256": "8eb41f9ebdf24699b6d9830027e92e727853d141be5c7844dfb81206110b3738"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/gr3-tower-dense/report.json",
+      "original": "data/convergence-batch2/gr3-tower-dense/report.json",
+      "bytes": 1111,
+      "sha256": "e65d1e69d01162bde0d3badd8c9208294c4b69ebad78dc9893e5fe097365b6ec"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/gr3-tower-dense/summary.json",
+      "original": "data/convergence-batch2/gr3-tower-dense/summary.json",
+      "bytes": 1388,
+      "sha256": "b5f7b96a5799e2320364925fd3f8383ecdac757d953de6211fdf05c5bdb2daf3"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/logs/gr3-tower-dense.log",
+      "original": "data/convergence-batch2/gr3-tower-dense.log",
+      "bytes": 699,
+      "sha256": "ec6350861650c7debb076a98c9232e4362554a026988e25f5ebc77ee6096796d"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/gr3-source-replay.json",
+      "original": "data/convergence-batch2/gr3-source-replay.json",
+      "bytes": 52462,
+      "sha256": "1d72a84f045392be51747689750be33efc4d682d1ca9c46ef4228624a838df54"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/gr3-source-replay-details/dense/flow.jsonl",
+      "original": "data/convergence-batch2/gr3-source-replay-details/dense/flow.jsonl",
+      "bytes": 651,
+      "sha256": "bbb58cff5f26766522e502ef253de494282f9ce4053212a91962dba57265f8f2"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/gr3-source-replay-details/dense/located.json",
+      "original": "data/convergence-batch2/gr3-source-replay-details/dense/located.json",
+      "bytes": 3514,
+      "sha256": "1eb63f8f78cdf2a8c3b95d77721891ca75574b49ad2c8657f367ecb29efa2063"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/gr3-source-replay-details/dense/pick-plan.json",
+      "original": "data/convergence-batch2/gr3-source-replay-details/dense/pick-plan.json",
+      "bytes": 36399,
+      "sha256": "bf9dc74bb42b56587c4c1f98b86bc2b0867deaa1b5ed86f5e70ef4c865f1eda9"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/gr3-source-replay-details/legacy/flow.jsonl",
+      "original": "data/convergence-batch2/gr3-source-replay-details/legacy/flow.jsonl",
+      "bytes": 654,
+      "sha256": "7e24c5d6e7eee5beefca880d0268656cb61e0c62d29f28092bc6143c714b70af"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/gr3-source-replay-details/legacy/located.json",
+      "original": "data/convergence-batch2/gr3-source-replay-details/legacy/located.json",
+      "bytes": 3514,
+      "sha256": "1eb63f8f78cdf2a8c3b95d77721891ca75574b49ad2c8657f367ecb29efa2063"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/gr3-source-replay-details/legacy/pick-plan.json",
+      "original": "data/convergence-batch2/gr3-source-replay-details/legacy/pick-plan.json",
+      "bytes": 9399,
+      "sha256": "497d82658472785e9194ffd8a99769bd41e766ac893a0598c1eb7f1e3f70881f"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/logs/app-tests.log",
+      "original": "data/convergence-batch2/app-tests-final.log",
+      "bytes": 7505,
+      "sha256": "91a337fa34b4f2b5ea9c1046ef94145a3c9956a74eeb6baacd6cf6f24de02194"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/logs/dev-tests.log",
+      "original": "data/convergence-batch2/dev-tests-final.log",
+      "bytes": 718,
+      "sha256": "9a9de5fc6bc76f92ffa468de7147c3f3094d1f3e3775cb34709fdc57873c3756"
+    }
+  ],
+  "limits": [
+    "Source hashes are final reviewed local files, not a historical runtime attestation.",
+    "Performance numbers are single-seed simulated wall times with local CPU load, not hardware timings.",
+    "All three contact counters are checked separately; failed/unexecuted cases are not zero-contact passes.",
+    "GR2 simulated grasps do not replace the 10 loaded physical trials; GR3 historical case and SP3 vertical remain unaccepted."
+  ],
+  "derived_json": [
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/stack2/plan.json",
+      "raw_file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/stack2/plan.raw-json.txt",
+      "transformation": "Nonfinite numerical tokens replaced with null; JSON whitespace reformatted. Not a byte-for-byte original.",
+      "nonfinite_paths": [
+        "/plans/0/summary/grasp/room_mm"
+      ],
+      "sha256": "4281cb086a58264286d3b3bc97ba526a104b20c626a73e5d5b23c858ce8c5c91"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/unstack/plan.json",
+      "raw_file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/unstack/plan.raw-json.txt",
+      "transformation": "Nonfinite numerical tokens replaced with null; JSON whitespace reformatted. Not a byte-for-byte original.",
+      "nonfinite_paths": [
+        "/plans/0/summary/grasp/room_mm"
+      ],
+      "sha256": "77223ff1efd7f9a138a4893e8fa3e991baed7a3a92b8f6959a550b9c4c30bd91"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/stack2/plan.json",
+      "raw_file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/stack2/plan.raw-json.txt",
+      "transformation": "Nonfinite numerical tokens replaced with null; JSON whitespace reformatted. Not a byte-for-byte original.",
+      "nonfinite_paths": [
+        "/plans/0/summary/grasp/room_mm"
+      ],
+      "sha256": "1a2f55c431a6426f0532cbabb2db54e9f689680f196a82197f610320982cc1b0"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/unstack/plan.json",
+      "raw_file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/unstack/plan.raw-json.txt",
+      "transformation": "Nonfinite numerical tokens replaced with null; JSON whitespace reformatted. Not a byte-for-byte original.",
+      "nonfinite_paths": [
+        "/plans/0/summary/grasp/room_mm"
+      ],
+      "sha256": "db85e0231a934bb2756992ef6c1e8581387eef84aafb205316e20dca79567775"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/stack2/plan.json",
+      "raw_file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/stack2/plan.raw-json.txt",
+      "transformation": "Nonfinite numerical tokens replaced with null; JSON whitespace reformatted. Not a byte-for-byte original.",
+      "nonfinite_paths": [
+        "/plans/0/summary/grasp/room_mm"
+      ],
+      "sha256": "f03b7b5d86979369ff1e5b91b30af7bc540f9ba4c58f3664e2f7bd5489b28f23"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/unstack/plan.json",
+      "raw_file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/unstack/plan.raw-json.txt",
+      "transformation": "Nonfinite numerical tokens replaced with null; JSON whitespace reformatted. Not a byte-for-byte original.",
+      "nonfinite_paths": [
+        "/plans/0/summary/grasp/room_mm"
+      ],
+      "sha256": "b97318fe378462aaebc03fdb09c5e5d0806fb6f76df1a25f128c6fac1bf79155"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/bin_drop/plan.json",
+      "raw_file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/bin_drop/plan.raw-json.txt",
+      "transformation": "Nonfinite numerical tokens replaced with null; JSON whitespace reformatted. Not a byte-for-byte original.",
+      "nonfinite_paths": [
+        "/plans/0/summary/grasp/room_mm"
+      ],
+      "sha256": "0150206d9639b0ccfa4f1e2000bd17ea2c254cab96fd6440c803de0c6983a4b2"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/stack2/plan.json",
+      "raw_file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/stack2/plan.raw-json.txt",
+      "transformation": "Nonfinite numerical tokens replaced with null; JSON whitespace reformatted. Not a byte-for-byte original.",
+      "nonfinite_paths": [
+        "/plans/0/summary/grasp/room_mm"
+      ],
+      "sha256": "b422e9728dce701f4d7c791abe93f5b3c7763455f4860eaf74c12795c8212712"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/unstack/plan.json",
+      "raw_file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/unstack/plan.raw-json.txt",
+      "transformation": "Nonfinite numerical tokens replaced with null; JSON whitespace reformatted. Not a byte-for-byte original.",
+      "nonfinite_paths": [
+        "/plans/0/summary/grasp/room_mm"
+      ],
+      "sha256": "2c72dc91ecd4101c0d692facf223e5bde097d58ff3987c7d7bb45808cd362234"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-baseline/other/plan.json",
+      "raw_file": "records/offline/2026-11-30-grip-air/runs/scan-place-baseline/other/plan.raw-json.txt",
+      "transformation": "Nonfinite numerical tokens replaced with null; JSON whitespace reformatted. Not a byte-for-byte original.",
+      "nonfinite_paths": [
+        "/plans/0/summary/grasp/room_mm"
+      ],
+      "sha256": "b1ab4eb17872f2897937c2f3bad895f7a1ba6dff7090777a59b2816ff2bb7aed"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-sp3/other/plan.json",
+      "raw_file": "records/offline/2026-11-30-grip-air/runs/scan-place-sp3/other/plan.raw-json.txt",
+      "transformation": "Nonfinite numerical tokens replaced with null; JSON whitespace reformatted. Not a byte-for-byte original.",
+      "nonfinite_paths": [
+        "/plans/0/summary/grasp/room_mm"
+      ],
+      "sha256": "9cf467912ef2d3e2a5f99351892d52d24acd4d63857d545e2357adefccb9e8e2"
+    }
+  ],
+  "audit_reports": [
+    {
+      "file": "records/offline/2026-11-30-grip-air/progress.json",
+      "sha256": "47979e820e33616baaa5d730e197bbe62eef3ef179b6af977a07edf80e795af3"
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/acceptance-audit.json",
+      "sha256": "8f2d1f8735ccc239a0e50911d585cee1643ddf62cf0794dd1886a52cf2eed088"
+    }
+  ]
+}

@@ -57,6 +57,57 @@
         "docs/current/43-代码分层与常见改法.md §5"
       ],
       "limits": "Reused existing offline script and three unit tests; applied to 106 simulator steps, three readbacks missing. No hardware calibration conclusion."
+    },
+    {
+      "id": "GR2",
+      "status": "in_progress_offline_protocol_verified_hardware_acceptance_pending",
+      "default_enabled": false,
+      "simulated_grip_verdicts": [
+        "holding",
+        "holding",
+        "holding",
+        "holding",
+        "holding"
+      ],
+      "preclose_j6": 125,
+      "grip_j6": 133,
+      "hardware_loaded_ten_trial_comparison": false,
+      "record": "records/offline/2026-11-30-grip-air/manifest.json",
+      "table": "docs/current/50-收敛任务清单.md §6",
+      "conclusions": [
+        "docs/current/2026-11-30-夹取与空中段离线验证.md"
+      ],
+      "limits": "Offline candidate only, default disabled. No hardware acceptance."
+    },
+    {
+      "id": "GR3",
+      "status": "in_progress_implemented_historical_obstruction_not_passed",
+      "default_enabled": false,
+      "nominal_min_extra_gap_mm": 8,
+      "historical_full_tier_pick_passed": false,
+      "record": "records/offline/2026-11-30-grip-air/gr3-source-replay.json",
+      "table": "docs/current/50-收敛任务清单.md §6",
+      "conclusions": [
+        "docs/current/2026-11-30-夹取与空中段离线验证.md"
+      ],
+      "limits": "Offline candidate only, default disabled. No hardware acceptance."
+    },
+    {
+      "id": "SP3",
+      "status": "in_progress_implemented_scenario_acceptance_incomplete",
+      "default_enabled": false,
+      "vertical_completed": 4,
+      "vertical_cases": 5,
+      "scan_place_completed": 2,
+      "scan_place_cases": 2,
+      "controller_segment_safety_readbacks_retained": true,
+      "final_only_check_scope": "flow air-run layer",
+      "record": "records/offline/2026-11-30-grip-air/acceptance-audit.json",
+      "table": "docs/current/50-收敛任务清单.md §6",
+      "conclusions": [
+        "docs/current/2026-11-30-夹取与空中段离线验证.md"
+      ],
+      "limits": "Offline candidate only, default disabled. No hardware acceptance."
     }
   ],
   "verification": {
@@ -64,5 +115,7 @@
     "app_skipped": 9,
     "dev_tests": 114,
     "evidence_index": "records/offline/2026-11-30-convergence-evidence.json"
-  }
+  },
+  "implementation_commit_scope": "first batch only; second batch source snapshot and status are in latest_batch",
+  "latest_batch": "records/offline/2026-11-30-grip-air/progress.json"
 }

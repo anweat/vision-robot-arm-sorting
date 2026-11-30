@@ -1,0 +1,6 @@
+== gr3_tower_20261125 seed3
+{"case": "green", "block": "b42", "to": {"table_m": [-0.085, 0.255]}, "planned": false, "ok": false, "reasons": ["[full] pitches 101-144 reach it inside the joint limits", "[full] pitch 144 J5 92.0 open: pads +0 mm: open fingers: gripper hits b40; no IK", "[full] pitch 144 J5 92.0 j6: pads +0 mm: open fingers: gripper hits b40; no IK", "[full] pitch 144 J5 92.0 j6: pads +0 mm: open fingers: gripper hits b40; no IK"]}
+
+gr3_tower_20261125  (simulator speed x4; execute_s is simulated wall time)
+case       combination                           ok  off mm  fall mm  exec s  stops
+green      -                                    0/1       -        -       -      -

@@ -1,0 +1,584 @@
+{
+  "evidence_type": "simulation_audit_only",
+  "runs": [
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-baseline/report.json",
+      "sha256": "5942995bb7050ad48609b7bbd76eb6e86312a02cf079f94a0e0f0a1aa40de3af",
+      "scenario": "vertical",
+      "overrides": {},
+      "seed": 3,
+      "sim_speed": 4.0,
+      "cases": [
+        {
+          "case": "stack",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 7.62,
+          "off_target_mm": 2.1
+        },
+        {
+          "case": "stack2",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 2,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 13.95,
+          "off_target_mm": 1.5
+        },
+        {
+          "case": "unstack",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 15.97,
+          "off_target_mm": 0.7
+        },
+        {
+          "case": "bin_set",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 13.93,
+          "off_target_mm": 10.1
+        },
+        {
+          "case": "bin_drop",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 2,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 13.87,
+          "off_target_mm": 2.3
+        }
+      ],
+      "strict_no_contact_pass": false
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr2/report.json",
+      "sha256": "c92dfab26d3fded9c9caa6ee6f06c82fd6124d8f55e024800d71842b6d1bb869",
+      "scenario": "vertical",
+      "overrides": {
+        "tuning": {
+          "execute": {
+            "two_step_grip": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      "seed": 3,
+      "sim_speed": 4.0,
+      "cases": [
+        {
+          "case": "stack",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 7.97,
+          "off_target_mm": 3.4
+        },
+        {
+          "case": "stack2",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 2,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 16.06,
+          "off_target_mm": 2.8
+        },
+        {
+          "case": "unstack",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 1,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 14.03,
+          "off_target_mm": 0.3
+        },
+        {
+          "case": "bin_set",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 1,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 15.27,
+          "off_target_mm": 5.0
+        },
+        {
+          "case": "bin_drop",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 2,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 14.35,
+          "off_target_mm": 5.3
+        }
+      ],
+      "strict_no_contact_pass": false
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-gr3/report.json",
+      "sha256": "410ed6748565f7dd6813c4e8a27691a83424a6ff89c42fd8687222022533cbf5",
+      "scenario": "vertical",
+      "overrides": {
+        "tuning": {
+          "execute": {
+            "grasp_openings": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      "seed": 3,
+      "sim_speed": 4.0,
+      "cases": [
+        {
+          "case": "stack",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 11.12,
+          "off_target_mm": 2.8
+        },
+        {
+          "case": "stack2",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 2,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 15.5,
+          "off_target_mm": 1.2
+        },
+        {
+          "case": "unstack",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 3,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 13.38,
+          "off_target_mm": 3.0
+        },
+        {
+          "case": "bin_set",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 14.31,
+          "off_target_mm": 5.0
+        },
+        {
+          "case": "bin_drop",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 2,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 13.37,
+          "off_target_mm": 5.0
+        }
+      ],
+      "strict_no_contact_pass": false
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/vertical-sp3/report.json",
+      "sha256": "4d09472660c1796418e3502b60590b42799a89d5389d286f5e244901809d29d9",
+      "scenario": "vertical",
+      "overrides": {
+        "tuning": {
+          "execute": {
+            "air": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      "seed": 3,
+      "sim_speed": 4.0,
+      "cases": [
+        {
+          "case": "stack",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 5.82,
+          "off_target_mm": 1.0
+        },
+        {
+          "case": "stack2",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 11.5,
+          "off_target_mm": 2.0
+        },
+        {
+          "case": "unstack",
+          "planned": false,
+          "executed": false,
+          "scenario_ok": false,
+          "contacts": {
+            "contacts": null,
+            "block_contacts": null,
+            "platform_contacts": null
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [
+            "[full] grasp 0 (pitch 142 J5 90): place: [full] pitch 142 J5 90.0: no IK for the release",
+            "[full] grasp 1 (pitch 142 J5 270.0): place: [full] pitch 142 J5 270.0: no IK for the release",
+            "[full] grasp 2 (pitch 137 J5 90): place: [full] pitch 137 J5 90.0: release pose: gripper hits bin2",
+            "[full] grasp 3 (pitch 137 J5 270.0): place: [full] pitch 137 J5 270.0: release pose: gripper hits b15"
+          ],
+          "stopped": null,
+          "execute_s": null,
+          "off_target_mm": null
+        },
+        {
+          "case": "bin_set",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 10.02,
+          "off_target_mm": 4.5
+        },
+        {
+          "case": "bin_drop",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 5.5,
+          "off_target_mm": 3.8
+        }
+      ],
+      "strict_no_contact_pass": false
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-baseline/report.json",
+      "sha256": "63b7473cab1e68c9745fb43ef6f74dddabc86236215aa495e8a7a0577125d322",
+      "scenario": "scan_place",
+      "overrides": {
+        "fault": {
+          "stop_short_deg": 1.5
+        }
+      },
+      "seed": 7,
+      "sim_speed": 4.0,
+      "cases": [
+        {
+          "case": "kitchen",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 6.86,
+          "off_target_mm": 2.4
+        },
+        {
+          "case": "other",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 6.37,
+          "off_target_mm": 1.3
+        }
+      ],
+      "strict_no_contact_pass": true
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/scan-place-sp3/report.json",
+      "sha256": "bad7cc1cd24713f927d2795782d8efa2a64be5f08dacbeda5b2c0d20a84828e3",
+      "scenario": "scan_place",
+      "overrides": {
+        "fault": {
+          "stop_short_deg": 1.5
+        },
+        "tuning": {
+          "execute": {
+            "air": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      "seed": 7,
+      "sim_speed": 4.0,
+      "cases": [
+        {
+          "case": "kitchen",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 4.84,
+          "off_target_mm": 3.0
+        },
+        {
+          "case": "other",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 5.1,
+          "off_target_mm": 2.2
+        }
+      ],
+      "strict_no_contact_pass": true
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/gr3-tower-legacy/report.json",
+      "sha256": "a5862e24c62e24cbb5c1dddf1e1d785d51cbecc777ec434e8d5039752acbfb6d",
+      "scenario": "gr3_tower_20261125",
+      "overrides": {
+        "plan": {
+          "grasp.tiers": [
+            "full"
+          ]
+        }
+      },
+      "seed": 3,
+      "sim_speed": 4.0,
+      "cases": [
+        {
+          "case": "green",
+          "planned": false,
+          "executed": false,
+          "scenario_ok": false,
+          "contacts": {
+            "contacts": null,
+            "block_contacts": null,
+            "platform_contacts": null
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [
+            "[full] pitches 101-144 reach it inside the joint limits",
+            "[full] pitch 144 J5 92.0 open: pads +0 mm: open fingers: gripper hits b36; no IK",
+            "[full] pitch 144 J5 92.0 narrow: pads +0 mm: open fingers: gripper hits b36; no IK",
+            "[full] pitch 144 J5 92.0 tight: pads +0 mm: open fingers: gripper hits b36; no IK"
+          ],
+          "stopped": null,
+          "execute_s": null,
+          "off_target_mm": null
+        }
+      ],
+      "strict_no_contact_pass": false
+    },
+    {
+      "file": "records/offline/2026-11-30-grip-air/runs/gr3-tower-dense/report.json",
+      "sha256": "e65d1e69d01162bde0d3badd8c9208294c4b69ebad78dc9893e5fe097365b6ec",
+      "scenario": "gr3_tower_20261125",
+      "overrides": {
+        "tuning": {
+          "execute": {
+            "grasp_openings": {
+              "enabled": true
+            }
+          }
+        },
+        "plan": {
+          "grasp.tiers": [
+            "full"
+          ]
+        }
+      },
+      "seed": 3,
+      "sim_speed": 4.0,
+      "cases": [
+        {
+          "case": "green",
+          "planned": false,
+          "executed": false,
+          "scenario_ok": false,
+          "contacts": {
+            "contacts": null,
+            "block_contacts": null,
+            "platform_contacts": null
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [
+            "[full] pitches 101-144 reach it inside the joint limits",
+            "[full] pitch 144 J5 92.0 open: pads +0 mm: open fingers: gripper hits b40; no IK",
+            "[full] pitch 144 J5 92.0 j6: pads +0 mm: open fingers: gripper hits b40; no IK",
+            "[full] pitch 144 J5 92.0 j6: pads +0 mm: open fingers: gripper hits b40; no IK"
+          ],
+          "stopped": null,
+          "execute_s": null,
+          "off_target_mm": null
+        }
+      ],
+      "strict_no_contact_pass": false
+    }
+  ],
+  "note": "scenario_ok is the original bench verdict; strict acceptance additionally requires execution and all three contact counters equal to zero.",
+  "date": "2026-11-30"
+}

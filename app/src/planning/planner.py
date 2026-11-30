@@ -193,6 +193,7 @@ def _pick_plans(w: K.World, wl: K.World, tier: str, start5, target: Target, star
                  note=f"jaw {o.gap_m * 1000:.0f} mm; pads {back:.0f} mm back from closed", trim=trim),
             Step("move", "descend", g5, o.j6, False, cand.checks["descend"], note="joint-linear from the hover", trim=trim),
             Step("gripper", "grip", g5, grip, False, cand.checks["close"], action="grip",
+                 preclose_j6=GR.preclose_j6(target.size, t.raw.get("execute", {}).get("two_step_grip", {}), o, grip),
                  note=f"closes on {target.size * 1000:.0f} mm at J6 ~{GR.j6_for_width(target.size):.0f} (table); "
                       f"pads sweep {back:.0f} mm forward", trim=trim),
             Step("move", "lift", h5, grip, True, lift_check, trim=trim),

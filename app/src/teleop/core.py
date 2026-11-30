@@ -207,6 +207,7 @@ class Controller:
                         runtime=dict(enforce_platform=self.base_cfg.get('runtime', {}).get('enforce_platform', False),
                                      enforce_table=self.base_cfg.get('runtime', {}).get('enforce_table', False)),
                         keep_out=safe_arm.workspace.load_keep_out(self.cfg),
+                        motion_options=dict(grip_preclose=True),
                         signal=dict(led=self.led, beep=self.last_beep),
                         standard_keep_out=safe_arm.workspace.load_keep_out(self.base_cfg))
 
@@ -443,20 +444,31 @@ class Controller:
             raise ValueError(f'步长须在 0–{top}' + ('°' if axis == 'pitch' else ' cm'))
         return self._move(owner, plan=lambda current: cartesian_goal(current, axis, amount, self.cfg), kind='cartesian')
 
-    def gripper(self, owner, action, revision=None):
+    def gripper(self, owner, action, revision=None, preclose_deg=None):
         g = self.cfg.get('gripper')
         if not g:
             raise ValueError('配置中没有夹爪标定')
         targets = {'wide': g['open_wide_deg'], 'open': g['open_deg'], 'grip': g['grip_command_deg']}
         if action not in targets:
             raise ValueError('夹爪动作只允许 wide / open / grip')
-        status = self._move(owner, plan=lambda current: [current[:5] + [targets[action]]],
-                            kind='gripper', skip=[6] if action == 'grip' else [])
+        if preclose_deg is not None and (action != 'grip' or type(preclose_deg) is not int
+                                        or not 0 <= preclose_deg < targets['grip']):
+            raise ValueError('预合爪只用于 grip，须为最终合爪角度以下的整数')
+        def goals(current):
+            if preclose_deg is not None:
+                if current[5] >= preclose_deg:
+                    raise ValueError('预合爪角度必须比当前开口更合拢')
+                return [current[:5] + [preclose_deg], current[:5] + [targets[action]]]
+            return [current[:5] + [targets[action]]]
+        status = self._move(owner, plan=goals, kind='gripper', skip=[6] if action == 'grip' else [],
+                            preclose=preclose_deg is not None)
         reading = status['pose'][5]
         result = safe_arm.grip_state(reading, g) if action == 'grip' else None
         with self.gate:
             self.grip = dict(action=action, command=targets[action], readback=reading, at=time.time(),
                              holding=result == 'holding', result=result)
+            if preclose_deg is not None:
+                self.grip['preclose_deg'] = preclose_deg
             self.log('gripper', **self.grip)
         return dict(self.status(), motion_timing=status.get('motion_timing'))
 
@@ -688,7 +700,7 @@ class Controller:
         return result
 
     def _move(self, owner, revision=None, joint=None, delta=None, plan=None, kind='jog', skip=(), timing=None, claim=True,
-              flow=None):
+              flow=None, preclose=False):
         """`timing`: segment length in s for drive segments (their settle is short); else the speed's timing.
         `claim=False` (the drive loop): only an owner whose lease is still alive may move, so a stop that lands
         between two drive segments is never undone by the next segment taking control again.
@@ -730,6 +742,9 @@ class Controller:
                 if not goals:
                     trace.update(total_s=time.perf_counter() - began, other_s=time.perf_counter() - began)
                     return dict(self.status(), motion_timing=trace)
+                if preclose and (kind != 'gripper' or len(goals) != 2
+                                 or any(g[:5] != base[:5] for g in goals)):
+                    raise PlanRejected('无中间回读的预合爪只允许同姿态的两步 J6 动作')
                 # check the whole chain before sending anything, so a later segment cannot strand the arm midway;
                 # a start already inside an enforced keep-out may only move so the margin does not get worse
                 previous = list(current)
@@ -754,6 +769,9 @@ class Controller:
                         seg_ms, settle_ms = motion['segment_ms'], motion.get('pass_settle_ms', 0)
                     else:
                         seg_ms, settle_ms = motion['segment_ms'], motion['settle_ms']
+                    unchecked_preclose = preclose and n == 0
+                    if unchecked_preclose:
+                        settle_ms = 0
                     with self.gate:
                         if self.owner != owner or time.monotonic() >= self.deadline:
                             raise ValueError('已停止或操作权超时')
@@ -768,6 +786,12 @@ class Controller:
                     wait_at = time.perf_counter()
                     time.sleep((seg_ms+settle_ms)/1000/self.time_scale)
                     wait_s = time.perf_counter() - wait_at
+                    if unchecked_preclose:
+                        trace['segments'].append(dict(index=n, speed_deg_s=motion.get('speed_deg_s', self.speed),
+                            send_s=sent_s, wait_s=wait_s, readback_s=0., segment_ms=seg_ms, settle_ms=0,
+                            readback_checked=False, preclose=True))
+                        current = list(goal)  # commanded state only; not logged or published as an observed pose
+                        continue
                     read_at = time.perf_counter()
                     observed = self.arm.read()
                     read_s = time.perf_counter() - read_at
