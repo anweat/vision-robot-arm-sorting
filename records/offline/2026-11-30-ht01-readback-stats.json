@@ -1,0 +1,563 @@
+{
+  "readback": "final",
+  "percentile": "nearest rank",
+  "files": [
+    "D:\\30817\\vision-robot-arm-sorting-convergence\\records\\offline\\2026-11-30-sp1-logs\\continuous\\bin_drop\\execution.jsonl",
+    "D:\\30817\\vision-robot-arm-sorting-convergence\\records\\offline\\2026-11-30-sp1-logs\\continuous\\bin_set\\execution.jsonl",
+    "D:\\30817\\vision-robot-arm-sorting-convergence\\records\\offline\\2026-11-30-sp1-logs\\continuous\\stack\\execution.jsonl",
+    "D:\\30817\\vision-robot-arm-sorting-convergence\\records\\offline\\2026-11-30-sp1-logs\\continuous\\stack2\\execution.jsonl",
+    "D:\\30817\\vision-robot-arm-sorting-convergence\\records\\offline\\2026-11-30-sp1-logs\\continuous\\unstack\\execution.jsonl",
+    "D:\\30817\\vision-robot-arm-sorting-convergence\\records\\offline\\2026-11-30-sp1-logs\\steps\\bin_drop\\execution.jsonl",
+    "D:\\30817\\vision-robot-arm-sorting-convergence\\records\\offline\\2026-11-30-sp1-logs\\steps\\bin_set\\execution.jsonl",
+    "D:\\30817\\vision-robot-arm-sorting-convergence\\records\\offline\\2026-11-30-sp1-logs\\steps\\stack\\execution.jsonl",
+    "D:\\30817\\vision-robot-arm-sorting-convergence\\records\\offline\\2026-11-30-sp1-logs\\steps\\stack2\\execution.jsonl",
+    "D:\\30817\\vision-robot-arm-sorting-convergence\\records\\offline\\2026-11-30-sp1-logs\\steps\\unstack\\execution.jsonl"
+  ],
+  "steps": 106,
+  "missing_readbacks": 3,
+  "warnings": [],
+  "groups": [
+    {
+      "joint": 1,
+      "direction": "negative",
+      "passing": false,
+      "signed_deg": {
+        "n": 9,
+        "median": 0.563782,
+        "p90": 1.365589,
+        "max": 1.365589
+      },
+      "absolute_deg": {
+        "n": 9,
+        "median": 0.563782,
+        "p90": 1.365589,
+        "max": 1.365589
+      }
+    },
+    {
+      "joint": 1,
+      "direction": "negative",
+      "passing": true,
+      "signed_deg": {
+        "n": 8,
+        "median": 0.735796,
+        "p90": 1.264943,
+        "max": 1.264943
+      },
+      "absolute_deg": {
+        "n": 8,
+        "median": 0.735796,
+        "p90": 1.264943,
+        "max": 1.264943
+      }
+    },
+    {
+      "joint": 1,
+      "direction": "positive",
+      "passing": false,
+      "signed_deg": {
+        "n": 15,
+        "median": -0.470915,
+        "p90": -0.068545,
+        "max": -0.001955
+      },
+      "absolute_deg": {
+        "n": 15,
+        "median": 0.470915,
+        "p90": 1.159369,
+        "max": 1.485136
+      }
+    },
+    {
+      "joint": 1,
+      "direction": "positive",
+      "passing": true,
+      "signed_deg": {
+        "n": 7,
+        "median": -0.78735,
+        "p90": -0.231012,
+        "max": -0.231012
+      },
+      "absolute_deg": {
+        "n": 7,
+        "median": 0.78735,
+        "p90": 1.457606,
+        "max": 1.457606
+      }
+    },
+    {
+      "joint": 1,
+      "direction": "stationary",
+      "passing": false,
+      "signed_deg": {
+        "n": 28,
+        "median": 0.038709,
+        "p90": 0.248637,
+        "max": 0.455234
+      },
+      "absolute_deg": {
+        "n": 28,
+        "median": 0.068545,
+        "p90": 0.403603,
+        "max": 0.60729
+      }
+    },
+    {
+      "joint": 1,
+      "direction": "stationary",
+      "passing": true,
+      "signed_deg": {
+        "n": 9,
+        "median": 0.006106,
+        "p90": 0.201733,
+        "max": 0.201733
+      },
+      "absolute_deg": {
+        "n": 9,
+        "median": 0.047978,
+        "p90": 0.288077,
+        "max": 0.288077
+      }
+    },
+    {
+      "joint": 2,
+      "direction": "negative",
+      "passing": false,
+      "signed_deg": {
+        "n": 21,
+        "median": 0.711401,
+        "p90": 1.091814,
+        "max": 1.379967
+      },
+      "absolute_deg": {
+        "n": 21,
+        "median": 0.711401,
+        "p90": 1.091814,
+        "max": 1.379967
+      }
+    },
+    {
+      "joint": 2,
+      "direction": "negative",
+      "passing": true,
+      "signed_deg": {
+        "n": 16,
+        "median": 0.906596,
+        "p90": 1.431259,
+        "max": 1.475748
+      },
+      "absolute_deg": {
+        "n": 16,
+        "median": 0.906596,
+        "p90": 1.431259,
+        "max": 1.475748
+      }
+    },
+    {
+      "joint": 2,
+      "direction": "positive",
+      "passing": false,
+      "signed_deg": {
+        "n": 28,
+        "median": -0.957664,
+        "p90": -0.126965,
+        "max": -0.066529
+      },
+      "absolute_deg": {
+        "n": 28,
+        "median": 0.957664,
+        "p90": 1.310369,
+        "max": 1.461096
+      }
+    },
+    {
+      "joint": 2,
+      "direction": "positive",
+      "passing": true,
+      "signed_deg": {
+        "n": 7,
+        "median": -0.830692,
+        "p90": -0.283215,
+        "max": -0.283215
+      },
+      "absolute_deg": {
+        "n": 7,
+        "median": 0.830692,
+        "p90": 1.348281,
+        "max": 1.348281
+      }
+    },
+    {
+      "joint": 2,
+      "direction": "stationary",
+      "passing": false,
+      "signed_deg": {
+        "n": 3,
+        "median": 0.452855,
+        "p90": 0.452855,
+        "max": 0.452855
+      },
+      "absolute_deg": {
+        "n": 3,
+        "median": 0.452855,
+        "p90": 0.452855,
+        "max": 0.452855
+      }
+    },
+    {
+      "joint": 2,
+      "direction": "stationary",
+      "passing": true,
+      "signed_deg": {
+        "n": 1,
+        "median": 0.100552,
+        "p90": 0.100552,
+        "max": 0.100552
+      },
+      "absolute_deg": {
+        "n": 1,
+        "median": 0.100552,
+        "p90": 0.100552,
+        "max": 0.100552
+      }
+    },
+    {
+      "joint": 3,
+      "direction": "negative",
+      "passing": false,
+      "signed_deg": {
+        "n": 36,
+        "median": 0.774279,
+        "p90": 1.407393,
+        "max": 1.494387
+      },
+      "absolute_deg": {
+        "n": 36,
+        "median": 0.774279,
+        "p90": 1.407393,
+        "max": 1.494387
+      }
+    },
+    {
+      "joint": 3,
+      "direction": "negative",
+      "passing": true,
+      "signed_deg": {
+        "n": 7,
+        "median": 0.647306,
+        "p90": 0.981873,
+        "max": 0.981873
+      },
+      "absolute_deg": {
+        "n": 7,
+        "median": 0.647306,
+        "p90": 0.981873,
+        "max": 0.981873
+      }
+    },
+    {
+      "joint": 3,
+      "direction": "positive",
+      "passing": false,
+      "signed_deg": {
+        "n": 16,
+        "median": -0.779695,
+        "p90": -0.245332,
+        "max": -0.23931
+      },
+      "absolute_deg": {
+        "n": 16,
+        "median": 0.779695,
+        "p90": 1.26369,
+        "max": 1.494057
+      }
+    },
+    {
+      "joint": 3,
+      "direction": "positive",
+      "passing": true,
+      "signed_deg": {
+        "n": 17,
+        "median": -1.138299,
+        "p90": -0.418411,
+        "max": -0.1843
+      },
+      "absolute_deg": {
+        "n": 17,
+        "median": 1.138299,
+        "p90": 1.338136,
+        "max": 1.445528
+      }
+    },
+    {
+      "joint": 4,
+      "direction": "negative",
+      "passing": false,
+      "signed_deg": {
+        "n": 21,
+        "median": 1.120923,
+        "p90": 1.375412,
+        "max": 1.429694
+      },
+      "absolute_deg": {
+        "n": 21,
+        "median": 1.120923,
+        "p90": 1.375412,
+        "max": 1.429694
+      }
+    },
+    {
+      "joint": 4,
+      "direction": "negative",
+      "passing": true,
+      "signed_deg": {
+        "n": 14,
+        "median": 0.546829,
+        "p90": 1.202783,
+        "max": 1.453035
+      },
+      "absolute_deg": {
+        "n": 14,
+        "median": 0.546829,
+        "p90": 1.202783,
+        "max": 1.453035
+      }
+    },
+    {
+      "joint": 4,
+      "direction": "positive",
+      "passing": false,
+      "signed_deg": {
+        "n": 30,
+        "median": -0.921907,
+        "p90": -0.126986,
+        "max": -0.059124
+      },
+      "absolute_deg": {
+        "n": 30,
+        "median": 0.921907,
+        "p90": 1.362986,
+        "max": 1.472871
+      }
+    },
+    {
+      "joint": 4,
+      "direction": "positive",
+      "passing": true,
+      "signed_deg": {
+        "n": 9,
+        "median": -0.356165,
+        "p90": -0.10265,
+        "max": -0.10265
+      },
+      "absolute_deg": {
+        "n": 9,
+        "median": 0.356165,
+        "p90": 1.271112,
+        "max": 1.271112
+      }
+    },
+    {
+      "joint": 4,
+      "direction": "stationary",
+      "passing": false,
+      "signed_deg": {
+        "n": 1,
+        "median": 0.066961,
+        "p90": 0.066961,
+        "max": 0.066961
+      },
+      "absolute_deg": {
+        "n": 1,
+        "median": 0.066961,
+        "p90": 0.066961,
+        "max": 0.066961
+      }
+    },
+    {
+      "joint": 4,
+      "direction": "stationary",
+      "passing": true,
+      "signed_deg": {
+        "n": 1,
+        "median": -0.675575,
+        "p90": -0.675575,
+        "max": -0.675575
+      },
+      "absolute_deg": {
+        "n": 1,
+        "median": 0.675575,
+        "p90": 0.675575,
+        "max": 0.675575
+      }
+    },
+    {
+      "joint": 5,
+      "direction": "negative",
+      "passing": false,
+      "signed_deg": {
+        "n": 12,
+        "median": 0.890497,
+        "p90": 1.344807,
+        "max": 1.471458
+      },
+      "absolute_deg": {
+        "n": 12,
+        "median": 0.890497,
+        "p90": 1.344807,
+        "max": 1.471458
+      }
+    },
+    {
+      "joint": 5,
+      "direction": "negative",
+      "passing": true,
+      "signed_deg": {
+        "n": 1,
+        "median": 0.372705,
+        "p90": 0.372705,
+        "max": 0.372705
+      },
+      "absolute_deg": {
+        "n": 1,
+        "median": 0.372705,
+        "p90": 0.372705,
+        "max": 0.372705
+      }
+    },
+    {
+      "joint": 5,
+      "direction": "positive",
+      "passing": false,
+      "signed_deg": {
+        "n": 6,
+        "median": -0.697442,
+        "p90": -0.434296,
+        "max": -0.434296
+      },
+      "absolute_deg": {
+        "n": 6,
+        "median": 0.697442,
+        "p90": 1.189988,
+        "max": 1.189988
+      }
+    },
+    {
+      "joint": 5,
+      "direction": "positive",
+      "passing": true,
+      "signed_deg": {
+        "n": 7,
+        "median": -0.662069,
+        "p90": -0.09355,
+        "max": -0.09355
+      },
+      "absolute_deg": {
+        "n": 7,
+        "median": 0.662069,
+        "p90": 1.383426,
+        "max": 1.383426
+      }
+    },
+    {
+      "joint": 5,
+      "direction": "stationary",
+      "passing": false,
+      "signed_deg": {
+        "n": 34,
+        "median": -0.04665,
+        "p90": -0.000361,
+        "max": 0.00901
+      },
+      "absolute_deg": {
+        "n": 34,
+        "median": 0.04665,
+        "p90": 0.434538,
+        "max": 1.020884
+      }
+    },
+    {
+      "joint": 5,
+      "direction": "stationary",
+      "passing": true,
+      "signed_deg": {
+        "n": 16,
+        "median": -0.034232,
+        "p90": -0.002098,
+        "max": 0.00901
+      },
+      "absolute_deg": {
+        "n": 16,
+        "median": 0.034232,
+        "p90": 0.221604,
+        "max": 0.221604
+      }
+    },
+    {
+      "joint": 6,
+      "direction": "negative",
+      "passing": false,
+      "signed_deg": {
+        "n": 14,
+        "median": 0.0,
+        "p90": 4,
+        "max": 4
+      },
+      "absolute_deg": {
+        "n": 14,
+        "median": 0.0,
+        "p90": 4,
+        "max": 4
+      }
+    },
+    {
+      "joint": 6,
+      "direction": "positive",
+      "passing": false,
+      "signed_deg": {
+        "n": 10,
+        "median": -4.0,
+        "p90": -4,
+        "max": -4
+      },
+      "absolute_deg": {
+        "n": 10,
+        "median": 4.0,
+        "p90": 4,
+        "max": 4
+      }
+    },
+    {
+      "joint": 6,
+      "direction": "stationary",
+      "passing": false,
+      "signed_deg": {
+        "n": 3,
+        "median": 0,
+        "p90": 0,
+        "max": 0
+      },
+      "absolute_deg": {
+        "n": 3,
+        "median": 0,
+        "p90": 0,
+        "max": 0
+      }
+    }
+  ],
+  "analysis_metadata": {
+    "date": "2026-11-30",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.4",
+    "opencv": "4.14.0",
+    "base_revision": "5aa457f5210afc010cdf9802af7d82d06e2ae95f",
+    "hardware_connected": false
+  },
+  "input_origin": "simulation",
+  "implementation_commit": "3a95cbc",
+  "limits": [
+    "Statistics use the 106 preserved simulator execution steps, not real-arm readbacks.",
+    "Missing continuous readbacks remain missing; they are not filled with commanded poses."
+  ]
+}

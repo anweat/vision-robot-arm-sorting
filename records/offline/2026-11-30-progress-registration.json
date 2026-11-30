@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "performed_by": "Codex",
+  "implementation_commit": "3a95cbc",
+  "record_paths_relative_to": "repository root",
+  "new_hardware_trials": 0,
+  "entries": [
+    {
+      "id": "SP1",
+      "table": "docs/current/50-收敛任务清单.md §6",
+      "status": "offline_implemented_and_simulation_verified",
+      "record": "docs/current/2026-11-30-收敛任务首批离线验证.md",
+      "conclusions": [
+        "docs/current/18-日志契约.md",
+        "docs/current/49-叠放速度与夹取收敛.md §2.1"
+      ],
+      "limits": "No board deployment; simulation timing is not hardware performance."
+    },
+    {
+      "id": "ST2",
+      "table": "docs/current/50-收敛任务清单.md §6",
+      "status": "offline_audit_complete",
+      "record": "records/offline/2026-11-30-st2-tower-reach.json",
+      "conclusions": [
+        "docs/current/49-叠放速度与夹取收敛.md §3.2"
+      ],
+      "limits": "30 geometry cases; not full transfer route, camera visibility or physical stability verification."
+    },
+    {
+      "id": "GR1",
+      "table": "docs/current/50-收敛任务清单.md §6",
+      "status": "tool_and_preserved_log_analysis_complete",
+      "record": "records/offline/2026-11-30-gr1-stacking-stats.json",
+      "conclusions": [
+        "docs/current/49-叠放速度与夹取收敛.md §4.1",
+        "docs/current/44-实机测试与调参清单.md R07/R09"
+      ],
+      "limits": "Three preserved grip verdicts; missing neighbour and landing measurements stay unknown. No new hardware trials."
+    },
+    {
+      "id": "SP5",
+      "table": "docs/current/50-收敛任务清单.md §6",
+      "status": "in_progress_tool_prepared_waiting_for_board_data",
+      "record": "docs/current/2026-11-30-收敛任务首批离线验证.md",
+      "conclusions": [
+        "docs/current/49-叠放速度与夹取收敛.md §2.3"
+      ],
+      "limits": "No real-board whole-round phase shares or computation migration decision."
+    },
+    {
+      "id": "HT01",
+      "table": "docs/current/45-实机测试任务清单.md §5",
+      "status": "offline_complete",
+      "record": "records/offline/2026-11-30-ht01-readback-stats.json",
+      "conclusions": [
+        "docs/current/43-代码分层与常见改法.md §5"
+      ],
+      "limits": "Reused existing offline script and three unit tests; applied to 106 simulator steps, three readbacks missing. No hardware calibration conclusion."
+    }
+  ],
+  "verification": {
+    "app_tests": 428,
+    "app_skipped": 9,
+    "dev_tests": 114,
+    "evidence_index": "records/offline/2026-11-30-convergence-evidence.json"
+  }
+}
