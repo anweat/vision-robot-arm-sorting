@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-01",
+  "evidence_type": "offline_replay_of_retained_camera_images",
+  "rows": [
+    {
+      "name": "present",
+      "source": "data\\convergence-batch6\\known-level-camera-v2\\present",
+      "result": {
+        "result": "confirmed",
+        "expected_layers": 2,
+        "expected_level": 1,
+        "expected_map_cm": [
+          3,
+          18.5
+        ],
+        "category": "kitchen",
+        "measured_map_cm": [
+          3.0,
+          18.2
+        ],
+        "offset_mm": 3.0,
+        "yaw_error_deg": null,
+        "tolerance_mm": 5.0,
+        "view_evidence": [
+          {
+            "view": 8,
+            "image": "inspection-00.jpg",
+            "gain": 0.4076,
+            "informative": true,
+            "cut_boxes": 0,
+            "matching_boxes": 1
+          },
+          {
+            "view": 9,
+            "image": "inspection-01.jpg",
+            "gain": 0.4505,
+            "informative": true,
+            "cut_boxes": 0,
+            "matching_boxes": 1
+          }
+        ],
+        "reason": "固定预期高度下的两视角拟合；偏差仅为模型/图像估计",
+        "scene_updated": false,
+        "thresholds": {
+          "xy_search_radius_mm": 15,
+          "min_pair_quality": 0.6,
+          "missing_max_quality": 0.25,
+          "min_height_gain": 0.15,
+          "min_camera_baseline_mm": 20
+        },
+        "quality": 0.8208,
+        "used_views": [
+          8,
+          9
+        ]
+      },
+      "source_views_sha256": "1ec8c050f9f16b288538ca9c75a78a380a744a261720b25e00ad9bae96714c60"
+    },
+    {
+      "name": "removed",
+      "source": "data\\convergence-batch6\\known-level-camera-v2\\removed",
+      "result": {
+        "result": "missing",
+        "expected_layers": 2,
+        "expected_level": 1,
+        "expected_map_cm": [
+          3,
+          18.5
+        ],
+        "category": "kitchen",
+        "measured_map_cm": null,
+        "offset_mm": null,
+        "yaw_error_deg": null,
+        "tolerance_mm": 5.0,
+        "view_evidence": [
+          {
+            "view": 8,
+            "image": "inspection-00.jpg",
+            "gain": 0.4123,
+            "informative": true,
+            "cut_boxes": 0,
+            "matching_boxes": 0
+          },
+          {
+            "view": 9,
+            "image": "inspection-01.jpg",
+            "gain": 0.4492,
+            "informative": true,
+            "cut_boxes": 0,
+            "matching_boxes": 0
+          }
+        ],
+        "reason": "具有可观测条件的当前视角未找到足够匹配；不能排除遮挡",
+        "scene_updated": false,
+        "thresholds": {
+          "xy_search_radius_mm": 15,
+          "min_pair_quality": 0.6,
+          "missing_max_quality": 0.25,
+          "min_height_gain": 0.15,
+          "min_camera_baseline_mm": 20
+        },
+        "quality": 0.0,
+        "used_views": [
+          8,
+          9
+        ]
+      },
+      "source_views_sha256": "5e31f30d3286503e63d31234170a415bbd351dbf763355a144a2130040f0c593"
+    }
+  ],
+  "model": {
+    "path": "D:\\30817\\vision-robot-arm-sorting-convergence\\app\\assets\\models\\blocks4\\v3\\best.onnx",
+    "backend": "onnx",
+    "sha256": "bb39115d21e8c4329dd396284ced6981acab1308fd3e9d9b77e7f5c77c983e05"
+  },
+  "note": "Final verifier replay; original camera trial files and logs are unchanged."
+}

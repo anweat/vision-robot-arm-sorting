@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-01",
+  "performed_by": "Codex",
+  "base_commit": "36008e6193f6ea804e6a5138841b101c6968bcc2",
+  "hardware_trials": 0,
+  "entries": [
+    {
+      "id": "ST4",
+      "status": "offline_known_height_entry_and_simulated_camera_pair_verified_hardware_pending",
+      "offline_pair_passed": true,
+      "camera_results": [
+        "confirmed",
+        "missing"
+      ],
+      "current_images_per_case": 2,
+      "registration_images_reused_only": true,
+      "positive_estimated_offset_mm": 3.0,
+      "yaw_error_deg": null,
+      "scene_updated": false,
+      "flow_look_integrated": false,
+      "hardware_acceptance_complete": false
+    }
+  ],
+  "tests": {
+    "app_total": 471,
+    "app_skipped": 9,
+    "dev_total": 118,
+    "known_level_tests": 6,
+    "original_stack_scan_tests": 7,
+    "cli_replay": true
+  },
+  "previous_batch": "records/offline/2026-12-01-stack-order/progress.json"
+}

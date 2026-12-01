@@ -1,0 +1,2 @@
+{"t": 1796094819.628, "event": "scan", "scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch6\\known-level-camera-v2\\registration\\scan", "console": "http://127.0.0.1:8784", "views": 8, "refine_views": 0, "observe": "field", "bin_views": false}
+{"t": 1796094819.628, "event": "phase_timing", "phase": "scan", "seconds": 17.026762, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch6\\known-level-camera-v2\\registration", "details": {}}
