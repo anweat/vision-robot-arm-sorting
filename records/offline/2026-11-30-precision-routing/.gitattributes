@@ -1,3 +1,5 @@
 *.py -text
 *.yaml -text
+# These are byte-exact archival source snapshots, including Windows CRLF.
+source/** -whitespace
 source.patch.txt -text -whitespace
