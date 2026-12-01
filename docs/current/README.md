@@ -70,3 +70,5 @@
 | [`records/`](../../records/README.md) | 入库的实测与实验原始结果：板上冒烟/模型/NPU/语音手势 JSON、多视角实验、资料盘点、Blender 回放视频 |
 | [`materials/`](../../materials/README.md) | 开发过程中做出来的实物资料：地图 PDF、标定板、桶的 DXF/PDF/贴纸、物块照片 |
 | `data/`（不入库） | 本机运行数据；中期前的历史会话已按阶段挪进 `data/archive/`，见本机 `data/README.md` |
+
+2026-12-01 补充：[整轮最终状态补测、SP4 失败基线与 PR 去重](2026-12-01-整轮补测与PR去重.md)。
