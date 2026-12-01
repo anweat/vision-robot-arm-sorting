@@ -1,0 +1,3 @@
+*.py -text
+*.yaml -text
+source.patch.txt -text -whitespace

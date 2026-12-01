@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-30",
+  "final_review_date": "2026-12-01",
+  "performed_by": "Codex",
+  "base_commit": "babc856ca8179020e09603d138111710fcf6a3ae",
+  "hardware_trials": 0,
+  "entries": [
+    {
+      "id": "CA1",
+      "status": "offline_mapping_and_scan_round_verified_not_deployed",
+      "offline_criterion_passed": true,
+      "truth_cases_passed": 4,
+      "scan_cases_passed": 4,
+      "truth_strict_no_contact": 3,
+      "scan_strict_no_contact": 3
+    },
+    {
+      "id": "GR5",
+      "status": "in_progress_candidate_enabled_only_in_sim_contact_acceptance_failed",
+      "default_enabled": false,
+      "vertical_completed": 5,
+      "vertical_strict_no_contact": 4,
+      "acceptance_complete": false
+    },
+    {
+      "id": "GR6",
+      "status": "offline_candidate_five_stacks_verified_hardware_pending",
+      "default_enabled": false,
+      "two_layer_repeats": 5,
+      "lower_displacement_mm": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeat_strict_no_contact": 4,
+      "vertical_completed": 5,
+      "vertical_strict_no_contact": 3,
+      "hardware_acceptance_complete": false
+    },
+    {
+      "id": "ST3",
+      "status": "buffer_execution_verified_preset_integration_pending",
+      "buffer_cases_completed": 2,
+      "buffer_cases_strict_no_contact": 2,
+      "automatic_preset_integration": false,
+      "acceptance_complete": false
+    }
+  ],
+  "tests": {
+    "app_total": 455,
+    "app_skipped": 9,
+    "dev_total": 118,
+    "precision_additional_assertions_passed": true,
+    "web_serve_recheck_total": 34
+  },
+  "previous_batch": "records/offline/2026-11-30-plan-stack/progress.json"
+}

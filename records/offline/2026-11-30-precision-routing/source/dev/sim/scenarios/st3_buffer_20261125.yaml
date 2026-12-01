@@ -1,0 +1,17 @@
+# Same floor-green/two-layer-tower relative geometry as the preserved PR8 reconstruction.
+# Categories identify simulated objects here; this is not a colour-to-garbage classifier.
+name: st3_buffer_20261125
+title: 先中转塔顶，再把历史受阻绿块叠到塔底（仿真）
+map: map_a4_v4
+locate: truth
+table_trim: true
+seed: 3
+faults: {stop_short_deg: 1.5}
+blocks:
+  - {tag: red, category: hazardous, map_cm: [2.04, 16.71], yaw: -2.2}
+  - {tag: yellow, category: other, "on": red, map_cm: [2.04, 16.71], yaw: -2.2}
+  - {tag: blue, category: recyclable, map_cm: [-3.64, 11.51], yaw: 3}
+  - {tag: green, category: kitchen, map_cm: [8.4, 18.23], yaw: 12.3}
+cases:
+  - {name: clear_top, pick: yellow, to: {table_m: [0.03, 0.17]}, expect: {"on": table}}
+  - {name: green_on_base, pick: green, to: {stack_on: red}, expect: {"on": red}}

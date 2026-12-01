@@ -448,14 +448,16 @@ class Console:
     def grip_result(self) -> str | None:
         return (self.cs.status().get("grip") or {}).get("result")
 
-    def execution_policy(self, policy):
+    def execution_policy(self, policy, slow_speed=None):
         """Per-flow speed choice, leaving every controller resistance check intact."""
         speed = self.cs.status().get("speed") or {}
         if self.original_speed is None:
             self.original_speed = speed.get("value")
-        target = speed.get("max") if policy == "air" else self.original_speed
+        target = slow_speed if policy == 'slow' else (speed.get("max") if policy == "air" else self.original_speed)
         if target is None:
             raise RuntimeError("console does not report speed limits; nothing sent for this step")
+        if not speed.get('min', 3) <= target <= speed.get('max', 40):
+            raise ValueError('execution policy speed outside console limits')
         if speed.get("value") != target:
             self.session._post("/api/speed", {"speed": target})
         self.applied_speed = target
@@ -548,11 +550,18 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
     groups = MV.runs(p["steps"], chosen, motion, correct)
     settings = p.get("tuning", {}).get("values", {}).get("execute", {})
     air = settings.get("air", {})
+    slow = settings.get('slow_descend', {})
+    slow_enabled = slow.get('enabled', False)
+    slow_speed = slow.get('speed_deg_s', 8)
+    if slow_enabled and (isinstance(slow_speed, bool) or not isinstance(slow_speed, (int, float)) or not 3 <= slow_speed <= 40):
+        raise ValueError('slow_descend.speed_deg_s must be in 3..40')
     prefixes = air.get("step_prefixes", []) if air.get("enabled", False) else []
     if prefixes:
         if air.get("speed") != "max" or not isinstance(prefixes, list) or any(not isinstance(v, str) or not v for v in prefixes):
             raise ValueError("air policy needs step_prefixes and speed=max")
         groups = MV.policy_runs(p["steps"], chosen, motion, correct, prefixes)
+    if slow_enabled:
+        groups = MV.policy_runs(p['steps'], chosen, motion, correct, prefixes, slow=True)
     if backend is None:
         if not really:
             backend = DryRun(start + [float(p["task"].get("start_j6", 30))])
@@ -587,8 +596,13 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
                 group = group[:stop_after - n]
             backend.reset()
             policy = "air" if MV.is_air(p["steps"][group[0]], prefixes) else "precise"
-            if prefixes and hasattr(backend, "execution_policy"):
-                backend.execution_policy(policy)
+            if slow_enabled and p['steps'][group[0]].get('name') == 'descend slow':
+                policy = 'slow'
+            if (prefixes or slow_enabled) and hasattr(backend, "execution_policy"):
+                if policy == 'slow':
+                    backend.execution_policy(policy, slow_speed=slow_speed)
+                else:
+                    backend.execution_policy(policy)
             if len(group) > 1:
                 rows_g, rb = _run_continuous(backend, p, group, None if policy == "air" else st,
                                              correct, grip_rb, tolerance_deg, final_only=policy == "air")

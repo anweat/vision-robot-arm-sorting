@@ -1,0 +1,441 @@
+{
+  "evidence_type": "simulation_audit_only",
+  "runs": [
+    {
+      "file": "data\\convergence-batch4\\vertical-gr5\\report.json",
+      "sha256": "1406c2fc5f6ed9c6855513083aa6d3ea34186627836b24401a48155797800fc1",
+      "scenario": "vertical",
+      "overrides": {
+        "tuning": {
+          "search": {
+            "fine_retry": {
+              "enabled": true
+            }
+          },
+          "execute": {
+            "slow_descend": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      "seed": 3,
+      "sim_speed": 4.0,
+      "cases": [
+        {
+          "case": "stack",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 2,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 8.51,
+          "off_target_mm": 4.2
+        },
+        {
+          "case": "stack2",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 14.5,
+          "off_target_mm": 1.6
+        },
+        {
+          "case": "unstack",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 14.46,
+          "off_target_mm": 7.5
+        },
+        {
+          "case": "bin_set",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 14.69,
+          "off_target_mm": 7.5
+        },
+        {
+          "case": "bin_drop",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 15.14,
+          "off_target_mm": 2.3
+        }
+      ],
+      "strict_no_contact_pass": false
+    },
+    {
+      "file": "data\\convergence-batch4\\vertical-gr6\\report.json",
+      "sha256": "db3def012e939e3b545d5291b37e3dbf89803faf9e7a4013d06c5a73b16db522",
+      "scenario": "vertical",
+      "overrides": {
+        "tuning": {
+          "execute": {
+            "vertical_retreat": {
+              "enabled": true
+            }
+          },
+          "search": {
+            "fine_retry": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      "seed": 3,
+      "sim_speed": 4.0,
+      "cases": [
+        {
+          "case": "stack",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 9.05,
+          "off_target_mm": 2.1
+        },
+        {
+          "case": "stack2",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 3,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 14.26,
+          "off_target_mm": 4.7
+        },
+        {
+          "case": "unstack",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 16.84,
+          "off_target_mm": 1.1
+        },
+        {
+          "case": "bin_set",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 16.45,
+          "off_target_mm": 10.9
+        },
+        {
+          "case": "bin_drop",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 2,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 13.5,
+          "off_target_mm": 4.4
+        }
+      ],
+      "strict_no_contact_pass": false
+    },
+    {
+      "file": "data\\convergence-batch4\\ca1-four-to-pair\\report.json",
+      "sha256": "9f60b3212e7e032d70092fcdd0737e865bbe9220447fee5a3b46e6b230e5407c",
+      "scenario": "ca1_four_to_pair",
+      "overrides": {
+        "tuning": {
+          "search": {
+            "fine_retry": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      "seed": 7,
+      "sim_speed": 4.0,
+      "cases": [
+        {
+          "case": "recyclable",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 1,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 13.08,
+          "off_target_mm": 3.9
+        },
+        {
+          "case": "kitchen",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 15.21,
+          "off_target_mm": 1.7
+        },
+        {
+          "case": "hazardous",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 15.64,
+          "off_target_mm": 8.4
+        },
+        {
+          "case": "other",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 12.93,
+          "off_target_mm": 2.9
+        }
+      ],
+      "strict_no_contact_pass": false
+    },
+    {
+      "file": "data\\convergence-batch4\\st3-buffer\\report.json",
+      "sha256": "3d66f04a77eedbb8103217923d1aefb868050b88884e0e08b931cd29e587c9a5",
+      "scenario": "st3_buffer_20261125",
+      "overrides": {
+        "tuning": {
+          "search": {
+            "fine_retry": {
+              "enabled": true
+            }
+          },
+          "execute": {
+            "grasp_openings": {
+              "enabled": true
+            }
+          }
+        },
+        "plan": {
+          "grasp.tiers": [
+            "full"
+          ]
+        }
+      },
+      "seed": 3,
+      "sim_speed": 4.0,
+      "cases": [
+        {
+          "case": "clear_top",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 7.27,
+          "off_target_mm": 1.0
+        },
+        {
+          "case": "green_on_base",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 7.77,
+          "off_target_mm": 1.6
+        }
+      ],
+      "strict_no_contact_pass": true
+    },
+    {
+      "file": "data\\convergence-batch4\\ca1-scan\\report.json",
+      "sha256": "a7d4ef4fced8aeb3d6b32e98f1cc7a9ba110622f96e8b733b5aaaadb7ca9c8a7",
+      "scenario": "ca1_four_to_pair_scan",
+      "overrides": {
+        "tuning": {
+          "search": {
+            "fine_retry": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      "seed": 7,
+      "sim_speed": 4.0,
+      "cases": [
+        {
+          "case": "recyclable",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 12.0,
+          "off_target_mm": 4.9
+        },
+        {
+          "case": "kitchen",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 2,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 12.86,
+          "off_target_mm": 3.7
+        },
+        {
+          "case": "hazardous",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 7.39,
+          "off_target_mm": 1.7
+        },
+        {
+          "case": "other",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 12.19,
+          "off_target_mm": 2.4
+        }
+      ],
+      "strict_no_contact_pass": false
+    }
+  ],
+  "note": "scenario_ok is the original bench verdict; strict acceptance additionally requires execution and all three contact counters equal to zero."
+}

@@ -1,0 +1,6 @@
+{"t": 1796051042.84, "event": "map", "objects": 6, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1796051042.84, "event": "phase_timing", "phase": "map", "seconds": 0.042864, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-four-to-pair\\hazardous", "details": {}}
+{"t": 1796051044.072, "event": "plan", "ok": true, "steps": 11, "pick": "b17", "to": {"bin": "bin3"}, "reasons": []}
+{"t": 1796051044.074, "event": "phase_timing", "phase": "plan", "seconds": 1.213537, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-four-to-pair\\hazardous", "details": {"pick_s": 0.6027385999996113, "place_s": 0.5420948999999382, "place_attempts": 1}}
+{"t": 1796051059.709, "event": "execute", "backend": "console", "steps": 11, "done": 11, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
+{"t": 1796051059.71, "event": "phase_timing", "phase": "execute", "seconds": 15.635128, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-four-to-pair\\hazardous", "details": {}}

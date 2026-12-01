@@ -100,6 +100,8 @@
   "two_step_grip": {"enabled": false, "extra_gap_m": 0.005},
   "grasp_openings": {"enabled": false, "min_extra_gap_m": 0.008, "j6_step_deg": 10},
   "air": {"enabled": false, "step_prefixes": ["transit", "carry", "back off"], "speed": "max"},
+  "slow_descend": {"enabled": false, "last_m": 0.02, "speed_deg_s": 8},
+  "vertical_retreat": {"enabled": false},
   "_convergence_note": "GR2/GR3/SP3 candidates. Enable explicitly in task tuning for offline comparison; hardware acceptance pending. Air policy never bypasses console segment safety checks.",
   "settle_deg": 1.5,
   "extra_deg": 3.0,

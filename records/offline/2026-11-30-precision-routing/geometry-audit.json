@@ -1,0 +1,84 @@
+{
+  "evidence_type": "derived_geometry_and_telemetry_audit",
+  "rows": [
+    {
+      "run": "vertical-gr5",
+      "case": "bin_drop",
+      "slow_waypoints": 10,
+      "vertical_drop_mm": 20.19,
+      "xy_drift_mm": 0.189
+    },
+    {
+      "run": "vertical-gr5",
+      "case": "bin_set",
+      "slow_waypoints": 10,
+      "vertical_drop_mm": 19.708,
+      "xy_drift_mm": 0.23
+    },
+    {
+      "run": "vertical-gr5",
+      "case": "stack",
+      "slow_waypoints": 10,
+      "vertical_drop_mm": 19.722,
+      "xy_drift_mm": 0.203
+    },
+    {
+      "run": "vertical-gr5",
+      "case": "stack2",
+      "slow_waypoints": 10,
+      "vertical_drop_mm": 19.9,
+      "xy_drift_mm": 0.0
+    },
+    {
+      "run": "vertical-gr5",
+      "case": "unstack",
+      "slow_waypoints": 10,
+      "vertical_drop_mm": 20.0,
+      "xy_drift_mm": 0.0
+    },
+    {
+      "run": "vertical-gr6",
+      "case": "bin_drop"
+    },
+    {
+      "run": "vertical-gr6",
+      "case": "bin_set",
+      "vertical_waypoints": 15,
+      "rise_mm": 28.774,
+      "xy_drift_mm": 0.145
+    },
+    {
+      "run": "vertical-gr6",
+      "case": "stack",
+      "vertical_waypoints": 8,
+      "rise_mm": 15.2,
+      "xy_drift_mm": 0.0
+    },
+    {
+      "run": "vertical-gr6",
+      "case": "stack2",
+      "vertical_waypoints": 5,
+      "rise_mm": 10.0,
+      "xy_drift_mm": 0.398
+    },
+    {
+      "run": "vertical-gr6",
+      "case": "unstack",
+      "vertical_waypoints": 15,
+      "rise_mm": 29.7,
+      "xy_drift_mm": 0.1
+    }
+  ],
+  "speeds_by_policy": {
+    "precise": [
+      20.0
+    ],
+    "slow": [
+      8.0
+    ]
+  },
+  "limits": [
+    "Model pad-centre positions from plans, not real tool measurements.",
+    "Checks do not imply zero contacts in execution."
+  ]
+}

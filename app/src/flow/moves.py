@@ -73,20 +73,23 @@ def stops(steps: Sequence[dict], run: Sequence[int]) -> list[int]:
 
 def is_air(step: dict, prefixes=()) -> bool:
     name = step.get("name", "")
-    if step.get("kind") != "move" or name in ("descend", "lower"):
+    if step.get("kind") != "move" or name.startswith(('descend', 'lower', 'back off vertical')):
         return False
     return any(name == p or name.startswith(p + " ") for p in prefixes)
 
 
-def policy_runs(steps, chosen, mode, correct, prefixes):
+def policy_runs(steps, chosen, mode, correct, prefixes, slow=False):
     """SP3: join consecutive air legs, split continuous runs at precision-policy boundaries."""
     out = []
     for group in runs(steps, chosen, mode, correct):
         for i in group:
             air = is_air(steps[i], prefixes)
-            if out and i == out[-1][-1] + 1 and air and is_air(steps[out[-1][-1]], prefixes):
+            policy = lambda s: 'slow' if slow and s.get('name') == 'descend slow' else ('air' if is_air(s, prefixes) else 'precise')
+            previous = policy(steps[out[-1][-1]]) if out else None
+            current = policy(steps[i])
+            if out and i == out[-1][-1] + 1 and (air or current == 'slow') and current == previous:
                 out[-1].append(i)
-            elif out and i != group[0] and not air and not is_air(steps[out[-1][-1]], prefixes):
+            elif out and i != group[0] and current == previous:
                 out[-1].append(i)
             else:
                 out.append([i])

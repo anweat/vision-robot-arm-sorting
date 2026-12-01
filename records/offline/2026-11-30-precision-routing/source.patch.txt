@@ -1,0 +1,370 @@
+diff --git a/app/config/planning_tuning.json b/app/config/planning_tuning.json
+index 2862d91..af61778 100644
+--- a/app/config/planning_tuning.json
++++ b/app/config/planning_tuning.json
+@@ -100,6 +100,8 @@
+   "two_step_grip": {"enabled": false, "extra_gap_m": 0.005},
+   "grasp_openings": {"enabled": false, "min_extra_gap_m": 0.008, "j6_step_deg": 10},
+   "air": {"enabled": false, "step_prefixes": ["transit", "carry", "back off"], "speed": "max"},
++  "slow_descend": {"enabled": false, "last_m": 0.02, "speed_deg_s": 8},
++  "vertical_retreat": {"enabled": false},
+   "_convergence_note": "GR2/GR3/SP3 candidates. Enable explicitly in task tuning for offline comparison; hardware acceptance pending. Air policy never bypasses console segment safety checks.",
+   "settle_deg": 1.5,
+   "extra_deg": 3.0,
+diff --git a/app/config/sorting.json b/app/config/sorting.json
+index d6f07d2..f146676 100644
+--- a/app/config/sorting.json
++++ b/app/config/sorting.json
+@@ -55,6 +55,14 @@
+         0.0
+       ]
+     },
+-    "_drop_offset_note": "Per bin, [dx, dy] cm in the bin frame (x to the right looking from the arm, +y away from the arm), ADDED to the slot's drop point. 0 = the model as it is. 2026-11-06 real arm: bin 2 block came to rest toward the bin's edge, bin 3 block 'near the left edge' after a bounce, roughly 1-2 cm off. Fill in from measured landings (centre of the block against the bin centre, after subtracting the slot): if it lands 1.5 cm too far left, put +1.5 in dx."
++    "_drop_offset_note": "Per bin, [dx, dy] cm in the bin frame (x to the right looking from the arm, +y away from the arm), ADDED to the slot's drop point. 0 = the model as it is. 2026-11-06 real arm: bin 2 block came to rest toward the bin's edge, bin 3 block 'near the left edge' after a bounce, roughly 1-2 cm off. Fill in from measured landings (centre of the block against the bin centre, after subtracting the slot): if it lands 1.5 cm too far left, put +1.5 in dx.",
++    "category_to_bin": {
++      "bins_acrylic_v2_pair": {
++        "recyclable": 2,
++        "kitchen": 2,
++        "hazardous": 3,
++        "other": 3
++      }
++    }
+   }
+ }
+diff --git a/app/src/flow/moves.py b/app/src/flow/moves.py
+index 3e8d216..90082c0 100644
+--- a/app/src/flow/moves.py
++++ b/app/src/flow/moves.py
+@@ -73,20 +73,23 @@ def stops(steps: Sequence[dict], run: Sequence[int]) -> list[int]:
+ 
+ def is_air(step: dict, prefixes=()) -> bool:
+     name = step.get("name", "")
+-    if step.get("kind") != "move" or name in ("descend", "lower"):
++    if step.get("kind") != "move" or name.startswith(('descend', 'lower', 'back off vertical')):
+         return False
+     return any(name == p or name.startswith(p + " ") for p in prefixes)
+ 
+ 
+-def policy_runs(steps, chosen, mode, correct, prefixes):
++def policy_runs(steps, chosen, mode, correct, prefixes, slow=False):
+     """SP3: join consecutive air legs, split continuous runs at precision-policy boundaries."""
+     out = []
+     for group in runs(steps, chosen, mode, correct):
+         for i in group:
+             air = is_air(steps[i], prefixes)
+-            if out and i == out[-1][-1] + 1 and air and is_air(steps[out[-1][-1]], prefixes):
++            policy = lambda s: 'slow' if slow and s.get('name') == 'descend slow' else ('air' if is_air(s, prefixes) else 'precise')
++            previous = policy(steps[out[-1][-1]]) if out else None
++            current = policy(steps[i])
++            if out and i == out[-1][-1] + 1 and (air or current == 'slow') and current == previous:
+                 out[-1].append(i)
+-            elif out and i != group[0] and not air and not is_air(steps[out[-1][-1]], prefixes):
++            elif out and i != group[0] and current == previous:
+                 out[-1].append(i)
+             else:
+                 out.append([i])
+diff --git a/app/src/flow/stages.py b/app/src/flow/stages.py
+index 3d09aec..4a766b0 100644
+--- a/app/src/flow/stages.py
++++ b/app/src/flow/stages.py
+@@ -448,14 +448,16 @@ class Console:
+     def grip_result(self) -> str | None:
+         return (self.cs.status().get("grip") or {}).get("result")
+ 
+-    def execution_policy(self, policy):
++    def execution_policy(self, policy, slow_speed=None):
+         """Per-flow speed choice, leaving every controller resistance check intact."""
+         speed = self.cs.status().get("speed") or {}
+         if self.original_speed is None:
+             self.original_speed = speed.get("value")
+-        target = speed.get("max") if policy == "air" else self.original_speed
++        target = slow_speed if policy == 'slow' else (speed.get("max") if policy == "air" else self.original_speed)
+         if target is None:
+             raise RuntimeError("console does not report speed limits; nothing sent for this step")
++        if not speed.get('min', 3) <= target <= speed.get('max', 40):
++            raise ValueError('execution policy speed outside console limits')
+         if speed.get("value") != target:
+             self.session._post("/api/speed", {"speed": target})
+         self.applied_speed = target
+@@ -548,11 +550,18 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
+     groups = MV.runs(p["steps"], chosen, motion, correct)
+     settings = p.get("tuning", {}).get("values", {}).get("execute", {})
+     air = settings.get("air", {})
++    slow = settings.get('slow_descend', {})
++    slow_enabled = slow.get('enabled', False)
++    slow_speed = slow.get('speed_deg_s', 8)
++    if slow_enabled and (isinstance(slow_speed, bool) or not isinstance(slow_speed, (int, float)) or not 3 <= slow_speed <= 40):
++        raise ValueError('slow_descend.speed_deg_s must be in 3..40')
+     prefixes = air.get("step_prefixes", []) if air.get("enabled", False) else []
+     if prefixes:
+         if air.get("speed") != "max" or not isinstance(prefixes, list) or any(not isinstance(v, str) or not v for v in prefixes):
+             raise ValueError("air policy needs step_prefixes and speed=max")
+         groups = MV.policy_runs(p["steps"], chosen, motion, correct, prefixes)
++    if slow_enabled:
++        groups = MV.policy_runs(p['steps'], chosen, motion, correct, prefixes, slow=True)
+     if backend is None:
+         if not really:
+             backend = DryRun(start + [float(p["task"].get("start_j6", 30))])
+@@ -587,8 +596,13 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
+                 group = group[:stop_after - n]
+             backend.reset()
+             policy = "air" if MV.is_air(p["steps"][group[0]], prefixes) else "precise"
+-            if prefixes and hasattr(backend, "execution_policy"):
+-                backend.execution_policy(policy)
++            if slow_enabled and p['steps'][group[0]].get('name') == 'descend slow':
++                policy = 'slow'
++            if (prefixes or slow_enabled) and hasattr(backend, "execution_policy"):
++                if policy == 'slow':
++                    backend.execution_policy(policy, slow_speed=slow_speed)
++                else:
++                    backend.execution_policy(policy)
+             if len(group) > 1:
+                 rows_g, rb = _run_continuous(backend, p, group, None if policy == "air" else st,
+                                              correct, grip_rb, tolerance_deg, final_only=policy == "air")
+diff --git a/app/src/flow/steps.py b/app/src/flow/steps.py
+index 4835359..7c49910 100644
+--- a/app/src/flow/steps.py
++++ b/app/src/flow/steps.py
+@@ -100,6 +100,8 @@ class Context:
+                 if any(e.get("ok") and "place" in (e.get("phases") or []) for e in ends):
+                     named = next((b for b in blocks(self.first_scene) if b["name"] == d.parent.name), None)
+                     if named:
++                        if (d.parent / 'plan.json').exists():
++                            named = dict(named, to=load_json(d.parent / 'plan.json').get('task', {}).get('to', {}))
+                         self.sorted.append(named)
+ 
+ 
+@@ -286,10 +288,25 @@ def plan(ctx: Context, to="by_class", table_m=None, start=None, tuning=None, on=
+         return Outcome("gone", f"当前场景里找不到 {ctx.block['name']}")
+     name = current["name"]
+     if to == "by_class":
++        from pipeline.bin_routing import scene_bin, capacity
+         cls = ctx.block.get("class")
+-        target = next((b for b in bin_objects(ctx.scene) if b.get("class") == cls), None) if cls else None
++        target = scene_bin(ctx.scene.get("objects", []), cls)
+         if target is None:
+             return Outcome("no_destination", f"{ctx.block['name']}（{cls or '类别未知'}）没有对应的桶")
++        # Names are reassigned by a scan. Count accepted placements from the first scene,
++        # rather than deduplicating unrelated detections that happen to share a name.
++        initial = ctx.first_scene or ctx.scene
++        accepted = sum(o.get('kind') == 'block' and in_bin(o, initial) == target['name']
++                       for o in initial.get('objects', []))
++        for done in ctx.sorted:
++            if ((done.get('to') or {}).get('bin', done.get('bin')) == target['name']
++                    and in_bin(done, initial) != target['name']):
++                accepted += 1
++        seen = sum(o.get('kind') == 'block' and in_bin(o, ctx.scene) == target['name']
++                   for o in ctx.scene.get('objects', []))
++        count = max(accepted, seen)
++        if count >= capacity():
++            return Outcome('no_destination', f"{target['name']} 已满（{count} 块），先清桶")
+         dests = [{"bin": target["name"], "mode": bin_mode}]
+     elif to == "table":
+         spots = [list(table_m)] if table_m else free_spots(ctx.scene, current)[:SPOT_TRIES]
+diff --git a/app/src/pipeline/bins.py b/app/src/pipeline/bins.py
+index c87b9f0..1eeb7aa 100644
+--- a/app/src/pipeline/bins.py
++++ b/app/src/pipeline/bins.py
+@@ -129,6 +129,13 @@ class BinSet:
+         self.slots: dict[int, list[int]] = {}      # per bin, the slot indices the arm can reach (decide_bins fills it)
+ 
+     def of_category(self, category: str) -> Bin | None:
++        if __package__:
++            from .bin_routing import routes
++        else:  # run.py also imports this module directly from src/pipeline
++            from bin_routing import routes
++        mapping = routes(self.name)
++        if mapping is not None:
++            return self.bins.get(mapping.get(category))
+         return next((b for b in self.bins.values() if b.category == category), None)
+ 
+     def containing(self, base_xy, margin_m: float = 0.0) -> Bin | None:
+diff --git a/app/src/planning/planner.py b/app/src/planning/planner.py
+index c459841..859ded4 100644
+--- a/app/src/planning/planner.py
++++ b/app/src/planning/planner.py
+@@ -12,6 +12,7 @@ from __future__ import annotations
+ 
+ from typing import Sequence
+ import time
++import math
+ 
+ from . import checks as K
+ from . import config as C
+@@ -48,6 +49,25 @@ def _legs(name: str, r: RT.Route, j6: float, held: bool, trim: list) -> list[Ste
+                  note=r.method if i == 0 else "", trim=trim) for i, (leg, c) in enumerate(zip(r.legs, r.checks))]
+ 
+ 
++def _vertical(w, start, delta, rise, target_margin=None):
++    """Open-pad centre follows Z in 2 mm increments; every interpolated joint leg is checked."""
++    pad = GR.pad_centre(start, delta)
++    pitch = V.pitch_of(start)
++    count = max(1, math.ceil(abs(rise) / .002))
++    points, checks, last = [], [], start
++    for i in range(1, count + 1):
++        q = V.solve_tcp([pad[0], pad[1], pad[2] + rise * i / count], pitch, start[4], delta)
++        if q is None or not K.limits_ok(q + [start[4]]):
++            return None
++        q = q + [start[4]]
++        check = K.move_check(w, last, q, delta, None, target_margin=target_margin,
++                             table_margin=RT.table_allowance(w, last, q, delta, None))
++        if not check.ok:
++            return None
++        points.append(q); checks.append(check); last = q
++    return points, checks
++
++
+ def plan_transit(w: K.World, start5: Sequence[float], goal5: Sequence[float], j6: float,
+                  held: "GR.Held | None" = None) -> MotionPlan:
+     delta = GR.contact(held.side) if held is not None else GR.delta_for_j6(j6)
+@@ -181,6 +201,27 @@ def _pick_plans(w: K.World, wl: K.World, tier: str, start5, target: Target, star
+             why.append(f"pitch {cand.pitch} J5 {cand.j5}: no way to the hover ({r.reason})")
+             continue
+         h5, g5 = cand.hover, cand.grasp
++        descend = [Step("move", "descend", g5, o.j6, False, cand.checks["descend"],
++                        note="joint-linear from the hover", trim=trim)]
++        slow = t.raw.get('execute', {}).get('slow_descend', {})
++        if slow.get('enabled', False):
++            distance = slow.get('last_m', .02)
++            if isinstance(distance, bool) or not isinstance(distance, (int, float)) or not .001 <= distance <= .02:
++                raise ValueError('slow_descend.last_m must be in .001.. .02 m')
++            rise = min(distance, GR.pad_centre(h5, o.delta)[2] - GR.pad_centre(g5, o.delta)[2])
++            vertical = _vertical(wlt, g5, o.delta, rise, t_open) if rise > 0 else None
++            if vertical is None:
++                why.append('no checked vertical slow descent for this grasp')
++                continue
++            points, checks = vertical
++            mid = points[-1]
++            approach = K.move_check(wlt, h5, mid, o.delta, target_margin=t_open,
++                                    table_margin=RT.table_allowance(wlt, h5, mid, o.delta, None))
++            if not approach.ok:
++                continue
++            descend = [Step('move', 'descend approach', mid, o.j6, False, approach, trim=trim)]
++            descend += [Step('move', 'descend slow', q, o.j6, False, check, trim=trim)
++                        for q, check in zip(list(reversed(points[:-1])) + [g5], reversed(checks))]
+         held = GR.held_from_grasp(g5, target.size, target.box(t.table_z).centre)
+         open_check = K.sweep_check(wlt, h5, start_delta, o.delta, target_margin=t_open)
+         lift_check = K.move_check(w_held, g5, h5, c_delta, held,
+@@ -194,7 +235,7 @@ def _pick_plans(w: K.World, wl: K.World, tier: str, start5, target: Target, star
+         steps += [
+             Step("gripper", "open", h5, o.j6, False, open_check, action=o.action,
+                  note=f"jaw {o.gap_m * 1000:.0f} mm; pads {back:.0f} mm back from closed", trim=trim),
+-            Step("move", "descend", g5, o.j6, False, cand.checks["descend"], note="joint-linear from the hover", trim=trim),
++            *descend,
+             Step("gripper", "grip", g5, grip, False, cand.checks["close"], action="grip",
+                  preclose_j6=GR.preclose_j6(target.size, t.raw.get("execute", {}).get("two_step_grip", {}), o, grip),
+                  note=f"closes on {target.size * 1000:.0f} mm at J6 ~{GR.j6_for_width(target.size):.0f} (table); "
+@@ -287,7 +328,18 @@ def _plan_place(w: K.World, start5, held: GR.Held, dest: Destination, prefer_pit
+             a5, r5 = rel.above, rel.pose
+             lower = K.move_check(wd, a5, r5, c_delta, held, table_margin=RT.table_allowance(wd, a5, r5, c_delta, held))
+             back = K.move_check(after, r5, a5, o.delta, None, table_margin=RT.table_allowance(after, r5, a5, o.delta, None))
+-            if not (lower.ok and back.ok):
++            retreat = None
++            if t.raw.get('execute', {}).get('vertical_retreat', {}).get('enabled', False):
++                rise = max(.01, rel.placed.centre[2] + rel.placed.half[2] + .01 - GR.lowest(r5, o.delta))
++                retreat = _vertical(after, r5, o.delta, rise)
++                if retreat is None:
++                    why.append('no checked vertical retreat above placed block')
++                    continue
++                route = RT.plan_route(after, retreat[0][-1], a5, o.delta, None)
++                if not route.ok:
++                    why.append('no checked route after vertical retreat')
++                    continue
++            if not lower.ok or (retreat is None and not back.ok):
+                 why.append(f"pitch {rel.pitch} J5 {rel.j5}: {'lower' if not lower.ok else 'back off'}: "
+                            f"{(lower if not lower.ok else back).failed()}")
+                 continue
+@@ -301,7 +353,12 @@ def _plan_place(w: K.World, start5, held: GR.Held, dest: Destination, prefer_pit
+                               note=f"pads move back and apart ({o.gap_m * 1000:.0f} mm); the block is set down "
+                                    + {"table": "on the table", "stack": f"on {dest.support.name if dest.support else ''}",
+                                       "bin": "on the bin's floor"}[dest.into], trim=trim))
+-            steps.append(Step("move", "back off", a5, o.j6, False, back, trim=trim))
++            if retreat is None:
++                steps.append(Step("move", "back off", a5, o.j6, False, back, trim=trim))
++            else:
++                steps += [Step('move', 'back off vertical', q, o.j6, False, check, trim=trim)
++                          for q, check in zip(*retreat)]
++                steps += _legs('back off', route, o.j6, False, trim)
+         else:
+             carry = RT.plan_route(w, start5, rel.pose, c_delta, held)
+             if not carry.ok:
+diff --git a/dev/sim/bench.py b/dev/sim/bench.py
+index 2d51764..f27e8ba 100644
+--- a/dev/sim/bench.py
++++ b/dev/sim/bench.py
+@@ -70,13 +70,15 @@ def load(name_or_path) -> dict:
+ 
+ # ---------------------------------------------------------------------------------------------------- one run
+ 
+-def resolve_to(to: dict, sim: H.Sim, ids: dict, block: dict, world: dict) -> dict:
++def resolve_to(to: dict, sim: H.Sim, ids: dict, block: dict, world: dict, bins_design=None) -> dict:
+     """A case's `to` with tags turned into the simulator's ids and `bin: auto` into the bin of the block's class."""
+     to = dict(to)
+     if "stack_on" in to:
+         to["stack_on"] = ids[to["stack_on"]]
+     if to.get("bin") == "auto":
+-        to["bin"] = sim.bin_of(block["category"], world)
++        from pipeline.bin_routing import scene_bin
++        target = scene_bin(sim.located(bins_design, world)['objects'], block['category'])
++        to["bin"] = target['name'] if target else None
+         if to["bin"] is None:
+             raise RuntimeError(f"no bin stands for {block['category']}")
+     return to
+@@ -132,7 +134,11 @@ def run_once(sim: H.Sim, sc: dict, ov: H.Overrides, seed: int, out: Path) -> dic
+             row = dict(case=name, block=block_id)
+             try:
+                 pick = locate_case(sim, sess, sc, w, block_id)
+-                to = resolve_to(case["to"], sim, ids, b0, w)
++                detected = next(o for o in sess.load('located.json')['objects'] if o['name'] == pick)
++                row.update(category_truth=b0['category'], category_located=detected.get('class'))
++                route_block = dict(b0, category=detected.get('class'))
++                to = resolve_to(case["to"], sim, ids, route_block, w, sc.get('bins'))
++                expected_to = resolve_to(case['to'], sim, ids, b0, w, sc.get('bins'))
+                 ST.build_map(sess, tuning=tu)
+                 rb = sim.pose()
+                 task = dict(pick=pick, to=to, start=rb[:5], start_j6=rb[5], tuning=tuning)
+@@ -169,6 +175,12 @@ def run_once(sim: H.Sim, sc: dict, ov: H.Overrides, seed: int, out: Path) -> dic
+                                 off_target_mm=round(math.dist(b["base_cm"][:2], want) * 10, 1),
+                                 **{k: c1[k] - c0[k] for k in c0})
+             row["ok"] = judge(case.get("expect") or {}, landed, b, ids, ex["ok"])
++            if 'bin' in to:
++                actual = next((f"bin{p['number']}" for p in w2['props']
++                               if p.get('id') == b.get('inside') and p.get('number') is not None), None)
++                row['truth']['inside_bin'] = actual
++                row['truth']['expected_bin'] = expected_to['bin']
++                row['ok'] = row['ok'] and actual == expected_to['bin']
+             report["cases"].append(row)
+             print(json.dumps(row, ensure_ascii=False))
+     finally:
+diff --git a/dev/tests/test_bins.py b/dev/tests/test_bins.py
+index 61887a8..6646383 100644
+--- a/dev/tests/test_bins.py
++++ b/dev/tests/test_bins.py
+@@ -280,9 +280,14 @@ class DecideBinsTest(unittest.TestCase):
+         self.assertEqual((far['skip'], far['bin']), (None, '2'))
+ 
+     def test_a_block_with_no_bin_for_its_category_is_skipped(self):
+-        job = self.decide(self.cube('recyclable', (0.0, 14.1)))[(0.0, 14.1)]
++        job = self.decide(self.cube('unknown', (0.0, 14.1)))[(0.0, 14.1)]
+         self.assertIn('no bin', job['skip'])
+ 
++    def test_four_categories_use_the_pair_mapping(self):
++        for category, number in [('recyclable','2'),('kitchen','2'),('hazardous','3'),('other','3')]:
++            job = self.decide(self.cube(category, (0.0, 14.1)))[(0.0, 14.1)]
++            self.assertEqual((job['skip'],job['bin']),(None,number))
++
+     def test_with_no_count_the_scan_is_all_there_is_and_afterwards_the_count_wins(self):
+         inside_bin_3 = self.cube('hazardous', (-9.5, 7.3))          # the floor sticker taken for a block
+         self.assertIsNone(PIPE.saved_counts('bins_acrylic_v2_pair'))
+@@ -310,8 +315,9 @@ class DecideBinsTest(unittest.TestCase):
+ 
+     def test_a_full_count_closes_the_bin_for_its_category(self):
+         PIPE.STATE_FILE.write_text('{"bins_acrylic_v2_pair": {"2": 4, "3": 0}}')
+-        job = self.decide(self.cube('kitchen', (0.5, 15.1)))[(0.5, 15.1)]
+-        self.assertIn('full', job['skip'])
++        for category in ['kitchen', 'recyclable']:
++            job = self.decide(self.cube(category, (0.5, 15.1)))[(0.5, 15.1)]
++            self.assertIn('full', job['skip'])
+         self.assertIn('bin_full', [e for e, _ in self.events])
+ 
+ 

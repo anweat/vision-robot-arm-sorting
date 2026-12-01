@@ -100,6 +100,8 @@ class Context:
                 if any(e.get("ok") and "place" in (e.get("phases") or []) for e in ends):
                     named = next((b for b in blocks(self.first_scene) if b["name"] == d.parent.name), None)
                     if named:
+                        if (d.parent / 'plan.json').exists():
+                            named = dict(named, to=load_json(d.parent / 'plan.json').get('task', {}).get('to', {}))
                         self.sorted.append(named)
 
 
@@ -286,10 +288,25 @@ def plan(ctx: Context, to="by_class", table_m=None, start=None, tuning=None, on=
         return Outcome("gone", f"当前场景里找不到 {ctx.block['name']}")
     name = current["name"]
     if to == "by_class":
+        from pipeline.bin_routing import scene_bin, capacity
         cls = ctx.block.get("class")
-        target = next((b for b in bin_objects(ctx.scene) if b.get("class") == cls), None) if cls else None
+        target = scene_bin(ctx.scene.get("objects", []), cls)
         if target is None:
             return Outcome("no_destination", f"{ctx.block['name']}（{cls or '类别未知'}）没有对应的桶")
+        # Names are reassigned by a scan. Count accepted placements from the first scene,
+        # rather than deduplicating unrelated detections that happen to share a name.
+        initial = ctx.first_scene or ctx.scene
+        accepted = sum(o.get('kind') == 'block' and in_bin(o, initial) == target['name']
+                       for o in initial.get('objects', []))
+        for done in ctx.sorted:
+            if ((done.get('to') or {}).get('bin', done.get('bin')) == target['name']
+                    and in_bin(done, initial) != target['name']):
+                accepted += 1
+        seen = sum(o.get('kind') == 'block' and in_bin(o, ctx.scene) == target['name']
+                   for o in ctx.scene.get('objects', []))
+        count = max(accepted, seen)
+        if count >= capacity():
+            return Outcome('no_destination', f"{target['name']} 已满（{count} 块），先清桶")
         dests = [{"bin": target["name"], "mode": bin_mode}]
     elif to == "table":
         spots = [list(table_m)] if table_m else free_spots(ctx.scene, current)[:SPOT_TRIES]
