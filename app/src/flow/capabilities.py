@@ -184,7 +184,7 @@ CAPABILITIES: dict[str, dict] = {
 CONTROL = {
     "step": dict(keys=["step", "with", "on_result", "note"], label="执行一项能力"),
     "for_each": dict(keys=["for_each", "order", "do", "note"], label="对每一块",
-                     help="对扫描到的每一块依次执行 do；order：reach 由近及远 / scene 按扫描顺序"),
+                       help="对扫描到的每一块依次执行 do；order：reach 由近及远 / scene 按扫描顺序 / stack_plan 离线候选：重排完整可行规划，受阻时最多中转两次塔顶，中转后恢复两层即收尾（需 plan/grasp/check/place 叠塔循环，未实机验证）"),
     "retry": dict(keys=["retry", "note"], label="重试",
                   help="retry: {times, until, do, else}：do 最多做 times 次，最后一步结果是 until 就停；都不行做 else"),
     "repeat": dict(keys=["repeat", "note"], label="重复",
@@ -200,7 +200,7 @@ TOP_KEYS = ["name", "title", "description", "version", "speed", "motion", "stop_
 MOTIONS = ["steps", "continuous"]   # top-level `motion`: how grasp / place send their steps (flow/moves.py)
 RECORDS = ["sorted", "missed", "skipped"]
 THEN = ["skip_block", "stop", "continue"]
-ORDERS = ["reach", "scene"]
+ORDERS = ["reach", "scene", "stack_plan"]
 
 
 def catalog() -> dict:

@@ -1,0 +1,1430 @@
+{
+  "date": "2026-12-01",
+  "evidence_type": "offline_and_simulation_only",
+  "hardware_trials": 0,
+  "base_commit": "11fea54da98ea1f20eec68af590b43e23d00060a",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+  "files": [
+    {
+      "file": "runs/stack-order-history/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history/flow.jsonl",
+      "sha256": "b3bcdf1ccf55a03ecaed46e49fdaa3ee4adc12895d122cde695a07e41c4b854c",
+      "bytes": 1073
+    },
+    {
+      "file": "runs/stack-order-history/flow_result.json",
+      "source": "data/convergence-batch5/stack-order-history/flow_result.json",
+      "sha256": "e83fd819d1766df9b14a4849eba60aa2b1897bd9c70891b916290c2575b7fb9e",
+      "bytes": 285
+    },
+    {
+      "file": "runs/stack-order-history/planning_tuning.json",
+      "source": "data/convergence-batch5/stack-order-history/planning_tuning.json",
+      "sha256": "64b10130728c57e5b672d073b7ca746c27643b4ae4d6f8e1351086817abd10a4",
+      "bytes": 7694
+    },
+    {
+      "file": "runs/stack-order-history/report.json",
+      "source": "data/convergence-batch5/stack-order-history/report.json",
+      "sha256": "64cc2c6d5f69c9a460b06b56bc936a2acda1975755456a0eef2243d2c461ffbd",
+      "bytes": 961
+    },
+    {
+      "file": "runs/stack-order-history/script.json",
+      "source": "data/convergence-batch5/stack-order-history/script.json",
+      "sha256": "482eb22d840566c41ef23ee05f23b90f479d32b55fcb273113facf6ab7dd4164",
+      "bytes": 2664
+    },
+    {
+      "file": "runs/stack-order-history/source.json",
+      "source": "data/convergence-batch5/stack-order-history/source.json",
+      "sha256": "116cfa32bd4272f54dbbe3eb464b4f139f05d5fe0aaa02a043932da2cbe53e3e",
+      "bytes": 1206
+    },
+    {
+      "file": "runs/stack-order-history/stack_order.jsonl",
+      "source": "data/convergence-batch5/stack-order-history/stack_order.jsonl",
+      "sha256": "a99cfede049da9d8e3db412953d4b87fdf8d005b660011eab9ae6d3f3c709def",
+      "bytes": 1342
+    },
+    {
+      "file": "runs/stack-order-history/world.after.json",
+      "source": "data/convergence-batch5/stack-order-history/world.after.json",
+      "sha256": "ee2ad89c55dc1ac8ca18548637e9e98fda3c1e675ca4ecdd688dda8a91910389",
+      "bytes": 3749
+    },
+    {
+      "file": "runs/stack-order-history/world.before.json",
+      "source": "data/convergence-batch5/stack-order-history/world.before.json",
+      "sha256": "ee2ad89c55dc1ac8ca18548637e9e98fda3c1e675ca4ecdd688dda8a91910389",
+      "bytes": 3749
+    },
+    {
+      "file": "runs/stack-order-history/scan_01/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history/scan_01/flow.jsonl",
+      "sha256": "33c1a01638b79d07379cfe394e32c5d0e610b6751c308f2195d0483ecadf21ee",
+      "bytes": 322
+    },
+    {
+      "file": "runs/stack-order-history/scan_01/located.json",
+      "source": "data/convergence-batch5/stack-order-history/scan_01/located.json",
+      "sha256": "116cfa32bd4272f54dbbe3eb464b4f139f05d5fe0aaa02a043932da2cbe53e3e",
+      "bytes": 1206
+    },
+    {
+      "file": "runs/stack-order-history/stack-probes/stack-002/blocks/b6/stack-002/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history/stack-probes/stack-002/blocks/b6/stack-002/flow.jsonl",
+      "sha256": "26d2b8404e410e3001fa7ebba92b0443668b6f6c4b561eca4c264912515f3e0f",
+      "bytes": 1017
+    },
+    {
+      "file": "runs/stack-order-history/stack-probes/stack-002/blocks/b6/stack-002/plan.fine.json",
+      "source": "data/convergence-batch5/stack-order-history/stack-probes/stack-002/blocks/b6/stack-002/plan.fine.json",
+      "sha256": "ed00db7d602b59fd7d77055e71c89eacfda98231a801c85fb6448cadf053fffd",
+      "bytes": 134166
+    },
+    {
+      "file": "runs/stack-order-history/stack-probes/stack-002/blocks/b6/stack-002/plan.json",
+      "source": "data/convergence-batch5/stack-order-history/stack-probes/stack-002/blocks/b6/stack-002/plan.json",
+      "sha256": "99eb9d57685e8a4ce9ec680d440c3cfb0dfb6e6739649fac7f933f128be851a9",
+      "bytes": 228006
+    },
+    {
+      "file": "runs/stack-order-history/stack-probes/stack-002/blocks/b6/stack-002/plan.normal.json",
+      "source": "data/convergence-batch5/stack-order-history/stack-probes/stack-002/blocks/b6/stack-002/plan.normal.json",
+      "sha256": "a7c2de73673ccb151516e46c8f167cfe850cfae227b7ad10ec3115460267cbd1",
+      "bytes": 59485
+    },
+    {
+      "file": "runs/stack-order-history/stack-probes/stack-002/blocks/b6/stack-002/task.json",
+      "source": "data/convergence-batch5/stack-order-history/stack-probes/stack-002/blocks/b6/stack-002/task.json",
+      "sha256": "0c9b3fc5fdfd8feece84d1f22ff6907a636aa57beaea5caf7dd17a368c66b878",
+      "bytes": 410
+    },
+    {
+      "file": "runs/stack-order-history/stack-probes/stack-001/blocks/b5/stack-001/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history/stack-probes/stack-001/blocks/b5/stack-001/flow.jsonl",
+      "sha256": "8a65b3d7336444a063bcf0d17fb4abb5c4fc4132d29338c6995fe2bcc9ddd08a",
+      "bytes": 1380
+    },
+    {
+      "file": "runs/stack-order-history/stack-probes/stack-001/blocks/b5/stack-001/plan.fine.json",
+      "source": "data/convergence-batch5/stack-order-history/stack-probes/stack-001/blocks/b5/stack-001/plan.fine.json",
+      "sha256": "36e8fae7e300678efaa7447c1014d7c61d40162735e78aa6d4794b3643746ac4",
+      "bytes": 21919
+    },
+    {
+      "file": "runs/stack-order-history/stack-probes/stack-001/blocks/b5/stack-001/plan.json",
+      "source": "data/convergence-batch5/stack-order-history/stack-probes/stack-001/blocks/b5/stack-001/plan.json",
+      "sha256": "e65a6da9fbade1a9368525fb65f7bc3dde2fa66b25beb266984e77b366365f15",
+      "bytes": 27068
+    },
+    {
+      "file": "runs/stack-order-history/stack-probes/stack-001/blocks/b5/stack-001/plan.normal.json",
+      "source": "data/convergence-batch5/stack-order-history/stack-probes/stack-001/blocks/b5/stack-001/plan.normal.json",
+      "sha256": "ebd2c4c60fea99cdd46a85b6f3f73b917045edd327daeea4c5ab27f718b9b0a1",
+      "bytes": 17545
+    },
+    {
+      "file": "runs/stack-order-history/stack-probes/stack-001/blocks/b5/stack-001/task.json",
+      "source": "data/convergence-batch5/stack-order-history/stack-probes/stack-001/blocks/b5/stack-001/task.json",
+      "sha256": "a62d745d742de1311f253c1f6e41e50d51414981f96e98a7e74e79b17a991e62",
+      "bytes": 410
+    },
+    {
+      "file": "runs/stack-order-history-v2/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/flow.jsonl",
+      "sha256": "dada69f2797671be974eeaea0cf2f05f945629dad299e57128fb1c040bd9a0ee",
+      "bytes": 5955
+    },
+    {
+      "file": "runs/stack-order-history-v2/flow_result.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/flow_result.json",
+      "sha256": "f65798eaded6f9b9dc7f33d5f46625052ebba38c9cbe50e19777fa5731a0bba3",
+      "bytes": 341
+    },
+    {
+      "file": "runs/stack-order-history-v2/planning_tuning.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/planning_tuning.json",
+      "sha256": "64b10130728c57e5b672d073b7ca746c27643b4ae4d6f8e1351086817abd10a4",
+      "bytes": 7694
+    },
+    {
+      "file": "runs/stack-order-history-v2/report.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/report.json",
+      "sha256": "5a8b15b2066fc111de48948f5cbc97094656bea4b99028257f4864001562100f",
+      "bytes": 1090
+    },
+    {
+      "file": "runs/stack-order-history-v2/script.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/script.json",
+      "sha256": "ac0f5b6923ae036eadf4fa6a2143e6c433235b22877015643620a7d4d15289c2",
+      "bytes": 2667
+    },
+    {
+      "file": "runs/stack-order-history-v2/source.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/source.json",
+      "sha256": "67d705192819be6577aca3b0fa6caa19c12cc76d2e6df49c09c4a0a0938fafca",
+      "bytes": 1207
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack_order.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack_order.jsonl",
+      "sha256": "0fb498d188fabc6f4e904c6cf1cbd770c43dadcb4fa035ffc125d04dbc9edffc",
+      "bytes": 3817
+    },
+    {
+      "file": "runs/stack-order-history-v2/world.after.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/world.after.json",
+      "sha256": "154832db2a9b7f5f81f5adcaae63a0397f5691e09757c4a4f82659fb28aa4310",
+      "bytes": 3934
+    },
+    {
+      "file": "runs/stack-order-history-v2/world.before.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/world.before.json",
+      "sha256": "1a522bdec5d84c681829d4729d11a21de265e5458bf3e40e0ba44d7cf4a0be5f",
+      "bytes": 3750
+    },
+    {
+      "file": "runs/stack-order-history-v2/scan_01/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/scan_01/flow.jsonl",
+      "sha256": "4337f699fa67e299ac2d9d96d37f206f1ec7dc907f30c4b3b9bfe63eed9dc3a4",
+      "bytes": 325
+    },
+    {
+      "file": "runs/stack-order-history-v2/scan_01/located.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/scan_01/located.json",
+      "sha256": "67d705192819be6577aca3b0fa6caa19c12cc76d2e6df49c09c4a0a0938fafca",
+      "bytes": 1207
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-008/blocks/b9/stack-008/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-008/blocks/b9/stack-008/flow.jsonl",
+      "sha256": "69b20394d3be06d95de31171258b4056225611dda187a909daa676c7118a629e",
+      "bytes": 1212
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-008/blocks/b9/stack-008/plan.fine.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-008/blocks/b9/stack-008/plan.fine.json",
+      "sha256": "2158458a28e5cd0ae22c696619c64f729ad439ffe86d6ad8d875b2832dd6ef50",
+      "bytes": 20966
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-008/blocks/b9/stack-008/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-008/blocks/b9/stack-008/plan.json",
+      "sha256": "e1f229c0815d2e0c11f8ed5e1973e76f4976c528a497c5acfab8ed3a79734ea4",
+      "bytes": 25448
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-008/blocks/b9/stack-008/plan.normal.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-008/blocks/b9/stack-008/plan.normal.json",
+      "sha256": "ad8fb001c628a648aee090aa897e08af37d1d5aac39cafc2df8b2accba1d9b65",
+      "bytes": 17270
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-008/blocks/b9/stack-008/task.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-008/blocks/b9/stack-008/task.json",
+      "sha256": "819241ffffc15adf4f14803a300cc8fa253cf12e151c5b64f371c22844243bec",
+      "bytes": 487
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-007/blocks/b10/stack-007/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-007/blocks/b10/stack-007/flow.jsonl",
+      "sha256": "b91df11b1693e6f5aa9d0ec26791407cd7545cc13a086c6feda834cec76c510b",
+      "bytes": 483
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-007/blocks/b10/stack-007/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-007/blocks/b10/stack-007/plan.json",
+      "sha256": "86f8fbb03418c494ace9418afc838b2c959ff69da259326fc7b8bfd781b584f8",
+      "bytes": 25001
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-007/blocks/b10/stack-007/task.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-007/blocks/b10/stack-007/task.json",
+      "sha256": "61bd50cb6aa789db477fa8fff82c94b4ecf80cf5f8dd0433913a6177045c7579",
+      "bytes": 420
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-006/blocks/b9/stack-006/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-006/blocks/b9/stack-006/flow.jsonl",
+      "sha256": "f7a8660c160424ef6fc5d9dc1400c56a68795c443bbbd7ad130b90a3e79fd2db",
+      "bytes": 1386
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-006/blocks/b9/stack-006/plan.fine.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-006/blocks/b9/stack-006/plan.fine.json",
+      "sha256": "09beaff0fa4d0bf61d492c7eb7a9fbe225037dd3ce813ca09e07b3725b9d64ca",
+      "bytes": 22055
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-006/blocks/b9/stack-006/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-006/blocks/b9/stack-006/plan.json",
+      "sha256": "1bad55a2e33f040e676e002e52ba9e3207b51c8a9a081322083f7711c24de1e5",
+      "bytes": 27282
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-006/blocks/b9/stack-006/plan.normal.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-006/blocks/b9/stack-006/plan.normal.json",
+      "sha256": "9ebdc9c6ce2ea5294ee27d6bdcf43d7c517b1fd9cc821248aaa3cd68bc8de4d4",
+      "bytes": 17678
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-006/blocks/b9/stack-006/task.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-006/blocks/b9/stack-006/task.json",
+      "sha256": "ae92d3eb4eaf44bc4cf4661eb5805763c83c5452a5bbb4ca3fcf36eaa6fe14c0",
+      "bytes": 488
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-005/blocks/b10/stack-005/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-005/blocks/b10/stack-005/flow.jsonl",
+      "sha256": "4b5fb16ff8aa416ffb746091f7c384d6fab96e557daaeb5e7f58cbd87cfe4ba1",
+      "bytes": 476
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-005/blocks/b10/stack-005/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-005/blocks/b10/stack-005/plan.json",
+      "sha256": "a43389b21818256611595b514a33b5e6979e5e06bc89443e306b0cf39d300e23",
+      "bytes": 27337
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-005/blocks/b10/stack-005/task.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-005/blocks/b10/stack-005/task.json",
+      "sha256": "5cc86aa46b225f1dcc2f967a973ef7d53e8b00d64feefe9a00306d0ffc7b3b09",
+      "bytes": 400
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-004/blocks/b9/stack-004/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-004/blocks/b9/stack-004/flow.jsonl",
+      "sha256": "20e454dfe65c3d93526a9a97a04912d27daee80062d285f29bb2b0fe2292e116",
+      "bytes": 1211
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-004/blocks/b9/stack-004/plan.fine.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-004/blocks/b9/stack-004/plan.fine.json",
+      "sha256": "42380a891e664adfd38640a4171d2a822e9096197a394924f9557e0e9be8175a",
+      "bytes": 20968
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-004/blocks/b9/stack-004/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-004/blocks/b9/stack-004/plan.json",
+      "sha256": "b6e126ce9575509cc3f2908be70cdf78f8175562a17f6e380c89d130b0380aeb",
+      "bytes": 25448
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-004/blocks/b9/stack-004/plan.normal.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-004/blocks/b9/stack-004/plan.normal.json",
+      "sha256": "49d88760a7adba6fb9462f9ac818c7804fb543ad746ed385ac544ce627d7bf27",
+      "bytes": 17268
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-004/blocks/b9/stack-004/task.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-004/blocks/b9/stack-004/task.json",
+      "sha256": "93a592875aa5a7c4a88c76cb0cb9dd2104b3c9290f0e6d98e6ebc2034758a1f4",
+      "bytes": 487
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-003/blocks/b8/stack-003/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-003/blocks/b8/stack-003/flow.jsonl",
+      "sha256": "bf644f1a96e2903ddb66673546ab4079e936f78b36a08691322f018e8fb01845",
+      "bytes": 482
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-003/blocks/b8/stack-003/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-003/blocks/b8/stack-003/plan.json",
+      "sha256": "32d545c806a200bb0c1f0f488bca7e772f15e876a83f50e283b3356eec2f44b2",
+      "bytes": 25119
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-003/blocks/b8/stack-003/task.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-003/blocks/b8/stack-003/task.json",
+      "sha256": "237b96c8639a735ceefcbb323d931369239bf10c990eb4915b26d24c9712429c",
+      "bytes": 342
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-002/blocks/b10/stack-002/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-002/blocks/b10/stack-002/flow.jsonl",
+      "sha256": "1e335e11a7b53f23afba981afede841734f75aa7dd0f5f5552d27810249c6d7c",
+      "bytes": 1021
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-002/blocks/b10/stack-002/plan.fine.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-002/blocks/b10/stack-002/plan.fine.json",
+      "sha256": "e461298b1e7e1e05f6905eda7ae494ec49c87f5f654599a0e0ece75eb4b243b7",
+      "bytes": 134178
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-002/blocks/b10/stack-002/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-002/blocks/b10/stack-002/plan.json",
+      "sha256": "383ccef501fd6cd0e107b99a7487a63d04c0d8f8e4abd20f2d96fdfbb42155ee",
+      "bytes": 228020
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-002/blocks/b10/stack-002/plan.normal.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-002/blocks/b10/stack-002/plan.normal.json",
+      "sha256": "1662b892a8882a539acd9dbe8a119cd90c7b943f2173fb1ab6049a03dc291489",
+      "bytes": 59497
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-002/blocks/b10/stack-002/task.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-002/blocks/b10/stack-002/task.json",
+      "sha256": "73de4d240cf13a583655acfb30cb59c4983013f1227d36702ebe4685afc348be",
+      "bytes": 411
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-001/blocks/b9/stack-001/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-001/blocks/b9/stack-001/flow.jsonl",
+      "sha256": "0901e46e3fcff3df266f930ac64d70676f8b1bb9453964568814f43561dc5b79",
+      "bytes": 1382
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-001/blocks/b9/stack-001/plan.fine.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-001/blocks/b9/stack-001/plan.fine.json",
+      "sha256": "0f26e1bed9b595ea82b9e620a4a2cf6b0ff04e4cb8f0e294cd9f17b7e252b5e4",
+      "bytes": 21930
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-001/blocks/b9/stack-001/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-001/blocks/b9/stack-001/plan.json",
+      "sha256": "09c6150f4b3c9720243f5958ec31e26ce9c53e9babe10a5533c5bc9066389f33",
+      "bytes": 27077
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-001/blocks/b9/stack-001/plan.normal.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-001/blocks/b9/stack-001/plan.normal.json",
+      "sha256": "8e924d49a1b746cd3a73d3c946fc9b855ea16dd4689a2bd945119dc84c21a83c",
+      "bytes": 17554
+    },
+    {
+      "file": "runs/stack-order-history-v2/stack-probes/stack-001/blocks/b9/stack-001/task.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/stack-probes/stack-001/blocks/b9/stack-001/task.json",
+      "sha256": "70fd90cf70ed82d115bc50e4f29f1a8c0a3314a1a05f7baaaaa4815f806aa962",
+      "bytes": 410
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b8/stack-003/execution.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b8/stack-003/execution.jsonl",
+      "sha256": "ba3cc035d9d3049069d1e70b1befefc4c04a5a8883d8ce177f66f63a1b60f2f0",
+      "bytes": 15269
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b8/stack-003/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b8/stack-003/flow.jsonl",
+      "sha256": "121739115c2d4cf91e98180ff99c971cb118b892ca3ad79b48a95ddb44c8638d",
+      "bytes": 1282
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b8/stack-003/grasp.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b8/stack-003/grasp.json",
+      "sha256": "4f8fb2c97e8b95fe7e874106a802c65415bcf3e9d8bc07df19923fb22ca73ec9",
+      "bytes": 9021
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b8/stack-003/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b8/stack-003/plan.json",
+      "sha256": "57f4f2da73cc687e4e158886c1136b1001eb38d457b7b829e46bda09d7b094c8",
+      "bytes": 25119
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b8/stack-003/task.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b8/stack-003/task.json",
+      "sha256": "237b96c8639a735ceefcbb323d931369239bf10c990eb4915b26d24c9712429c",
+      "bytes": 342
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b8/stack-003/after/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b8/stack-003/after/flow.jsonl",
+      "sha256": "440ec8e0df7a7b43565b6810f63befb8c06735110cc1e6c9ae546e3133461a41",
+      "bytes": 346
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b8/stack-003/after/located.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b8/stack-003/after/located.json",
+      "sha256": "76b2a01acb74b7498704731681a3dbb2fea008af747010c78df7ebf581109840",
+      "bytes": 1216
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b10/stack-005/execution.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b10/stack-005/execution.jsonl",
+      "sha256": "233f15e8289d4406cf226e852e04780325f69b04488450d8ac5a51ce27e70f0d",
+      "bytes": 16481
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b10/stack-005/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b10/stack-005/flow.jsonl",
+      "sha256": "5f02d6f9cf583c1896c306ee726cad171c6c03521b956dbda4e6d1ec755fe583",
+      "bytes": 1277
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b10/stack-005/grasp.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b10/stack-005/grasp.json",
+      "sha256": "5628460a462299bdf547bdb2948368a2b356cad1e2d050fbf26c178c3d13686e",
+      "bytes": 9739
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b10/stack-005/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b10/stack-005/plan.json",
+      "sha256": "7a0efe478c3ea748c0cca4026026984d1916ef5cce4d369806dd6e5a0bfec900",
+      "bytes": 27337
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b10/stack-005/task.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b10/stack-005/task.json",
+      "sha256": "5cc86aa46b225f1dcc2f967a973ef7d53e8b00d64feefe9a00306d0ffc7b3b09",
+      "bytes": 400
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b10/stack-007/execution.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b10/stack-007/execution.jsonl",
+      "sha256": "fa345f9e206a93507828a0626f2a10d9e16ee1e47df347d0ba3039c8f8ce1d37",
+      "bytes": 13642
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b10/stack-007/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b10/stack-007/flow.jsonl",
+      "sha256": "3a00909d20771e90352b0285bf218bdb76a4c2491c090214d9a15c0e43d01283",
+      "bytes": 1286
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b10/stack-007/grasp.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b10/stack-007/grasp.json",
+      "sha256": "b5079db685c8a25b479dfe8d85b9dd46ac3b130e50d4176edd324ff2350c82ce",
+      "bytes": 9028
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b10/stack-007/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b10/stack-007/plan.json",
+      "sha256": "05eb002f7c7f4bfe1219aec94225748cfcfa38fe09aeaa99f26a1226afee54d6",
+      "bytes": 25002
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b10/stack-007/task.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b10/stack-007/task.json",
+      "sha256": "61bd50cb6aa789db477fa8fff82c94b4ecf80cf5f8dd0433913a6177045c7579",
+      "bytes": 420
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b10/stack-007/after/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b10/stack-007/after/flow.jsonl",
+      "sha256": "83db2672d0fb238f3170f72f3765e123aa55008f4c6a25a273c708a51a558922",
+      "bytes": 347
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b10/stack-007/after/located.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b10/stack-007/after/located.json",
+      "sha256": "68fffbc9590bd6e3c0a0a35770e8258e3e0f3b58b1f2d747d65e3ff0d42ba77d",
+      "bytes": 1230
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b10/stack-005/after/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b10/stack-005/after/flow.jsonl",
+      "sha256": "122618f0c9c963a8a95c64c67320898ba7c3d79f79c8749e559b2b6f0ae10162",
+      "bytes": 343
+    },
+    {
+      "file": "runs/stack-order-history-v2/blocks/b10/stack-005/after/located.json",
+      "source": "data/convergence-batch5/stack-order-history-v2/blocks/b10/stack-005/after/located.json",
+      "sha256": "6abbc1e55501a5d2e50f4d26f53b1d24b176d495af53938091f48da3de0c0914",
+      "bytes": 1232
+    },
+    {
+      "file": "runs/stack-order-history-v3/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v3/flow.jsonl",
+      "sha256": "19ee6931e450dfffbf3f010fc7b215f1fa29a32cceef5462788a3403aaca5374",
+      "bytes": 4784
+    },
+    {
+      "file": "runs/stack-order-history-v3/flow_result.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/flow_result.json",
+      "sha256": "26359103bac025b16c0f39543c6c6fbb6c5b9202e9c93c109bcb7618cd5f231f",
+      "bytes": 248
+    },
+    {
+      "file": "runs/stack-order-history-v3/planning_tuning.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/planning_tuning.json",
+      "sha256": "64b10130728c57e5b672d073b7ca746c27643b4ae4d6f8e1351086817abd10a4",
+      "bytes": 7694
+    },
+    {
+      "file": "runs/stack-order-history-v3/report.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/report.json",
+      "sha256": "1f8b496d613c37e7cfa4f60698afd21d90c25c4a5dc52bebbc823ab61d8c9bed",
+      "bytes": 1002
+    },
+    {
+      "file": "runs/stack-order-history-v3/script.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/script.json",
+      "sha256": "ffa8d58481fb95e4e41a83a83ad7d3ac6d8e2e55057192b914740baad4b4f788",
+      "bytes": 2667
+    },
+    {
+      "file": "runs/stack-order-history-v3/source.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/source.json",
+      "sha256": "25dae88eaec64c6aa12783a60e0a77a486766a89329a3c741db855ca021e240c",
+      "bytes": 1210
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack_order.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack_order.jsonl",
+      "sha256": "ef9742acc7cb2c78872cc7395aedb04181b1469e0ab98a8eb894bd3d7ef9ac88",
+      "bytes": 2336
+    },
+    {
+      "file": "runs/stack-order-history-v3/world.after.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/world.after.json",
+      "sha256": "d971d32cbfa2f5fa525566ab573c50d95f727ce3fcc2ac87519fae37c1a9560e",
+      "bytes": 3937
+    },
+    {
+      "file": "runs/stack-order-history-v3/world.before.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/world.before.json",
+      "sha256": "230a35896ea199a6b9e5c2fac290debc9a6641330a482166254af396105cd317",
+      "bytes": 3754
+    },
+    {
+      "file": "runs/stack-order-history-v3/scan_01/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v3/scan_01/flow.jsonl",
+      "sha256": "b9f97d0baa0719e7d80b95eab85c5c54872cbb0e52c6a04ee2012dfa39b94e24",
+      "bytes": 325
+    },
+    {
+      "file": "runs/stack-order-history-v3/scan_01/located.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/scan_01/located.json",
+      "sha256": "25dae88eaec64c6aa12783a60e0a77a486766a89329a3c741db855ca021e240c",
+      "bytes": 1210
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-005/blocks/b14/stack-005/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-005/blocks/b14/stack-005/flow.jsonl",
+      "sha256": "7daa4a203c03d096d8bb424806a31c9ccc4888ee595fe13c20d5af93399e9b02",
+      "bytes": 477
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-005/blocks/b14/stack-005/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-005/blocks/b14/stack-005/plan.json",
+      "sha256": "6ccbc1de22c537e1f833058b9d927d361f4ae01dd8edf381719b2ee0f2eb12f4",
+      "bytes": 27413
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-005/blocks/b14/stack-005/task.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-005/blocks/b14/stack-005/task.json",
+      "sha256": "9fc3009a0684cf71e1d6013c2fce5cb47f8acfdf81a840017d32fec1fbb8340f",
+      "bytes": 400
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-004/blocks/b13/stack-004/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-004/blocks/b13/stack-004/flow.jsonl",
+      "sha256": "75c8e4a4968908843f565751609104bc81dc19c1b42355b69a59e6d27b8215cf",
+      "bytes": 1217
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-004/blocks/b13/stack-004/plan.fine.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-004/blocks/b13/stack-004/plan.fine.json",
+      "sha256": "c25fd4c3f511904d5db37a46cc8250916db51fb63022a02abd02be7ece7ffd2f",
+      "bytes": 20987
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-004/blocks/b13/stack-004/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-004/blocks/b13/stack-004/plan.json",
+      "sha256": "ab6030d82c55c6ab314861e13880891ae34b66766200027d1a4d9fe060a9de26",
+      "bytes": 25471
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-004/blocks/b13/stack-004/plan.normal.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-004/blocks/b13/stack-004/plan.normal.json",
+      "sha256": "710616380e0c8ddea72cee5ed25f80fbf57feaed84dab574900c26a7e3d24344",
+      "bytes": 17288
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-004/blocks/b13/stack-004/task.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-004/blocks/b13/stack-004/task.json",
+      "sha256": "687b26a45cf36569bf9a43547a96ef3d298270134c1f72773dc0e17b23a0b64f",
+      "bytes": 488
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-003/blocks/b12/stack-003/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-003/blocks/b12/stack-003/flow.jsonl",
+      "sha256": "2a306218de7b7cc24c22689b655963752360dd72728122316336ef9428f957b1",
+      "bytes": 483
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-003/blocks/b12/stack-003/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-003/blocks/b12/stack-003/plan.json",
+      "sha256": "95d2bb234652f1556d66f61f90055fa1a581b77c272c8749fdd2fadf81c19997",
+      "bytes": 25228
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-003/blocks/b12/stack-003/task.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-003/blocks/b12/stack-003/task.json",
+      "sha256": "78893ae948c37d87e5cb3f205e2423129d94f395a89436b64db39a7e37275368",
+      "bytes": 420
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-002/blocks/b14/stack-002/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-002/blocks/b14/stack-002/flow.jsonl",
+      "sha256": "2cd545acf05ebf28c9ed0575ed802d66581ac56c26f8eb9b30ac7c18d502489a",
+      "bytes": 1029
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-002/blocks/b14/stack-002/plan.fine.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-002/blocks/b14/stack-002/plan.fine.json",
+      "sha256": "c7dca2e7fa3edc6b2b5388b8f540d60fbdace2733a20cf58b5dddf9a92a1d419",
+      "bytes": 136609
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-002/blocks/b14/stack-002/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-002/blocks/b14/stack-002/plan.json",
+      "sha256": "5135b8c86c72f33b3cd58d264426f0cc6fd1d9d8cca11febece1f5a413b22b94",
+      "bytes": 232184
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-002/blocks/b14/stack-002/plan.normal.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-002/blocks/b14/stack-002/plan.normal.json",
+      "sha256": "657a136c28bf6c0303e4c5dc7e8f0ebc30fda4961e20729f73b54f396e1dc27e",
+      "bytes": 60535
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-002/blocks/b14/stack-002/task.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-002/blocks/b14/stack-002/task.json",
+      "sha256": "3d54a8a1547e6428a1dc038c6d4f7e869348a7b7829842f93fc6aeeef6de41e1",
+      "bytes": 489
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-001/blocks/b13/stack-001/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-001/blocks/b13/stack-001/flow.jsonl",
+      "sha256": "a29183ee310b2202671161e8abc48aec88d123d70ef33783557b9280dbf59650",
+      "bytes": 1389
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-001/blocks/b13/stack-001/plan.fine.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-001/blocks/b13/stack-001/plan.fine.json",
+      "sha256": "a8730ffaa7d31330310e4071c3c008b18b8b7680a869ea18ca5af8b64fe9b3d8",
+      "bytes": 22025
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-001/blocks/b13/stack-001/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-001/blocks/b13/stack-001/plan.json",
+      "sha256": "44706ed6ec273b6e16663858335eb1f55078fc1dfaa8816d57a1b21efee06520",
+      "bytes": 27253
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-001/blocks/b13/stack-001/plan.normal.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-001/blocks/b13/stack-001/plan.normal.json",
+      "sha256": "c341c98ed3f7529d4c2090c0bf684e5dbd505fe6aa79580bf67ce11d8d932c52",
+      "bytes": 17647
+    },
+    {
+      "file": "runs/stack-order-history-v3/stack-probes/stack-001/blocks/b13/stack-001/task.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/stack-probes/stack-001/blocks/b13/stack-001/task.json",
+      "sha256": "9a650701976ba1aedb501f44198ed4ae93960be8e9044c024ef440832d168ce7",
+      "bytes": 489
+    },
+    {
+      "file": "runs/stack-order-history-v3/blocks/b14/stack-005/execution.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v3/blocks/b14/stack-005/execution.jsonl",
+      "sha256": "9c20c0c821db8fee5fa2fc40a796e63f2ba78fc0df1cf2542f6d78048bfb3673",
+      "bytes": 15969
+    },
+    {
+      "file": "runs/stack-order-history-v3/blocks/b14/stack-005/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v3/blocks/b14/stack-005/flow.jsonl",
+      "sha256": "70e444d6ea5ddec13efeb082cb0d10c0106774618e0e7ae2df7a4513a6b2512e",
+      "bytes": 1278
+    },
+    {
+      "file": "runs/stack-order-history-v3/blocks/b14/stack-005/grasp.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/blocks/b14/stack-005/grasp.json",
+      "sha256": "833db6f2fc1ecb093899912f9cda4a9a17f337821c3c561da87b5d976b679063",
+      "bytes": 9481
+    },
+    {
+      "file": "runs/stack-order-history-v3/blocks/b14/stack-005/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/blocks/b14/stack-005/plan.json",
+      "sha256": "8df981030eeefba3aab2b6d5ff00ccdab5611969f5c4a3bb98358e1591f2759d",
+      "bytes": 27413
+    },
+    {
+      "file": "runs/stack-order-history-v3/blocks/b14/stack-005/task.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/blocks/b14/stack-005/task.json",
+      "sha256": "9fc3009a0684cf71e1d6013c2fce5cb47f8acfdf81a840017d32fec1fbb8340f",
+      "bytes": 400
+    },
+    {
+      "file": "runs/stack-order-history-v3/blocks/b14/stack-005/after/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v3/blocks/b14/stack-005/after/flow.jsonl",
+      "sha256": "b2769853a22d1da14d3cc415cc8a40884b9373868da0c43feb209fb0e6769c13",
+      "bytes": 346
+    },
+    {
+      "file": "runs/stack-order-history-v3/blocks/b14/stack-005/after/located.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/blocks/b14/stack-005/after/located.json",
+      "sha256": "3270a123fd9c9367bde13a5ded7d6aaeeac1cdf460e516f0433d143bb2a62054",
+      "bytes": 1235
+    },
+    {
+      "file": "runs/stack-order-history-v3/blocks/b12/stack-003/execution.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v3/blocks/b12/stack-003/execution.jsonl",
+      "sha256": "754a88b2de710255f0691e3a05460827e315b89d3ada2e958802e0c47bb2c8b1",
+      "bytes": 14778
+    },
+    {
+      "file": "runs/stack-order-history-v3/blocks/b12/stack-003/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v3/blocks/b12/stack-003/flow.jsonl",
+      "sha256": "4ecffbeea9ff1b085287d8a6daa8c94922cc6747062b3a107a2f3866b2e6ce55",
+      "bytes": 1284
+    },
+    {
+      "file": "runs/stack-order-history-v3/blocks/b12/stack-003/grasp.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/blocks/b12/stack-003/grasp.json",
+      "sha256": "06def868e8c165a67a4ab62f91a4d24679577b50246b699f2824694618a4c07a",
+      "bytes": 9032
+    },
+    {
+      "file": "runs/stack-order-history-v3/blocks/b12/stack-003/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/blocks/b12/stack-003/plan.json",
+      "sha256": "4c74e978eeb5aa6f39d4d185624d524a6a336d8327f4a753f8982180e0f82cff",
+      "bytes": 25228
+    },
+    {
+      "file": "runs/stack-order-history-v3/blocks/b12/stack-003/task.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/blocks/b12/stack-003/task.json",
+      "sha256": "78893ae948c37d87e5cb3f205e2423129d94f395a89436b64db39a7e37275368",
+      "bytes": 420
+    },
+    {
+      "file": "runs/stack-order-history-v3/blocks/b12/stack-003/after/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-v3/blocks/b12/stack-003/after/flow.jsonl",
+      "sha256": "e0f22109440b0ed7e34d963bc5bc23827cda005ee99e2d96ef7ebc53c7bd08d9",
+      "bytes": 347
+    },
+    {
+      "file": "runs/stack-order-history-v3/blocks/b12/stack-003/after/located.json",
+      "source": "data/convergence-batch5/stack-order-history-v3/blocks/b12/stack-003/after/located.json",
+      "sha256": "12f3f806fa0b4b3ecc6a1eea8c90dbb48151574fd30f45d4ad289fd289c6211f",
+      "bytes": 1219
+    },
+    {
+      "file": "runs/stack-order-history-seed4/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-seed4/flow.jsonl",
+      "sha256": "b3c63e70338d620b2470ae4e2d1b4e3e39b8c3275534fb90194d664acb1cd825",
+      "bytes": 4865
+    },
+    {
+      "file": "runs/stack-order-history-seed4/flow_result.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/flow_result.json",
+      "sha256": "7123cdbc6df33a75848ff9e563fab19fff03a861791a68db2bf23cdb025b314c",
+      "bytes": 251
+    },
+    {
+      "file": "runs/stack-order-history-seed4/planning_tuning.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/planning_tuning.json",
+      "sha256": "64b10130728c57e5b672d073b7ca746c27643b4ae4d6f8e1351086817abd10a4",
+      "bytes": 7694
+    },
+    {
+      "file": "runs/stack-order-history-seed4/report.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/report.json",
+      "sha256": "d55011f63374f0bdc0dd96285ec958d6e7df4a59b13db97f9888581793c6625d",
+      "bytes": 1005
+    },
+    {
+      "file": "runs/stack-order-history-seed4/script.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/script.json",
+      "sha256": "f3f2ad0c3820f4284e78a16548d48cbd53f85d91684d2ef3c3a26b3ce8f6be7d",
+      "bytes": 2670
+    },
+    {
+      "file": "runs/stack-order-history-seed4/source.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/source.json",
+      "sha256": "87e0892ec0a7480d2408df9fb447283057bc13697b10a88f0dd7b99e3e1273f0",
+      "bytes": 1210
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack_order.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack_order.jsonl",
+      "sha256": "cf37340bcccdd28e5a4875f10791dfed466383c4bec7fb5257e5e47188bc1022",
+      "bytes": 2351
+    },
+    {
+      "file": "runs/stack-order-history-seed4/world.after.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/world.after.json",
+      "sha256": "343e0eded242151d0c28e14174395ed1b28bd36e1a39c84da1f4a44808adf322",
+      "bytes": 3940
+    },
+    {
+      "file": "runs/stack-order-history-seed4/world.before.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/world.before.json",
+      "sha256": "8b7cb30a8da207bd2390d24d54094de744cef6ce06ca3442b0133cfcaad614b3",
+      "bytes": 3754
+    },
+    {
+      "file": "runs/stack-order-history-seed4/scan_01/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-seed4/scan_01/flow.jsonl",
+      "sha256": "ac8a26997bb4fcccefe183683f81a6dc2d8598f098210b036dc2b65624e65252",
+      "bytes": 328
+    },
+    {
+      "file": "runs/stack-order-history-seed4/scan_01/located.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/scan_01/located.json",
+      "sha256": "87e0892ec0a7480d2408df9fb447283057bc13697b10a88f0dd7b99e3e1273f0",
+      "bytes": 1210
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-005/blocks/b20/stack-005/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-005/blocks/b20/stack-005/flow.jsonl",
+      "sha256": "9b5b24152010643b1890750855e03622b6333b6e90c31f184e3119ea01b86a04",
+      "bytes": 479
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-005/blocks/b20/stack-005/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-005/blocks/b20/stack-005/plan.json",
+      "sha256": "7ce230c968c715a89df95106465110a5a43416bccbcbfc01ea78e1e7cc3e4064",
+      "bytes": 27422
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-005/blocks/b20/stack-005/task.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-005/blocks/b20/stack-005/task.json",
+      "sha256": "3e6dab54d62d1f2cd43f02ef38e2f66a2b3ac689f549c8189bf2d46ae92eeebb",
+      "bytes": 401
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-004/blocks/b19/stack-004/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-004/blocks/b19/stack-004/flow.jsonl",
+      "sha256": "c1ebd36f9ab8892cbe4a403ab622014cf55540fddf8fc4e5415f579d45b6c298",
+      "bytes": 1222
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-004/blocks/b19/stack-004/plan.fine.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-004/blocks/b19/stack-004/plan.fine.json",
+      "sha256": "f356e2a8555a936af0199f34721a49190fb02d8d25d0e79611b43f8b91ffae5f",
+      "bytes": 20996
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-004/blocks/b19/stack-004/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-004/blocks/b19/stack-004/plan.json",
+      "sha256": "45347afbec818603a3eeadc83c31b3d3583b56da9fcada947089e43ea3a58ccf",
+      "bytes": 25481
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-004/blocks/b19/stack-004/plan.normal.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-004/blocks/b19/stack-004/plan.normal.json",
+      "sha256": "6d84da04290e20097664e71acf15473bb8389f05a58f11a26709c18d6c59378e",
+      "bytes": 17298
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-004/blocks/b19/stack-004/task.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-004/blocks/b19/stack-004/task.json",
+      "sha256": "a00bcb09c7b956232448a08962b9398dc1847e77b2915169f79c02697136532a",
+      "bytes": 489
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-003/blocks/b18/stack-003/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-003/blocks/b18/stack-003/flow.jsonl",
+      "sha256": "de77b41cf202fe2f747aed2bdf9427e1d8c095d3c023ff456c96a0b44ac22b44",
+      "bytes": 487
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-003/blocks/b18/stack-003/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-003/blocks/b18/stack-003/plan.json",
+      "sha256": "cd0766120cf01e373fc210370347caee0326c709dbd3b139ce9261afcfde92d8",
+      "bytes": 25237
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-003/blocks/b18/stack-003/task.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-003/blocks/b18/stack-003/task.json",
+      "sha256": "49b5275ebc5d3eddfa9bab28416159009d0dae1753c7109dca762a0ebe4ed048",
+      "bytes": 419
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-002/blocks/b20/stack-002/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-002/blocks/b20/stack-002/flow.jsonl",
+      "sha256": "dd5e473e08f29b4aef7a10136b11aaec3266a86b710f131f1e51fe8beb1cd368",
+      "bytes": 1031
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-002/blocks/b20/stack-002/plan.fine.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-002/blocks/b20/stack-002/plan.fine.json",
+      "sha256": "f91553ee3bc464f54ac248a3f0cf6a7dbde0068214cc45829462ab477f330c4c",
+      "bytes": 136617
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-002/blocks/b20/stack-002/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-002/blocks/b20/stack-002/plan.json",
+      "sha256": "448640dcee4fc124b32171b842e325c25b6ac26feb6bb26eae82096da04a67e4",
+      "bytes": 232190
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-002/blocks/b20/stack-002/plan.normal.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-002/blocks/b20/stack-002/plan.normal.json",
+      "sha256": "65eda9588422fe5511cb30b70c60ffaa041af7ba98e97800189f019ccb3b2de3",
+      "bytes": 60542
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-002/blocks/b20/stack-002/task.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-002/blocks/b20/stack-002/task.json",
+      "sha256": "1a0d6494d880c7af2e114dc3e2239e99fad20e0e2067e8fcdfbba982401da343",
+      "bytes": 488
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-001/blocks/b19/stack-001/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-001/blocks/b19/stack-001/flow.jsonl",
+      "sha256": "bb81cfe7eadbcf64c40f035e42dfd52d12ff571918f9e0363f24d38f55d9421f",
+      "bytes": 1392
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-001/blocks/b19/stack-001/plan.fine.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-001/blocks/b19/stack-001/plan.fine.json",
+      "sha256": "0a8792c661d03b6f3f8d10784612b0638fc41f71cfbf797d36001c42da2b3e62",
+      "bytes": 22034
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-001/blocks/b19/stack-001/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-001/blocks/b19/stack-001/plan.json",
+      "sha256": "e36ca7f902fc56d2a243a1c85cedc79b8e75ada5a7eea6a680769fb8ee2cda58",
+      "bytes": 27261
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-001/blocks/b19/stack-001/plan.normal.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-001/blocks/b19/stack-001/plan.normal.json",
+      "sha256": "c0deeade8f437f320c523e5839866292a59ff839f0abf528eddb7efca431c6b6",
+      "bytes": 17658
+    },
+    {
+      "file": "runs/stack-order-history-seed4/stack-probes/stack-001/blocks/b19/stack-001/task.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/stack-probes/stack-001/blocks/b19/stack-001/task.json",
+      "sha256": "c9a07d7a1273b83f8f66a654f16a1f6d06f1dad0013e4158e7490db668a13f51",
+      "bytes": 488
+    },
+    {
+      "file": "runs/stack-order-history-seed4/blocks/b20/stack-005/execution.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-seed4/blocks/b20/stack-005/execution.jsonl",
+      "sha256": "1531f4c7c0ae2313798871718b4b08d57eacbb3537765021dca179bb6fee1887",
+      "bytes": 17395
+    },
+    {
+      "file": "runs/stack-order-history-seed4/blocks/b20/stack-005/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-seed4/blocks/b20/stack-005/flow.jsonl",
+      "sha256": "d2fa575b10c18d73e684b2c3cc62c10f14141f0c2fc1aedea552a4b9629f47ba",
+      "bytes": 1288
+    },
+    {
+      "file": "runs/stack-order-history-seed4/blocks/b20/stack-005/grasp.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/blocks/b20/stack-005/grasp.json",
+      "sha256": "e1b8286117086564d930f8150c8dc436987479339a3f23bd6b7806877d8fd220",
+      "bytes": 9475
+    },
+    {
+      "file": "runs/stack-order-history-seed4/blocks/b20/stack-005/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/blocks/b20/stack-005/plan.json",
+      "sha256": "1f6abc4cd06af49de4409654bb69bf37bc882e13b4aa9b5ed05de2569276b605",
+      "bytes": 27421
+    },
+    {
+      "file": "runs/stack-order-history-seed4/blocks/b20/stack-005/task.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/blocks/b20/stack-005/task.json",
+      "sha256": "3e6dab54d62d1f2cd43f02ef38e2f66a2b3ac689f549c8189bf2d46ae92eeebb",
+      "bytes": 401
+    },
+    {
+      "file": "runs/stack-order-history-seed4/blocks/b20/stack-005/after/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-seed4/blocks/b20/stack-005/after/flow.jsonl",
+      "sha256": "89117639f147f64a7438bcf109b3381b0efd8aac2f2092cf24417d16cee2079c",
+      "bytes": 350
+    },
+    {
+      "file": "runs/stack-order-history-seed4/blocks/b20/stack-005/after/located.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/blocks/b20/stack-005/after/located.json",
+      "sha256": "cafa436f6b032aaa3296ee06851eac54429f4ac6e4016c7a0414dfc620bcd7b7",
+      "bytes": 1235
+    },
+    {
+      "file": "runs/stack-order-history-seed4/blocks/b18/stack-003/execution.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-seed4/blocks/b18/stack-003/execution.jsonl",
+      "sha256": "ee40076f195ce827c61e369a88ebada23c8e587e6a46ff46f93519b6466c7954",
+      "bytes": 13841
+    },
+    {
+      "file": "runs/stack-order-history-seed4/blocks/b18/stack-003/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-seed4/blocks/b18/stack-003/flow.jsonl",
+      "sha256": "205acfb96b15bb601eb6a0a4424e580a1d1e75a0643f0ea0b21b9b51ad52b901",
+      "bytes": 1296
+    },
+    {
+      "file": "runs/stack-order-history-seed4/blocks/b18/stack-003/grasp.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/blocks/b18/stack-003/grasp.json",
+      "sha256": "38ffaa098d56fb4e7d47757f544ccb5f6dbd50dc1138bf835920157391ada2ec",
+      "bytes": 9029
+    },
+    {
+      "file": "runs/stack-order-history-seed4/blocks/b18/stack-003/plan.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/blocks/b18/stack-003/plan.json",
+      "sha256": "ad8220c666dff0656be3cbfa37f6a96195ea63d08a511b6c5276d029f4faa135",
+      "bytes": 25237
+    },
+    {
+      "file": "runs/stack-order-history-seed4/blocks/b18/stack-003/task.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/blocks/b18/stack-003/task.json",
+      "sha256": "49b5275ebc5d3eddfa9bab28416159009d0dae1753c7109dca762a0ebe4ed048",
+      "bytes": 419
+    },
+    {
+      "file": "runs/stack-order-history-seed4/blocks/b18/stack-003/after/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-history-seed4/blocks/b18/stack-003/after/flow.jsonl",
+      "sha256": "bc7c73e091a04687a6c493b825d6c6947ce8f639ac55fbe9c7469d74c3ef3723",
+      "bytes": 350
+    },
+    {
+      "file": "runs/stack-order-history-seed4/blocks/b18/stack-003/after/located.json",
+      "source": "data/convergence-batch5/stack-order-history-seed4/blocks/b18/stack-003/after/located.json",
+      "sha256": "1497dbdc28101babb74739bd5b35485059333aa1de33645931fec034f05d4f99",
+      "bytes": 1219
+    },
+    {
+      "file": "runs/stack-order-two/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-two/flow.jsonl",
+      "sha256": "75a343aaaf5343a112b7f2e165631e05675726a4b2839a335afe265c622de022",
+      "bytes": 3423
+    },
+    {
+      "file": "runs/stack-order-two/flow_result.json",
+      "source": "data/convergence-batch5/stack-order-two/flow_result.json",
+      "sha256": "655e525913dd8276974c262c8834a7f324adec155d7227261f4e027a93361c2c",
+      "bytes": 224
+    },
+    {
+      "file": "runs/stack-order-two/planning_tuning.json",
+      "source": "data/convergence-batch5/stack-order-two/planning_tuning.json",
+      "sha256": "64b10130728c57e5b672d073b7ca746c27643b4ae4d6f8e1351086817abd10a4",
+      "bytes": 7694
+    },
+    {
+      "file": "runs/stack-order-two/report.json",
+      "source": "data/convergence-batch5/stack-order-two/report.json",
+      "sha256": "8c64321acb9dcc278621d2068d78119ebfc4f1e30fb4f130237a87c5ea142bd3",
+      "bytes": 978
+    },
+    {
+      "file": "runs/stack-order-two/script.json",
+      "source": "data/convergence-batch5/stack-order-two/script.json",
+      "sha256": "a861428ff50740ab0e0c3bad2f75d5f9b855497f87f9237304c19f1ee84b7b92",
+      "bytes": 2660
+    },
+    {
+      "file": "runs/stack-order-two/source.json",
+      "source": "data/convergence-batch5/stack-order-two/source.json",
+      "sha256": "4973b914c1cf673177c14c032f7b7b46831cc6b849887e927f986dd467941b82",
+      "bytes": 661
+    },
+    {
+      "file": "runs/stack-order-two/stack_order.jsonl",
+      "source": "data/convergence-batch5/stack-order-two/stack_order.jsonl",
+      "sha256": "f979725eb2534fa65f4a9308787f28424f378dc2b71ab0247aa6befdd55b2f24",
+      "bytes": 355
+    },
+    {
+      "file": "runs/stack-order-two/world.after.json",
+      "source": "data/convergence-batch5/stack-order-two/world.after.json",
+      "sha256": "6ba590e5a384e965594be76f2aff47bddf232f1347d6943d6855ff60f2b933f6",
+      "bytes": 2586
+    },
+    {
+      "file": "runs/stack-order-two/world.before.json",
+      "source": "data/convergence-batch5/stack-order-two/world.before.json",
+      "sha256": "2e7745bab324c5192c721d969e763766f3d7c5cb837eb2a9debbe80c83be7bdf",
+      "bytes": 2489
+    },
+    {
+      "file": "runs/stack-order-two/scan_01/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-two/scan_01/flow.jsonl",
+      "sha256": "0d87fa725be65d4b15cf6fdfeac0d8fc6a3e380f5f9a4212c69b7adac4f2f490",
+      "bytes": 318
+    },
+    {
+      "file": "runs/stack-order-two/scan_01/located.json",
+      "source": "data/convergence-batch5/stack-order-two/scan_01/located.json",
+      "sha256": "4973b914c1cf673177c14c032f7b7b46831cc6b849887e927f986dd467941b82",
+      "bytes": 661
+    },
+    {
+      "file": "runs/stack-order-two/stack-probes/stack-002/blocks/b16/stack-002/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-two/stack-probes/stack-002/blocks/b16/stack-002/flow.jsonl",
+      "sha256": "55c8d037674d28d0d6533f07de3d2b49ba84a5aff4a7707b0d0d42f38540b169",
+      "bytes": 470
+    },
+    {
+      "file": "runs/stack-order-two/stack-probes/stack-002/blocks/b16/stack-002/plan.json",
+      "source": "data/convergence-batch5/stack-order-two/stack-probes/stack-002/blocks/b16/stack-002/plan.json",
+      "sha256": "fdc738e4b26eff37d2d6c6a38aab21b05d2ec12a10d0d3248b2f5226db70bce1",
+      "bytes": 27783
+    },
+    {
+      "file": "runs/stack-order-two/stack-probes/stack-002/blocks/b16/stack-002/task.json",
+      "source": "data/convergence-batch5/stack-order-two/stack-probes/stack-002/blocks/b16/stack-002/task.json",
+      "sha256": "ce0c2769d48a0af255ea32ec8c9ca9e0c02331b249aaabc0170a6e5e23c26246",
+      "bytes": 400
+    },
+    {
+      "file": "runs/stack-order-two/blocks/b16/stack-002/execution.jsonl",
+      "source": "data/convergence-batch5/stack-order-two/blocks/b16/stack-002/execution.jsonl",
+      "sha256": "5ddee69c3e51784720f80177b5a3dbebb53e0a222dfb3f684d7e767eece986e6",
+      "bytes": 15794
+    },
+    {
+      "file": "runs/stack-order-two/blocks/b16/stack-002/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-two/blocks/b16/stack-002/flow.jsonl",
+      "sha256": "9964f1e4a58498ea63f36d3adb367389119fb90f4d0d2569d9e328ed419e6961",
+      "bytes": 1259
+    },
+    {
+      "file": "runs/stack-order-two/blocks/b16/stack-002/grasp.json",
+      "source": "data/convergence-batch5/stack-order-two/blocks/b16/stack-002/grasp.json",
+      "sha256": "015618f22bded7ad2c376104758e4999af11bcdd1ccc1fb4bf365bceafeafff1",
+      "bytes": 8798
+    },
+    {
+      "file": "runs/stack-order-two/blocks/b16/stack-002/plan.json",
+      "source": "data/convergence-batch5/stack-order-two/blocks/b16/stack-002/plan.json",
+      "sha256": "e659929bd34861a3066796529bf6696249e1bbbbb96deb6cb14cca446753a36c",
+      "bytes": 27783
+    },
+    {
+      "file": "runs/stack-order-two/blocks/b16/stack-002/task.json",
+      "source": "data/convergence-batch5/stack-order-two/blocks/b16/stack-002/task.json",
+      "sha256": "ce0c2769d48a0af255ea32ec8c9ca9e0c02331b249aaabc0170a6e5e23c26246",
+      "bytes": 400
+    },
+    {
+      "file": "runs/stack-order-two/blocks/b16/stack-002/after/flow.jsonl",
+      "source": "data/convergence-batch5/stack-order-two/blocks/b16/stack-002/after/flow.jsonl",
+      "sha256": "fc3d602d6f6dd77c2257e93e1e368dce42668c8358e784a909761185c3d87f9c",
+      "bytes": 340
+    },
+    {
+      "file": "runs/stack-order-two/blocks/b16/stack-002/after/located.json",
+      "source": "data/convergence-batch5/stack-order-two/blocks/b16/stack-002/after/located.json",
+      "sha256": "d8abe95cb22bb61aa23f4af52bb8339b4e9e8f67271f64e9e2ca28cd7f49696d",
+      "bytes": 676
+    },
+    {
+      "file": "logs/app-tests.log",
+      "source": "data/convergence-batch5/app-tests.log",
+      "sha256": "222da3af6d4462d8290b502879972d0a7e375a5e3195f50e1903e5392e42610c",
+      "bytes": 7532
+    },
+    {
+      "file": "logs/dev-tests.log",
+      "source": "data/convergence-batch5/dev-tests.log",
+      "sha256": "ee087f0f5dfb87c0767d45ca0808b5db4ad6e6e090cbfbaf5b4e58f50bde3c4e",
+      "bytes": 656
+    },
+    {
+      "file": "logs/javascript-check.log",
+      "source": "data/convergence-batch5/javascript-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "logs/orchestrator-tests.log",
+      "source": "data/convergence-batch5/orchestrator-tests.log",
+      "sha256": "68510efb6a9fc3af50ac8ba2deb3c7f6148328f3d9bb8f0405ce126667d775ec",
+      "bytes": 2502
+    },
+    {
+      "file": "logs/stack-order-history-seed4.log",
+      "source": "data/convergence-batch5/stack-order-history-seed4.log",
+      "sha256": "4ddf8ee2998841d683771564e25605e885c64f14a21c9d3bfd83694ae71e1167",
+      "bytes": 895
+    },
+    {
+      "file": "logs/stack-order-history-v2.log",
+      "source": "data/convergence-batch5/stack-order-history-v2.log",
+      "sha256": "6eafa31ac75b3ae75956e868aec98cbe3f3bcbb6f5333225c0c0515f5052633c",
+      "bytes": 983
+    },
+    {
+      "file": "logs/stack-order-history-v3.log",
+      "source": "data/convergence-batch5/stack-order-history-v3.log",
+      "sha256": "e82140a83a4987d797297b3143f42bc1b607e5f4dd26d97512b908c3098388ee",
+      "bytes": 892
+    },
+    {
+      "file": "logs/stack-order-history.log",
+      "source": "data/convergence-batch5/stack-order-history.log",
+      "sha256": "23643fe474278eee084be8eff5e1d1ea0d9cdc53b4993587bb68c95287ab92e4",
+      "bytes": 870
+    },
+    {
+      "file": "logs/stack-order-tests.log",
+      "source": "data/convergence-batch5/stack-order-tests.log",
+      "sha256": "8b6af65ae974ab180de559d6c84866af510044a14c68eb83d434b9cad2ff7198",
+      "bytes": 114
+    },
+    {
+      "file": "logs/stack-order-two.log",
+      "source": "data/convergence-batch5/stack-order-two.log",
+      "sha256": "134849d5aee06b66cb96366c2af836d2e905540aed435054b0aa40d1e1374f40",
+      "bytes": 871
+    },
+    {
+      "file": "logs/app-tests.exit.txt",
+      "source": "data/convergence-batch5/app-tests.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/dev-tests.exit.txt",
+      "source": "data/convergence-batch5/dev-tests.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/javascript-check.exit.txt",
+      "source": "data/convergence-batch5/javascript-check.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/orchestrator-tests.exit.txt",
+      "source": "data/convergence-batch5/orchestrator-tests.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/stack-order-history-seed4.exit.txt",
+      "source": "data/convergence-batch5/stack-order-history-seed4.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/stack-order-history-v2.exit.txt",
+      "source": "data/convergence-batch5/stack-order-history-v2.exit",
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "bytes": 3
+    },
+    {
+      "file": "logs/stack-order-history-v3.exit.txt",
+      "source": "data/convergence-batch5/stack-order-history-v3.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/stack-order-history.exit.txt",
+      "source": "data/convergence-batch5/stack-order-history.exit",
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "bytes": 3
+    },
+    {
+      "file": "logs/stack-order-tests.exit.txt",
+      "source": "data/convergence-batch5/stack-order-tests.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/stack-order-two.exit.txt",
+      "source": "data/convergence-batch5/stack-order-two.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "source/app/config/flows/stack.yaml",
+      "source": "app/config/flows/stack.yaml",
+      "sha256": "18706933c04cab0fdfc6c55585641d25a37691e6989b7e13373750e521674042",
+      "bytes": 2772
+    },
+    {
+      "file": "source/app/src/flow/capabilities.py",
+      "source": "app/src/flow/capabilities.py",
+      "sha256": "29ebe5cd61bae8a491525f0f519e6c59219d90850d289654520bb0d5c39516c6",
+      "bytes": 15935
+    },
+    {
+      "file": "source/app/src/flow/orchestrator.py",
+      "source": "app/src/flow/orchestrator.py",
+      "sha256": "25326361be71f1505a0a6cabfa7443647cb227838ceca54a457ead2f7e628021",
+      "bytes": 20382
+    },
+    {
+      "file": "source/app/src/flow/script.py",
+      "source": "app/src/flow/script.py",
+      "sha256": "04c8d7f2dedc580db3b1d582739e713a3b596c873188d0580ca6945b3a6c7f2b",
+      "bytes": 17452
+    },
+    {
+      "file": "source/app/src/flow/stack_order.py",
+      "source": "app/src/flow/stack_order.py",
+      "sha256": "4342c08fbb1956fb1d17a23bdb4bf28dc45c25651d3eb196d7ac7f443fe83cbe",
+      "bytes": 3677
+    },
+    {
+      "file": "source/app/src/flow/steps.py",
+      "source": "app/src/flow/steps.py",
+      "sha256": "5822278a7dd70278894dc16d447fd96f08ead500f7ace05f4362dc73b1c25d0b",
+      "bytes": 28213
+    },
+    {
+      "file": "source/app/src/planning/planner.py",
+      "source": "app/src/planning/planner.py",
+      "sha256": "6a0316edf8465eccaa45d740bc17d4a1dc7624c5477762f254201f6627030734",
+      "bytes": 22729
+    },
+    {
+      "file": "source/app/src/web/js/scripttree.js",
+      "source": "app/src/web/js/scripttree.js",
+      "sha256": "1a38740e22766f9eeff8902379da016fdfb6737d040ad3100af7ec0bf51376bb",
+      "bytes": 8374
+    },
+    {
+      "file": "source/app/tests/test_stack_order.py",
+      "source": "app/tests/test_stack_order.py",
+      "sha256": "12accd8f18ce30952c72b4bbe390a13f289b0eebdacd802a26f8bed9eeab8608",
+      "bytes": 7283
+    },
+    {
+      "file": "source/dev/tools/stack_order_check.py",
+      "source": "dev/tools/stack_order_check.py",
+      "sha256": "d02f184ec43c9b4c6ecf7ba0d35df1fdba12350e053a8d9721ee840cfa5f66a6",
+      "bytes": 3370
+    },
+    {
+      "file": "source.patch.txt",
+      "source": "tracked app/dev worktree diff",
+      "sha256": "335738541090ebbaaa866d8c13b80665a2734a7eeed5744110c5366d833248b3",
+      "bytes": 14786
+    },
+    {
+      "file": "progress.json",
+      "source": "derived registration",
+      "sha256": "9c4e29fdf8a508bc73e59b9a75a734f4086c8ad0685e8f26f833fde3d2d91cb6"
+    },
+    {
+      "file": "acceptance-audit.json",
+      "source": "derived from retained reports",
+      "sha256": "99dbcbb4c1da33180baedd1292eb26b8dbc8350c6ad1f8b6e9bd7dd23f9c8ec3"
+    }
+  ],
+  "tests": {
+    "app_total": 465,
+    "app_skipped": 9,
+    "dev_total": 118,
+    "stack_order_tests": 10,
+    "javascript_syntax": true
+  },
+  "conditions": {
+    "console": "http://127.0.0.1:8784",
+    "mode_verified": "simulation",
+    "sim_speed": 4,
+    "fault_stop_short_deg": 1.5,
+    "seeds": [
+      3,
+      4
+    ],
+    "default_preset_changed": false
+  },
+  "limits": [
+    "Known initial heights/truth-based source, no camera verification or hardware validation.",
+    "Failed development trials are retained separately, never included in three accepted trials.",
+    "Collision-map grids and images are excluded; source, tuning, truth and logs are retained.",
+    "Full profiles only. After clearing, a restored two-layer tower ends the loop."
+  ]
+}

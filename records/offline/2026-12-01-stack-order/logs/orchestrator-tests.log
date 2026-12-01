@@ -1,0 +1,21 @@
+ok
+{"t": 1796093335.400207, "event": "step", "session": "alone", "step": "scan", "state": "started"}
+{"t": 1796093335.4212976, "event": "step", "session": "alone", "step": "scan", "state": "done", "result": "done", "summary": "找到 2 块、1 个桶"}
+{"result": "done", "summary": "找到 2 块、1 个桶", "data": {"blocks": 2, "dir": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmpg9e2bcr7\\alone\\scan_01", "noise": []}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmpg9e2bcr7\\alone"}
+{"t": 1796093335.4269753, "event": "step", "session": "alone", "step": "plan", "state": "started", "block": "b1"}
+{"t": 1796093336.087275, "event": "step", "session": "alone", "step": "plan", "state": "done", "result": "ok", "summary": "11 步，去 bin2", "block": "b1"}
+{"result": "ok", "summary": "11 步，去 bin2", "data": {"steps": 11, "tiers": {"grasp": "full", "place": "full"}, "aligned": true}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmpg9e2bcr7\\alone"}
+{"t": 1796093336.0990531, "event": "step", "session": "alone", "step": "plan", "state": "started", "block": "b2"}
+{"t": 1796093336.0997458, "event": "step", "session": "alone", "step": "plan", "state": "failed", "result": "no_destination", "summary": "b2（other）没有对应的桶", "block": "b2"}
+{"result": "no_destination", "summary": "b2（other）没有对应的桶", "data": {}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmpg9e2bcr7\\alone"}
+{"t": 1796093336.105721, "event": "step", "session": "alone", "step": "grasp", "state": "started", "block": "b1"}
+{"t": 1796093336.1102915, "event": "step", "session": "alone", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b1"}
+{"result": "done", "summary": "抓取 5 步完成", "data": {}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmpg9e2bcr7\\alone"}
+{"t": 1796093336.1160638, "event": "step", "session": "alone", "step": "check", "state": "started", "block": "b1"}
+{"t": 1796093336.1169229, "event": "step", "session": "alone", "step": "check", "state": "done", "result": "holding", "summary": "夹住（读回 133.0°）", "block": "b1"}
+{"result": "holding", "summary": "夹住（读回 133.0°）", "data": {"grip_result": "holding", "j6_at_grip": 133.0, "j6_after_lift": 133.0}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmpg9e2bcr7\\alone"}
+............
+----------------------------------------------------------------------
+Ran 12 tests in 11.966s
+
+OK

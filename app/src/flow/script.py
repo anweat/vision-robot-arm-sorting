@@ -89,6 +89,22 @@ class _Checker:
                 self.err(at, f"{at}：for_each 不能嵌套")
             if a.get("order", "reach") not in ORDERS:
                 self.err(at, f"{at}：order 只允许 {ORDERS}")
+            if a.get('order') == 'stack_plan':
+                actions = a.get('do') if isinstance(a.get('do'), list) else []
+                first = actions[0] if actions and isinstance(actions[0], dict) else {}
+                params = first.get('with') if isinstance(first.get('with'), dict) else {}
+                names = [v.get('step') for v in actions if isinstance(v, dict)]
+                if (first.get('step') != 'plan' or params.get('to') != 'stack' or params.get('on') != 'top'
+                        or not all(n in names for n in ['grasp', 'check', 'place'])):
+                    self.err(at, 'stack_plan 需要以 plan(to=stack,on=top) 开始，并包含 grasp/check/place')
+                elif not names.index('grasp') < names.index('check') < names.index('place'):
+                    self.err(at, 'stack_plan 必须先 grasp，再 check，最后 place')
+                def scans(value):
+                    if isinstance(value, dict):
+                        return value.get('step') in ('scan', 'relocate') or any(scans(v) for v in value.values())
+                    return isinstance(value, list) and any(scans(v) for v in value)
+                if scans(actions):
+                    self.err(at, 'stack_plan 循环内不能重扫或重新定位，以免丢失已知叠层')
             self.actions(a.get("do"), f"{at}.do", True)
         elif kind == "retry":
             r = a["retry"]

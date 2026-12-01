@@ -125,6 +125,14 @@ def touching(w: K.World, skip: Sequence = ()) -> K.World:
     return out
 
 
+def allowed_tiers(w):
+    configured = C.G.get('tiers', ['full'])
+    chosen = w.tuning.search.get('grasp_tiers', configured)
+    if not isinstance(chosen, list) or not chosen or any(v not in configured for v in chosen):
+        raise ValueError('grasp_tiers must be a non-empty subset of configured tiers')
+    return chosen
+
+
 def grasp_tiers(w: K.World, target: Target) -> list[tuple[str, K.World]]:
     """The worlds a grasp is solved in, strictest first (motion_planning.json grasp.tiers): "full" (every
     clearance), "touching" (the neighbouring blocks as exact boxes the gripper may come up to), "pipeline" (the
@@ -132,7 +140,7 @@ def grasp_tiers(w: K.World, target: Target) -> list[tuple[str, K.World]]:
     the target keep their checks in every tier, and the way to the hover still keeps clear of everything."""
     out = []
     others = [lab for lab in w.block_labels() if lab != target.label]
-    for tier in C.G.get("tiers", ["full"]):
+    for tier in allowed_tiers(w):
         if tier == "full":
             out.append((tier, w))
         elif tier == "touching":
@@ -303,7 +311,7 @@ def plan_place(w: K.World, start5: Sequence[float], held: GR.Held, dest: Destina
     order = ("full", "touching")
     first = order.index(from_tier) if from_tier in order else len(order) - 1
     for tier, wl in (("full", w), ("touching", touching(w)))[first:]:
-        if tier not in C.G.get("tiers", ["full"]):
+        if tier not in allowed_tiers(w):
             continue
         n = len(why)
         plan = _plan_place(wl, start5, held, dest, prefer_pitch, why)

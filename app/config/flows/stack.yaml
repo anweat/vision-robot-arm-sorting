@@ -19,6 +19,8 @@ steps:
     on_result:
       empty: [{step: led, with: {color: "off"}}, {stop: 桌上没有找到物块}]
   - for_each: blocks
+    # 离线候选：改为 stack_plan 可重排完整规划，并在受阻时最多中转两次塔顶；
+    # 中转后恢复两层即收尾，内部启用 full 档、加密张爪和失败搜索。未实机验证，默认仍为 reach。
     order: reach
     do:
       - step: plan

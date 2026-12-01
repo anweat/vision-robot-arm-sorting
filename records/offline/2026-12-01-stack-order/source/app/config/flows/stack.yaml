@@ -1,0 +1,46 @@
+# 预设动作「叠积木」（网关 run_preset stack、网页「手动操作」的预设按钮）。2026-11-21 新写，只在仿真里跑过。
+# 扫描 → 由近及远：第一块当塔底不动，后面的逐块叠到塔顶，塔到 3 块就停 → 回观察位。
+# ST1 两层摆放（map_a4_v4，地图坐标 cm）：塔底 (+3,18.5)，供块 (-9,18.5)，中心相隔 12 cm。
+# 只摆这两块，塔底离底座更近，reach 会先选它；三层需另核对供块间距与路径。
+# 2026-11-30 仅完成说明和 ST2 几何核算，注册、全程搬运及稳定性待实机验证。
+# 叠好的位置不靠重扫：普通扫描把每块都当成放在桌面上，看不出叠层（docs/current/41），
+# 所以放好后按规划的落点更新场景（steps._scene_after_place），下一块据此规划。也因此空爪时不重扫重试，
+# 只张爪退回、跳过这一块。叠放的规划见 docs/current/40；对齐和松爪后会不会带歪下面的块，实机都没看过。
+name: stack
+title: 叠积木（预设动作）
+description: v4 两层先摆塔底 (+3,18.5)、供块 (-9,18.5) 地图 cm，相隔 12 cm；扫描后最近块作塔底，逐块叠放（上限 3 层）；未实机验收
+speed: 20
+stop_after_alarms: 2
+steps:
+  - step: led
+    with: {color: blue}
+  - step: scan
+    with: {bins: bins_acrylic_v2_pair, refine: true}
+    on_result:
+      empty: [{step: led, with: {color: "off"}}, {stop: 桌上没有找到物块}]
+  - for_each: blocks
+    # 离线候选：改为 stack_plan 可重排完整规划，并在受阻时最多中转两次塔顶；
+    # 中转后恢复两层即收尾，内部启用 full 档、加密张爪和失败搜索。未实机验证，默认仍为 reach。
+    order: reach
+    do:
+      - step: plan
+        with: {to: stack, "on": top, levels: 3}   # "on" 加引号：PyYAML 会把裸的 on 读成 True
+        on_result:
+          base: [{next_block: true}]                  # 塔底：留在原处
+          no_destination: [{record: skipped, reason: 塔已经够高}, {next_block: true}]
+          rejected: [{record: skipped}, {next_block: true}]
+      - step: grasp
+        on_result:
+          failed: [{step: led, with: {color: red}}, {alarm: grasp_failed, then: stop}]
+      - step: check
+        on_result:
+          holding: []
+          jammed: [{step: back_off}, {step: led, with: {color: red}}, {alarm: jammed, then: stop}]
+          default: [{step: back_off}, {record: missed, reason: 空爪或滑脱，不重扫重试}, {next_block: true}]
+      - step: place
+        on_result:
+          failed: [{step: led, with: {color: red}}, {alarm: place_failed, then: stop}]
+      - record: sorted
+  - step: home
+  - step: led
+    with: {color: "off"}
