@@ -1,0 +1,77 @@
+{
+ "name": "stack_look_check",
+ "steps": [
+  {
+   "step": "scan",
+   "with": {
+    "source": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\stack-look-v2\\normal\\source.json"
+   }
+  },
+  {
+   "step": "home"
+  },
+  {
+   "for_each": "blocks",
+   "order": "scene",
+   "do": [
+    {
+     "step": "plan",
+     "with": {
+      "to": "stack",
+      "on": "top",
+      "levels": 2
+     },
+     "on_result": {
+      "base": [
+       {
+        "next_block": true
+       }
+      ]
+     }
+    },
+    {
+     "step": "grasp",
+     "on_result": {
+      "default": [
+       {
+        "stop": "grasp failed"
+       }
+      ]
+     }
+    },
+    {
+     "step": "check",
+     "on_result": {
+      "default": [
+       {
+        "stop": "not holding"
+       }
+      ]
+     }
+    },
+    {
+     "step": "place",
+     "on_result": {
+      "default": [
+       {
+        "stop": "place failed"
+       }
+      ]
+     }
+    },
+    {
+     "step": "look",
+     "with": {
+      "registration": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\stack-look-v2\\normal\\registration\\scan"
+     }
+    },
+    {
+     "record": "sorted"
+    }
+   ]
+  },
+  {
+   "step": "home"
+  }
+ ]
+}

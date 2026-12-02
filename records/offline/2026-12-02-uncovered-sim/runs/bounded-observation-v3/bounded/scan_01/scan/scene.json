@@ -1,0 +1,442 @@
+{
+ "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v3\\bounded\\scan_01\\scan",
+ "registration": {
+  "method": "bundle",
+  "views": 9,
+  "map_origin_base_cm": [
+   0.06,
+   6.76,
+   -1.26
+  ],
+  "yaw_deg": -0.04,
+  "spread_cm": [
+   1.27,
+   0.53,
+   0.33
+  ],
+  "bundle": {
+   "views": 15,
+   "with_codes": 11,
+   "codes": 32,
+   "reprojection_px_median": 0.4,
+   "correction_rot_deg_median": 3.66,
+   "correction_t_mm_median": 11.1,
+   "bias_rot_deg": [
+    0.26,
+    -0.78,
+    -0.38
+   ],
+   "bias_t_mm": [
+    -11.1,
+    42.4,
+    -27.1
+   ],
+   "origin_cm": [
+    -1.39,
+    2.05,
+    -1.26
+   ],
+   "yaw_deg": -0.68
+  }
+ },
+ "cubes": [
+  {
+   "map_cm": [
+    -2.98,
+    18.48
+   ],
+   "yaw_deg": 35.1,
+   "score": 0.463,
+   "fill": 1.0,
+   "colour": "blue",
+   "colour_share": 1.0,
+   "coverage": 1.0,
+   "px": [
+    130,
+    35
+   ],
+   "img_yaw": 54.0,
+   "detector": {
+    "xy": [
+     -2.93,
+     18.5
+    ],
+    "votes": {
+     "recyclable": 9.52,
+     "other": 0.95
+    },
+    "views": 11,
+    "approx": false,
+    "boxes": [
+     {
+      "view": 1,
+      "bbox": [
+       63.0,
+       76.0,
+       237.0,
+       272.0
+      ]
+     },
+     {
+      "view": 9,
+      "bbox": [
+       242.0,
+       172.0,
+       421.0,
+       382.0
+      ]
+     },
+     {
+      "view": 2,
+      "bbox": [
+       50.0,
+       80.0,
+       228.0,
+       281.0
+      ]
+     },
+     {
+      "view": 12,
+      "bbox": [
+       51.0,
+       251.0,
+       237.0,
+       463.0
+      ]
+     },
+     {
+      "view": 14,
+      "bbox": [
+       48.0,
+       161.0,
+       230.0,
+       368.0
+      ]
+     },
+     {
+      "view": 3,
+      "bbox": [
+       247.0,
+       37.0,
+       420.0,
+       239.0
+      ]
+     }
+    ]
+   },
+   "sticker": null,
+   "category": "recyclable",
+   "source": "colour, detector agrees",
+   "square": {
+    "map_cm": [
+     -3.0,
+     18.6
+    ],
+    "yaw_deg": 36.0
+   },
+   "roi": {
+    "n": 6,
+    "map_cm": [
+     -2.98,
+     18.48
+    ],
+    "yaw_deg": 35.1,
+    "spread_cm": 0.03,
+    "views": [
+     1,
+     9,
+     2,
+     12,
+     14,
+     3
+    ]
+   },
+   "checks": {
+    "roi_vs_square_cm": 0.12,
+    "roi_vs_square_deg": 0.9,
+    "detector_vs_roi_cm": 0.05,
+    "detector_vs_square_cm": 0.12,
+    "result": "roi agrees"
+   }
+  },
+  {
+   "map_cm": [
+    -6.86,
+    17.4
+   ],
+   "yaw_deg": -30.0,
+   "score": 0.432,
+   "fill": 1.0,
+   "colour": "yellow",
+   "colour_share": 1.0,
+   "coverage": 1.0,
+   "px": [
+    91,
+    46
+   ],
+   "img_yaw": 33.0,
+   "detector": {
+    "xy": [
+     -7.11,
+     17.15
+    ],
+    "votes": {
+     "other": 8.35
+    },
+    "views": 9,
+    "approx": false,
+    "boxes": [
+     {
+      "view": 3,
+      "bbox": [
+       64.0,
+       66.0,
+       252.0,
+       281.0
+      ]
+     },
+     {
+      "view": 9,
+      "bbox": [
+       58.0,
+       199.0,
+       246.0,
+       419.0
+      ]
+     }
+    ]
+   },
+   "sticker": null,
+   "category": "other",
+   "source": "colour, detector agrees",
+   "square": {
+    "map_cm": [
+     -7.0,
+     17.2
+    ],
+    "yaw_deg": -33.0
+   },
+   "roi": {
+    "n": 1,
+    "map_cm": [
+     -6.86,
+     17.4
+    ],
+    "yaw_deg": -30.0,
+    "spread_cm": 0.0,
+    "views": [
+     3
+    ]
+   },
+   "checks": {
+    "roi_vs_square_cm": 0.24,
+    "roi_vs_square_deg": 3.0,
+    "detector_vs_roi_cm": 0.35,
+    "detector_vs_square_cm": 0.12,
+    "result": "roi agrees"
+   }
+  },
+  {
+   "map_cm": [
+    3.6,
+    20.6
+   ],
+   "yaw_deg": 0.0,
+   "score": 0.208,
+   "fill": null,
+   "colour": null,
+   "colour_share": 0.0,
+   "coverage": 1.0,
+   "px": [
+    196,
+    14
+   ],
+   "img_yaw": 0.0,
+   "detector": {
+    "xy": [
+     3.53,
+     20.73
+    ],
+    "votes": {
+     "kitchen": 8.3,
+     "recyclable": 0.95
+    },
+    "views": 10,
+    "approx": false,
+    "boxes": [
+     {
+      "view": 14,
+      "bbox": [
+       313.0,
+       84.0,
+       470.0,
+       277.0
+      ]
+     },
+     {
+      "view": 11,
+      "bbox": [
+       237.0,
+       166.0,
+       401.0,
+       369.0
+      ]
+     },
+     {
+      "view": 10,
+      "bbox": [
+       244.0,
+       87.0,
+       399.0,
+       282.0
+      ]
+     },
+     {
+      "view": 12,
+      "bbox": [
+       322.0,
+       179.0,
+       483.0,
+       375.0
+      ]
+     }
+    ]
+   },
+   "found_by": "detector",
+   "sticker": null,
+   "category": "kitchen",
+   "source": "detector {'kitchen': 8.3, 'recyclable': 0.95} over 10 views",
+   "roi": {
+    "n": 1,
+    "map_cm": [
+     3.53,
+     20.38
+    ],
+    "yaw_deg": 21.0,
+    "spread_cm": 0.0,
+    "views": [
+     12
+    ]
+   },
+   "checks": {
+    "roi_vs_square_cm": 0.23,
+    "roi_vs_square_deg": 21.0,
+    "detector_vs_roi_cm": 0.35,
+    "detector_vs_square_cm": 0.15,
+    "result": "conflict"
+   }
+  },
+  {
+   "map_cm": [
+    -1.1,
+    23.7
+   ],
+   "yaw_deg": 0.0,
+   "score": -1.0,
+   "fill": null,
+   "colour": null,
+   "colour_share": 0.0,
+   "coverage": 1.0,
+   "px": [
+    149,
+    -17
+   ],
+   "img_yaw": 0.0,
+   "detector": {
+    "xy": [
+     -1.1,
+     23.7
+    ],
+    "approx": true,
+    "votes": {
+     "recyclable": 0.96
+    },
+    "views": 1,
+    "boxes": []
+   },
+   "found_by": "detector",
+   "sticker": null,
+   "category": "recyclable",
+   "source": "detector {'recyclable': 0.96} over 1 views",
+   "roi": null,
+   "checks": {
+    "result": "no roi"
+   }
+  },
+  {
+   "map_cm": [
+    -4.7,
+    22.6
+   ],
+   "yaw_deg": 0.0,
+   "score": -1.0,
+   "fill": null,
+   "colour": null,
+   "colour_share": 0.0,
+   "coverage": 1.0,
+   "px": [
+    113,
+    -6
+   ],
+   "img_yaw": 0.0,
+   "detector": {
+    "xy": [
+     -4.68,
+     22.62
+    ],
+    "approx": true,
+    "votes": {
+     "other": 0.94
+    },
+    "views": 1,
+    "boxes": []
+   },
+   "found_by": "detector",
+   "sticker": null,
+   "category": "other",
+   "source": "detector {'other': 0.94} over 1 views",
+   "roi": null,
+   "checks": {
+    "result": "no roi"
+   }
+  },
+  {
+   "map_cm": [
+    2.0,
+    16.9
+   ],
+   "yaw_deg": -12.0,
+   "score": 0.213,
+   "fill": null,
+   "colour": null,
+   "colour_share": 0.0,
+   "coverage": 1.0,
+   "px": [
+    180,
+    51
+   ],
+   "img_yaw": 12.0,
+   "detector": {
+    "xy": [
+     2.77,
+     16.78
+    ],
+    "approx": true,
+    "votes": {
+     "hazardous": 1.49
+    },
+    "views": 2,
+    "boxes": []
+   },
+   "found_by": "detector",
+   "sticker": null,
+   "category": "hazardous",
+   "source": "detector {'hazardous': 1.49} over 2 views",
+   "roi": null,
+   "checks": {
+    "result": "no roi"
+   }
+  }
+ ],
+ "t": 1796195375.0966022
+}

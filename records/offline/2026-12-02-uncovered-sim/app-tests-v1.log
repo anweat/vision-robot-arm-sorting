@@ -1,0 +1,576 @@
+test_a_name_in_a_subdirectory_is_allowed (test_archive.SafeUnderTest.test_a_name_in_a_subdirectory_is_allowed) ... ok
+test_a_plain_name_in_the_directory_is_allowed (test_archive.SafeUnderTest.test_a_plain_name_in_the_directory_is_allowed) ... ok
+test_absolute_paths_are_refused (test_archive.SafeUnderTest.test_absolute_paths_are_refused) ... ok
+test_empty_and_nul_names_are_refused (test_archive.SafeUnderTest.test_empty_and_nul_names_are_refused) ... ok
+test_parent_traversal_is_refused (test_archive.SafeUnderTest.test_parent_traversal_is_refused) ... ok
+test_the_directory_itself_is_not_a_file_to_serve (test_archive.SafeUnderTest.test_the_directory_itself_is_not_a_file_to_serve) ... ok
+test_windows_drive_letters_are_refused (test_archive.SafeUnderTest.test_windows_drive_letters_are_refused) ... ok
+test_flow_selects_same_physical_bin (test_bin_routing.BinRoutingTest.test_flow_selects_same_physical_bin) ... ok
+test_four_bin_design_retains_native_routes_and_missing_bin_is_not_replaced (test_bin_routing.BinRoutingTest.test_four_bin_design_retains_native_routes_and_missing_bin_is_not_replaced) ... ok
+test_pair_routes_all_four_to_physical_bins (test_bin_routing.BinRoutingTest.test_pair_routes_all_four_to_physical_bins) ... ok
+test_rescan_renaming_cannot_reduce_a_full_bin_count (test_bin_routing.BinRoutingTest.test_rescan_renaming_cannot_reduce_a_full_bin_count) ... ok
+test_seen_and_recorded_block_is_not_counted_twice (test_bin_routing.BinRoutingTest.test_seen_and_recorded_block_is_not_counted_twice) ... ok
+test_top_level_pipeline_import_uses_same_routing (test_bin_routing.BinRoutingTest.test_top_level_pipeline_import_uses_same_routing) ... ok
+test_two_categories_share_capacity_in_flow_and_full_bin_never_plans (test_bin_routing.BinRoutingTest.test_two_categories_share_capacity_in_flow_and_full_bin_never_plans) ... ok
+test_colour_decides_and_the_detector_is_recorded (test_blocks_detector.CategorizeTest.test_colour_decides_and_the_detector_is_recorded) ... ok
+test_detector_names_a_sticker_top_block_when_it_is_clear (test_blocks_detector.CategorizeTest.test_detector_names_a_sticker_top_block_when_it_is_clear) ... ok
+test_an_explicit_backend_is_obeyed (test_blocks_detector.ChooseModelTest.test_an_explicit_backend_is_obeyed) ... ok
+test_falls_back_to_onnx_where_ais_bench_is_missing (test_blocks_detector.ChooseModelTest.test_falls_back_to_onnx_where_ais_bench_is_missing) ... ok
+test_takes_the_om_on_the_board (test_blocks_detector.ChooseModelTest.test_takes_the_om_on_the_board) ... ok
+test_letterbox_boxes_come_back_to_image_pixels_and_nms_keeps_one (test_blocks_detector.DecodeTest.test_letterbox_boxes_come_back_to_image_pixels_and_nms_keeps_one) ... ok
+test_empty_listener_table_means_no_filter (test_board_beacon.DetectGatewayTest.test_empty_listener_table_means_no_filter) ... ok
+test_unreadable_proc_falls_back (test_board_beacon.DetectGatewayTest.test_unreadable_proc_falls_back) ... ok
+test_uses_board_check (test_board_beacon.DetectGatewayTest.test_uses_board_check) ... ok
+test_once_sends_detected_port (test_board_beacon.PayloadTest.test_once_sends_detected_port) ... ok
+test_console_url_variants (test_board_beacon.PickGatewayTest.test_console_url_variants) ... ok
+test_lan_beats_real_console_without_lan (test_board_beacon.PickGatewayTest.test_lan_beats_real_console_without_lan) ... ok
+test_no_gateway_falls_back_to_arg (test_board_beacon.PickGatewayTest.test_no_gateway_falls_back_to_arg) ... ok
+test_prefers_real_console_with_lan (test_board_beacon.PickGatewayTest.test_prefers_real_console_with_lan) ... ok
+test_real_console_beats_plain (test_board_beacon.PickGatewayTest.test_real_console_beats_plain) ... ok
+test_single_hand_started_gateway_on_other_port (test_board_beacon.PickGatewayTest.test_single_hand_started_gateway_on_other_port) ... ok
+test_skips_gateway_that_is_not_listening (test_board_beacon.PickGatewayTest.test_skips_gateway_that_is_not_listening) ... ok
+test_tie_prefers_arg_port_then_oldest (test_board_beacon.PickGatewayTest.test_tie_prefers_arg_port_then_oldest) ... ok
+test_finds_running_gateway_in_proc (test_board_beacon.ProcTest.test_finds_running_gateway_in_proc) ... skipped 'reads /proc (board, Linux)'
+test_bins_are_one_object (test_collision_map.CollisionMapTest.test_bins_are_one_object) ... ok
+test_clearance_is_the_grown_map (test_collision_map.CollisionMapTest.test_clearance_is_the_grown_map) ... ok
+test_excluded_labels_and_unknown_cells (test_collision_map.CollisionMapTest.test_excluded_labels_and_unknown_cells) ... ok
+test_json_and_npz_round_trip (test_collision_map.CollisionMapTest.test_json_and_npz_round_trip) ... ok
+test_objects_and_labels (test_collision_map.CollisionMapTest.test_objects_and_labels) ... ok
+test_refuses_other_frames_and_formats (test_collision_map.CollisionMapTest.test_refuses_other_frames_and_formats) ... ok
+test_the_platform_is_dropped_from_a_map (test_collision_map.CollisionMapTest.test_the_platform_is_dropped_from_a_map) ... ok
+test_every_grip_roll_call_passes_a_pitch (test_console_grasp.CallSignatureTest.test_every_grip_roll_call_passes_a_pitch) ... ok
+test_plan_put_returns_poses_for_a_reachable_target (test_console_grasp.CallSignatureTest.test_plan_put_returns_poses_for_a_reachable_target)
+Exercises the call that was broken, on the geometry a carry actually uses. ... ok
+test_model_evidence_and_colour (test_console_grasp.CategoryTest.test_model_evidence_and_colour) ... ok
+test_a_run_is_refused_while_a_block_is_held (test_console_grasp.EmptyGripperTest.test_a_run_is_refused_while_a_block_is_held) ... ok
+test_an_open_gripper_starts_normally (test_console_grasp.EmptyGripperTest.test_an_open_gripper_starts_normally) ... ok
+test_fingers_closed_on_nothing_are_not_holding (test_console_grasp.EmptyGripperTest.test_fingers_closed_on_nothing_are_not_holding) ... ok
+test_observe_to_hover_is_allowed (test_console_grasp.PathTest.test_observe_to_hover_is_allowed) ... ok
+test_path_through_the_table_is_refused (test_console_grasp.PathTest.test_path_through_the_table_is_refused) ... ok
+test_rising_from_a_low_grip_pose_is_allowed (test_console_grasp.PathTest.test_rising_from_a_low_grip_pose_is_allowed) ... ok
+test_rising_from_a_sagged_pose_is_allowed (test_console_grasp.PathTest.test_rising_from_a_sagged_pose_is_allowed) ... ok
+test_folding_into_the_platform_is_refused (test_console_grasp.PlatformTest.test_folding_into_the_platform_is_refused) ... ok
+test_near_strip_block_plans_clear_of_the_platform (test_console_grasp.PlatformTest.test_near_strip_block_plans_clear_of_the_platform) ... ok
+test_good_view_needs_no_second_look (test_console_grasp.QualityTest.test_good_view_needs_no_second_look) ... ok
+test_partial_or_disagreeing_views_ask_for_a_second_look (test_console_grasp.QualityTest.test_partial_or_disagreeing_views_ask_for_a_second_look) ... ok
+test_a_block_already_down_among_the_others_is_let_go_there (test_console_grasp.ReleaseSafelyTest.test_a_block_already_down_among_the_others_is_let_go_there) ... ok
+test_a_block_held_high_is_carried_back_to_where_it_was_picked_up (test_console_grasp.ReleaseSafelyTest.test_a_block_held_high_is_carried_back_to_where_it_was_picked_up) ... ok
+test_a_refused_re_arm_is_raised_so_the_caller_stops (test_console_grasp.ReleaseSafelyTest.test_a_refused_re_arm_is_raised_so_the_caller_stops) ... ok
+test_it_re_arms_before_anything_else (test_console_grasp.ReleaseSafelyTest.test_it_re_arms_before_anything_else) ... ok
+test_evidence (test_console_grasp.ResolveTest.test_evidence) ... ok
+test_a_flat_pitch_aligns_what_it_can_and_says_so (test_console_grasp.RollTest.test_a_flat_pitch_aligns_what_it_can_and_says_so)
+Half turns alone cover half the orientations; plan_approach prefers a pitch that aligns. ... ok
+test_a_quarter_turn_is_only_offered_at_a_near_vertical_pitch (test_console_grasp.RollTest.test_a_quarter_turn_is_only_offered_at_a_near_vertical_pitch) ... ok
+test_every_orientation_lines_up_at_a_near_vertical_pitch (test_console_grasp.RollTest.test_every_orientation_lines_up_at_a_near_vertical_pitch) ... ok
+test_the_roll_that_flicked_a_block_away_is_now_reached (test_console_grasp.RollTest.test_the_roll_that_flicked_a_block_away_is_now_reached)
+2026-09-27: a block at yaw 21 from J1 64 wanted J5 139, two degrees outside the old window, ... ok
+test_the_verified_grasps_are_unchanged (test_console_grasp.RollTest.test_the_verified_grasps_are_unchanged) ... ok
+test_decisions (test_console_grasp.SortDecisionTest.test_decisions) ... ok
+test_a_servo_that_never_wakes_is_reported (test_console_grasp.WakeTest.test_a_servo_that_never_wakes_is_reported) ... ok
+test_a_servo_that_never_wakes_stops_after_its_tries (test_console_grasp.WakeTest.test_a_servo_that_never_wakes_stops_after_its_tries) ... ok
+test_an_awake_servo_is_gripped_without_waking_it (test_console_grasp.WakeTest.test_an_awake_servo_is_gripped_without_waking_it) ... ok
+test_an_ignored_grip_is_followed_by_waking_and_gripping_again (test_console_grasp.WakeTest.test_an_ignored_grip_is_followed_by_waking_and_gripping_again) ... ok
+test_air_does_not_resend_and_descend_keeps_normal_correction (test_convergence_grip_air.AirTest.test_air_does_not_resend_and_descend_keeps_normal_correction) ... ok
+test_only_adjacent_air_moves_are_joined_and_critical_moves_stay_precise (test_convergence_grip_air.AirTest.test_only_adjacent_air_moves_are_joined_and_critical_moves_stay_precise) ... ok
+test_speed_is_restored_on_close_but_manual_changes_are_preserved (test_convergence_grip_air.AirTest.test_speed_is_restored_on_close_but_manual_changes_are_preserved) ... ok
+test_candidate_search_selects_the_widest_feasible_intermediate_opening (test_convergence_grip_air.OpeningTest.test_candidate_search_selects_the_widest_feasible_intermediate_opening) ... ok
+test_no_limiting_neighbour_is_null_in_standard_json (test_convergence_grip_air.OpeningTest.test_no_limiting_neighbour_is_null_in_standard_json) ... ok
+test_openings_are_ordered_and_never_narrower_than_block_plus_eight_mm (test_convergence_grip_air.OpeningTest.test_openings_are_ordered_and_never_narrower_than_block_plus_eight_mm) ... ok
+test_rounded_preclose_gap_and_invalid_settings (test_convergence_grip_air.OpeningTest.test_rounded_preclose_gap_and_invalid_settings) ... ok
+test_final_readback_still_checks_arm_joints (test_convergence_grip_air.PrecloseTest.test_final_readback_still_checks_arm_joints) ... ok
+test_invalid_or_reverse_preclose_is_rejected_before_commands (test_convergence_grip_air.PrecloseTest.test_invalid_or_reverse_preclose_is_rejected_before_commands) ... ok
+test_stop_between_commands_prevents_final_close (test_convergence_grip_air.PrecloseTest.test_stop_between_commands_prevents_final_close) ... ok
+test_two_commands_one_final_readback_and_no_preclose_settle (test_convergence_grip_air.PrecloseTest.test_two_commands_one_final_readback_and_no_preclose_settle) ... ok
+test_unsupported_console_preflight_sends_no_plan_motion (test_convergence_grip_air.PrecloseTest.test_unsupported_console_preflight_sends_no_plan_motion) ... ok
+test_directions_match_2026_09_24_observations (test_dofbot_kinematics.ForwardTest.test_directions_match_2026_09_24_observations) ... ok
+test_servo1_turns_about_z (test_dofbot_kinematics.ForwardTest.test_servo1_turns_about_z) ... ok
+test_upright_is_straight_up (test_dofbot_kinematics.ForwardTest.test_upright_is_straight_up) ... ok
+test_out_of_reach_returns_none (test_dofbot_kinematics.InverseTest.test_out_of_reach_returns_none) ... ok
+test_round_trip (test_dofbot_kinematics.InverseTest.test_round_trip) ... ok
+test_search_respects_limits (test_dofbot_kinematics.InverseTest.test_search_respects_limits) ... ok
+test_rotation_is_orthonormal_and_z_follows_the_link (test_dofbot_kinematics.Servo5PoseTest.test_rotation_is_orthonormal_and_z_follows_the_link) ... ok
+test_invalid_scan_settings_are_rejected (test_fine_pitch_retry.FinePitchRetryTest.test_invalid_scan_settings_are_rejected) ... ok
+test_retry_changes_search_only_and_saves_both_attempts (test_fine_pitch_retry.FinePitchRetryTest.test_retry_changes_search_only_and_saves_both_attempts) ... ok
+test_scan_overrides_do_not_mutate_geometry (test_fine_pitch_retry.FinePitchRetryTest.test_scan_overrides_do_not_mutate_geometry) ... ok
+test_success_or_disabled_never_retries (test_fine_pitch_retry.FinePitchRetryTest.test_success_or_disabled_never_retries) ... ok
+test_a_dry_run_can_stop_part_way (test_flow.FlowTest.test_a_dry_run_can_stop_part_way) ... ok
+test_bin_task (test_flow.FlowTest.test_bin_task) ... ok
+test_execute_refuses_a_failed_plan_or_a_moved_arm (test_flow.FlowTest.test_execute_refuses_a_failed_plan_or_a_moved_arm) ... ok
+test_moving_stages_need_really (test_flow.FlowTest.test_moving_stages_need_really) ... ok
+test_settle_brings_a_short_servo_onto_the_command (test_flow.FlowTest.test_settle_brings_a_short_servo_onto_the_command) ... ok
+test_table_task_end_to_end (test_flow.FlowTest.test_table_task_end_to_end) ... ok
+test_failed_backend_call_is_logged_and_the_exception_is_preserved (test_flow_timing.TimingTest.test_failed_backend_call_is_logged_and_the_exception_is_preserved) ... ok
+test_failed_stage_is_timed_and_does_not_become_success (test_flow_timing.TimingTest.test_failed_stage_is_timed_and_does_not_become_success) ... ok
+test_motion_response_keeps_app_camera_and_localization_after_the_move (test_flow_timing.TimingTest.test_motion_response_keeps_app_camera_and_localization_after_the_move) ... ok
+test_real_controller_spans_include_every_segment_and_no_double_count (test_flow_timing.TimingTest.test_real_controller_spans_include_every_segment_and_no_double_count) ... ok
+test_speed_change_during_wait_does_not_relabel_the_previous_segment (test_flow_timing.TimingTest.test_speed_change_during_wait_does_not_relabel_the_previous_segment) ... ok
+test_steps_and_continuous_reconcile_without_fake_controller_samples (test_flow_timing.TimingTest.test_steps_and_continuous_reconcile_without_fake_controller_samples) ... ok
+test_a_3cm_block_grips_at_134_deg_officially (test_gripper_model.JawCurveTest.test_a_3cm_block_grips_at_134_deg_officially) ... ok
+test_endpoints_come_from_the_official_table (test_gripper_model.JawCurveTest.test_endpoints_come_from_the_official_table) ... ok
+test_out_of_range_commands_clamp_instead_of_extrapolating (test_gripper_model.JawCurveTest.test_out_of_range_commands_clamp_instead_of_extrapolating) ... ok
+test_the_angles_the_project_actually_uses_clear_a_3cm_block_plus_one_centimetre (test_gripper_model.JawCurveTest.test_the_angles_the_project_actually_uses_clear_a_3cm_block_plus_one_centimetre) ... ok
+test_the_curve_never_opens_when_the_angle_grows (test_gripper_model.JawCurveTest.test_the_curve_never_opens_when_the_angle_grows) ... ok
+test_the_fully_open_jaw_was_measured_at_64_mm (test_gripper_model.JawCurveTest.test_the_fully_open_jaw_was_measured_at_64_mm) ... ok
+test_the_table_stays_within_the_course_servo_range (test_gripper_model.JawCurveTest.test_the_table_stays_within_the_course_servo_range) ... ok
+test_pads_are_mirror_images_and_their_inner_faces_are_one_jaw_gap_apart (test_gripper_model.PadGeometryTest.test_pads_are_mirror_images_and_their_inner_faces_are_one_jaw_gap_apart) ... ok
+test_the_envelope_stays_below_the_documented_fingertip (test_gripper_model.PadGeometryTest.test_the_envelope_stays_below_the_documented_fingertip) ... ok
+test_the_fully_closed_envelope_is_narrower_than_the_fully_open_one (test_gripper_model.PadGeometryTest.test_the_fully_closed_envelope_is_narrower_than_the_fully_open_one) ... ok
+test_the_gap_between_the_pads_is_the_same_along_the_pad (test_gripper_model.PadGeometryTest.test_the_gap_between_the_pads_is_the_same_along_the_pad) ... ok
+test_summary_is_json_safe (test_gripper_model.SummaryTest.test_summary_is_json_safe) ... ok
+test_an_unknown_mode_fails_loudly (test_gripper_model.TcpTest.test_an_unknown_mode_fails_loudly) ... ok
+test_fingertip_mode_reproduces_the_upstream_forward_kinematics_tip (test_gripper_model.TcpTest.test_fingertip_mode_reproduces_the_upstream_forward_kinematics_tip) ... ok
+test_the_empirical_point_sits_the_measured_distance_from_the_fk_tip (test_gripper_model.TcpTest.test_the_empirical_point_sits_the_measured_distance_from_the_fk_tip) ... ok
+test_the_geometric_pad_centre_is_about_a_centimetre_behind_the_fk_tip (test_gripper_model.TcpTest.test_the_geometric_pad_centre_is_about_a_centimetre_behind_the_fk_tip) ... ok
+test_cut_or_single_view_is_uncertain (test_known_level.KnownLevelTest.test_cut_or_single_view_is_uncertain) ... ok
+test_duplicate_camera_and_cached_positive_frames_do_not_confirm (test_known_level.KnownLevelTest.test_duplicate_camera_and_cached_positive_frames_do_not_confirm) ... ok
+test_invalid_layers_or_nonfinite_coordinates_are_rejected (test_known_level.KnownLevelTest.test_invalid_layers_or_nonfinite_coordinates_are_rejected) ... ok
+test_missing_top_and_same_category_support_are_not_confirmed (test_known_level.KnownLevelTest.test_missing_top_and_same_category_support_are_not_confirmed) ... ok
+test_offset_at_expected_height_is_measured (test_known_level.KnownLevelTest.test_offset_at_expected_height_is_measured) ... ok
+test_present_top_is_confirmed_without_multi_level_search (test_known_level.KnownLevelTest.test_present_top_is_confirmed_without_multi_level_search) ... ok
+test_a_record_carries_the_six_items_the_requirement_names (test_log_contract.ContractTest.test_a_record_carries_the_six_items_the_requirement_names) ... ok
+test_both_sample_logs_keep_the_contract (test_log_contract.ContractTest.test_both_sample_logs_keep_the_contract) ... ok
+test_broken_events_are_reported_and_unknown_ones_are_not (test_log_contract.ContractTest.test_broken_events_are_reported_and_unknown_ones_are_not) ... ok
+test_reading_resumes_by_line_number_and_leaves_a_half_written_line (test_log_contract.ContractTest.test_reading_resumes_by_line_number_and_leaves_a_half_written_line) ... ok
+test_the_checked_in_schema_is_the_one_the_code_generates (test_log_contract.ContractTest.test_the_checked_in_schema_is_the_one_the_code_generates) ... ok
+test_the_simulated_sample_has_every_kind_of_outcome_a_page_must_show (test_log_contract.ContractTest.test_the_simulated_sample_has_every_kind_of_outcome_a_page_must_show) ... ok
+test_a_sorted_table_names_every_block_by_its_bin (test_loop.BootstrapTest.test_a_sorted_table_names_every_block_by_its_bin) ... ok
+test_an_unsorted_table_is_refused (test_loop.BootstrapTest.test_an_unsorted_table_is_refused) ... ok
+test_the_detectors_own_labels_are_not_used (test_loop.BootstrapTest.test_the_detectors_own_labels_are_not_used) ... ok
+test_two_blocks_on_one_bin_is_refused (test_loop.BootstrapTest.test_two_blocks_on_one_bin_is_refused) ... ok
+test_a_block_with_no_detection_near_it_counts_as_missed (test_loop.MatchTest.test_a_block_with_no_detection_near_it_counts_as_missed) ... ok
+test_a_detection_is_scored_against_the_tracked_identity (test_loop.MatchTest.test_a_detection_is_scored_against_the_tracked_identity) ... ok
+test_each_detection_is_claimed_once (test_loop.MatchTest.test_each_detection_is_claimed_once) ... ok
+test_a_failed_scatter_move_is_recorded_and_the_block_stays_put (test_loop.PhaseTest.test_a_failed_scatter_move_is_recorded_and_the_block_stays_put) ... ok
+test_a_scattered_table_is_sorted_and_the_blocks_are_tracked_to_their_bins (test_loop.PhaseTest.test_a_scattered_table_is_sorted_and_the_blocks_are_tracked_to_their_bins) ... ok
+test_a_sorted_table_is_scattered (test_loop.PhaseTest.test_a_sorted_table_is_scattered) ... ok
+test_a_failed_scatter_move_is_recorded_and_the_block_stays_put (test_loop.ProgressTest.test_a_failed_scatter_move_is_recorded_and_the_block_stays_put) ... ok
+test_a_phase_reports_how_many_blocks_actually_moved (test_loop.ProgressTest.test_a_phase_reports_how_many_blocks_actually_moved) ... ok
+test_a_scatter_where_every_move_failed_reports_no_progress (test_loop.ProgressTest.test_a_scatter_where_every_move_failed_reports_no_progress) ... ok
+test_a_scattered_table_is_sorted_and_the_blocks_are_tracked_to_their_bins (test_loop.ProgressTest.test_a_scattered_table_is_sorted_and_the_blocks_are_tracked_to_their_bins) ... ok
+test_a_sorted_table_is_scattered (test_loop.ProgressTest.test_a_sorted_table_is_scattered) ... ok
+test_object_on_map_is_found (test_map_registration.MapDifferenceTest.test_object_on_map_is_found) ... ok
+test_far_scan_row_views (test_map_registration.MapRegistrationTest.test_far_scan_row_views) ... ok
+test_near_view_with_one_marker_still_resolves (test_map_registration.MapRegistrationTest.test_near_view_with_one_marker_still_resolves) ... ok
+test_pixel_to_plane_is_on_the_plane (test_map_registration.MapRegistrationTest.test_pixel_to_plane_is_on_the_plane) ... ok
+test_link_frames_follow_the_kinematics (test_motion_planning.BodyTest.test_link_frames_follow_the_kinematics) ... ok
+test_vectorized_platform_keep_out_is_the_console_one (test_motion_planning.BodyTest.test_vectorized_platform_keep_out_is_the_console_one) ... ok
+test_both_sides_are_30_mm_parallelograms (test_motion_planning.FourBarTest.test_both_sides_are_30_mm_parallelograms) ... ok
+test_opening_pulls_the_pads_back_26_mm (test_motion_planning.FourBarTest.test_opening_pulls_the_pads_back_26_mm) ... ok
+test_table_seen_by_these_fingers (test_motion_planning.FourBarTest.test_table_seen_by_these_fingers) ... ok
+test_the_old_one_centimetre_offset_is_the_pad_retreat (test_motion_planning.FourBarTest.test_the_old_one_centimetre_offset_is_the_pad_retreat) ... ok
+test_widest_opening_of_the_mesh (test_motion_planning.FourBarTest.test_widest_opening_of_the_mesh) ... ok
+test_neighbours_beside_it_narrow_the_opening (test_motion_planning.ObstacleTest.test_neighbours_beside_it_narrow_the_opening) ... ok
+test_neighbours_out_along_the_arm_leave_the_wide_opening (test_motion_planning.ObstacleTest.test_neighbours_out_along_the_arm_leave_the_wide_opening) ... ok
+test_the_error_budget_decides_a_tight_spot (test_motion_planning.ObstacleTest.test_the_error_budget_decides_a_tight_spot) ... ok
+test_the_tiers_relax_only_the_neighbours_and_say_so (test_motion_planning.ObstacleTest.test_the_tiers_relax_only_the_neighbours_and_say_so) ... ok
+test_with_the_full_tier_only_neighbours_too_close_are_named (test_motion_planning.ObstacleTest.test_with_the_full_tier_only_neighbours_too_close_are_named) ... ok
+test_a_block_30_cm_out_is_reached_with_the_arm_stretched (test_motion_planning.PickTest.test_a_block_30_cm_out_is_reached_with_the_arm_stretched) ... ok
+test_a_block_at_45_deg_far_out_is_squared_by_a_level_jaw (test_motion_planning.PickTest.test_a_block_at_45_deg_far_out_is_squared_by_a_level_jaw) ... ok
+test_a_grasp_never_tilts_the_jaw_past_the_limit (test_motion_planning.PickTest.test_a_grasp_never_tilts_the_jaw_past_the_limit) ... ok
+test_a_retry_turns_the_jaw_or_says_it_could_not (test_motion_planning.PickTest.test_a_retry_turns_the_jaw_or_says_it_could_not) ... ok
+test_a_rolled_jaw_raises_the_pads (test_motion_planning.PickTest.test_a_rolled_jaw_raises_the_pads) ... ok
+test_a_turned_block_uses_j5_past_180_and_says_so (test_motion_planning.PickTest.test_a_turned_block_uses_j5_past_180_and_says_so) ... ok
+test_near_the_base_steep_pitches_reach_and_the_platform_ends_it (test_motion_planning.PickTest.test_near_the_base_steep_pitches_reach_and_the_platform_ends_it) ... ok
+test_pads_close_around_the_middle_and_the_tips_stay_off_the_table (test_motion_planning.PickTest.test_pads_close_around_the_middle_and_the_tips_stay_off_the_table) ... ok
+test_pitches_are_solved_per_target (test_motion_planning.PickTest.test_pitches_are_solved_per_target) ... ok
+test_solve_tcp_checks_the_floor_on_the_converged_pose (test_motion_planning.PickTest.test_solve_tcp_checks_the_floor_on_the_converged_pose) ... ok
+test_steps_and_their_checks (test_motion_planning.PickTest.test_steps_and_their_checks) ... ok
+test_the_relaxed_tiers_still_keep_off_a_wall_beside_the_block (test_motion_planning.PickTest.test_the_relaxed_tiers_still_keep_off_a_wall_beside_the_block) ... ok
+test_a_yaw_the_wrist_cannot_turn_to_is_refused_with_the_reason (test_motion_planning.PlaceTest.test_a_yaw_the_wrist_cannot_turn_to_is_refused_with_the_reason) ... ok
+test_dropped_into_a_bin_over_its_rim (test_motion_planning.PlaceTest.test_dropped_into_a_bin_over_its_rim) ... ok
+test_set_down_level_on_the_table (test_motion_planning.PlaceTest.test_set_down_level_on_the_table) ... ok
+test_the_grasp_is_chosen_for_where_the_block_goes (test_motion_planning.PlaceTest.test_the_grasp_is_chosen_for_where_the_block_goes) ... ok
+test_j5_turns_the_real_jaw_the_other_way_from_servo5_pose (test_motion_planning.RollTest.test_j5_turns_the_real_jaw_the_other_way_from_servo5_pose) ... ok
+test_the_verified_grasp_is_planned_with_the_verified_roll (test_motion_planning.RollTest.test_the_verified_grasp_is_planned_with_the_verified_roll) ... ok
+test_a_clear_way_stays_straight (test_motion_planning.RouteTest.test_a_clear_way_stays_straight) ... ok
+test_a_start_inside_something_is_named (test_motion_planning.RouteTest.test_a_start_inside_something_is_named) ... ok
+test_the_arm_links_are_checked_too (test_motion_planning.RouteTest.test_the_arm_links_are_checked_too) ... ok
+test_walls_in_the_way_are_gone_over_by_astar (test_motion_planning.RouteTest.test_walls_in_the_way_are_gone_over_by_astar) ... ok
+test_a_maps_own_sigma_wins_when_larger (test_motion_planning.TuningTest.test_a_maps_own_sigma_wins_when_larger) ... ok
+test_errors_widen_the_clearances (test_motion_planning.TuningTest.test_errors_widen_the_clearances) ... ok
+test_trims_reach_the_plan (test_motion_planning.TuningTest.test_trims_reach_the_plan) ... ok
+test_a_dry_run_in_continuous_mode_logs_every_step (test_motion_runs.ExecuteContinuousTest.test_a_dry_run_in_continuous_mode_logs_every_step) ... ok
+test_continuous_joins_between_the_grip_and_the_lower (test_motion_runs.RunsTest.test_continuous_joins_between_the_grip_and_the_lower) ... ok
+test_steps_mode_sends_every_step_alone (test_motion_runs.RunsTest.test_steps_mode_sends_every_step_alone) ... ok
+test_a_lag_passes_between_stops_but_not_at_one (test_motion_runs.TrajectoryTest.test_a_lag_passes_between_stops_but_not_at_one) ... ok
+test_passes_through_without_the_settle_and_stops_where_asked (test_motion_runs.TrajectoryTest.test_passes_through_without_the_settle_and_stops_where_asked) ... ok
+test_the_whole_chain_is_checked_before_anything_moves (test_motion_runs.TrajectoryTest.test_the_whole_chain_is_checked_before_anything_moves) ... ok
+test_a_frame_older_than_the_stop_is_not_used (test_observe.CaptureTest.test_a_frame_older_than_the_stop_is_not_used) ... ok
+test_an_old_console_without_the_header_gives_its_frame (test_observe.CaptureTest.test_an_old_console_without_the_header_gives_its_frame) ... ok
+test_still_needs_two_agreeing_readbacks (test_observe.CaptureTest.test_still_needs_two_agreeing_readbacks) ... ok
+test_a_path_through_the_platform_is_refused_offline (test_observe.ScriptTest.test_a_path_through_the_platform_is_refused_offline) ... ok
+test_a_view_can_override_the_defaults_and_carry_its_own_keys (test_observe.ScriptTest.test_a_view_can_override_the_defaults_and_carry_its_own_keys) ... ok
+test_every_script_in_the_folder_loads_and_its_poses_pass_offline (test_observe.ScriptTest.test_every_script_in_the_folder_loads_and_its_poses_pass_offline) ... ok
+test_shape_problems_are_named (test_observe.ScriptTest.test_shape_problems_are_named) ... ok
+test_the_field_script_is_the_old_scan (test_observe.ScriptTest.test_the_field_script_is_the_old_scan) ... ok
+test_one_box_back_in_image_pixels (test_official_garbage.DecodeTest.test_one_box_back_in_image_pixels) ... ok
+test_contract_events_are_valid (test_orchestrator.FlowRunTest.test_contract_events_are_valid) ... ok
+test_empty_grip_retries_then_alarms_and_records_a_miss (test_orchestrator.FlowRunTest.test_empty_grip_retries_then_alarms_and_records_a_miss) ... ok
+test_full_round_sorts_what_has_a_bin_and_skips_the_rest (test_orchestrator.FlowRunTest.test_full_round_sorts_what_has_a_bin_and_skips_the_rest) ... ok
+test_jam_alarms_and_skips (test_orchestrator.FlowRunTest.test_jam_alarms_and_skips) ... ok
+test_scan_without_really_and_without_source_refuses (test_orchestrator.FlowRunTest.test_scan_without_really_and_without_source_refuses) ... ok
+test_second_attempt_holds_and_the_block_is_placed (test_orchestrator.FlowRunTest.test_second_attempt_holds_and_the_block_is_placed) ... ok
+test_slip_during_lift_is_caught (test_orchestrator.FlowRunTest.test_slip_during_lift_is_caught) ... ok
+test_miniyaml_subset (test_orchestrator.ScriptTest.test_miniyaml_subset) ... ok
+test_scripts_load_and_match_pyyaml (test_orchestrator.ScriptTest.test_scripts_load_and_match_pyyaml) ... ok
+test_validation_refuses_unknown_keys_and_misplaced_actions (test_orchestrator.ScriptTest.test_validation_refuses_unknown_keys_and_misplaced_actions) ... ok
+test_check_only_validates (test_orchestrator.StandaloneStepTest.test_check_only_validates) ... ok
+ok
+{"t": 1796194286.2381322, "event": "step", "session": "alone", "step": "scan", "state": "started"}
+{"t": 1796194286.2755017, "event": "step", "session": "alone", "step": "scan", "state": "done", "result": "done", "summary": "找到 2 块、1 个桶"}
+{"result": "done", "summary": "找到 2 块、1 个桶", "data": {"blocks": 2, "dir": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmpv1qxcsht\\alone\\scan_01", "noise": []}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmpv1qxcsht\\alone"}
+{"t": 1796194286.284607, "event": "step", "session": "alone", "step": "plan", "state": "started", "block": "b1"}
+{"t": 1796194287.65096, "event": "step", "session": "alone", "step": "plan", "state": "done", "result": "ok", "summary": "11 步，去 bin2", "block": "b1"}
+{"result": "ok", "summary": "11 步，去 bin2", "data": {"steps": 11, "tiers": {"grasp": "full", "place": "full"}, "aligned": true}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmpv1qxcsht\\alone"}
+{"t": 1796194287.6621814, "event": "step", "session": "alone", "step": "plan", "state": "started", "block": "b2"}
+{"t": 1796194287.6631851, "event": "step", "session": "alone", "step": "plan", "state": "failed", "result": "no_destination", "summary": "b2（other）没有对应的桶", "block": "b2"}
+{"result": "no_destination", "summary": "b2（other）没有对应的桶", "data": {}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmpv1qxcsht\\alone"}
+{"t": 1796194287.676878, "event": "step", "session": "alone", "step": "grasp", "state": "started", "block": "b1"}
+{"t": 1796194287.68761, "event": "step", "session": "alone", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b1"}
+{"result": "done", "summary": "抓取 5 步完成", "data": {}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmpv1qxcsht\\alone"}
+{"t": 1796194287.6995525, "event": "step", "session": "alone", "step": "check", "state": "started", "block": "b1"}
+{"t": 1796194287.7009788, "event": "step", "session": "alone", "step": "check", "state": "done", "result": "holding", "summary": "夹住（读回 133.0°）", "block": "b1"}
+test_steps_run_alone_from_the_session_files (test_orchestrator.StandaloneStepTest.test_steps_run_alone_from_the_session_files) ... ok
+test_a_block_that_cannot_be_placed_is_put_back_not_carried_on (test_pipeline_execute.ApproachFailureTest.test_a_block_that_cannot_be_placed_is_put_back_not_carried_on)
+2026-09-27: a failed put left the arm holding the block, and the next hover opened the ... ok
+test_a_block_waits_for_the_one_standing_on_its_bin (test_pipeline_execute.ApproachFailureTest.test_a_block_waits_for_the_one_standing_on_its_bin)
+The kitchen block sits on the hazardous bin: move it home first, then the hazardous block ... ok
+test_a_missed_grip_is_counted_and_the_round_goes_on (test_pipeline_execute.ApproachFailureTest.test_a_missed_grip_is_counted_and_the_round_goes_on) ... ok
+test_an_unreachable_block_is_skipped_not_attempted (test_pipeline_execute.ApproachFailureTest.test_an_unreachable_block_is_skipped_not_attempted) ... ok
+test_blocks_with_free_bins_are_sorted_in_order (test_pipeline_execute.ApproachFailureTest.test_blocks_with_free_bins_are_sorted_in_order) ... ok
+test_failing_to_put_it_back_stops_the_round (test_pipeline_execute.ApproachFailureTest.test_failing_to_put_it_back_stops_the_round) ... ok
+test_skipped_blocks_are_counted_and_never_carried (test_pipeline_execute.ApproachFailureTest.test_skipped_blocks_are_counted_and_never_carried) ... ok
+test_the_arm_retreats_before_the_next_block (test_pipeline_execute.ApproachFailureTest.test_the_arm_retreats_before_the_next_block) ... ok
+test_the_round_goes_on_after_an_approach_is_stopped (test_pipeline_execute.ApproachFailureTest.test_the_round_goes_on_after_an_approach_is_stopped) ... ok
+test_two_blocks_on_each_others_bins_are_broken_apart (test_pipeline_execute.ApproachFailureTest.test_two_blocks_on_each_others_bins_are_broken_apart)
+Neither can go home while the other is there, so one is lifted onto a free marker first. ... ok
+test_a_block_that_cannot_be_placed_is_put_back_not_carried_on (test_pipeline_execute.ExecuteTest.test_a_block_that_cannot_be_placed_is_put_back_not_carried_on)
+2026-09-27: a failed put left the arm holding the block, and the next hover opened the ... ok
+test_a_block_waits_for_the_one_standing_on_its_bin (test_pipeline_execute.ExecuteTest.test_a_block_waits_for_the_one_standing_on_its_bin)
+The kitchen block sits on the hazardous bin: move it home first, then the hazardous block ... ok
+test_a_missed_grip_is_counted_and_the_round_goes_on (test_pipeline_execute.ExecuteTest.test_a_missed_grip_is_counted_and_the_round_goes_on) ... ok
+test_an_unreachable_block_is_skipped_not_attempted (test_pipeline_execute.ExecuteTest.test_an_unreachable_block_is_skipped_not_attempted) ... ok
+test_blocks_with_free_bins_are_sorted_in_order (test_pipeline_execute.ExecuteTest.test_blocks_with_free_bins_are_sorted_in_order) ... ok
+test_failing_to_put_it_back_stops_the_round (test_pipeline_execute.ExecuteTest.test_failing_to_put_it_back_stops_the_round) ... ok
+test_skipped_blocks_are_counted_and_never_carried (test_pipeline_execute.ExecuteTest.test_skipped_blocks_are_counted_and_never_carried) ... ok
+test_two_blocks_on_each_others_bins_are_broken_apart (test_pipeline_execute.ExecuteTest.test_two_blocks_on_each_others_bins_are_broken_apart)
+Neither can go home while the other is there, so one is lifted onto a free marker first. ... ok
+test_a_big_disagreement_is_reported (test_pipeline_execute.RegistrationTest.test_a_big_disagreement_is_reported) ... ok
+test_a_small_disagreement_is_not_noise_in_the_log (test_pipeline_execute.RegistrationTest.test_a_small_disagreement_is_not_noise_in_the_log) ... ok
+test_the_calibrated_table_height_survives_a_scan (test_pipeline_execute.RegistrationTest.test_the_calibrated_table_height_survives_a_scan) ... ok
+test_x_and_y_are_taken_from_the_scan (test_pipeline_execute.RegistrationTest.test_x_and_y_are_taken_from_the_scan) ... ok
+test_flange_clears_the_servo1_housing (test_platform_model.PlatformModelTest.test_flange_clears_the_servo1_housing) ... ok
+test_front_edge_straight_ahead_is_8_cm (test_platform_model.PlatformModelTest.test_front_edge_straight_ahead_is_8_cm) ... ok
+test_it_is_a_square_not_a_disk (test_platform_model.PlatformModelTest.test_it_is_a_square_not_a_disk) ... ok
+test_near_view_49_passes_the_front_right_corner (test_platform_model.PlatformModelTest.test_near_view_49_passes_the_front_right_corner) ... ok
+test_outline_polygon_is_closed_and_consistent (test_platform_model.PlatformModelTest.test_outline_polygon_is_closed_and_consistent) ... ok
+test_rolled_edge_lowers_the_lid_near_its_rim (test_platform_model.PlatformModelTest.test_rolled_edge_lowers_the_lid_near_its_rim) ... ok
+test_shared_numbers_match_the_keep_out (test_platform_model.PlatformModelTest.test_shared_numbers_match_the_keep_out) ... ok
+test_console_uses_slow_speed_then_restores_original (test_precision_candidates.PrecisionCandidatesTest.test_console_uses_slow_speed_then_restores_original) ... ok
+test_policies_split_air_precision_and_slow (test_precision_candidates.PrecisionCandidatesTest.test_policies_split_air_precision_and_slow) ... ok
+test_slow_and_vertical_retreat_cannot_be_air (test_precision_candidates.PrecisionCandidatesTest.test_slow_and_vertical_retreat_cannot_be_air) ... ok
+test_vertical_waypoints_keep_open_pad_xy_and_checks_refuse_obstruction (test_precision_candidates.PrecisionCandidatesTest.test_vertical_waypoints_keep_open_pad_xy_and_checks_refuse_obstruction) ... ok
+test_a_full_page_has_no_spot (test_presets.FreeSpotTest.test_a_full_page_has_no_spot) ... ok
+test_spots_keep_clear_of_everything_and_move_the_block (test_presets.FreeSpotTest.test_spots_keep_clear_of_everything_and_move_the_block) ... ok
+test_the_presets_check_and_answer_the_new_results (test_presets.PresetScriptTest.test_the_presets_check_and_answer_the_new_results) ... ok
+test_a_block_put_into_a_bin_leaves_the_scene_as_before (test_presets.TowerTest.test_a_block_put_into_a_bin_leaves_the_scene_as_before) ... ok
+test_a_place_moves_the_block_in_the_scene (test_presets.TowerTest.test_a_place_moves_the_block_in_the_scene) ... ok
+test_the_first_block_is_the_base_and_the_tower_stops_at_its_height (test_presets.TowerTest.test_the_first_block_is_the_base_and_the_tower_stops_at_its_height) ... ok
+test_a_block_top_is_found_at_its_height (test_probe.ProbeDownTest.test_a_block_top_is_found_at_its_height) ... ok
+test_a_lower_block_reads_lower (test_probe.ProbeDownTest.test_a_lower_block_reads_lower) ... ok
+test_a_refusal_that_is_not_about_resistance_is_raised_not_called_contact (test_probe.ProbeDownTest.test_a_refusal_that_is_not_about_resistance_is_raised_not_called_contact)
+2026-09-29: the console rejected a 0.3 cm step for its size, the probe read that as contact, ... ok
+test_a_resistance_refusal_counts_as_contact (test_probe.ProbeDownTest.test_a_resistance_refusal_counts_as_contact) ... ok
+test_it_starts_from_the_readback_not_from_a_commanded_height (test_probe.ProbeDownTest.test_it_starts_from_the_readback_not_from_a_commanded_height)
+A readback above the commanded start would otherwise read as contact on the first step. ... ok
+test_nothing_there_stops_at_the_floor_without_going_below_it (test_probe.ProbeDownTest.test_nothing_there_stops_at_the_floor_without_going_below_it) ... ok
+test_one_late_readback_is_not_contact (test_probe.ProbeDownTest.test_one_late_readback_is_not_contact)
+One stalled reading is a readback that had not caught up yet, not a block; the step after it ... ok
+test_the_step_is_one_the_console_accepts (test_probe.ProbeDownTest.test_the_step_is_one_the_console_accepts) ... ok
+test_the_surface_is_bracketed_between_the_stall_and_the_step_above (test_probe.ProbeDownTest.test_the_surface_is_bracketed_between_the_stall_and_the_step_above) ... ok
+test_a_holding_readback_plus_the_threshold_is_still_short_of_closed_on_nothing (test_probe.SlipTest.test_a_holding_readback_plus_the_threshold_is_still_short_of_closed_on_nothing) ... ok
+test_the_slip_threshold_is_below_the_readback_tolerance (test_probe.SlipTest.test_the_slip_threshold_is_below_the_readback_tolerance)
+A block leaving the fingers closes them further; the check has to notice less than the 4 deg ... ok
+test_box_touching_the_frame_edge_is_refused (test_roi_pose.RejectTest.test_box_touching_the_frame_edge_is_refused) ... ok
+test_empty_paper_is_refused (test_roi_pose.RejectTest.test_empty_paper_is_refused) ... ok
+test_tiny_box_is_refused (test_roi_pose.RejectTest.test_tiny_box_is_refused) ... ok
+test_quarter_turn_is_folded_into_minus_45_45 (test_roi_pose.SolveSyntheticCubeTest.test_quarter_turn_is_folded_into_minus_45_45) ... ok
+test_recovers_centre_and_yaw_across_the_quarter_turn (test_roi_pose.SolveSyntheticCubeTest.test_recovers_centre_and_yaw_across_the_quarter_turn) ... ok
+test_reports_where_the_edges_were (test_roi_pose.SolveSyntheticCubeTest.test_reports_where_the_edges_were) ... ok
+test_reports_failed_reads_and_deviation_but_honours_skip (test_safe_arm.CheckReachedTest.test_reports_failed_reads_and_deviation_but_honours_skip) ... ok
+test_it_may_only_move_back_towards_its_range (test_safe_arm.HoldOutsideLimitTest.test_it_may_only_move_back_towards_its_range) ... ok
+test_joint_pushed_past_its_end_may_hold_while_others_move (test_safe_arm.HoldOutsideLimitTest.test_joint_pushed_past_its_end_may_hold_while_others_move) ... ok
+test_close_but_clear_of_the_platform (test_safe_arm.KeepOutTest.test_close_but_clear_of_the_platform) ... ok
+test_folded_view_beside_the_lid_is_refused (test_safe_arm.KeepOutTest.test_folded_view_beside_the_lid_is_refused) ... ok
+test_known_contacts_are_inside (test_safe_arm.KeepOutTest.test_known_contacts_are_inside) ... ok
+test_known_safe_moves_pass (test_safe_arm.KeepOutTest.test_known_safe_moves_pass) ... ok
+test_leaving_the_contact_that_happened_is_refused (test_safe_arm.KeepOutTest.test_leaving_the_contact_that_happened_is_refused) ... ok
+test_profiles_that_move_the_top_move_the_square_too (test_safe_arm.KeepOutTest.test_profiles_that_move_the_top_move_the_square_too) ... ok
+test_recovery_needs_the_flag_and_must_not_get_worse (test_safe_arm.KeepOutTest.test_recovery_needs_the_flag_and_must_not_get_worse) ... ok
+test_square_platform_is_only_stricter_than_the_cylinder (test_safe_arm.KeepOutTest.test_square_platform_is_only_stricter_than_the_cylinder) ... ok
+test_no_joint_exceeds_step (test_safe_arm.PlanSegmentsTest.test_no_joint_exceeds_step) ... ok
+test_no_motion_gives_no_segments (test_safe_arm.PlanSegmentsTest.test_no_motion_gives_no_segments) ... ok
+test_the_first_step_out_of_a_joint_reading_past_180_stays_inside_what_the_servo_call_accepts (test_safe_arm.PlanSegmentsTest.test_the_first_step_out_of_a_joint_reading_past_180_stays_inside_what_the_servo_call_accepts)
+The folded arm reads [91, 183, -5, -1, 100, -3]; the plan to the observe pose used to start with J2 = 181, ... ok
+test_assignment_parsing (test_safe_arm.ResolveTargetTest.test_assignment_parsing) ... ok
+test_pose_null_keeps_current_and_overrides_apply (test_safe_arm.ResolveTargetTest.test_pose_null_keeps_current_and_overrides_apply) ... ok
+test_execute_writes_six_values_in_small_steps (test_safe_arm.SafeArmTest.test_execute_writes_six_values_in_small_steps) ... skipped 'Execution requires the POSIX fcntl process lock'
+test_resistance_retreats_to_last_verified_pose (test_safe_arm.SafeArmTest.test_resistance_retreats_to_last_verified_pose) ... skipped 'Execution requires the POSIX fcntl process lock'
+test_short_target_keeps_the_gripper (test_safe_arm.SafeArmTest.test_short_target_keeps_the_gripper) ... ok
+test_too_many_values_rejected (test_safe_arm.SafeArmTest.test_too_many_values_rejected) ... ok
+test_joint_inside_limits_cannot_leave_them (test_safe_arm.StepBackIntoLimitsTest.test_joint_inside_limits_cannot_leave_them) ... ok
+test_joint_past_its_limit_may_step_back_but_not_further_out (test_safe_arm.StepBackIntoLimitsTest.test_joint_past_its_limit_may_step_back_but_not_further_out) ... ok
+test_course_limit_always_applies (test_safe_arm.ValidateTargetTest.test_course_limit_always_applies) ... ok
+test_holding_a_joint_outside_soft_limit_is_allowed (test_safe_arm.ValidateTargetTest.test_holding_a_joint_outside_soft_limit_is_allowed) ... ok
+test_moving_outside_soft_limit_is_rejected (test_safe_arm.ValidateTargetTest.test_moving_outside_soft_limit_is_rejected) ... ok
+test_the_drawn_marker_comes_first_and_occupied_places_are_left_out (test_scramble.AlternativesTest.test_the_drawn_marker_comes_first_and_occupied_places_are_left_out) ... ok
+test_candidates_keep_a_margin_inside_the_reach (test_scramble.CandidatesTest.test_candidates_keep_a_margin_inside_the_reach)
+2026-09-27: 码 49 was drawn at 27.6 cm from the base, the block landed at 28.1, and the ... ok
+test_every_candidate_has_a_reachable_grasp (test_scramble.CandidatesTest.test_every_candidate_has_a_reachable_grasp) ... ok
+test_the_bins_are_not_offered_as_places_to_scatter_to (test_scramble.CandidatesTest.test_the_bins_are_not_offered_as_places_to_scatter_to)
+A block started on its own bin is a block the round never sorts. ... ok
+test_a_pool_that_cannot_seat_them_is_an_error_not_a_tighter_layout (test_scramble.DrawTest.test_a_pool_that_cannot_seat_them_is_an_error_not_a_tighter_layout) ... ok
+test_drawn_markers_are_never_neighbours (test_scramble.DrawTest.test_drawn_markers_are_never_neighbours) ... ok
+test_the_draw_is_repeatable_for_a_seed (test_scramble.DrawTest.test_the_draw_is_repeatable_for_a_seed) ... ok
+test_a_put_that_fails_while_holding_falls_back_to_the_next_marker (test_scramble.HoldingTest.test_a_put_that_fails_while_holding_falls_back_to_the_next_marker) ... ok
+test_an_unplaceable_target_is_skipped_before_the_block_is_carried_to_it (test_scramble.HoldingTest.test_an_unplaceable_target_is_skipped_before_the_block_is_carried_to_it) ... ok
+test_failing_to_put_it_back_is_a_stop_the_session_error (test_scramble.HoldingTest.test_failing_to_put_it_back_is_a_stop_the_session_error) ... ok
+test_the_block_goes_back_where_it_came_from_when_nothing_works (test_scramble.HoldingTest.test_the_block_goes_back_where_it_came_from_when_nothing_works) ... ok
+test_a_move_runs_the_verified_stages_in_order (test_scramble.MoveTest.test_a_move_runs_the_verified_stages_in_order) ... ok
+test_an_unreachable_block_stops_before_any_motion (test_scramble.MoveTest.test_an_unreachable_block_stops_before_any_motion) ... ok
+test_the_farthest_block_is_moved_first (test_scramble.MoveTest.test_the_farthest_block_is_moved_first)
+Putting a near block down first would leave the arm reaching over it for the far one. ... ok
+test_catalog_is_json_and_complete (test_script.CheckTest.test_catalog_is_json_and_complete) ... ok
+test_parse_errors_are_reported_not_raised (test_script.CheckTest.test_parse_errors_are_reported_not_raised) ... ok
+test_problems_point_at_their_line (test_script.CheckTest.test_problems_point_at_their_line) ... ok
+test_required_param (test_script.CheckTest.test_required_param) ... ok
+test_shipped_scripts_have_no_errors (test_script.CheckTest.test_shipped_scripts_have_no_errors) ... ok
+test_warnings_do_not_block (test_script.CheckTest.test_warnings_do_not_block) ... ok
+test_list_get_check (test_script.GatewayTest.test_list_get_check) ... C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 404: 'Not Found'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_run_preset_is_the_script (test_script.GatewayTest.test_run_preset_is_the_script) ... C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 501: 'Not Implemented'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 409: 'Conflict'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_run_script_refuses_before_spawning (test_script.GatewayTest.test_run_script_refuses_before_spawning) ... ok
+test_save_writes_an_event_and_conflicts (test_script.GatewayTest.test_save_writes_an_event_and_conflicts) ... C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 400: 'Bad Request'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_dance_is_joints_and_light (test_script.RunTest.test_dance_is_joints_and_light) ... ok
+test_every_capability_has_an_implementation (test_script.RunTest.test_every_capability_has_an_implementation) ... ok
+test_gripper_check_runs_and_steps_carry_paths (test_script.RunTest.test_gripper_check_runs_and_steps_carry_paths) ... ok
+test_repeat_and_wait_gesture (test_script.RunTest.test_repeat_and_wait_gesture) ... ok
+test_resistance_is_logged_as_stall (test_script.RunTest.test_resistance_is_logged_as_stall) ... ok
+test_scan_noise_filter (test_script.RunTest.test_scan_noise_filter) ... ok
+test_unavailable_capability_is_refused_before_anything_moves (test_script.RunTest.test_unavailable_capability_is_refused_before_anything_moves) ... ok
+test_led_and_beep (test_script.SignalTest.test_led_and_beep) ... ok
+test_save_conflict_delete (test_script.StoreTest.test_save_conflict_delete) ... ok
+test_buffer_has_its_own_count_and_reverses_a_prior_tower_completion (test_stack_order.StackOrderTest.test_buffer_has_its_own_count_and_reverses_a_prior_tower_completion) ... ok
+test_clearings_are_bounded_and_only_tower_tops_are_used (test_stack_order.StackOrderTest.test_clearings_are_bounded_and_only_tower_tops_are_used) ... ok
+test_existing_stack_body_accepts_opt_in_but_scan_in_loop_does_not (test_stack_order.StackOrderTest.test_existing_stack_body_accepts_opt_in_but_scan_in_loop_does_not) ... ok
+test_failed_buffer_never_advances_to_another_pick (test_stack_order.StackOrderTest.test_failed_buffer_never_advances_to_another_pick) ... ok
+test_feasible_candidate_is_selected_before_nearer_blocked_one (test_stack_order.StackOrderTest.test_feasible_candidate_is_selected_before_nearer_blocked_one) ... ok
+test_known_tower_top_does_not_alias_its_support_at_the_same_xy (test_stack_order.StackOrderTest.test_known_tower_top_does_not_alias_its_support_at_the_same_xy) ... ok
+test_read_only_or_reordered_loop_is_rejected (test_stack_order.StackOrderTest.test_read_only_or_reordered_loop_is_rejected) ... ok
+test_restored_two_layer_tower_is_not_dismantled_for_an_optional_third_layer (test_stack_order.StackOrderTest.test_restored_two_layer_tower_is_not_dismantled_for_an_optional_third_layer) ... ok
+test_runner_rejects_invalid_stack_loop_before_even_scanning (test_stack_order.StackOrderTest.test_runner_rejects_invalid_stack_loop_before_even_scanning) ... ok
+test_tier_override_never_changes_global_profile (test_stack_order.StackOrderTest.test_tier_override_never_changes_global_profile) ... ok
+test_raised_needs_a_whole_box (test_stack_scan.LevelTest.test_raised_needs_a_whole_box) ... ok
+test_table_blocks_stay_on_the_table (test_stack_scan.LevelTest.test_table_blocks_stay_on_the_table) ... ok
+test_two_stack_with_height_views (test_stack_scan.LevelTest.test_two_stack_with_height_views) ... ok
+test_plan_views_separate_the_levels (test_stack_scan.PlanTest.test_plan_views_separate_the_levels) ... ok
+test_floor_in_bin (test_stack_scan.SupportTest.test_floor_in_bin) ... ok
+test_inferred_support_and_located_fields (test_stack_scan.SupportTest.test_inferred_support_and_located_fields) ... ok
+test_located_format (test_stack_scan.SupportTest.test_located_format) ... ok
+test_frontend_pose_and_camera_match_python_kinematics (test_teleop.BrowserGeometryTest.test_frontend_pose_and_camera_match_python_kinematics) ... ok
+test_degenerate_and_nonfinite_rejected (test_teleop.CalibrationTest.test_degenerate_and_nonfinite_rejected) ... ok
+test_independent_point_and_distance (test_teleop.CalibrationTest.test_independent_point_and_distance) ... ok
+test_perspective_mapping (test_teleop.CalibrationTest.test_perspective_mapping) ... ok
+test_concurrent_commands_not_queued (test_teleop.ControllerTest.test_concurrent_commands_not_queued) ... ok
+test_deviation_holds_at_readback_without_retreat (test_teleop.ControllerTest.test_deviation_holds_at_readback_without_retreat) ... ok
+test_drive_dead_man_and_stop (test_teleop.ControllerTest.test_drive_dead_man_and_stop) ... ok
+test_drive_moves_while_updates_come_and_stops_without_them (test_teleop.ControllerTest.test_drive_moves_while_updates_come_and_stops_without_them) ... ok
+test_first_command_takes_control_and_others_wait (test_teleop.ControllerTest.test_first_command_takes_control_and_others_wait) ... ok
+test_goto_keeps_the_gripper_command_not_its_readback (test_teleop.ControllerTest.test_goto_keeps_the_gripper_command_not_its_readback) ... ok
+test_goto_named_and_dry_run (test_teleop.ControllerTest.test_goto_named_and_dry_run) ... ok
+test_hardware_needs_a_live_picture_but_no_onsite_flag (test_teleop.ControllerTest.test_hardware_needs_a_live_picture_but_no_onsite_flag) ... ok
+test_keep_out_only_reported_unless_enforced (test_teleop.ControllerTest.test_keep_out_only_reported_unless_enforced) ... ok
+test_limits_and_bad_arguments (test_teleop.ControllerTest.test_limits_and_bad_arguments) ... ok
+test_old_enable_still_takes_control_and_ignores_onsite (test_teleop.ControllerTest.test_old_enable_still_takes_control_and_ignores_onsite) ... ok
+test_read_failure_never_writes (test_teleop.ControllerTest.test_read_failure_never_writes) ... ok
+test_small_step_and_revision_is_not_required (test_teleop.ControllerTest.test_small_step_and_revision_is_not_required) ... ok
+test_speed_sets_segment_size_and_timing (test_teleop.ControllerTest.test_speed_sets_segment_size_and_timing) ... ok
+test_stop_during_read_prevents_dispatch (test_teleop.ControllerTest.test_stop_during_read_prevents_dispatch) ... ok
+test_stop_ends_control_and_heartbeat_does_not_revive_a_lapsed_lease (test_teleop.ControllerTest.test_stop_ends_control_and_heartbeat_does_not_revive_a_lapsed_lease) ... ok
+test_cross_site_and_missing_token_rejected (test_teleop.HTTPTest.test_cross_site_and_missing_token_rejected) ... skipped 'needs the recorded frame under data/captures (not in the repository)'
+test_freeze_calibration_measure_sample_export (test_teleop.HTTPTest.test_freeze_calibration_measure_sample_export) ... skipped 'needs the recorded frame under data/captures (not in the repository)'
+test_simulation_does_not_import_hardware_library (test_teleop.HTTPTest.test_simulation_does_not_import_hardware_library) ... skipped 'needs the recorded frame under data/captures (not in the repository)'
+test_a_soft_surface_is_found_by_the_lag_trend (test_teleop.TouchTest.test_a_soft_surface_is_found_by_the_lag_trend) ... ok
+test_a_step_past_the_limits_ends_the_probe_without_a_fault (test_teleop.TouchTest.test_a_step_past_the_limits_ends_the_probe_without_a_fault) ... ok
+test_a_sticky_j2_running_below_its_command_is_not_contact (test_teleop.TouchTest.test_a_sticky_j2_running_below_its_command_is_not_contact) ... ok
+test_arguments_and_lease (test_teleop.TouchTest.test_arguments_and_lease) ... ok
+test_no_contact_stops_after_max_travel (test_teleop.TouchTest.test_no_contact_stops_after_max_travel) ... ok
+test_stops_on_the_table_and_holds_at_the_precise_readback (test_teleop.TouchTest.test_stops_on_the_table_and_holds_at_the_precise_readback) ... ok
+test_home_from_out_of_course_start_only_steps_back (test_teleop_extended.MotionPolicyTest.test_home_from_out_of_course_start_only_steps_back) ... ok
+test_home_keeps_gripper_and_checks_every_segment (test_teleop_extended.MotionPolicyTest.test_home_keeps_gripper_and_checks_every_segment) ... ok
+test_home_needs_no_preview_id (test_teleop_extended.MotionPolicyTest.test_home_needs_no_preview_id) ... ok
+test_home_stop_cancels_all_remaining_segments (test_teleop_extended.MotionPolicyTest.test_home_stop_cancels_all_remaining_segments) ... ok
+test_profile_endpoint_is_gone (test_teleop_extended.MotionPolicyTest.test_profile_endpoint_is_gone) ... ok
+test_runtime_config_does_not_mutate_the_base (test_teleop_extended.MotionPolicyTest.test_runtime_config_does_not_mutate_the_base) ... ok
+test_synthetic_metric_map_and_colour_patch (test_teleop_extended.PhoneLocalizationTest.test_synthetic_metric_map_and_colour_patch) ... ok
+test_block_between_fingers_counts_as_holding_and_is_not_a_fault (test_teleop_grasp.BlockInGripperTest.test_block_between_fingers_counts_as_holding_and_is_not_a_fault) ... ok
+test_bad_steps_rejected (test_teleop_grasp.CartesianTest.test_bad_steps_rejected) ... ok
+test_pitch_step_keeps_the_tip (test_teleop_grasp.CartesianTest.test_pitch_step_keeps_the_tip) ... ok
+test_tip_moves_about_one_centimetre_along_the_axis (test_teleop_grasp.CartesianTest.test_tip_moves_about_one_centimetre_along_the_axis) ... ok
+test_unreachable_target_is_refused (test_teleop_grasp.CartesianTest.test_unreachable_target_is_refused) ... ok
+test_gets_out_in_improving_steps_and_worse_is_refused (test_teleop_grasp.EnforcedKeepOutTest.test_gets_out_in_improving_steps_and_worse_is_refused) ... ok
+test_bands_from_the_2026_09_25_session (test_teleop_grasp.GripStateTest.test_bands_from_the_2026_09_25_session) ... ok
+test_empty_grip_is_reported_as_not_holding (test_teleop_grasp.GripperTest.test_empty_grip_is_reported_as_not_holding) ... ok
+test_open_presets (test_teleop_grasp.GripperTest.test_open_presets) ... ok
+test_out_of_limit_path_is_refused_at_preview (test_teleop_grasp.PoseModeTest.test_out_of_limit_path_is_refused_at_preview) ... ok
+test_pose_changed_after_preview_is_refused_without_locking (test_teleop_grasp.PoseModeTest.test_pose_changed_after_preview_is_refused_without_locking) ... ok
+test_preview_sends_nothing_then_executes_in_segments_keeping_the_gripper (test_teleop_grasp.PoseModeTest.test_preview_sends_nothing_then_executes_in_segments_keeping_the_gripper) ... ok
+test_sagging_joint_between_command_and_readback_still_executes (test_teleop_grasp.PoseModeTest.test_sagging_joint_between_command_and_readback_still_executes) ... ok
+test_episode_saves_one_record_per_step (test_teleop_grasp.RecordingTest.test_episode_saves_one_record_per_step) ... ok
+test_course_limits_and_platform_not_enforced_but_reported (test_teleop_grasp.RuntimeLimitsTest.test_course_limits_and_platform_not_enforced_but_reported) ... ok
+test_home_from_inside_the_reported_keep_out_is_allowed (test_teleop_grasp.RuntimeLimitsTest.test_home_from_inside_the_reported_keep_out_is_allowed) ... ok
+test_large_jog_runs_as_verified_segments (test_teleop_grasp.RuntimeLimitsTest.test_large_jog_runs_as_verified_segments) ... ok
+test_unreachable_cartesian_step_keeps_control (test_teleop_grasp.RuntimeLimitsTest.test_unreachable_cartesian_step_keeps_control) ... ok
+test_wrist_joints_may_go_slightly_negative_but_not_past_minus_ten (test_teleop_grasp.RuntimeLimitsTest.test_wrist_joints_may_go_slightly_negative_but_not_past_minus_ten) ... ok
+test_one_degree_jogs_accumulate_through_a_deadband (test_teleop_grasp.StepAccumulationTest.test_one_degree_jogs_accumulate_through_a_deadband) ... ok
+test_readback_wins_after_the_arm_was_moved_by_hand (test_teleop_grasp.StepAccumulationTest.test_readback_wins_after_the_arm_was_moved_by_hand) ... ok
+test_any_integer_jog_up_to_thirty_degrees (test_teleop_grasp.StepTest.test_any_integer_jog_up_to_thirty_degrees) ... ok
+test_gripper_that_never_closed_is_not_holding (test_teleop_grasp.StuckGripperTest.test_gripper_that_never_closed_is_not_holding) ... ok
+test_rejected_segment_sends_nothing (test_teleop_grasp.WholePlanCheckTest.test_rejected_segment_sends_nothing) ... ok
+test_annotate_skips_hidden_rejections_and_separates_labels (test_teleop_localization.AnnotationTest.test_annotate_skips_hidden_rejections_and_separates_labels) ... ok
+test_gripper_points_follow_forward_kinematics (test_teleop_localization.AnnotationTest.test_gripper_points_follow_forward_kinematics) ... ok
+test_red_next_to_yellow_and_background_is_found (test_teleop_localization.BoardPerHueTest.test_red_next_to_yellow_and_background_is_found) ... skipped 'needs the recorded frames under data/captures (not in the repository)'
+test_board_localization_terminates_on_real_frames (test_teleop_localization.BoardSplitTest.test_board_localization_terminates_on_real_frames)
+2026-09-26: splitting merged blobs appended to the list being iterated and hung the locator. ... skipped 'needs the recorded frames under data/captures (not in the repository)'
+test_blocks_on_marker_centres_within_a_centimetre (test_teleop_localization.PhoneParallaxTest.test_blocks_on_marker_centres_within_a_centimetre) ... skipped 'needs the recorded frames under data/captures (not in the repository)'
+test_a_crashing_fire_still_settles_the_task (test_timers.TimersTest.test_a_crashing_fire_still_settles_the_task)
+fire 抛异常：错误要留在 last_result 里，任务收尾，不能下个 tick 反复补触发。 ... ok
+test_a_failing_start_is_reported_not_swallowed (test_timers.TimersTest.test_a_failing_start_is_reported_not_swallowed) ... ok
+test_a_missed_daily_timer_is_rescheduled_not_caught_up (test_timers.TimersTest.test_a_missed_daily_timer_is_rescheduled_not_caught_up)
+错过 3 天的 daily：重排到下一个未来时刻，而不是连续补触发 3 次。 ... ok
+test_a_once_timer_missed_by_more_than_grace_is_dropped_not_fired (test_timers.TimersTest.test_a_once_timer_missed_by_more_than_grace_is_dropped_not_fired)
+停机一天后重启：一次性任务到点早过了，不能补跑机械臂。 ... ok
+test_a_timer_inside_the_grace_window_still_fires (test_timers.TimersTest.test_a_timer_inside_the_grace_window_still_fires) ... ok
+test_cancel_removes_it_and_it_never_fires (test_timers.TimersTest.test_cancel_removes_it_and_it_never_fires) ... ok
+test_enters_pending_lead_seconds_before_due_and_can_still_be_cancelled (test_timers.TimersTest.test_enters_pending_lead_seconds_before_due_and_can_still_be_cancelled) ... ok
+test_fires_at_the_configured_time_within_the_5s_acceptance_limit (test_timers.TimersTest.test_fires_at_the_configured_time_within_the_5s_acceptance_limit) ... ok
+test_garbage_in_the_task_file_does_not_break_the_service (test_timers.TimersTest.test_garbage_in_the_task_file_does_not_break_the_service) ... ok
+test_no_timers_file_means_the_feature_is_off (test_timers.TimersTest.test_no_timers_file_means_the_feature_is_off) ... ok
+test_once_timer_is_removed_but_daily_is_rescheduled_a_day_later (test_timers.TimersTest.test_once_timer_is_removed_but_daily_is_rescheduled_a_day_later) ... ok
+test_starting_without_a_console_says_so_instead_of_pretending (test_timers.TimersTest.test_starting_without_a_console_says_so_instead_of_pretending) ... ok
+test_status_reports_countdown_before_it_dues (test_timers.TimersTest.test_status_reports_countdown_before_it_dues) ... ok
+test_tasks_survive_a_restart (test_timers.TimersTest.test_tasks_survive_a_restart) ... ok
+test_the_background_thread_runs_and_can_be_stopped (test_timers.TimersTest.test_the_background_thread_runs_and_can_be_stopped) ... ok
+test_the_fire_result_is_remembered_for_the_page (test_timers.TimersTest.test_the_fire_result_is_remembered_for_the_page) ... ok
+test_the_real_lead_and_tick_are_the_documented_ones (test_timers.TimersTest.test_the_real_lead_and_tick_are_the_documented_ones)
+其余用例把这两个值调小了；这里确认生产取值没被改。 ... ok
+test_reach_takes_the_held_block_back_to_its_target (test_vertical.CorrectionTest.test_reach_takes_the_held_block_back_to_its_target) ... ok
+test_leaving_out_the_top_block_shows_the_one_under_it (test_vertical.StackMapTest.test_leaving_out_the_top_block_shows_the_one_under_it) ... ok
+test_the_under_layer_survives_a_round_trip (test_vertical.StackMapTest.test_the_under_layer_survives_a_round_trip) ... ok
+test_into_a_bin_set_lets_go_lower_than_a_drop (test_vertical.VerticalPlanTest.test_into_a_bin_set_lets_go_lower_than_a_drop) ... ok
+test_pick_the_top_of_a_stack (test_vertical.VerticalPlanTest.test_pick_the_top_of_a_stack) ... ok
+test_release_openings_go_from_wide_to_just_wider_than_the_block (test_vertical.VerticalPlanTest.test_release_openings_go_from_wide_to_just_wider_than_the_block) ... ok
+test_stack_onto_a_block_sets_it_down_on_its_top (test_vertical.VerticalPlanTest.test_stack_onto_a_block_sets_it_down_on_its_top) ... ok
+test_views_in_the_map_do_not_depend_on_the_start_and_a_view_without_codes_is_left_alone (test_view_bundle.BundleTest.test_views_in_the_map_do_not_depend_on_the_start_and_a_view_without_codes_is_left_alone) ... ok
+test_views_with_codes_land_within_a_millimetre_and_a_single_code_is_enough (test_view_bundle.BundleTest.test_views_with_codes_land_within_a_millimetre_and_a_single_code_is_enough) ... ok
+test_mode_decides (test_web_serve.ConsoleKindTest.test_mode_decides) ... ok
+test_no_revision_retry_any_more (test_web_serve.ConsoleMoveTest.test_no_revision_retry_any_more)
+文档 32：控制台不再要求 revision，网关也不再重读重试；连 revision_conflict 也原样上抛。 ... ok
+test_non_revision_409_is_raised_verbatim_without_retry (test_web_serve.ConsoleMoveTest.test_non_revision_409_is_raised_verbatim_without_retry) ... ok
+test_ack_all_and_events_keep_the_contract (test_web_serve.FlowEndpointTest.test_ack_all_and_events_keep_the_contract) ... ok
+test_flow_summary_lists_table_blocks_bins_and_open_alarms (test_web_serve.FlowEndpointTest.test_flow_summary_lists_table_blocks_bins_and_open_alarms) ... ok
+test_voice_cannot_start_while_an_alarm_is_open_and_release_does_not_stop (test_web_serve.FlowEndpointTest.test_voice_cannot_start_while_an_alarm_is_open_and_release_does_not_stop) ... ok
+test_armed_start_without_console_is_rejected_with_reason (test_web_serve.PerceptionEndpointTest.test_armed_start_without_console_is_rejected_with_reason) ... ok
+test_bad_input_is_409 (test_web_serve.PerceptionEndpointTest.test_bad_input_is_409) ... ok
+test_interact_state_is_local (test_web_serve.PerceptionEndpointTest.test_interact_state_is_local) ... ok
+test_old_voice_and_gesture_paths_are_gone (test_web_serve.PerceptionEndpointTest.test_old_voice_and_gesture_paths_are_gone) ... ok
+test_stop_is_always_allowed_and_logged_once (test_web_serve.PerceptionEndpointTest.test_stop_is_always_allowed_and_logged_once) ... ok
+test_unarmed_gesture_is_recorded_not_run (test_web_serve.PerceptionEndpointTest.test_unarmed_gesture_is_recorded_not_run) ... ok
+test_unknown_paths_still_404 (test_web_serve.PerceptionEndpointTest.test_unknown_paths_still_404) ... ok
+test_cross_origin_write_is_rejected (test_web_serve.ServiceTest.test_cross_origin_write_is_rejected) ... C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 403: 'Forbidden'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_every_served_event_keeps_the_contract (test_web_serve.ServiceTest.test_every_served_event_keeps_the_contract) ... ok
+test_log_pagination_matches_the_log_line_count (test_web_serve.ServiceTest.test_log_pagination_matches_the_log_line_count) ... ok
+test_log_stream_pushes_numbered_sse_events (test_web_serve.ServiceTest.test_log_stream_pushes_numbered_sse_events) ... ok
+----------------------------------------
+test_no_cors_wildcard_on_answers (test_web_serve.ServiceTest.test_no_cors_wildcard_on_answers) ... Exception occurred during processing of request from ('127.0.0.1', 49164)
+ok
+test_non_json_write_is_rejected (test_web_serve.ServiceTest.test_non_json_write_is_rejected) ... C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 415: 'Unsupported Media Type'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_pages_are_served_from_the_same_port (test_web_serve.ServiceTest.test_pages_are_served_from_the_same_port) ... Traceback (most recent call last):
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 498, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 464, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+----------------------------------------
+ok
+test_records_and_summary_agree_with_the_contract_implementation (test_web_serve.ServiceTest.test_records_and_summary_agree_with_the_contract_implementation) ... ok
+test_rejected_commands_do_not_touch_the_log (test_web_serve.ServiceTest.test_rejected_commands_do_not_touch_the_log) ... ok
+test_replayer_writes_the_sample_at_wall_clock_time (test_web_serve.ServiceTest.test_replayer_writes_the_sample_at_wall_clock_time) ... ok
+test_same_origin_write_is_accepted (test_web_serve.ServiceTest.test_same_origin_write_is_accepted) ... ok
+test_set_mode_is_accepted_and_written_to_the_log (test_web_serve.ServiceTest.test_set_mode_is_accepted_and_written_to_the_log) ... ok
+test_status_reports_mode_and_latest_readback (test_web_serve.ServiceTest.test_status_reports_mode_and_latest_readback) ... ok
+test_stop_is_accepted (test_web_serve.ServiceTest.test_stop_is_accepted) ... ok
+test_stream_resumes_from_last_event_id (test_web_serve.ServiceTest.test_stream_resumes_from_last_event_id) ... ok
+test_unknown_paths_are_404_not_crashes (test_web_serve.ServiceTest.test_unknown_paths_are_404_not_crashes) ... ----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 49709)
+Traceback (most recent call last):
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 498, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 464, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+----------------------------------------
+ok
+test_windows_paths_keep_their_backslashes (test_web_serve.SplitCommandTest.test_windows_paths_keep_their_backslashes) ... ok
+test_the_default_start_runs_the_verified_pipeline_with_its_options (test_web_serve.StartTaskChoiceTest.test_the_default_start_runs_the_verified_pipeline_with_its_options) ... ok
+test_the_step_flow_is_still_there_when_asked_for (test_web_serve.StartTaskChoiceTest.test_the_step_flow_is_still_there_when_asked_for) ... ok
+test_api_needs_the_token (test_web_serve.TokenTest.test_api_needs_the_token) ... C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 401: 'Unauthorized'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_static_pages_load_without_a_token (test_web_serve.TokenTest.test_static_pages_load_without_a_token) ... ok
+
+----------------------------------------------------------------------
+Ran 471 tests in 146.558s
+
+OK (skipped=9)
+{"result": "holding", "summary": "夹住（读回 133.0°）", "data": {"grip_result": "holding", "j6_at_grip": 133.0, "j6_after_lift": 133.0}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmpv1qxcsht\\alone"}
+{"t": 1796194293.126, "event": "plan", "label": "", "execute": false, "current": [90, 104, 5, 6, 95, 11], "target": [70, 105, 5, 5, 95, 11], "segments": 4, "keep_out_margin_cm": 1.7}

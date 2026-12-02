@@ -25,6 +25,72 @@
    "if": {
     "properties": {
      "event": {
+      "const": "look_result"
+     }
+    },
+    "required": [
+     "event"
+    ]
+   },
+   "then": {
+    "description": "[stable] 已知塔高复看候选；不自动改几何",
+    "properties": {
+     "target": {
+      "type": "string"
+     },
+     "result": {
+      "type": "string"
+     },
+     "layers": {
+      "type": "integer"
+     },
+     "details": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "target",
+     "result",
+     "layers",
+     "details"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "event": {
+      "const": "observe_round"
+     }
+    },
+    "required": [
+     "event"
+    ]
+   },
+   "then": {
+    "description": "[stable] 有上限的二次观察候选轮次",
+    "properties": {
+     "round": {
+      "type": "integer"
+     },
+     "views": {
+      "type": "integer"
+     },
+     "states": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "round",
+     "views",
+     "states"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "event": {
       "const": "phase_timing"
      }
     },

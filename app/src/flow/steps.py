@@ -249,7 +249,7 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
         # refine: true -- a close view of the weakly seen blocks; "block" -- of the current block (a retry)
         near = ctx.block["centre_m"] if refine == "block" and ctx.block else None
         ST.scan(sub, console=ctx.console, bins_design=bins, really=True, confirm=lambda _q: "yes",
-                refine=refine is True, refine_near=near, observe=observe)
+                refine=refine if isinstance(refine, dict) else refine is True, refine_near=near, observe=observe)
         back = home(ctx)                 # plans start at the observe pose; the scan ends at its last view
         if back.result != "done":
             raise RuntimeError(f"扫描后回观察位失败：{back.summary}")
@@ -259,6 +259,10 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
         located = sub.load("located.json")
         noise = mark_noise(located, int(min_views))
         sub.save("located.json", located)
+    if isinstance(refine, dict) and ctx.scene is not None and ctx.tower:
+        from pipeline.observation import reconcile_towers
+        sub.save('located.before-tower-reconciliation.json', sub.load('located.json'))
+        sub.save('located.json', reconcile_towers(sub.load('located.json'), ctx.scene, ctx.tower))
     ST.build_map(sub)
     ctx.scene = sub.load("located.json")
     ctx.map_path = sub.file("collision_map.json")
@@ -303,6 +307,8 @@ def plan(ctx: Context, to="by_class", table_m=None, start=None, tuning=None, on=
         current = _find(ctx.scene, ctx.block)      # the latest scan names blocks afresh: match by position
     if current is None:
         return Outcome("gone", f"当前场景里找不到 {ctx.block['name']}")
+    if current.get('confirmation') == 'uncertain':
+        return Outcome('rejected', '二次观察后仍不确定，跳过抓取，不把未确认位置当真值')
     name = current["name"]
     if to == 'stack' and on == 'top' and len(ctx.tower) >= int(levels):
         return Outcome('no_destination', f'塔已经 {len(ctx.tower)} 层（上限 {levels}）')
@@ -487,6 +493,12 @@ def verify(ctx: Context, scope: str = "round", tolerance_m: float = 0.015, **_) 
     return Outcome("ok" if ok else "mismatch", summary, dict(left=left, moved=moved, before=len(before), after=len(after)))
 
 
+def look(ctx: Context, at="tower", registration=None, **_) -> Outcome:
+    from .inspection import inspect_tower
+    result = inspect_tower(ctx, at=at, registration=registration)
+    return Outcome(result['result'], result.get('reason', result['result']), result)
+
+
 def home(ctx: Context, **_) -> Outcome:
     backend = ctx.make_backend()
     owned = backend is None
@@ -505,7 +517,7 @@ def home(ctx: Context, **_) -> Outcome:
 
 
 STEPS: dict[str, Callable[..., Outcome]] = dict(scan=scan, relocate=relocate, plan=plan, grasp=grasp, check=check,
-                                                back_off=back_off, place=place, verify=verify, home=home)
+                                                back_off=back_off, place=place, verify=verify, look=look, home=home)
 
 
 def order_blocks(scene: dict, order: str = "reach") -> list[dict]:

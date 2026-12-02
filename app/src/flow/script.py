@@ -184,6 +184,15 @@ def _param_problem(value, spec: dict) -> str | None:
     t = spec["type"]
     if value is None:
         return None if not spec.get("required") else "不能为空"
+    if t == "refine":
+        if type(value) is bool or value == "block":
+            return None
+        from .refine_options import validate
+        try:
+            validate(value)
+        except (TypeError, ValueError) as exc:
+            return str(exc)
+        return None
     if t == "enum":
         return None if value in spec["enum"] else f"只允许 {spec['enum']}"
     if t in ("num", "int"):

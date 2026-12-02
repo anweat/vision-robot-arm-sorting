@@ -1,0 +1,100 @@
+test_mode_decides (test_web_serve.ConsoleKindTest.test_mode_decides) ... ok
+test_no_revision_retry_any_more (test_web_serve.ConsoleMoveTest.test_no_revision_retry_any_more)
+文档 32：控制台不再要求 revision，网关也不再重读重试；连 revision_conflict 也原样上抛。 ... ok
+test_non_revision_409_is_raised_verbatim_without_retry (test_web_serve.ConsoleMoveTest.test_non_revision_409_is_raised_verbatim_without_retry) ... ok
+test_ack_all_and_events_keep_the_contract (test_web_serve.FlowEndpointTest.test_ack_all_and_events_keep_the_contract) ... ok
+test_flow_summary_lists_table_blocks_bins_and_open_alarms (test_web_serve.FlowEndpointTest.test_flow_summary_lists_table_blocks_bins_and_open_alarms) ... ok
+test_voice_cannot_start_while_an_alarm_is_open_and_release_does_not_stop (test_web_serve.FlowEndpointTest.test_voice_cannot_start_while_an_alarm_is_open_and_release_does_not_stop) ... ok
+test_armed_start_without_console_is_rejected_with_reason (test_web_serve.PerceptionEndpointTest.test_armed_start_without_console_is_rejected_with_reason) ... C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 409: 'Conflict'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_bad_input_is_409 (test_web_serve.PerceptionEndpointTest.test_bad_input_is_409) ... ok
+test_interact_state_is_local (test_web_serve.PerceptionEndpointTest.test_interact_state_is_local) ... ok
+test_old_voice_and_gesture_paths_are_gone (test_web_serve.PerceptionEndpointTest.test_old_voice_and_gesture_paths_are_gone) ... C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 404: 'Not Found'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_stop_is_always_allowed_and_logged_once (test_web_serve.PerceptionEndpointTest.test_stop_is_always_allowed_and_logged_once) ... ok
+test_unarmed_gesture_is_recorded_not_run (test_web_serve.PerceptionEndpointTest.test_unarmed_gesture_is_recorded_not_run) ... ok
+test_unknown_paths_still_404 (test_web_serve.PerceptionEndpointTest.test_unknown_paths_still_404) ... ok
+test_cross_origin_write_is_rejected (test_web_serve.ServiceTest.test_cross_origin_write_is_rejected) ... C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 403: 'Forbidden'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_every_served_event_keeps_the_contract (test_web_serve.ServiceTest.test_every_served_event_keeps_the_contract) ... ok
+test_log_pagination_matches_the_log_line_count (test_web_serve.ServiceTest.test_log_pagination_matches_the_log_line_count) ... ok
+test_log_stream_pushes_numbered_sse_events (test_web_serve.ServiceTest.test_log_stream_pushes_numbered_sse_events) ... ok
+----------------------------------------
+test_no_cors_wildcard_on_answers (test_web_serve.ServiceTest.test_no_cors_wildcard_on_answers) ... Exception occurred during processing of request from ('127.0.0.1', 53889)
+ok
+test_non_json_write_is_rejected (test_web_serve.ServiceTest.test_non_json_write_is_rejected) ... Traceback (most recent call last):
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 498, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 464, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+----------------------------------------
+C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 415: 'Unsupported Media Type'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_pages_are_served_from_the_same_port (test_web_serve.ServiceTest.test_pages_are_served_from_the_same_port) ... ok
+test_records_and_summary_agree_with_the_contract_implementation (test_web_serve.ServiceTest.test_records_and_summary_agree_with_the_contract_implementation) ... ok
+test_rejected_commands_do_not_touch_the_log (test_web_serve.ServiceTest.test_rejected_commands_do_not_touch_the_log) ... C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 400: 'Bad Request'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 501: 'Not Implemented'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_replayer_writes_the_sample_at_wall_clock_time (test_web_serve.ServiceTest.test_replayer_writes_the_sample_at_wall_clock_time) ... ok
+test_same_origin_write_is_accepted (test_web_serve.ServiceTest.test_same_origin_write_is_accepted) ... ok
+test_set_mode_is_accepted_and_written_to_the_log (test_web_serve.ServiceTest.test_set_mode_is_accepted_and_written_to_the_log) ... ok
+test_status_reports_mode_and_latest_readback (test_web_serve.ServiceTest.test_status_reports_mode_and_latest_readback) ... ok
+test_stop_is_accepted (test_web_serve.ServiceTest.test_stop_is_accepted) ... ok
+test_stream_resumes_from_last_event_id (test_web_serve.ServiceTest.test_stream_resumes_from_last_event_id) ... ok
+----------------------------------------
+test_unknown_paths_are_404_not_crashes (test_web_serve.ServiceTest.test_unknown_paths_are_404_not_crashes) ... Exception occurred during processing of request from ('127.0.0.1', 53910)
+Traceback (most recent call last):
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 498, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 464, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+----------------------------------------
+ok
+test_windows_paths_keep_their_backslashes (test_web_serve.SplitCommandTest.test_windows_paths_keep_their_backslashes) ... ok
+test_the_default_start_runs_the_verified_pipeline_with_its_options (test_web_serve.StartTaskChoiceTest.test_the_default_start_runs_the_verified_pipeline_with_its_options) ... ok
+test_the_step_flow_is_still_there_when_asked_for (test_web_serve.StartTaskChoiceTest.test_the_step_flow_is_still_there_when_asked_for) ... ok
+test_api_needs_the_token (test_web_serve.TokenTest.test_api_needs_the_token) ... C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 401: 'Unauthorized'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_static_pages_load_without_a_token (test_web_serve.TokenTest.test_static_pages_load_without_a_token) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 11.318s
+
+OK

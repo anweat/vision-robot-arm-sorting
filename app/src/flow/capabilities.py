@@ -52,8 +52,8 @@ CAPABILITIES: dict[str, dict] = {
         params=dict(bins=P("str", "桶设计", None, help=BINS_HELP),
                     observe=P("str", "观察脚本", "field", advanced=True,
                               help="按哪份观察脚本走扫描位姿（app/config/observe/<名字>.yaml；默认 field 整场扫描）"),
-                    refine=P("enum", "近看补拍", False, enum=[False, True, "block"],
-                             help="true：补拍看不全/得分低的块；block：只近看当前这一块"),
+                    refine=P("refine", "近看补拍", False,
+                             help="true：原有单轮近看；block：原有当前块近看；对象 {mode: weak/all, rounds: 2, max_views: 8} 为仅限仿真的有界候选"),
                     min_views=P("int", "幻影门槛", 0, min=0, max=8,
                                 help="少于这么多视角看到、又没有贴纸的检测按扫描噪声去掉；0 不过滤。只用在开头那次带近看补拍的扫描："
                                      "实机 2026-11-19 用 3 去掉 3 个幻影、没误伤真块；仿真 2026-11-20 不近看的扫描里真块只有 1–2 个视角，"
@@ -61,6 +61,13 @@ CAPABILITIES: dict[str, dict] = {
                     source=P("str", "离线场景", None, advanced=True,
                              help="用这份 located.json 代替真扫描（回放、测试用）")),
         results=["done", "empty", "failed"], success=["done"]),
+    "look": dict(
+        group="vision", label="叠塔放后复看（仿真候选）", moves=True, block=False, status="unavailable", simulation_only=True, failure_action="stop",
+        needs="仅本机仿真已接；实机端保持拒绝，需现场验证后再开放",
+        help="按执行场景的已知塔层核对；不改几何、不自动扶正，非 confirmed 默认停止",
+        params=dict(at=P("enum", "目标", "tower", enum=["tower"]),
+                    registration=P("str", "注册扫描目录", None, advanced=True)),
+        results=["confirmed", "offset", "missing", "uncertain", "failed"], success=["confirmed"]),
     "relocate": dict(
         group="vision", label="找回当前块", moves=False, block=True, status="ready",
         help="在最新一次扫描里按位置找回当前处理的块（重扫后用）",

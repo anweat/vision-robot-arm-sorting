@@ -1,0 +1,323 @@
+diff --git a/app/contracts/log_event.schema.json b/app/contracts/log_event.schema.json
+index 26d342a..6cfd60a 100644
+--- a/app/contracts/log_event.schema.json
++++ b/app/contracts/log_event.schema.json
+@@ -21,6 +21,72 @@
+   }
+  },
+  "allOf": [
++  {
++   "if": {
++    "properties": {
++     "event": {
++      "const": "look_result"
++     }
++    },
++    "required": [
++     "event"
++    ]
++   },
++   "then": {
++    "description": "[stable] 已知塔高复看候选；不自动改几何",
++    "properties": {
++     "target": {
++      "type": "string"
++     },
++     "result": {
++      "type": "string"
++     },
++     "layers": {
++      "type": "integer"
++     },
++     "details": {
++      "type": "object"
++     }
++    },
++    "required": [
++     "target",
++     "result",
++     "layers",
++     "details"
++    ]
++   }
++  },
++  {
++   "if": {
++    "properties": {
++     "event": {
++      "const": "observe_round"
++     }
++    },
++    "required": [
++     "event"
++    ]
++   },
++   "then": {
++    "description": "[stable] 有上限的二次观察候选轮次",
++    "properties": {
++     "round": {
++      "type": "integer"
++     },
++     "views": {
++      "type": "integer"
++     },
++     "states": {
++      "type": "object"
++     }
++    },
++    "required": [
++     "round",
++     "views",
++     "states"
++    ]
++   }
++  },
+   {
+    "if": {
+     "properties": {
+diff --git a/app/src/flow/capabilities.py b/app/src/flow/capabilities.py
+index 5b13ab7..56c2421 100644
+--- a/app/src/flow/capabilities.py
++++ b/app/src/flow/capabilities.py
+@@ -52,8 +52,8 @@ CAPABILITIES: dict[str, dict] = {
+         params=dict(bins=P("str", "桶设计", None, help=BINS_HELP),
+                     observe=P("str", "观察脚本", "field", advanced=True,
+                               help="按哪份观察脚本走扫描位姿（app/config/observe/<名字>.yaml；默认 field 整场扫描）"),
+-                    refine=P("enum", "近看补拍", False, enum=[False, True, "block"],
+-                             help="true：补拍看不全/得分低的块；block：只近看当前这一块"),
++                    refine=P("refine", "近看补拍", False,
++                             help="true：原有单轮近看；block：原有当前块近看；对象 {mode: weak/all, rounds: 2, max_views: 8} 为仅限仿真的有界候选"),
+                     min_views=P("int", "幻影门槛", 0, min=0, max=8,
+                                 help="少于这么多视角看到、又没有贴纸的检测按扫描噪声去掉；0 不过滤。只用在开头那次带近看补拍的扫描："
+                                      "实机 2026-11-19 用 3 去掉 3 个幻影、没误伤真块；仿真 2026-11-20 不近看的扫描里真块只有 1–2 个视角，"
+@@ -61,6 +61,13 @@ CAPABILITIES: dict[str, dict] = {
+                     source=P("str", "离线场景", None, advanced=True,
+                              help="用这份 located.json 代替真扫描（回放、测试用）")),
+         results=["done", "empty", "failed"], success=["done"]),
++    "look": dict(
++        group="vision", label="叠塔放后复看（仿真候选）", moves=True, block=False, status="unavailable", simulation_only=True, failure_action="stop",
++        needs="仅本机仿真已接；实机端保持拒绝，需现场验证后再开放",
++        help="按执行场景的已知塔层核对；不改几何、不自动扶正，非 confirmed 默认停止",
++        params=dict(at=P("enum", "目标", "tower", enum=["tower"]),
++                    registration=P("str", "注册扫描目录", None, advanced=True)),
++        results=["confirmed", "offset", "missing", "uncertain", "failed"], success=["confirmed"]),
+     "relocate": dict(
+         group="vision", label="找回当前块", moves=False, block=True, status="ready",
+         help="在最新一次扫描里按位置找回当前处理的块（重扫后用）",
+diff --git a/app/src/flow/orchestrator.py b/app/src/flow/orchestrator.py
+index 8afde15..18b16ca 100644
+--- a/app/src/flow/orchestrator.py
++++ b/app/src/flow/orchestrator.py
+@@ -127,9 +127,21 @@ class Runner:
+         c = FS.check(self.script)
+         if not c['ok']:
+             raise StopFlow('脚本校验失败：' + '；'.join(e['message'] for e in c['errors']))
+-        if c["unavailable"]:
++        def bounded(a):
++            if isinstance(a, dict):
++                if a.get('step') == 'scan' and isinstance((a.get('with') or {}).get('refine'), dict):
++                    return True
++                return any(bounded(v) for v in a.values())
++            return isinstance(a, list) and any(bounded(v) for v in a)
++        if self.ctx.really and ('look' in c['uses'] or bounded(self.script)):
++            if not SP.ST._is_sim(SP.ST._use_console(self.ctx.console)):
++                raise StopFlow('复看/有界补拍候选仅限仿真，整份脚本在任何动作前拒绝实机执行')
++        unavailable = [u for u in c['unavailable'] if not (
++            CAPABILITIES[u].get('simulation_only') and self.ctx.really
++            and SP.ST._is_sim(SP.ST._use_console(self.ctx.console)))]
++        if unavailable:
+             raise StopFlow("脚本用到了还不可用的能力：" + "；".join(
+-                f"{u}（{CAPABILITIES[u]['needs']}）" for u in c["unavailable"]))
++                f"{u}（{CAPABILITIES[u]['needs']}）" for u in unavailable))
+ 
+     def actions(self, actions, in_block: bool, path: str = "steps") -> None:
+         for i, a in enumerate(actions):
+@@ -182,7 +194,7 @@ class Runner:
+             elif self.retrying:                     # inside retry.do: end this attempt, let retry judge
+                 raise AttemptFailed(out.result)
+             else:                                   # nobody said what to do with this result
+-                self.alarm(f"{name}_{out.result}", "skip_block" if in_block else "stop", out.summary)
++                self.alarm(f"{name}_{out.result}", CAPABILITIES[name].get("failure_action", "skip_block" if in_block else "stop"), out.summary)
+         return out
+ 
+     def for_each(self, a: dict, path: str = "") -> None:
+diff --git a/app/src/flow/script.py b/app/src/flow/script.py
+index e180499..7ae4e85 100644
+--- a/app/src/flow/script.py
++++ b/app/src/flow/script.py
+@@ -184,6 +184,15 @@ def _param_problem(value, spec: dict) -> str | None:
+     t = spec["type"]
+     if value is None:
+         return None if not spec.get("required") else "不能为空"
++    if t == "refine":
++        if type(value) is bool or value == "block":
++            return None
++        from .refine_options import validate
++        try:
++            validate(value)
++        except (TypeError, ValueError) as exc:
++            return str(exc)
++        return None
+     if t == "enum":
+         return None if value in spec["enum"] else f"只允许 {spec['enum']}"
+     if t in ("num", "int"):
+diff --git a/app/src/flow/stages.py b/app/src/flow/stages.py
+index 4a766b0..86f1a9e 100644
+--- a/app/src/flow/stages.py
++++ b/app/src/flow/stages.py
+@@ -89,6 +89,11 @@ def scan(sess: FlowSession, console: str | None = None, bins_design: str | None
+     url = _use_console(console)
+     if not really:
+         raise RuntimeError("scan moves the arm: pass really=True (CLI --really)")
++    if isinstance(refine, dict):
++        from .refine_options import validate
++        validate(refine)
++        if not _is_sim(url):
++            raise RuntimeError('bounded refine candidate is simulation-only; hardware support pending')
+     _confirm_onsite(url, confirm, "scan")
+     import console_grasp as G
+     import field_scan as FS
+@@ -114,7 +119,11 @@ def scan(sess: FlowSession, console: str | None = None, bins_design: str | None
+                     R.use_bins(R.locate_bins(run, bins_design))  # look poses keep off the bins; blocks in them are done
+                 scene = R.build_scene(run)
+                 R.use_registration(scene["registration"])
+-                R.refine(run, scene, lease)
++                if isinstance(refine, dict):
++                    from pipeline.observation import refine_bounded
++                    refine_bounded(run, scene, lease, refine)
++                else:
++                    R.refine(run, scene, lease)
+         finally:
+             R.needs_refine = weak
+         refined = len(json.loads((run / "views.json").read_text(encoding="utf-8"))) - before
+@@ -141,6 +150,12 @@ def locate(sess: FlowSession, scan_dir: str | Path | None = None, bins_design: s
+     t = tuning or planning.tuning.default()
+     run_dir = Path(scan_dir) if scan_dir else sess.file("scan")
+     scene = R.build_scene(run_dir)
++    if (run_dir/'bounded_observation.json').exists():
++        from pipeline.observation import weak
++        for cube in scene.get('cubes', []):
++            cube.update(position_source='scan', confirmation='uncertain' if weak(cube) else 'confirmed')
++            if cube['confirmation'] == 'confirmed':
++                cube['last_seen_at'] = time.time()
+     reg = scene.get("registration") or {}
+     if reg.get("views"):
+         ox, oy = reg["map_origin_base_cm"][0] / 100, reg["map_origin_base_cm"][1] / 100
+@@ -164,6 +179,10 @@ def locate(sess: FlowSession, scan_dir: str | Path | None = None, bins_design: s
+             score=cube.get("score"), colour=cube.get("colour"), sticker=cube.get("sticker"),
+             views=(cube.get("detector") or {}).get("views"),
+             map_cm=cube["map_cm"], source=cube.get("found_by") or cube.get("source")))
++        if 'confirmation' in cube:
++            objects[-1].update(confirmation=cube['confirmation'], position_source=cube['position_source'])
++            if 'last_seen_at' in cube:
++                objects[-1]['last_seen_at'] = cube['last_seen_at']
+     if bins_design:
+         found = R.locate_bins(run_dir, bins_design)
+         g = found.design["geometry_mm"]
+diff --git a/app/src/flow/steps.py b/app/src/flow/steps.py
+index 2f322f3..fb76752 100644
+--- a/app/src/flow/steps.py
++++ b/app/src/flow/steps.py
+@@ -249,7 +249,7 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
+         # refine: true -- a close view of the weakly seen blocks; "block" -- of the current block (a retry)
+         near = ctx.block["centre_m"] if refine == "block" and ctx.block else None
+         ST.scan(sub, console=ctx.console, bins_design=bins, really=True, confirm=lambda _q: "yes",
+-                refine=refine is True, refine_near=near, observe=observe)
++                refine=refine if isinstance(refine, dict) else refine is True, refine_near=near, observe=observe)
+         back = home(ctx)                 # plans start at the observe pose; the scan ends at its last view
+         if back.result != "done":
+             raise RuntimeError(f"扫描后回观察位失败：{back.summary}")
+@@ -259,6 +259,10 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
+         located = sub.load("located.json")
+         noise = mark_noise(located, int(min_views))
+         sub.save("located.json", located)
++    if isinstance(refine, dict) and ctx.scene is not None and ctx.tower:
++        from pipeline.observation import reconcile_towers
++        sub.save('located.before-tower-reconciliation.json', sub.load('located.json'))
++        sub.save('located.json', reconcile_towers(sub.load('located.json'), ctx.scene, ctx.tower))
+     ST.build_map(sub)
+     ctx.scene = sub.load("located.json")
+     ctx.map_path = sub.file("collision_map.json")
+@@ -303,6 +307,8 @@ def plan(ctx: Context, to="by_class", table_m=None, start=None, tuning=None, on=
+         current = _find(ctx.scene, ctx.block)      # the latest scan names blocks afresh: match by position
+     if current is None:
+         return Outcome("gone", f"当前场景里找不到 {ctx.block['name']}")
++    if current.get('confirmation') == 'uncertain':
++        return Outcome('rejected', '二次观察后仍不确定，跳过抓取，不把未确认位置当真值')
+     name = current["name"]
+     if to == 'stack' and on == 'top' and len(ctx.tower) >= int(levels):
+         return Outcome('no_destination', f'塔已经 {len(ctx.tower)} 层（上限 {levels}）')
+@@ -487,6 +493,12 @@ def verify(ctx: Context, scope: str = "round", tolerance_m: float = 0.015, **_)
+     return Outcome("ok" if ok else "mismatch", summary, dict(left=left, moved=moved, before=len(before), after=len(after)))
+ 
+ 
++def look(ctx: Context, at="tower", registration=None, **_) -> Outcome:
++    from .inspection import inspect_tower
++    result = inspect_tower(ctx, at=at, registration=registration)
++    return Outcome(result['result'], result.get('reason', result['result']), result)
++
++
+ def home(ctx: Context, **_) -> Outcome:
+     backend = ctx.make_backend()
+     owned = backend is None
+@@ -505,7 +517,7 @@ def home(ctx: Context, **_) -> Outcome:
+ 
+ 
+ STEPS: dict[str, Callable[..., Outcome]] = dict(scan=scan, relocate=relocate, plan=plan, grasp=grasp, check=check,
+-                                                back_off=back_off, place=place, verify=verify, home=home)
++                                                back_off=back_off, place=place, verify=verify, look=look, home=home)
+ 
+ 
+ def order_blocks(scene: dict, order: str = "reach") -> list[dict]:
+diff --git a/app/src/pipeline/run.py b/app/src/pipeline/run.py
+index 5e89524..a5b0326 100644
+--- a/app/src/pipeline/run.py
++++ b/app/src/pipeline/run.py
+@@ -201,6 +201,13 @@ def dedupe(cubes: list[dict]) -> list[dict]:
+     return [c for c in cubes if c in kept]
+ 
+ 
++def _coverage(weight, r0, r1, c0, c1) -> float:
++    """An off-image candidate has zero observed area, never a NaN confidence."""
++    h, w = weight.shape[:2]
++    region = weight[max(0, r0):min(h, max(0, r1)), max(0, c0):min(w, max(0, c1))]
++    return float((region > 0.05).mean()) if region.size else 0.0
++
++
+ def build_scene(run: Path) -> dict:
+     scan = S.Scan(run)
+     reg = scan.register()
+@@ -220,7 +227,7 @@ def build_scene(run: Path) -> dict:
+         colour, share = top_colour(top, c)
+         # coverage at the cube: a cube at the edge of what the views saw is only partly measured
+         r0, r1, c0, c1 = max(0, c["row"] - 18), c["row"] + 18, max(0, c["col"] - 18), c["col"] + 18
+-        coverage = float((weight[r0:r1, c0:c1] > 0.05).mean())
++        coverage = _coverage(weight, r0, r1, c0, c1)
+         cubes.append(dict(map_cm=[round(x * 100, 2), round(y * 100, 2)], yaw_deg=round(yaw_map, 1), score=c["score"],
+                           fill=c["fill"], colour=colour, colour_share=share, coverage=round(coverage, 2),
+                           px=[c["col"], c["row"]], img_yaw=c["yaw_deg"]))
+@@ -259,7 +266,7 @@ def build_scene(run: Path) -> dict:
+         r0, r1, c0, c1 = max(0, r["row"] - 18), r["row"] + 18, max(0, r["col"] - 18), r["col"] + 18
+         cubes.append(dict(map_cm=[round(x * 100, 2), round(y * 100, 2)], yaw_deg=round((-r["yaw_deg"] + 45) % 90 - 45, 1),
+                           score=r["score"], fill=None, colour=colour, colour_share=share,
+-                          coverage=round(float((weight[r0:r1, c0:c1] > 0.05).mean()), 2),
++                          coverage=round(_coverage(weight, r0, r1, c0, c1), 2),
+                           px=[r["col"], r["row"]], img_yaw=r["yaw_deg"], detector=k, found_by="detector"))
+     cubes = dedupe(cubes)
+     found = [f for f in found if any(c["px"] == [f["col"], f["row"]] for c in cubes)]
+diff --git a/app/src/tools/log_contract.py b/app/src/tools/log_contract.py
+index 229473d..9f065e8 100644
+--- a/app/src/tools/log_contract.py
++++ b/app/src/tools/log_contract.py
+@@ -29,6 +29,11 @@ VERSION = 1
+ GRIP = "obj"   # {action, command, readback, at, holding, result}; result: holding / empty / not_closed
+ 
+ EVENTS: dict[str, dict] = {
++    "look_result": dict(status="stable", meaning="已知塔高复看候选；不自动改几何",
++                        required=dict(target="str", result="str", layers="int", details="obj")),
++    "observe_round": dict(status="stable", meaning="有上限的二次观察候选轮次",
++                          required=dict(round="int", views="int", states="obj")),
++
+     "phase_timing": dict(status="stable", meaning="流程阶段的本机单调时钟耗时；details 为分项，仿真不代表板上性能",
+                          required=dict(phase="str", seconds="num", ok="bool"),
+                          optional=dict(session="str", details="obj")),

@@ -1,0 +1,23 @@
+{
+  "strict_json_files": 312,
+  "strict_jsonl_files": 86,
+  "decoded_images": 159,
+  "source_snapshot_matches_final_files": true,
+  "new_document_links_resolve": true,
+  "schema_matches_event_table": true,
+  "tests": {
+    "app_total": 483,
+    "app_skipped": 9,
+    "app_failed": 1,
+    "app_http_errors": 1,
+    "app_full_pass": false,
+    "dev_total": 122,
+    "dev_failed": 0,
+    "candidate_regressions": 12,
+    "affected_modules_recheck_pass": true
+  },
+  "hardware_trials": 0,
+  "notes": [
+    "Full app suite retains one HTTP error; 34 web and 19 script focused rechecks pass."
+  ]
+}

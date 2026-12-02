@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-02",
+  "hardware_trials": 0,
+  "st4": {
+    "accepted_simulation_pair": true,
+    "results": [
+      "confirmed",
+      "missing"
+    ],
+    "hardware_complete": false
+  },
+  "capacity": {
+    "executed_correct": 5,
+    "total": 8,
+    "final_positions": [
+      {
+        "id": "b15",
+        "category": "recyclable",
+        "actual_bin": 2,
+        "correct": true
+      },
+      {
+        "id": "b16",
+        "category": "kitchen",
+        "actual_bin": 2,
+        "correct": true
+      },
+      {
+        "id": "b17",
+        "category": "hazardous",
+        "actual_bin": 3,
+        "correct": true
+      },
+      {
+        "id": "b18",
+        "category": "other",
+        "actual_bin": 3,
+        "correct": true
+      },
+      {
+        "id": "b19",
+        "category": "recyclable",
+        "actual_bin": null,
+        "correct": false
+      },
+      {
+        "id": "b20",
+        "category": "kitchen",
+        "actual_bin": null,
+        "correct": false
+      },
+      {
+        "id": "b21",
+        "category": "hazardous",
+        "actual_bin": 3,
+        "correct": true
+      },
+      {
+        "id": "b22",
+        "category": "other",
+        "actual_bin": null,
+        "correct": false
+      }
+    ],
+    "strict_pass": false,
+    "contacts": {
+      "contacts": 0,
+      "block_contacts": 3,
+      "platform_contacts": 0
+    },
+    "full_fixture": [
+      {
+        "category": "recyclable",
+        "result": "no_destination",
+        "summary": "bin2 已满（4 块），先清桶"
+      },
+      {
+        "category": "kitchen",
+        "result": "no_destination",
+        "summary": "bin2 已满（4 块），先清桶"
+      },
+      {
+        "category": "hazardous",
+        "result": "no_destination",
+        "summary": "bin3 已满（4 块），先清桶"
+      },
+      {
+        "category": "other",
+        "result": "no_destination",
+        "summary": "bin3 已满（4 块），先清桶"
+      }
+    ],
+    "after_empty_plan": "ok"
+  },
+  "sp4": {
+    "accepted": false,
+    "runs": [
+      {
+        "mode": "baseline",
+        "transition_moves": 8,
+        "completed": 4,
+        "contacts": {
+          "contacts": 0,
+          "block_contacts": 0,
+          "platform_contacts": 0
+        },
+        "strict_pass": true
+      },
+      {
+        "mode": "chained",
+        "transition_moves": 9,
+        "completed": 4,
+        "contacts": {
+          "contacts": 0,
+          "block_contacts": 0,
+          "platform_contacts": 0
+        },
+        "strict_pass": true
+      }
+    ]
+  },
+  "observation": {
+    "safe_bounds_pass": true,
+    "added_views": 4,
+    "rounds": [
+      {
+        "round": 1,
+        "views": 2,
+        "states": {
+          "uncertain": 5
+        }
+      },
+      {
+        "round": 2,
+        "views": 2,
+        "states": {
+          "uncertain": 3
+        }
+      }
+    ],
+    "metrics": [
+      {
+        "detected": 4,
+        "matched": 2,
+        "visible_targets": 3,
+        "unmatched_detections": 2,
+        "missed_targets": 1,
+        "centre_error_p90_mm": 0.22,
+        "no_roi": 2,
+        "known_tower_preserved": true,
+        "uncertain": 0
+      },
+      {
+        "detected": 5,
+        "matched": 2,
+        "visible_targets": 3,
+        "unmatched_detections": 3,
+        "missed_targets": 1,
+        "centre_error_p90_mm": 0.95,
+        "no_roi": 2,
+        "known_tower_preserved": true,
+        "uncertain": 3
+      }
+    ],
+    "geometry_preserved": true,
+    "perception_acceptance": false,
+    "reason": "Matched targets do not increase; unmatched detections and matched p90 do not improve."
+  }
+}

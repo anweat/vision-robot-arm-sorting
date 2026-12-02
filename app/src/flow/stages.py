@@ -89,6 +89,11 @@ def scan(sess: FlowSession, console: str | None = None, bins_design: str | None 
     url = _use_console(console)
     if not really:
         raise RuntimeError("scan moves the arm: pass really=True (CLI --really)")
+    if isinstance(refine, dict):
+        from .refine_options import validate
+        validate(refine)
+        if not _is_sim(url):
+            raise RuntimeError('bounded refine candidate is simulation-only; hardware support pending')
     _confirm_onsite(url, confirm, "scan")
     import console_grasp as G
     import field_scan as FS
@@ -114,7 +119,11 @@ def scan(sess: FlowSession, console: str | None = None, bins_design: str | None 
                     R.use_bins(R.locate_bins(run, bins_design))  # look poses keep off the bins; blocks in them are done
                 scene = R.build_scene(run)
                 R.use_registration(scene["registration"])
-                R.refine(run, scene, lease)
+                if isinstance(refine, dict):
+                    from pipeline.observation import refine_bounded
+                    refine_bounded(run, scene, lease, refine)
+                else:
+                    R.refine(run, scene, lease)
         finally:
             R.needs_refine = weak
         refined = len(json.loads((run / "views.json").read_text(encoding="utf-8"))) - before
@@ -141,6 +150,12 @@ def locate(sess: FlowSession, scan_dir: str | Path | None = None, bins_design: s
     t = tuning or planning.tuning.default()
     run_dir = Path(scan_dir) if scan_dir else sess.file("scan")
     scene = R.build_scene(run_dir)
+    if (run_dir/'bounded_observation.json').exists():
+        from pipeline.observation import weak
+        for cube in scene.get('cubes', []):
+            cube.update(position_source='scan', confirmation='uncertain' if weak(cube) else 'confirmed')
+            if cube['confirmation'] == 'confirmed':
+                cube['last_seen_at'] = time.time()
     reg = scene.get("registration") or {}
     if reg.get("views"):
         ox, oy = reg["map_origin_base_cm"][0] / 100, reg["map_origin_base_cm"][1] / 100
@@ -164,6 +179,10 @@ def locate(sess: FlowSession, scan_dir: str | Path | None = None, bins_design: s
             score=cube.get("score"), colour=cube.get("colour"), sticker=cube.get("sticker"),
             views=(cube.get("detector") or {}).get("views"),
             map_cm=cube["map_cm"], source=cube.get("found_by") or cube.get("source")))
+        if 'confirmation' in cube:
+            objects[-1].update(confirmation=cube['confirmation'], position_source=cube['position_source'])
+            if 'last_seen_at' in cube:
+                objects[-1]['last_seen_at'] = cube['last_seen_at']
     if bins_design:
         found = R.locate_bins(run_dir, bins_design)
         g = found.design["geometry_mm"]

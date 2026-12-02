@@ -127,9 +127,21 @@ class Runner:
         c = FS.check(self.script)
         if not c['ok']:
             raise StopFlow('脚本校验失败：' + '；'.join(e['message'] for e in c['errors']))
-        if c["unavailable"]:
+        def bounded(a):
+            if isinstance(a, dict):
+                if a.get('step') == 'scan' and isinstance((a.get('with') or {}).get('refine'), dict):
+                    return True
+                return any(bounded(v) for v in a.values())
+            return isinstance(a, list) and any(bounded(v) for v in a)
+        if self.ctx.really and ('look' in c['uses'] or bounded(self.script)):
+            if not SP.ST._is_sim(SP.ST._use_console(self.ctx.console)):
+                raise StopFlow('复看/有界补拍候选仅限仿真，整份脚本在任何动作前拒绝实机执行')
+        unavailable = [u for u in c['unavailable'] if not (
+            CAPABILITIES[u].get('simulation_only') and self.ctx.really
+            and SP.ST._is_sim(SP.ST._use_console(self.ctx.console)))]
+        if unavailable:
             raise StopFlow("脚本用到了还不可用的能力：" + "；".join(
-                f"{u}（{CAPABILITIES[u]['needs']}）" for u in c["unavailable"]))
+                f"{u}（{CAPABILITIES[u]['needs']}）" for u in unavailable))
 
     def actions(self, actions, in_block: bool, path: str = "steps") -> None:
         for i, a in enumerate(actions):
@@ -182,7 +194,7 @@ class Runner:
             elif self.retrying:                     # inside retry.do: end this attempt, let retry judge
                 raise AttemptFailed(out.result)
             else:                                   # nobody said what to do with this result
-                self.alarm(f"{name}_{out.result}", "skip_block" if in_block else "stop", out.summary)
+                self.alarm(f"{name}_{out.result}", CAPABILITIES[name].get("failure_action", "skip_block" if in_block else "stop"), out.summary)
         return out
 
     def for_each(self, a: dict, path: str = "") -> None:
