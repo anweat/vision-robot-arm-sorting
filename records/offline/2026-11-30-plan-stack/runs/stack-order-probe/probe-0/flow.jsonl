@@ -1,0 +1,4 @@
+{"t": 1796050004.212, "event": "map", "objects": 4, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1796050004.212, "event": "phase_timing", "phase": "map", "seconds": 0.031681, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch3\\stack-order-probe\\probe-0", "details": {}}
+{"t": 1796050132.101, "event": "map", "objects": 4, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1796050132.101, "event": "phase_timing", "phase": "map", "seconds": 0.02391, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch3\\stack-order-probe\\probe-0", "details": {}}

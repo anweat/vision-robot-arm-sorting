@@ -1,0 +1,2 @@
+[{'pose': [89, 105, 35, -10], 'gain': [0.56]}, {'pose': [89, 110, 20, 0], 'gain': [0.57]}]
+{'result': 'uncertain', 'expected_layers': 2, 'expected_level': 1, 'expected_map_cm': [3, 18.5], 'category': 'kitchen', 'measured_map_cm': None, 'offset_mm': None, 'yaw_error_deg': None, 'tolerance_mm': 5.0, 'view_evidence': [{'view': 0, 'image': 'v0', 'gain': 0.3159, 'informative': True, 'matching_boxes': 1}, {'view': 1, 'image': 'v1', 'gain': 0.3221, 'informative': True, 'matching_boxes': 1}], 'reason': '需要至少两个完整、具有高度视差且相机基线不小于 2 cm 的当前视角', 'scene_updated': False}

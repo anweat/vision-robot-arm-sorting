@@ -1,0 +1,32 @@
+{
+ "pick": "b8",
+ "to": {
+  "table_m": [
+   0.03,
+   0.17
+  ]
+ },
+ "start": [
+  90,
+  105,
+  5,
+  5,
+  95
+ ],
+ "start_j6": 30,
+ "tuning": {
+  "search": {
+   "grasp_tiers": [
+    "full"
+   ],
+   "fine_retry": {
+    "enabled": true
+   }
+  },
+  "execute": {
+   "grasp_openings": {
+    "enabled": true
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-01",
+  "performed_by": "Codex",
+  "base_commit": "4dd0a472e8bb65ab19938630035a4bb27381a0c9",
+  "hardware_trials": 0,
+  "entries": [
+    {
+      "id": "SP4",
+      "status": "baseline_failed_chaining_not_implemented",
+      "complete": false
+    },
+    {
+      "id": "CA1",
+      "status": "four_final_bins_correct_contact_free_acceptance_failed",
+      "final_correct": 4,
+      "total": 4,
+      "block_contacts": 3
+    }
+  ],
+  "tests": {
+    "dev_total": 122,
+    "dev_failed": 0,
+    "new_audit_tests": 4,
+    "production_code_changed": false
+  },
+  "previous_batch": "records/offline/2026-12-01-known-level/progress.json"
+}

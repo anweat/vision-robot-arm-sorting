@@ -1,0 +1,162 @@
+{
+ "date": "2026-12-02",
+ "hardware_trials": 0,
+ "runs": [
+  {
+   "mode": "baseline",
+   "cases": [
+    {
+     "id": "b36",
+     "planned": true,
+     "executed": true,
+     "chain": false,
+     "fallback": null,
+     "transition_moves": 2,
+     "stopped": null
+    },
+    {
+     "id": "b37",
+     "planned": true,
+     "executed": true,
+     "chain": false,
+     "fallback": null,
+     "transition_moves": 2,
+     "stopped": null
+    },
+    {
+     "id": "b38",
+     "planned": true,
+     "executed": true,
+     "chain": false,
+     "fallback": null,
+     "transition_moves": 2,
+     "stopped": null
+    },
+    {
+     "id": "b39",
+     "planned": true,
+     "executed": true,
+     "chain": false,
+     "fallback": null,
+     "transition_moves": 2,
+     "stopped": null
+    }
+   ],
+   "placements": [
+    {
+     "id": "b36",
+     "category": "recyclable",
+     "actual_bin": 2,
+     "correct": true
+    },
+    {
+     "id": "b37",
+     "category": "kitchen",
+     "actual_bin": 2,
+     "correct": true
+    },
+    {
+     "id": "b38",
+     "category": "hazardous",
+     "actual_bin": 3,
+     "correct": true
+    },
+    {
+     "id": "b39",
+     "category": "other",
+     "actual_bin": 3,
+     "correct": true
+    }
+   ],
+   "transition_moves": 8,
+   "completed": 4,
+   "contacts": {
+    "contacts": 0,
+    "block_contacts": 0,
+    "platform_contacts": 0
+   },
+   "strict_pass": true
+  },
+  {
+   "mode": "chained",
+   "cases": [
+    {
+     "id": "b42",
+     "planned": true,
+     "executed": true,
+     "chain": true,
+     "fallback": null,
+     "transition_moves": 2,
+     "stopped": null
+    },
+    {
+     "id": "b43",
+     "planned": true,
+     "executed": true,
+     "chain": true,
+     "fallback": null,
+     "transition_moves": 3,
+     "stopped": null
+    },
+    {
+     "id": "b44",
+     "planned": true,
+     "executed": true,
+     "chain": true,
+     "fallback": null,
+     "transition_moves": 2,
+     "stopped": null
+    },
+    {
+     "id": "b45",
+     "planned": true,
+     "executed": true,
+     "chain": false,
+     "fallback": null,
+     "transition_moves": 2,
+     "stopped": null
+    }
+   ],
+   "placements": [
+    {
+     "id": "b42",
+     "category": "recyclable",
+     "actual_bin": 2,
+     "correct": true
+    },
+    {
+     "id": "b43",
+     "category": "kitchen",
+     "actual_bin": 2,
+     "correct": true
+    },
+    {
+     "id": "b44",
+     "category": "hazardous",
+     "actual_bin": 3,
+     "correct": true
+    },
+    {
+     "id": "b45",
+     "category": "other",
+     "actual_bin": 3,
+     "correct": true
+    }
+   ],
+   "transition_moves": 9,
+   "completed": 4,
+   "contacts": {
+    "contacts": 0,
+    "block_contacts": 0,
+    "platform_contacts": 0
+   },
+   "strict_pass": true
+  }
+ ],
+ "accepted": false,
+ "limits": [
+  "Experimental driver only; no default flow or production chain switch.",
+  "No rescan or truth refresh after initial scene; later scenes use planned releases.",
+  "First test requires zero J5 trim; hardware support is not asserted."
+ ]
+}

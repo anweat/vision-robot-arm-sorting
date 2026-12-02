@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-01",
+  "performed_by": "Codex",
+  "base_commit": "11fea54da98ea1f20eec68af590b43e23d00060a",
+  "hardware_trials": 0,
+  "entries": [
+    {
+      "id": "ST3",
+      "status": "opt_in_ordering_and_bounded_buffering_implemented_offline_pass_hardware_pending",
+      "order": "stack_plan",
+      "default_order": "reach",
+      "allowed_tiers": [
+        "full"
+      ],
+      "max_clearings": 2,
+      "accepted_trials": [
+        "stack-order-history-v3",
+        "stack-order-history-seed4",
+        "stack-order-two"
+      ],
+      "accepted_trial_count": 3,
+      "failed_development_trials": [
+        "stack-order-history",
+        "stack-order-history-v2"
+      ],
+      "hardware_acceptance_complete": false,
+      "known_initial_tower_required_for_historical_trials": true
+    }
+  ],
+  "tests": {
+    "app_total": 465,
+    "app_skipped": 9,
+    "dev_total": 118,
+    "stack_order_tests": 10,
+    "javascript_syntax": true
+  },
+  "previous_batch": "records/offline/2026-11-30-precision-routing/progress.json"
+}

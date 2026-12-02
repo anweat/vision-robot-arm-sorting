@@ -1,0 +1,9 @@
+test_complete_round (dev.tests.test_bin_round_audit.RoundAuditTest.test_complete_round) ... ok
+test_incomplete_counter_or_duplicate_category_cannot_pass (dev.tests.test_bin_round_audit.RoundAuditTest.test_incomplete_counter_or_duplicate_category_cannot_pass) ... ok
+test_previously_correct_block_displaced (dev.tests.test_bin_round_audit.RoundAuditTest.test_previously_correct_block_displaced) ... ok
+test_zero_contacts_do_not_pass_unexecuted_round (dev.tests.test_bin_round_audit.RoundAuditTest.test_zero_contacts_do_not_pass_unexecuted_round) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

@@ -1,0 +1,11 @@
+.....................................................................C:\Users\Liuziyi\AppData\Local\Temp\tmpburzt9di\execution.jsonl:1: Expecting value: line 1 column 10 (char 9)
+.................C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 409: 'Conflict'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+joint direction passing n signed_median signed_p90 signed_max abs_p90 abs_max (deg)
+missing readbacks: 0; warnings: 1
+official garbage model unavailable: No module named 'ais_bench'
+................................
+----------------------------------------------------------------------
+Ran 118 tests in 17.814s
+
+OK

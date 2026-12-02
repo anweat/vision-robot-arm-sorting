@@ -1,0 +1,183 @@
+{
+ "scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch3\\scan-place-air-fine\\other\\scan",
+ "registration": {
+  "method": "bundle",
+  "views": 3,
+  "map_origin_base_cm": [
+   0.05,
+   6.77,
+   -1.43
+  ],
+  "yaw_deg": -0.06,
+  "spread_cm": [
+   0.02,
+   0.02,
+   0.18
+  ],
+  "bundle": {
+   "views": 8,
+   "with_codes": 5,
+   "codes": 12,
+   "reprojection_px_median": 0.29,
+   "correction_rot_deg_median": 0.25,
+   "correction_t_mm_median": 0.8,
+   "bias_rot_deg": [
+    0.13,
+    0.18,
+    0.21
+   ],
+   "bias_t_mm": [
+    -1.5,
+    -1.2,
+    0.7
+   ],
+   "origin_cm": [
+    -0.09,
+    6.97,
+    -1.43
+   ],
+   "yaw_deg": -0.28
+  }
+ },
+ "placed_by": "scan registration",
+ "registration_yaw_applied": false,
+ "table_z_m": -0.0087,
+ "objects": [
+  {
+   "id": 1,
+   "name": "b1",
+   "kind": "block",
+   "class": "other",
+   "centre_m": [
+    0.0359,
+    0.2425
+   ],
+   "yaw_deg": -1.5,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.005,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.635,
+   "colour": "yellow",
+   "sticker": null,
+   "views": 5,
+   "map_cm": [
+    3.54,
+    17.48
+   ],
+   "source": "colour, detector agrees"
+  },
+  {
+   "id": 2,
+   "name": "b2",
+   "kind": "block",
+   "class": "recyclable",
+   "centre_m": [
+    0.0758,
+    0.1834
+   ],
+   "yaw_deg": 15.0,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.005,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.565,
+   "colour": "blue",
+   "sticker": null,
+   "views": 4,
+   "map_cm": [
+    7.53,
+    11.57
+   ],
+   "source": "colour, detector agrees"
+  },
+  {
+   "id": 3,
+   "name": "b3",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    -0.0699,
+    0.2082
+   ],
+   "yaw_deg": -9.8,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.005,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.484,
+   "colour": "red",
+   "sticker": null,
+   "views": 4,
+   "map_cm": [
+    -7.04,
+    14.05
+   ],
+   "source": "colour, detector agrees"
+  },
+  {
+   "id": 4,
+   "name": "b4",
+   "kind": "block",
+   "class": "kitchen",
+   "centre_m": [
+    -0.0647,
+    0.2707
+   ],
+   "yaw_deg": 19.0,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.005,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.384,
+   "colour": null,
+   "sticker": null,
+   "views": 2,
+   "map_cm": [
+    -6.52,
+    20.3
+   ],
+   "source": "detector {'kitchen': 1.9} over 2 views"
+  },
+  {
+   "id": 5,
+   "name": "b5",
+   "kind": "block",
+   "class": "other",
+   "centre_m": [
+    -0.0025,
+    0.2897
+   ],
+   "yaw_deg": 0.0,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.005,
+   "sigma_yaw_deg": 5.0,
+   "score": -1.0,
+   "colour": null,
+   "sticker": null,
+   "views": 2,
+   "map_cm": [
+    -0.3,
+    22.2
+   ],
+   "source": "detector"
+  }
+ ],
+ "t": 1796049990.5481734
+}

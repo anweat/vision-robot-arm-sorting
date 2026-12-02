@@ -1,0 +1,168 @@
+{"t": 1796194869.2444274, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\baseline\\scan", "view": 0, "pose": [99.2622535613556, 124.9015687350909, 1.0757831195177843, 0.027861491318392773, 92.01865447824397, 30], "name": "high_j1_100", "markers": null, "official": []}
+{"t": 1796194871.0900278, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\baseline\\scan", "view": 1, "pose": [70.73547951628638, 124.9015687350909, 0.04869819356091598, 0.027861491318392773, 92.01865447824397, 30], "name": "high_j1_70", "markers": null, "official": []}
+{"t": 1796194874.1135108, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\baseline\\scan", "view": 2, "pose": [109.88699062217216, 105.06696135813662, 13.598565626442648, 0.027861491318392773, 92.01865447824397, 30], "name": "mid_j1_110", "markers": null, "official": []}
+{"t": 1796194875.9936697, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\baseline\\scan", "view": 3, "pose": [81.40363215399643, 119.37653820518862, 0.14881648214714355, 0.027861491318392773, 92.01865447824397, 30], "name": "high_j1_80", "markers": null, "official": []}
+{"t": 1796194878.9611628, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\baseline\\scan", "view": 4, "pose": [41.40739340224382, 90.18478218184386, 29.989223149121596, 0.027861491318392773, 92.01865447824397, 30], "name": "side_j1_40", "markers": null, "official": []}
+{"t": 1796194881.2437475, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\baseline\\scan", "view": 5, "pose": [60.510572317084566, 105.84612934067964, 5.87127407239112, 0.027861491318392773, 92.01865447824397, 30], "name": "near_j1_62", "markers": null, "official": []}
+{"t": 1796194883.0325942, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\baseline\\scan", "view": 6, "pose": [89.78657478923638, 105.10981672404729, 5.069383515353962, 0.027861491318392773, 92.01865447824397, 30], "name": "near_j1_90", "markers": null, "official": []}
+{"t": 1796194885.274751, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\baseline\\scan", "view": 7, "pose": [116.8065142664768, 105.51899349568825, 5.069383515353962, 0.027861491318392773, 92.01865447824397, 30], "name": "near_j1_118", "markers": null, "official": []}
+{"mode": "baseline", "seconds": 24.35, "scan": {"scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\baseline\\scan", "console": "http://127.0.0.1:8785", "views": 8, "refine_views": 0, "observe": "field", "bin_views": false}, "metrics": {"detected": 4, "matched": 2, "visible_targets": 3, "unmatched_detections": 2, "missed_targets": 1, "centre_error_p90_mm": 3.4, "no_roi": 1, "known_tower_preserved": true, "uncertain": 0, "reconciled": {"scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\baseline\\scan", "registration": {"method": "bundle", "views": 5, "map_origin_base_cm": [0.07, 6.43, -1.56], "yaw_deg": -0.03, "spread_cm": [1.65, 0.79, 0.25], "bundle": {"views": 8, "with_codes": 6, "codes": 21, "reprojection_px_median": 0.43, "correction_rot_deg_median": 12.09, "correction_t_mm_median": 17.8, "bias_rot_deg": [1.15, -1.21, -2.9], "bias_t_mm": [-9.0, 44.4, -23.2], "origin_cm": [-0.22, 1.95, -1.56], "yaw_deg": -1.19}}, "placed_by": "scan registration", "registration_yaw_applied": false, "table_z_m": -0.0087, "objects": [{"id": 1, "name": "b1", "kind": "block", "class": "other", "centre_m": [-0.0693, 0.2344], "yaw_deg": -27.1, "size_m": [0.03, 0.03, 0.03], "sigma_xy_m": 0.0172, "sigma_yaw_deg": 5.0, "score": 0.559, "colour": "yellow", "sticker": null, "views": 6, "map_cm": [-7.0, 17.01], "source": "colour, detector agrees"}, {"id": 2, "name": "b2", "kind": "block", "class": "recyclable", "centre_m": [-0.0288, 0.2491], "yaw_deg": 37.5, "size_m": [0.03, 0.03, 0.03], "sigma_xy_m": 0.0172, "sigma_yaw_deg": 5.0, "score": 0.511, "colour": "blue", "sticker": null, "views": 5, "map_cm": [-2.95, 18.48], "source": "colour, detector agrees"}, {"id": 3, "name": "b3", "kind": "block", "class": "kitchen", "centre_m": [0.0377, 0.2733], "yaw_deg": 0.0, "size_m": [0.03, 0.03, 0.03], "sigma_xy_m": 0.0172, "sigma_yaw_deg": 5.0, "score": -1.0, "colour": null, "sticker": null, "views": 3, "map_cm": [3.7, 20.9], "source": "detector"}, {"id": 4, "name": "b4", "kind": "block", "class": "hazardous", "centre_m": [0.0287, 0.2323], "yaw_deg": 6.0, "size_m": [0.03, 0.03, 0.03], "sigma_xy_m": 0.0172, "sigma_yaw_deg": 5.0, "score": 0.217, "colour": null, "sticker": null, "views": 2, "map_cm": [2.8, 16.8], "source": "detector"}, {"id": 1, "name": "b5", "kind": "block", "class": "hazardous", "centre_m": [0.030699999999999998, 0.2525], "yaw_deg": 0.0, "size_m": [0.03, 0.03, 0.03], "sigma_xy_m": 0.002, "bottom_m": 0.0, "position_source": "execution", "confirmation": "uncertain"}, {"id": 2, "name": "b6", "kind": "block", "class": "kitchen", "centre_m": [0.030699999999999998, 0.2525], "yaw_deg": 0.0, "size_m": [0.03, 0.03, 0.03], "sigma_xy_m": 0.002, "bottom_m": 0.03, "position_source": "execution", "confirmation": "uncertain"}], "t": 1796194891.0402484}}, "contacts": {"contacts": 0, "block_contacts": 0, "platform_contacts": 0}}
+heartbeat failed after 2.1 s: URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))
+heartbeat slow: 2.1 s at 15:02:22
+heartbeat failed after 2.0 s: URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))
+heartbeat slow: 2.0 s at 15:02:25
+heartbeat failed after 2.1 s: URLError(ConnectionRefusedError(10061, '由于目标计算机积极拒绝，无法连接。', None, 10061, None))
+heartbeat slow: 2.1 s at 15:02:27
+{"t": 1796194894.2478275, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\bounded\\scan_01\\scan", "view": 0, "pose": [100.92810327703518, 124.9883350258462, 0.4478401815271812, 0.0027647409234988762, 92.01865447824397, 30], "name": "high_j1_100", "markers": null, "official": []}
+{"t": 1796194896.5044632, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\bounded\\scan_01\\scan", "view": 1, "pose": [70.87242427516689, 124.9883350258462, 0.060820687565056986, 0.0027647409234988762, 92.01865447824397, 30], "name": "high_j1_70", "markers": null, "official": []}
+{"t": 1796194899.3702607, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\bounded\\scan_01\\scan", "view": 2, "pose": [108.83217461141894, 106.18226613788248, 14.561618747833768, 0.0027647409234988762, 92.01865447824397, 30], "name": "mid_j1_110", "markers": null, "official": []}
+{"t": 1796194901.639898, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\bounded\\scan_01\\scan", "view": 3, "pose": [81.11781453522507, 119.9213911829069, 0.9317132929233529, 0.0027647409234988762, 92.01865447824397, 30], "name": "high_j1_80", "markers": null, "official": []}
+{"t": 1796194904.3149755, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\bounded\\scan_01\\scan", "view": 4, "pose": [40.495293658794424, 90.25238309797678, 29.367435161232894, 0.0027647409234988762, 92.01865447824397, 30], "name": "side_j1_40", "markers": null, "official": []}
+{"t": 1796194906.6572125, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\bounded\\scan_01\\scan", "view": 5, "pose": [61.417478605732924, 105.6489561092126, 5.126985596913949, 0.0027647409234988762, 92.01865447824397, 30], "name": "near_j1_62", "markers": null, "official": []}
+{"t": 1796194909.3977444, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\bounded\\scan_01\\scan", "view": 6, "pose": [88.59888547550212, 105.7399392027438, 5.126985596913949, 0.0027647409234988762, 92.01865447824397, 30], "name": "near_j1_90", "markers": null, "official": []}
+{"t": 1796194911.6219566, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\bounded\\scan_01\\scan", "view": 7, "pose": [116.80781476215611, 105.5156065351974, 5.126985596913949, 0.0027647409234988762, 92.01865447824397, 30], "name": "near_j1_118", "markers": null, "official": []}
+{"t": 1796194921.5589929, "event": "refine_view", "cube": [3.3, 21.1], "pose": [83.46834001496713, 129.30923249080655, 5.126985596913949, 0.0027647409234988762, 92.01865447824397, 30]}
+{"t": 1796194930.7674358, "event": "refine_view", "cube": [4.5, 17.0], "pose": [78.14816206120472, 129.37898072729723, 1.3788512372985466, 0.0027647409234988762, 92.01865447824397, 30]}
+{"t": 1796194937.147161, "event": "observe_round", "round": 1, "views": 2, "states": {"uncertain": 2}}
+{"t": 1796194939.479801, "event": "refine_skipped", "cube": [3.31, 21.11], "reason": "already used inspection pose; keep uncertain"}
+Traceback (most recent call last):
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 1321, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1367, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1413, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1032, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py", line 874, in create_connection
+    raise exceptions[0]
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py", line 859, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\src\flow\stages.py", line 124, in scan
+    refine_bounded(run, scene, lease, refine)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\src\pipeline\observation.py", line 53, in refine_bounded
+    scene=R.refine(folder,scene,session)
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\src\pipeline\run.py", line 371, in refine
+    look = G.look_pose(bx, by, G.status()["pose"])
+                               ~~~~~~~~^^
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\src\tools\console_step.py", line 40, in status
+    return call('/api/status')
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\src\tools\console_step.py", line 33, in call
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 487, in open
+    response = self._open(req, data)
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 464, in _call_chain
+    result = func(*args)
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 1350, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 1324, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 1321, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1367, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1413, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1362, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1122, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1066, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\client.py", line 1032, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py", line 874, in create_connection
+    raise exceptions[0]
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py", line 859, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\30817\vision-robot-arm-sorting-convergence\dev\tools\bounded_observation_check.py", line 97, in <module>
+    a=p.parse_args();r=run(a.console,a.out);raise SystemExit(0 if r['safe_bounded_pass'] else 1)
+                       ~~~^^^^^^^^^^^^^^^^^
+  File "D:\30817\vision-robot-arm-sorting-convergence\dev\tools\bounded_observation_check.py", line 56, in run
+    outcome=SP.scan(ctx,refine=dict(mode='weak',rounds=2,max_views=8))
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\src\flow\steps.py", line 251, in scan
+    ST.scan(sub, console=ctx.console, bins_design=bins, really=True, confirm=lambda _q: "yes",
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            refine=refine if isinstance(refine, dict) else refine is True, refine_near=near, observe=observe)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\src\flow\timing.py", line 14, in measured
+    result = fn(sess, *args, **kwargs)
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\src\flow\stages.py", line 117, in scan
+    with G.Session() as lease:
+         ~~~~~~~~~^^
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\src\tools\console_step.py", line 73, in __exit__
+    call('/api/stop', {}, token=self.token, owner=self.owner)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\src\tools\console_step.py", line 33, in call
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 487, in open
+    response = self._open(req, data)
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 464, in _call_chain
+    result = func(*args)
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 1350, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 1324, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>

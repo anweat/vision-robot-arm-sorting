@@ -77,7 +77,10 @@ class Context:
     def block_session(self) -> FlowSession:
         if not self.block:
             raise RuntimeError("no block chosen: run inside for_each, or pass --block")
-        return FlowSession(self.sess.path / "blocks" / self.block["name"])
+        folder = self.sess.path / "blocks" / self.block["name"]
+        if self.block.get('_stack_attempt'):
+            folder = folder / self.block['_stack_attempt']
+        return FlowSession(folder)
 
     def make_backend(self):
         return self.backend() if self.backend else None
@@ -100,6 +103,8 @@ class Context:
                 if any(e.get("ok") and "place" in (e.get("phases") or []) for e in ends):
                     named = next((b for b in blocks(self.first_scene) if b["name"] == d.parent.name), None)
                     if named:
+                        if (d.parent / 'plan.json').exists():
+                            named = dict(named, to=load_json(d.parent / 'plan.json').get('task', {}).get('to', {}))
                         self.sorted.append(named)
 
 
@@ -220,7 +225,11 @@ def _scene_after_place(ctx: Context) -> None:
     ST.build_map(after)
     ctx.scene, ctx.map_path = scene, after.file("collision_map.json")
     if "stack_on" in dest:
+        if obj['name'] in ctx.tower:
+            ctx.tower.remove(obj['name'])
         ctx.tower.append(obj["name"])
+    elif ctx.tower and ctx.tower[-1] == obj['name']:
+        ctx.tower.pop()
 
 
 # ---------------------------------------------------------------------------------------------- steps
@@ -240,7 +249,7 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
         # refine: true -- a close view of the weakly seen blocks; "block" -- of the current block (a retry)
         near = ctx.block["centre_m"] if refine == "block" and ctx.block else None
         ST.scan(sub, console=ctx.console, bins_design=bins, really=True, confirm=lambda _q: "yes",
-                refine=refine is True, refine_near=near, observe=observe)
+                refine=refine if isinstance(refine, dict) else refine is True, refine_near=near, observe=observe)
         back = home(ctx)                 # plans start at the observe pose; the scan ends at its last view
         if back.result != "done":
             raise RuntimeError(f"扫描后回观察位失败：{back.summary}")
@@ -250,6 +259,10 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
         located = sub.load("located.json")
         noise = mark_noise(located, int(min_views))
         sub.save("located.json", located)
+    if isinstance(refine, dict) and ctx.scene is not None and ctx.tower:
+        from pipeline.observation import reconcile_towers
+        sub.save('located.before-tower-reconciliation.json', sub.load('located.json'))
+        sub.save('located.json', reconcile_towers(sub.load('located.json'), ctx.scene, ctx.tower))
     ST.build_map(sub)
     ctx.scene = sub.load("located.json")
     ctx.map_path = sub.file("collision_map.json")
@@ -281,15 +294,46 @@ def plan(ctx: Context, to="by_class", table_m=None, start=None, tuning=None, on=
     to=stack, on=top: onto the tower this run is building (ctx.tower); with no tower yet the current block is
     its base and stays where it is (result `base`)."""
     ctx.load_latest()
-    current = _find(ctx.scene, ctx.block)          # the latest scan names blocks afresh: match by position
+    if ctx.block.get('_stack_tuning'):
+        tuning = ctx.block['_stack_tuning']
+        start = ctx.block['_stack_start'][:5]
+    if ctx.block.get('_stack_buffer'):
+        to, table_m = 'table', ctx.block['_stack_buffer']
+    if ctx.block.get('_stack_attempt'):
+        # This loop forbids rescans and retains exact model identities. XY alone aliases
+        # a tower top to its support because they occupy the same horizontal position.
+        current = next((o for o in blocks(ctx.scene) if o['name'] == ctx.block['name']), None)
+    else:
+        current = _find(ctx.scene, ctx.block)      # the latest scan names blocks afresh: match by position
     if current is None:
         return Outcome("gone", f"当前场景里找不到 {ctx.block['name']}")
+    if current.get('confirmation') == 'uncertain':
+        return Outcome('rejected', '二次观察后仍不确定，跳过抓取，不把未确认位置当真值')
     name = current["name"]
+    if to == 'stack' and on == 'top' and len(ctx.tower) >= int(levels):
+        return Outcome('no_destination', f'塔已经 {len(ctx.tower)} 层（上限 {levels}）')
+    if name in ctx.tower and name != ctx.tower[-1]:
+        return Outcome('rejected', '不能从已知塔的中间取块')
     if to == "by_class":
+        from pipeline.bin_routing import scene_bin, capacity
         cls = ctx.block.get("class")
-        target = next((b for b in bin_objects(ctx.scene) if b.get("class") == cls), None) if cls else None
+        target = scene_bin(ctx.scene.get("objects", []), cls)
         if target is None:
             return Outcome("no_destination", f"{ctx.block['name']}（{cls or '类别未知'}）没有对应的桶")
+        # Names are reassigned by a scan. Count accepted placements from the first scene,
+        # rather than deduplicating unrelated detections that happen to share a name.
+        initial = ctx.first_scene or ctx.scene
+        accepted = sum(o.get('kind') == 'block' and in_bin(o, initial) == target['name']
+                       for o in initial.get('objects', []))
+        for done in ctx.sorted:
+            if ((done.get('to') or {}).get('bin', done.get('bin')) == target['name']
+                    and in_bin(done, initial) != target['name']):
+                accepted += 1
+        seen = sum(o.get('kind') == 'block' and in_bin(o, ctx.scene) == target['name']
+                   for o in ctx.scene.get('objects', []))
+        count = max(accepted, seen)
+        if count >= capacity():
+            return Outcome('no_destination', f"{target['name']} 已满（{count} 块），先清桶")
         dests = [{"bin": target["name"], "mode": bin_mode}]
     elif to == "table":
         spots = [list(table_m)] if table_m else free_spots(ctx.scene, current)[:SPOT_TRIES]
@@ -322,6 +366,8 @@ def plan(ctx: Context, to="by_class", table_m=None, start=None, tuning=None, on=
         task = dict(pick=name, to=dest)
         if start:
             task["start"] = list(start)
+        if ctx.block.get('_stack_start'):
+            task['start_j6'] = ctx.block['_stack_start'][5]
         if tuning:
             task["tuning"] = tuning
         if ctx.block.get("failed_j5"):             # a retry: close the jaw across the other faces
@@ -423,6 +469,9 @@ def place(ctx: Context, motion: str | None = None, **_) -> Outcome:
         return Outcome("failed", f"放置中途停止：{r['stopped']}", dict(stopped=r["stopped"]))
     ctx.sorted.append(ctx.block)
     _scene_after_place(ctx)
+    if ctx.block.get('_stack_buffer'):
+        ctx.sorted = [b for b in ctx.sorted if b['name'] != ctx.block['name']]
+        ctx.block['_stack_buffer_complete'] = True
     return Outcome("done", f"已放到 {ctx.block.get('bin', '目标位')}")
 
 
@@ -444,6 +493,12 @@ def verify(ctx: Context, scope: str = "round", tolerance_m: float = 0.015, **_) 
     return Outcome("ok" if ok else "mismatch", summary, dict(left=left, moved=moved, before=len(before), after=len(after)))
 
 
+def look(ctx: Context, at="tower", registration=None, **_) -> Outcome:
+    from .inspection import inspect_tower
+    result = inspect_tower(ctx, at=at, registration=registration)
+    return Outcome(result['result'], result.get('reason', result['result']), result)
+
+
 def home(ctx: Context, **_) -> Outcome:
     backend = ctx.make_backend()
     owned = backend is None
@@ -462,7 +517,7 @@ def home(ctx: Context, **_) -> Outcome:
 
 
 STEPS: dict[str, Callable[..., Outcome]] = dict(scan=scan, relocate=relocate, plan=plan, grasp=grasp, check=check,
-                                                back_off=back_off, place=place, verify=verify, home=home)
+                                                back_off=back_off, place=place, verify=verify, look=look, home=home)
 
 
 def order_blocks(scene: dict, order: str = "reach") -> list[dict]:

@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "attempts": [
+    {
+      "search": "normal",
+      "ok": false,
+      "reasons": [
+        "[full] grasp 0 (pitch 142 J5 90): place: [full] pitch 142 J5 90.0: no IK for the release",
+        "[full] grasp 1 (pitch 142 J5 270.0): place: [full] pitch 142 J5 270.0: no IK for the release",
+        "[full] grasp 2 (pitch 137 J5 90): place: [full] pitch 137 J5 90.0: release pose: gripper hits bin2",
+        "[full] grasp 3 (pitch 137 J5 270.0): place: [full] pitch 137 J5 270.0: release pose: gripper hits b15",
+        "[full] grasp 4 (pitch 132 J5 90): place: [full] pitch 132 J5 90.0: release pose: gripper hits bin2",
+        "[full] grasp 5 (pitch 132 J5 269.5): place: [full] pitch 132 J5 269.5: release pose: gripper hits b15",
+        "[pipeline] grasp 0 (pitch 142 J5 90): place: [touching] pitch 142 J5 90.0: no IK for the release",
+        "[pipeline] grasp 1 (pitch 142 J5 270.0): place: [touching] pitch 142 J5 270.0: no IK for the release",
+        "[pipeline] grasp 2 (pitch 137 J5 90): place: [touching] pitch 137 J5 90.0: release pose: gripper hits bin2",
+        "[pipeline] grasp 3 (pitch 137 J5 270.0): place: [touching] pitch 137 J5 270.0: the fingers cannot open there without touching something (down to 38 mm)",
+        "[pipeline] grasp 4 (pitch 132 J5 90): place: [touching] pitch 132 J5 90.0: release pose: gripper hits bin2",
+        "[pipeline] grasp 5 (pitch 132 J5 269.5): place: [touching] pitch 132 J5 269.5: the fingers cannot open there without touching something (down to 38 mm)"
+      ],
+      "timing": {
+        "pick_s": 1.0797292999995989,
+        "place_s": 0.698067299998911,
+        "place_attempts": 12
+      }
+    },
+    {
+      "search": "fine_pitch",
+      "ok": true,
+      "reasons": [],
+      "timing": {
+        "pick_s": 0.4589658999993844,
+        "place_s": 0.5164986000008867,
+        "place_attempts": 2
+      }
+    }
+  ],
+  "source_task": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch2\\vertical-sp3\\unstack\\task.json",
+  "source_map": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch2\\vertical-sp3\\unstack\\collision_map.json",
+  "source_task_sha256": "530c33c1bee99b85dccea1b7ec646043f518021d71abcda891c3f181be9df0ce",
+  "source_map_sha256": "f06d3b4e15b3e532df0f8984d6b0b966e0edb57005649b4ea9055467fd424add"
+}

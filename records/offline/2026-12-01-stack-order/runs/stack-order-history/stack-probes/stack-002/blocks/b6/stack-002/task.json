@@ -1,0 +1,32 @@
+{
+ "pick": "b6",
+ "to": {
+  "stack_on": "b4"
+ },
+ "start": [
+  90,
+  105,
+  5,
+  5,
+  95
+ ],
+ "start_j6": 30,
+ "tuning": {
+  "search": {
+   "grasp_tiers": [
+    "full"
+   ],
+   "fine_retry": {
+    "enabled": false
+   },
+   "pitch_step_deg": 2,
+   "pitch_max_tried": 200,
+   "grasp_candidate_limit": 128
+  },
+  "execute": {
+   "grasp_openings": {
+    "enabled": true
+   }
+  }
+ }
+}

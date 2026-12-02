@@ -1,0 +1,2 @@
+{"t": 1796194435.715, "event": "plan", "ok": true, "steps": 11, "pick": "b35", "to": {"bin": "bin2", "mode": "set"}, "reasons": []}
+{"t": 1796194435.717, "event": "phase_timing", "phase": "plan", "seconds": 2.57882, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bin-capacity-v1\\after-empty\\blocks\\b35", "details": {"pick_s": 1.3491091999999298, "place_s": 1.1567362999999204, "place_attempts": 1}}

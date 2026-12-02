@@ -1,0 +1,17 @@
+# Geometry reconstruction, not a fresh hardware scan or classification check.
+# Confirmed red tower bottom from PR8, green/blue from the remaining scan; heights use the 3 cm model.
+# Map v4 translation applied from recorded base coordinates. Unverified detections excluded.
+name: gr3_tower_20261125
+title: PR8 受塔阻挡的绿块几何复现（不放宽碰撞余量）
+map: map_a4_v4
+locate: truth
+table_trim: true
+seed: 3
+faults: {stop_short_deg: 1.5}
+blocks:
+  - {tag: red, category: hazardous, map_cm: [2.04, 16.71], yaw: -2.2}
+  - {tag: yellow, category: other, "on": red, map_cm: [2.04, 16.71], yaw: -2.2}
+  - {tag: blue, category: recyclable, map_cm: [-3.64, 11.51], yaw: 3.0}
+  - {tag: green, category: kitchen, map_cm: [8.4, 18.23], yaw: 12.3}
+cases:
+  - {name: green, pick: green, to: {table_m: [-0.085, 0.255]}, expect: {"on": table}}

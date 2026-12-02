@@ -1,0 +1,28 @@
+{"t": 1796093595.258, "event": "step", "session": "stack-order-history-seed4", "step": "flow", "state": "started", "summary": "叠积木（预设动作）", "path": ""}
+{"t": 1796093595.259, "event": "step", "session": "stack-order-history-seed4", "step": "led", "state": "started", "path": "steps[0]"}
+{"t": 1796093595.264, "event": "step", "session": "stack-order-history-seed4", "step": "led", "state": "done", "result": "done", "summary": "蓝灯", "path": "steps[0]"}
+{"t": 1796093595.264, "event": "step", "session": "stack-order-history-seed4", "step": "scan", "state": "started", "path": "steps[1]"}
+{"t": 1796093595.293, "event": "step", "session": "stack-order-history-seed4", "step": "scan", "state": "done", "result": "done", "summary": "找到 4 块、0 个桶", "path": "steps[1]"}
+{"t": 1796093601.737, "event": "step", "session": "stack-order-history-seed4", "step": "plan", "state": "started", "block": "b18", "path": "steps[2].do[0]"}
+{"t": 1796093602.275, "event": "step", "session": "stack-order-history-seed4", "step": "plan", "state": "done", "result": "ok", "summary": "10 步，去 table", "block": "b18", "path": "steps[2].do[0]"}
+{"t": 1796093602.276, "event": "step", "session": "stack-order-history-seed4", "step": "grasp", "state": "started", "block": "b18", "path": "steps[2].do[1]"}
+{"t": 1796093605.662, "event": "step", "session": "stack-order-history-seed4", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b18", "path": "steps[2].do[1]"}
+{"t": 1796093605.662, "event": "step", "session": "stack-order-history-seed4", "step": "check", "state": "started", "block": "b18", "path": "steps[2].do[2]"}
+{"t": 1796093605.664, "event": "step", "session": "stack-order-history-seed4", "step": "check", "state": "done", "result": "holding", "summary": "夹住（读回 129°）", "block": "b18", "path": "steps[2].do[2]"}
+{"t": 1796093605.665, "event": "step", "session": "stack-order-history-seed4", "step": "place", "state": "started", "block": "b18", "path": "steps[2].do[3]"}
+{"t": 1796093609.068, "event": "step", "session": "stack-order-history-seed4", "step": "place", "state": "done", "result": "done", "summary": "已放到 table", "block": "b18", "path": "steps[2].do[3]"}
+{"t": 1796093609.069, "event": "pipeline_cleared", "cube": [2.1, 23.5], "category": "other", "bin": "table", "seconds": 7.3, "source": "flow"}
+{"t": 1796093614.178, "event": "step", "session": "stack-order-history-seed4", "step": "plan", "state": "started", "block": "b20", "path": "steps[2].do[0]"}
+{"t": 1796093616.215, "event": "step", "session": "stack-order-history-seed4", "step": "plan", "state": "done", "result": "ok", "summary": "11 步，去 on b17（爪面未对正 31.0°，靠合爪扳正）", "block": "b20", "path": "steps[2].do[0]"}
+{"t": 1796093616.216, "event": "step", "session": "stack-order-history-seed4", "step": "grasp", "state": "started", "block": "b20", "path": "steps[2].do[1]"}
+{"t": 1796093620.045, "event": "step", "session": "stack-order-history-seed4", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b20", "path": "steps[2].do[1]"}
+{"t": 1796093620.046, "event": "step", "session": "stack-order-history-seed4", "step": "check", "state": "started", "block": "b20", "path": "steps[2].do[2]"}
+{"t": 1796093620.047, "event": "step", "session": "stack-order-history-seed4", "step": "check", "state": "done", "result": "holding", "summary": "夹住（读回 129°）", "block": "b20", "path": "steps[2].do[2]"}
+{"t": 1796093620.048, "event": "step", "session": "stack-order-history-seed4", "step": "place", "state": "started", "block": "b20", "path": "steps[2].do[3]"}
+{"t": 1796093625.364, "event": "step", "session": "stack-order-history-seed4", "step": "place", "state": "done", "result": "done", "summary": "已放到 on b17", "block": "b20", "path": "steps[2].do[3]"}
+{"t": 1796093625.364, "event": "pipeline_sorted", "cube": [8.5, 25.0], "category": "kitchen", "bin": "on b17", "seconds": 11.2, "source": "flow"}
+{"t": 1796093625.364, "event": "step", "session": "stack-order-history-seed4", "step": "home", "state": "started", "path": "steps[3]"}
+{"t": 1796093625.674, "event": "step", "session": "stack-order-history-seed4", "step": "home", "state": "done", "result": "done", "summary": "已回观察位", "path": "steps[3]"}
+{"t": 1796093625.674, "event": "step", "session": "stack-order-history-seed4", "step": "led", "state": "started", "path": "steps[4]"}
+{"t": 1796093625.705, "event": "step", "session": "stack-order-history-seed4", "step": "led", "state": "done", "result": "done", "summary": "灭灯", "path": "steps[4]"}
+{"t": 1796093625.705, "event": "step", "session": "stack-order-history-seed4", "step": "flow", "state": "done", "path": "", "summary": "放好 1，夹空 0，跳过 0"}

@@ -1,0 +1,786 @@
+{
+ "revision": 802,
+ "block_side_cm": 3.0,
+ "table_z_cm": -1.42,
+ "holding": null,
+ "blocks": [
+  {
+   "id": "b15",
+   "category": "recyclable",
+   "colour": "blue",
+   "up": "colour_blue",
+   "held": false,
+   "inside": "p13",
+   "perched": false,
+   "landed": {
+    "on": "p13",
+    "fall_mm": 20.7,
+    "offset_mm": null,
+    "toppled": false
+   },
+   "map_cm": [
+    9.59,
+    7.11
+   ],
+   "base_cm": [
+    9.66,
+    13.86,
+    0.28
+   ],
+   "yaw_deg": 40.7,
+   "on_map": true,
+   "base_T_block": [
+    [
+     0.65146,
+     0.75869,
+     -0.0,
+     0.09665
+    ],
+    [
+     -0.75869,
+     0.65146,
+     -0.0,
+     0.13858
+    ],
+    [
+     0.0,
+     -0.0,
+     1.0,
+     0.0028
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "b16",
+   "category": "kitchen",
+   "colour": "green",
+   "up": "colour_green",
+   "held": false,
+   "inside": "p13",
+   "perched": false,
+   "landed": {
+    "on": "b15",
+    "fall_mm": 9.4,
+    "offset_mm": 6.2,
+    "toppled": false
+   },
+   "map_cm": [
+    8.98,
+    7.16
+   ],
+   "base_cm": [
+    9.05,
+    13.91,
+    3.28
+   ],
+   "yaw_deg": -39.5,
+   "on_map": true,
+   "base_T_block": [
+    [
+     0.77121,
+     0.63658,
+     -0.0,
+     0.09048
+    ],
+    [
+     -0.63658,
+     0.77121,
+     0.0,
+     0.13915
+    ],
+    [
+     -0.0,
+     0.0,
+     1.0,
+     0.0328
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "b17",
+   "category": "hazardous",
+   "colour": "red",
+   "up": "colour_red",
+   "held": false,
+   "inside": "p14",
+   "perched": false,
+   "landed": {
+    "on": "p14",
+    "fall_mm": 8.8,
+    "offset_mm": null,
+    "toppled": false
+   },
+   "map_cm": [
+    -8.99,
+    6.53
+   ],
+   "base_cm": [
+    -8.92,
+    13.28,
+    0.28
+   ],
+   "yaw_deg": 32.5,
+   "on_map": true,
+   "base_T_block": [
+    [
+     0.84383,
+     -0.53661,
+     0.0,
+     -0.08921
+    ],
+    [
+     0.53661,
+     0.84383,
+     0.0,
+     0.13277
+    ],
+    [
+     -0.0,
+     0.0,
+     1.0,
+     0.0028
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "b18",
+   "category": "other",
+   "colour": "yellow",
+   "up": "colour_yellow",
+   "held": false,
+   "inside": "p14",
+   "perched": false,
+   "landed": {
+    "on": "p14",
+    "fall_mm": 46.7,
+    "offset_mm": null,
+    "toppled": false
+   },
+   "map_cm": [
+    -11.31,
+    8.86
+   ],
+   "base_cm": [
+    -11.24,
+    15.61,
+    0.28
+   ],
+   "yaw_deg": 34.2,
+   "on_map": true,
+   "base_T_block": [
+    [
+     0.82721,
+     -0.56189,
+     0.0,
+     -0.1124
+    ],
+    [
+     0.56189,
+     0.82721,
+     0.0,
+     0.15612
+    ],
+    [
+     -0.0,
+     -0.0,
+     1.0,
+     0.0028
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "b19",
+   "category": "recyclable",
+   "colour": "blue",
+   "up": "colour_blue",
+   "held": false,
+   "inside": null,
+   "perched": false,
+   "landed": null,
+   "map_cm": [
+    -9.0,
+    18.5
+   ],
+   "base_cm": [
+    -8.93,
+    25.25,
+    0.08
+   ],
+   "yaw_deg": 5.0,
+   "on_map": true,
+   "base_T_block": [
+    [
+     0.99619,
+     -0.08716,
+     0.0,
+     -0.0893
+    ],
+    [
+     0.08716,
+     0.99619,
+     0.0,
+     0.2525
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0008
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "b20",
+   "category": "kitchen",
+   "colour": "green",
+   "up": "colour_green",
+   "held": false,
+   "inside": null,
+   "perched": false,
+   "landed": null,
+   "map_cm": [
+    -3.0,
+    18.5
+   ],
+   "base_cm": [
+    -2.93,
+    25.25,
+    0.08
+   ],
+   "yaw_deg": 0.0,
+   "on_map": true,
+   "base_T_block": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -0.0293
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.2525
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0008
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "b21",
+   "category": "hazardous",
+   "colour": "red",
+   "up": "colour_red",
+   "held": false,
+   "inside": "p14",
+   "perched": false,
+   "landed": {
+    "on": "b17",
+    "fall_mm": 9.7,
+    "offset_mm": 4.9,
+    "toppled": false
+   },
+   "map_cm": [
+    -9.26,
+    6.93
+   ],
+   "base_cm": [
+    -9.19,
+    13.68,
+    3.28
+   ],
+   "yaw_deg": 32.3,
+   "on_map": true,
+   "base_T_block": [
+    [
+     0.84533,
+     -0.53424,
+     -0.0,
+     -0.09189
+    ],
+    [
+     0.53424,
+     0.84533,
+     0.0,
+     0.13683
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0328
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "b22",
+   "category": "other",
+   "colour": "yellow",
+   "up": "colour_yellow",
+   "held": false,
+   "inside": null,
+   "perched": false,
+   "landed": null,
+   "map_cm": [
+    9.0,
+    18.5
+   ],
+   "base_cm": [
+    9.07,
+    25.25,
+    0.08
+   ],
+   "yaw_deg": 10.0,
+   "on_map": true,
+   "base_T_block": [
+    [
+     0.98481,
+     -0.17365,
+     0.0,
+     0.0907
+    ],
+    [
+     0.17365,
+     0.98481,
+     0.0,
+     0.2525
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0008
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "props": [
+  {
+   "id": "p13",
+   "kind": "bin",
+   "name": "2 号桶 厨余垃圾",
+   "category": "kitchen",
+   "colour": "#c8d8dc",
+   "number": 2,
+   "planned": {
+    "map_cm": [
+     9.43,
+     7.25
+    ],
+    "yaw_deg": 0.0
+   },
+   "glass": true,
+   "map_cm": [
+    9.43,
+    7.25
+   ],
+   "yaw_deg": 0.0,
+   "dims_cm": [
+    8.0,
+    8.0,
+    4.0,
+    0.2
+   ],
+   "holds": [
+    "b15",
+    "b16"
+   ],
+   "base_T_prop": [
+    [
+     1.0,
+     -0.0,
+     0.0,
+     0.095
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.14
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -0.0142
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "parts": [
+    {
+     "centre_cm": [
+      0,
+      1.35,
+      0.1
+     ],
+     "size_cm": [
+      9.4,
+      12.1,
+      0.2
+     ]
+    },
+    {
+     "centre_cm": [
+      -0.1,
+      -4.1,
+      2.2
+     ],
+     "size_cm": [
+      8.2,
+      0.2,
+      4.0
+     ]
+    },
+    {
+     "centre_cm": [
+      4.1,
+      -0.1,
+      2.2
+     ],
+     "size_cm": [
+      0.2,
+      8.2,
+      4.0
+     ]
+    },
+    {
+     "centre_cm": [
+      0.1,
+      4.1,
+      2.2
+     ],
+     "size_cm": [
+      8.2,
+      0.2,
+      4.0
+     ]
+    },
+    {
+     "centre_cm": [
+      -4.1,
+      0.1,
+      2.2
+     ],
+     "size_cm": [
+      0.2,
+      8.2,
+      4.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p14",
+   "kind": "bin",
+   "name": "3 号桶 有害垃圾",
+   "category": "hazardous",
+   "colour": "#c8d8dc",
+   "number": 3,
+   "planned": {
+    "map_cm": [
+     -9.57,
+     7.25
+    ],
+    "yaw_deg": 0.0
+   },
+   "glass": true,
+   "map_cm": [
+    -9.57,
+    7.25
+   ],
+   "yaw_deg": 0.0,
+   "dims_cm": [
+    8.0,
+    8.0,
+    4.0,
+    0.2
+   ],
+   "holds": [
+    "b17",
+    "b18",
+    "b21"
+   ],
+   "base_T_prop": [
+    [
+     1.0,
+     -0.0,
+     0.0,
+     -0.095
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.14
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -0.0142
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "parts": [
+    {
+     "centre_cm": [
+      0,
+      1.35,
+      0.1
+     ],
+     "size_cm": [
+      9.4,
+      12.1,
+      0.2
+     ]
+    },
+    {
+     "centre_cm": [
+      -0.1,
+      -4.1,
+      2.2
+     ],
+     "size_cm": [
+      8.2,
+      0.2,
+      4.0
+     ]
+    },
+    {
+     "centre_cm": [
+      4.1,
+      -0.1,
+      2.2
+     ],
+     "size_cm": [
+      0.2,
+      8.2,
+      4.0
+     ]
+    },
+    {
+     "centre_cm": [
+      0.1,
+      4.1,
+      2.2
+     ],
+     "size_cm": [
+      8.2,
+      0.2,
+      4.0
+     ]
+    },
+    {
+     "centre_cm": [
+      -4.1,
+      0.1,
+      2.2
+     ],
+     "size_cm": [
+      0.2,
+      8.2,
+      4.0
+     ]
+    }
+   ]
+  }
+ ],
+ "faces": {
+  "recyclable": [
+   "zip_top_can",
+   "book",
+   "newspaper",
+   "old_school_bag",
+   "colour_blue",
+   "plain"
+  ],
+  "kitchen": [
+   "fish_bone",
+   "egg_shell",
+   "watermelon_rind",
+   "apple_core",
+   "colour_green",
+   "plain"
+  ],
+  "hazardous": [
+   "used_batteries",
+   "syringe",
+   "expired_tablets",
+   "expired_cosmetics",
+   "colour_red",
+   "plain"
+  ],
+  "other": [
+   "disposable_chopsticks",
+   "cigarette_butts",
+   "toilet_paper",
+   "peach_pit",
+   "colour_yellow",
+   "plain"
+  ]
+ },
+ "faults": {
+  "grip_miss": 0.0,
+  "stop_short_deg": 1.5
+ },
+ "contacts": {
+  "count": 0,
+  "recent": []
+ },
+ "block_contacts": {
+  "count": 3,
+  "recent": [
+   {
+    "block": "b16",
+    "what": "finger",
+    "at_cm": [
+     -4.3,
+     24.1,
+     1.6
+    ],
+    "servos": [
+     108.5,
+     25.8,
+     66.2,
+     35.6,
+     253.9,
+     30.0
+    ]
+   },
+   {
+    "block": "b16",
+    "what": "finger",
+    "at_cm": [
+     -4.3,
+     24.1,
+     1.4
+    ],
+    "servos": [
+     108.5,
+     26.4,
+     60.2,
+     40.6,
+     253.9,
+     30.0
+    ]
+   },
+   {
+    "block": "b16",
+    "what": "finger",
+    "at_cm": [
+     -4.4,
+     24.8,
+     0.8
+    ],
+    "servos": [
+     108.5,
+     26.4,
+     60.2,
+     41.8,
+     253.9,
+     133.0
+    ]
+   }
+  ]
+ },
+ "platform_contacts": {
+  "count": 0,
+  "recent": []
+ },
+ "map": {
+  "name": "map_a4_v4",
+  "base_from_map_cm": [
+   0.07,
+   6.75,
+   -1.42
+  ],
+  "page_cm": [
+   29.7,
+   21.0
+  ],
+  "markers": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   32,
+   37,
+   42,
+   45,
+   46,
+   47,
+   48,
+   49
+  ]
+ },
+ "evidence": "simulation: model geometry and an assumed grasp rule, not measurements"
+}

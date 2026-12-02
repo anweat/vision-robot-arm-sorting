@@ -1,0 +1,4 @@
+*.py -text
+*.yaml -text
+*.jpg -text
+source/** -whitespace

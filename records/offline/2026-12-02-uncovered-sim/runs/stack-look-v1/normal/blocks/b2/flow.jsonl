@@ -1,0 +1,3 @@
+{"t": 1796193922.321, "event": "plan", "ok": true, "steps": 11, "pick": "b2", "to": {"stack_on": "b1"}, "reasons": []}
+{"t": 1796193922.322, "event": "phase_timing", "phase": "plan", "seconds": 0.812065, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\stack-look-v1\\normal\\blocks\\b2", "details": {"pick_s": 0.5304912999999942, "place_s": 0.25073070000007647, "place_attempts": 1}}
+{"t": 1796193922.381, "event": "phase_timing", "phase": "execute", "seconds": 0.05667, "ok": false, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\stack-look-v1\\normal\\blocks\\b2", "details": {}}

@@ -1,0 +1,10 @@
+{"t": 1796051306.747, "event": "scan", "scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-scan\\hazardous\\scan", "console": "http://127.0.0.1:8784", "views": 8, "refine_views": 0, "observe": "field", "bin_views": false}
+{"t": 1796051306.748, "event": "phase_timing", "phase": "scan", "seconds": 15.943816, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-scan\\hazardous", "details": {}}
+{"t": 1796051308.215, "event": "locate", "scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-scan\\hazardous\\scan", "blocks": 3, "bins": 2, "placed_by": "scan registration"}
+{"t": 1796051308.216, "event": "phase_timing", "phase": "locate", "seconds": 1.467915, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-scan\\hazardous", "details": {}}
+{"t": 1796051308.241, "event": "map", "objects": 5, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1796051308.241, "event": "phase_timing", "phase": "map", "seconds": 0.024448, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-scan\\hazardous", "details": {}}
+{"t": 1796051309.294, "event": "plan", "ok": true, "steps": 11, "pick": "b2", "to": {"bin": "bin3"}, "reasons": []}
+{"t": 1796051309.295, "event": "phase_timing", "phase": "plan", "seconds": 1.036343, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-scan\\hazardous", "details": {"pick_s": 0.7307864000003974, "place_s": 0.2779852000003302, "place_attempts": 1}}
+{"t": 1796051316.686, "event": "execute", "backend": "console", "steps": 11, "done": 11, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
+{"t": 1796051316.686, "event": "phase_timing", "phase": "execute", "seconds": 7.390247, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-scan\\hazardous", "details": {}}

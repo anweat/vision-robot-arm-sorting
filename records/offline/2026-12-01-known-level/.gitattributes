@@ -1,0 +1,4 @@
+*.py -text
+*.jpg -text
+source/** -whitespace
+source.patch.txt -text -whitespace
