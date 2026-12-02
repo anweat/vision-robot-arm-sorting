@@ -1,0 +1,439 @@
+{
+  "session_date": "2026-11-25",
+  "operator_feedback": "Confirmed red block lifted and stably held",
+  "purpose": "Complete first red-block table pick/place trial; yellow untouched",
+  "start_status": {
+    "pose": [
+      96,
+      36,
+      61,
+      30,
+      90,
+      126
+    ],
+    "error": "",
+    "armed": false,
+    "busy": false
+  },
+  "motion": "steps",
+  "readback_place_correction": true,
+  "execution": {
+    "backend": "console",
+    "steps": 5,
+    "done": 5,
+    "ok": true,
+    "stopped": null,
+    "phases": [
+      "place",
+      "transit"
+    ],
+    "motion": "steps",
+    "rows": [
+      {
+        "event": "step",
+        "i": 5,
+        "plan": "place",
+        "name": "carry",
+        "kind": "move",
+        "sent": [
+          86,
+          61,
+          30,
+          36,
+          96
+        ],
+        "command": [
+          86,
+          61,
+          30,
+          36,
+          96,
+          133
+        ],
+        "readback": [
+          86,
+          61,
+          31,
+          36,
+          95,
+          126
+        ],
+        "seconds": 21.97,
+        "first_readback": [
+          86,
+          59,
+          31,
+          36,
+          95,
+          126
+        ],
+        "settle": [
+          {
+            "sent": [
+              86.0,
+              63,
+              30.0,
+              36.0,
+              96.0
+            ],
+            "readback": [
+              86,
+              61,
+              31,
+              36,
+              95,
+              126
+            ]
+          }
+        ],
+        "deviation_deg": 1
+      },
+      {
+        "event": "step",
+        "i": 6,
+        "plan": "place",
+        "name": "lower",
+        "kind": "move",
+        "sent": [
+          86,
+          57,
+          14,
+          56,
+          96
+        ],
+        "command": [
+          86,
+          57,
+          14,
+          56,
+          96,
+          133
+        ],
+        "readback": [
+          86,
+          57,
+          15,
+          56,
+          95,
+          126
+        ],
+        "seconds": 13.69,
+        "correction": {
+          "first": [
+            0.27,
+            4.5,
+            7.34
+          ],
+          "nudges": [
+            {
+              "goal": [
+                86.0,
+                56.86,
+                14.34,
+                55.7,
+                95.0
+              ],
+              "moved_deg": [
+                -0.0,
+                -1.14,
+                -0.66,
+                -0.3
+              ],
+              "settle": [
+                {
+                  "sent": [
+                    86.0,
+                    55.7,
+                    13.7,
+                    55.7,
+                    95.0
+                  ],
+                  "readback": [
+                    86,
+                    57,
+                    15,
+                    56,
+                    95,
+                    126
+                  ]
+                },
+                {
+                  "sent": [
+                    86.0,
+                    56.9,
+                    13.7,
+                    55.7,
+                    95.0
+                  ],
+                  "readback": [
+                    86,
+                    57,
+                    15,
+                    56,
+                    95,
+                    126
+                  ]
+                },
+                {
+                  "sent": [
+                    86.0,
+                    56.9,
+                    13.7,
+                    55.7,
+                    95.0
+                  ],
+                  "readback": [
+                    86,
+                    57,
+                    15,
+                    56,
+                    95,
+                    126
+                  ]
+                }
+              ],
+              "readback": [
+                86,
+                57,
+                15,
+                56,
+                95,
+                126
+              ]
+            },
+            {
+              "goal": [
+                85.97,
+                56.85,
+                14.48,
+                55.49,
+                95.0
+              ],
+              "moved_deg": [
+                -0.03,
+                -0.15,
+                -0.52,
+                -0.51
+              ],
+              "settle": [
+                {
+                  "sent": [
+                    86.0,
+                    56.9,
+                    14.0,
+                    55.0,
+                    95.0
+                  ],
+                  "readback": [
+                    86,
+                    57,
+                    15,
+                    56,
+                    95,
+                    126
+                  ]
+                },
+                {
+                  "sent": [
+                    86.0,
+                    56.9,
+                    14.0,
+                    55.0,
+                    95.0
+                  ],
+                  "readback": [
+                    86,
+                    57,
+                    15,
+                    56,
+                    95,
+                    126
+                  ]
+                },
+                {
+                  "sent": [
+                    86.0,
+                    56.9,
+                    14.0,
+                    55.0,
+                    95.0
+                  ],
+                  "readback": [
+                    86,
+                    57,
+                    15,
+                    56,
+                    95,
+                    126
+                  ]
+                }
+              ],
+              "readback": [
+                86,
+                57,
+                15,
+                56,
+                95,
+                126
+              ]
+            }
+          ],
+          "applied": true,
+          "reason": null,
+          "held_model": "planned grasp",
+          "last_error_mm": [
+            0.18,
+            2.91,
+            3.3
+          ],
+          "note": "held block 4.5 mm / +7.3 mm off at the readback -> 2.9 mm / +3.3 mm after 2 nudge(s)"
+        }
+      },
+      {
+        "event": "step",
+        "i": 7,
+        "plan": "place",
+        "name": "release",
+        "kind": "gripper",
+        "sent": "open",
+        "command": [
+          86,
+          57,
+          14,
+          56,
+          96,
+          30
+        ],
+        "readback": [
+          86,
+          57,
+          15,
+          56,
+          95,
+          30
+        ],
+        "seconds": 1.86
+      },
+      {
+        "event": "step",
+        "i": 8,
+        "plan": "place",
+        "name": "back off",
+        "kind": "move",
+        "sent": [
+          86,
+          61,
+          30,
+          36,
+          96
+        ],
+        "command": [
+          86,
+          61,
+          30,
+          36,
+          96,
+          30
+        ],
+        "readback": [
+          86,
+          61,
+          29,
+          37,
+          95,
+          30
+        ],
+        "seconds": 14.93,
+        "first_readback": [
+          86,
+          59,
+          29,
+          37,
+          95,
+          30
+        ],
+        "settle": [
+          {
+            "sent": [
+              86.0,
+              63,
+              30.0,
+              36.0,
+              96.0
+            ],
+            "readback": [
+              86,
+              61,
+              29,
+              37,
+              95,
+              30
+            ]
+          }
+        ],
+        "deviation_deg": 1
+      },
+      {
+        "event": "step",
+        "i": 9,
+        "plan": "transit",
+        "name": "transit",
+        "kind": "move",
+        "sent": [
+          91,
+          110,
+          15,
+          5,
+          92
+        ],
+        "command": [
+          91,
+          110,
+          15,
+          5,
+          92,
+          30
+        ],
+        "readback": [
+          90,
+          109,
+          15,
+          6,
+          92,
+          30
+        ],
+        "seconds": 28.92,
+        "deviation_deg": 1
+      }
+    ]
+  },
+  "final_status": {
+    "pose": [
+      90,
+      109,
+      15,
+      6,
+      92,
+      30
+    ],
+    "command": [
+      91,
+      110,
+      15,
+      5,
+      92,
+      30
+    ],
+    "error": "",
+    "armed": false,
+    "busy": false,
+    "grip": {
+      "action": "open",
+      "command": 30,
+      "readback": 30,
+      "at": 1795629166.3721378,
+      "holding": false,
+      "result": null
+    }
+  }
+}

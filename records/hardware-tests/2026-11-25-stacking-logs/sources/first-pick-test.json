@@ -1,0 +1,130 @@
+{
+  "session_date": "2026-11-25",
+  "operator_feedback": "Confirmed claw above red block, no contact or unusual sound",
+  "purpose": "First red-block pickup and lift only, no stacking or placement yet",
+  "hover_pose": [
+    96,
+    36,
+    61,
+    29,
+    90,
+    28
+  ],
+  "descend_preview": {
+    "id": "b8f91b0dd45e5463ee964aa1",
+    "created_at": 1795628986.761067,
+    "start": [
+      96,
+      36,
+      61,
+      29,
+      90,
+      28
+    ],
+    "target": [
+      97,
+      36,
+      48,
+      43,
+      90,
+      28
+    ],
+    "segments": 5,
+    "largest_deg": 14,
+    "seconds": 6.4,
+    "margin_cm": 0.07,
+    "revision": 20,
+    "request": [
+      97,
+      36,
+      48,
+      43,
+      90,
+      null
+    ]
+  },
+  "stages": [
+    {
+      "stage": "open",
+      "pose": [
+        96,
+        36,
+        61,
+        29,
+        90,
+        29
+      ]
+    },
+    {
+      "stage": "descend",
+      "pose": [
+        96,
+        36,
+        48,
+        43,
+        90,
+        29
+      ]
+    },
+    {
+      "stage": "grip",
+      "pose": [
+        96,
+        36,
+        48,
+        43,
+        90,
+        128
+      ],
+      "grip": {
+        "action": "grip",
+        "command": 133,
+        "readback": 128,
+        "at": 1795628999.4260163,
+        "holding": true,
+        "result": "holding"
+      }
+    },
+    {
+      "stage": "lift",
+      "pose": [
+        96,
+        36,
+        61,
+        30,
+        90,
+        126
+      ]
+    }
+  ],
+  "result": "lift_completed",
+  "final_status": {
+    "pose": [
+      96,
+      36,
+      61,
+      30,
+      90,
+      126
+    ],
+    "command": [
+      97,
+      36,
+      62,
+      29,
+      90,
+      128
+    ],
+    "error": "",
+    "armed": false,
+    "busy": false,
+    "grip": {
+      "action": "grip",
+      "command": 133,
+      "readback": 128,
+      "at": 1795628999.4260163,
+      "holding": true,
+      "result": "holding"
+    }
+  }
+}

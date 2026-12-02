@@ -1,0 +1,356 @@
+{
+  "session_date": "2026-11-25",
+  "device": "Atlas 200I DK A2 + Dofbot",
+  "app_base_commit": "08b5070997f3954170a0c69fd3ec0a55e5404a23",
+  "map": "map_a4_v4",
+  "fresh_floor_scene": true,
+  "observation": {
+    "operator": "可以拍照",
+    "final": {
+      "pose": [
+        91,
+        110,
+        14,
+        6,
+        92,
+        29
+      ],
+      "command": [
+        91,
+        110,
+        15,
+        5,
+        92,
+        30
+      ],
+      "error": "",
+      "armed": false,
+      "busy": false,
+      "age_s": 0.0255587100982666
+    }
+  },
+  "scan": {
+    "views": 4,
+    "status": {
+      "pose": [
+        90,
+        110,
+        14,
+        5,
+        92,
+        30
+      ],
+      "command": [
+        91,
+        110,
+        15,
+        5,
+        92,
+        30
+      ],
+      "armed": false,
+      "busy": false,
+      "error": "",
+      "age_s": 0.024893999099731445
+    }
+  },
+  "registration": {
+    "method": "bundle",
+    "views": 3,
+    "map_origin_base_cm": [
+      -0.3,
+      5.9,
+      -1.18
+    ],
+    "yaw_deg": 1.17,
+    "spread_cm": [
+      0.32,
+      0.13,
+      0.1
+    ],
+    "bundle": {
+      "views": 4,
+      "with_codes": 4,
+      "codes": 17,
+      "reprojection_px_median": 1.14,
+      "correction_rot_deg_median": 1.42,
+      "correction_t_mm_median": 2.6,
+      "bias_rot_deg": [
+        3.38,
+        -0.58,
+        0.4
+      ],
+      "bias_t_mm": [
+        -2.2,
+        -1.7,
+        -4.1
+      ],
+      "origin_cm": [
+        -1.05,
+        7.14,
+        -1.18
+      ],
+      "yaw_deg": 0.98
+    }
+  },
+  "objects": [
+    {
+      "id": 1,
+      "name": "b1",
+      "kind": "block",
+      "class": "recyclable",
+      "centre_m": [
+        -0.032,
+        0.186
+      ],
+      "yaw_deg": 3.0,
+      "size_m": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "sigma_xy_m": 0.0059,
+      "sigma_yaw_deg": 5.0,
+      "score": 0.687,
+      "colour": "blue",
+      "sticker": {
+        "label": "Newspaper",
+        "category": "recyclable",
+        "conf": 0.953,
+        "view": "view_00.jpg"
+      },
+      "views": 3,
+      "map_cm": [
+        -2.9,
+        12.7
+      ],
+      "source": "colour, detector agrees",
+      "roi": null,
+      "checks": {
+        "result": "no roi"
+      }
+    },
+    {
+      "id": 2,
+      "name": "b2",
+      "kind": "block",
+      "class": "hazardous",
+      "centre_m": [
+        -0.0339,
+        0.2424
+      ],
+      "yaw_deg": 4.0,
+      "size_m": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "sigma_xy_m": 0.0059,
+      "sigma_yaw_deg": 5.0,
+      "score": 0.642,
+      "colour": "red",
+      "sticker": {
+        "label": "Syringe",
+        "category": "hazardous",
+        "conf": 0.935,
+        "view": "view_01.jpg"
+      },
+      "views": 3,
+      "map_cm": [
+        -3.09,
+        18.34
+      ],
+      "source": "colour, detector agrees",
+      "roi": {
+        "n": 2,
+        "map_cm": [
+          -3.09,
+          18.34
+        ],
+        "yaw_deg": 4.0,
+        "spread_cm": 0.05,
+        "views": [
+          1,
+          0
+        ]
+      },
+      "checks": {
+        "roi_vs_square_cm": 0.13,
+        "roi_vs_square_deg": 4.0,
+        "detector_vs_roi_cm": 0.05,
+        "detector_vs_square_cm": 0.08,
+        "result": "roi agrees"
+      }
+    },
+    {
+      "id": 3,
+      "name": "b3",
+      "kind": "block",
+      "class": "kitchen",
+      "centre_m": [
+        0.0284,
+        0.19
+      ],
+      "yaw_deg": 0.0,
+      "size_m": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "sigma_xy_m": 0.0059,
+      "sigma_yaw_deg": 5.0,
+      "score": 0.626,
+      "colour": "green",
+      "sticker": {
+        "label": "Newspaper",
+        "category": "recyclable",
+        "conf": 0.864,
+        "view": "view_02.jpg"
+      },
+      "views": 3,
+      "map_cm": [
+        3.14,
+        13.1
+      ],
+      "source": "colour, detector agrees",
+      "roi": {
+        "n": 2,
+        "map_cm": [
+          3.14,
+          13.1
+        ],
+        "yaw_deg": 0.0,
+        "spread_cm": 0.0,
+        "views": [
+          2,
+          2
+        ]
+      },
+      "checks": {
+        "roi_vs_square_cm": 0.17,
+        "roi_vs_square_deg": 0.0,
+        "detector_vs_roi_cm": 0.05,
+        "detector_vs_square_cm": 0.15,
+        "result": "roi agrees"
+      }
+    },
+    {
+      "id": 4,
+      "name": "b4",
+      "kind": "block",
+      "class": "other",
+      "centre_m": [
+        0.0888,
+        0.2373
+      ],
+      "yaw_deg": -3.2,
+      "size_m": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "sigma_xy_m": 0.0059,
+      "sigma_yaw_deg": 5.0,
+      "score": 0.521,
+      "colour": "yellow",
+      "sticker": {
+        "label": "Fish_bone",
+        "category": "kitchen",
+        "conf": 0.922,
+        "view": "view_03.jpg"
+      },
+      "views": 2,
+      "map_cm": [
+        9.18,
+        17.83
+      ],
+      "source": "colour, detector agrees",
+      "roi": {
+        "n": 2,
+        "map_cm": [
+          9.18,
+          17.83
+        ],
+        "yaw_deg": -3.2,
+        "spread_cm": 0.07,
+        "views": [
+          3,
+          2
+        ]
+      },
+      "checks": {
+        "roi_vs_square_cm": 0.11,
+        "roi_vs_square_deg": 0.2,
+        "detector_vs_roi_cm": 0.07,
+        "detector_vs_square_cm": 0.13,
+        "result": "roi agrees"
+      }
+    },
+    {
+      "id": 5,
+      "name": "b5",
+      "kind": "block",
+      "class": "other",
+      "centre_m": [
+        0.037,
+        0.296
+      ],
+      "yaw_deg": 0.0,
+      "size_m": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "sigma_xy_m": 0.0059,
+      "sigma_yaw_deg": 5.0,
+      "score": -1.0,
+      "colour": null,
+      "sticker": null,
+      "views": 1,
+      "map_cm": [
+        4.0,
+        23.7
+      ],
+      "source": "detector",
+      "roi": null,
+      "checks": {
+        "result": "no roi"
+      },
+      "noise": true
+    }
+  ],
+  "tower_base_plan": {
+    "colour": "red",
+    "target_base_m": [
+      0.018,
+      0.255
+    ],
+    "ok": true,
+    "session": "/root/arm-app-codex-08b5070/data/ops/codex_20261125/new-scene-scan-1795640982659086899/tower-base-candidate-3",
+    "stages": [
+      {
+        "kind": "pick",
+        "ok": true,
+        "tier": "full",
+        "j5_verified": true,
+        "reasons": []
+      },
+      {
+        "kind": "place",
+        "ok": true,
+        "tier": "full",
+        "j5_verified": true,
+        "reasons": []
+      },
+      {
+        "kind": "transit",
+        "ok": true,
+        "tier": null,
+        "j5_verified": true,
+        "reasons": []
+      }
+    ]
+  },
+  "grasp_executed": false,
+  "source_dir": "/root/arm-app-codex-08b5070/data/ops/codex_20261125/new-scene-scan-1795640982659086899"
+}

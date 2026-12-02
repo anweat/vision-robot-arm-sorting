@@ -1,0 +1,5 @@
+{"event":"step","i":0,"plan":"pick","name":"to hover","kind":"move","sent":[98,45,57,24,90],"command":[98,45,57,24,90,30],"readback":[97,45,56,24,90,30],"seconds":39.54,"deviation_deg":1}
+{"event":"step","i":1,"plan":"pick","name":"open","kind":"gripper","sent":"open","command":[98,45,57,24,90,30],"readback":[97,45,56,24,90,30],"seconds":1.78}
+{"event":"step","i":2,"plan":"pick","name":"descend","kind":"move","sent":[98,45,35,45,90],"command":[98,45,35,45,90,30],"readback":[97,45,36,45,90,30],"seconds":14.3,"deviation_deg":1}
+{"event":"step","i":3,"plan":"pick","name":"grip","kind":"gripper","sent":"grip","command":[98,45,35,45,90,133],"readback":[97,45,36,45,90,128],"seconds":1.81,"grip_result":"holding"}
+{"event":"step","i":4,"plan":"pick","name":"lift","kind":"move","sent":[98,45,57,24,90],"command":[98,45,57,24,90,133],"readback":[97,45,56,25,90,127],"seconds":12.65,"deviation_deg":1}
