@@ -112,6 +112,11 @@ def candidates(w: K.World, carry5, held: GR.Held, dest: Destination, prefer_pitc
     c_delta = GR.contact(side)
     prefer = V.pitch_of(carry5) if prefer_pitch is None else prefer_pitch
     dx, dy, dz = offset(dest.x, dest.y, t.trims["place_offset_m"])
+    if dest.into == "stack":
+        # 2026-12-03 实机：place_offset_m 是按“桌面放置”标定的（落点整体朝臂侧偏 9 mm，补正后桌面偏差
+        # 1.7 mm）。叠放时这个偏移会把上层块推离塔顶 —— 实测把 3 cm 的块放到了塔外 1.1 cm、没叠上。
+        # 叠放的目标点就是塔底中心本身，不加桌面标定的偏移。
+        dx = dy = dz = 0.0
     tx, ty = dest.x + dx, dest.y + dy
     surface = t.table_z if dest.support_z is None else dest.support_z
     gap = C.R.get("stack_gap_m", C.R["table_gap_m"]) if dest.into == "stack" else C.R["table_gap_m"]

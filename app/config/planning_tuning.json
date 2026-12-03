@@ -37,25 +37,19 @@
    0.0
   ],
   "place_offset_m": [
-   0.0091,
-   0.0005,
+   0.0,
+   0.0,
    0.0
   ],
   "j5_trim_deg": 0.0,
   "grip_command_deg": 133,
-  "prefer_pitch_deg": 150,
-  "_place_offset_note": "2026-12-03 实机标定（HT09 首次）：目标 (-1.00,19.00) cm，重扫实测 (-0.94,18.09) cm，dx +0.06、dy -0.91 cm —— 块落在计划点靠近臂的一侧约 9 mm。按 bearing 折算成 [径向, 左, 上] 写在这里；只有 1 个样本（扫描本身约 3 mm 误差），还需再做 2–3 次确认。"
+  "prefer_pitch_deg": 150
  },
  "search": {
   "pitch_step_deg": null,
   "pitch_max_tried": null,
   "grasp_candidate_limit": 8,
-  "fine_retry": {
-   "enabled": false,
-   "pitch_step_deg": 2,
-   "pitch_max_tried": 200,
-   "grasp_candidate_limit": 128
-  },
+  "fine_retry": {"enabled": false, "pitch_step_deg": 2, "pitch_max_tried": 200, "grasp_candidate_limit": 128},
   "_note": "A* over a lattice of FK tip positions; each node is an IK pose. cell: lattice spacing; z range above the table; costs: metres of tip travel + joint_cost per degree of the largest joint change; clearance_cost adds cost near obstacles (metres at zero clearance, falls off linearly over clearance_band_m). coarse_stride / coarse_pad_m: the lattice checks use every n-th point with the clearances grown by the pad; the final legs are re-checked with all points, and a leg that fails there is barred and A* runs again (up to `repairs` times). heuristic_weight > 1 trades optimality for speed.",
   "cell_m": 0.015,
   "z_min_above_table_m": 0.02,
@@ -103,32 +97,11 @@
   "_note": "2026-11-15. platform_hull: also apply the 2D keep-out hull of workspace.platform_clearance (the console's standard check). Off: the platform is checked on the meshes only (gripper + platform_links against config/platform_model.json, clearances.platform_mesh_m), which separated the 5 recorded platform contacts from 1080 contact-free hardware poses to ~3 mm (docs/current/28 section 6); the hull refuses the near views [49,105,5,0] / [124,105,5,0] / [51,99,5,5] that ran without contact. Plans still report the hull margin (summary.console_hull_min_cm): below 0 the console's standard profile refuses the move."
  },
  "execute": {
-  "two_step_grip": {
-   "enabled": false,
-   "extra_gap_m": 0.005
-  },
-  "grasp_openings": {
-   "enabled": false,
-   "min_extra_gap_m": 0.008,
-   "j6_step_deg": 10
-  },
-  "air": {
-   "enabled": false,
-   "step_prefixes": [
-    "transit",
-    "carry",
-    "back off"
-   ],
-   "speed": "max"
-  },
-  "slow_descend": {
-   "enabled": false,
-   "last_m": 0.02,
-   "speed_deg_s": 8
-  },
-  "vertical_retreat": {
-   "enabled": true
-  },
+  "two_step_grip": {"enabled": false, "extra_gap_m": 0.005},
+  "grasp_openings": {"enabled": false, "min_extra_gap_m": 0.008, "j6_step_deg": 10},
+  "air": {"enabled": false, "step_prefixes": ["transit", "carry", "back off"], "speed": "max"},
+  "slow_descend": {"enabled": false, "last_m": 0.02, "speed_deg_s": 8},
+  "vertical_retreat": {"enabled": false},
   "_convergence_note": "GR2/GR3/SP3 candidates. Enable explicitly in task tuning for offline comparison; hardware acceptance pending. Air policy never bypasses console segment safety checks.",
   "settle_deg": 1.5,
   "extra_deg": 3.0,

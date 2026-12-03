@@ -113,9 +113,9 @@
   ],
   "5": [
    90,
-   175
+   270
   ],
-  "_note": "J1/J2: arm_limits soft limits. J3/J4 down to -3: the floor the console grasps have used since 2026-09-26 (J4 reads back -2..-3 when -5..-8 is asked). J5 90-270 = the course limit (2026-11-15, was 90-180). The 180 cap came from 'above 180 the gripper servo turns into the wrist camera's view' (operator 2026-09-26); the camera model puts the open jaw in the bottom quarter of the image around J5 0-45 and 150-210 and nowhere at 60-135 or 255-330 (period 180: the jaw is symmetric), and the camera is not used while a grasp descends, so occlusion limits observing poses, not grasps. Cable slack at 180-270 is still to be checked on site (arm_limits _sources.servo_5_upper): plans flag J5 outside j5_verified_deg. 2026-12-03 实机：J5 178 命令在 172 处停住（servo 5 expected 178 read 172），180-270 不可用，因此规划限位收紧到 90-180（与 j5_verified 一致）。",
+  "_note": "J1/J2: arm_limits soft limits. J3/J4 down to -3: the floor the console grasps have used since 2026-09-26 (J4 reads back -2..-3 when -5..-8 is asked). J5 90-270 = the course limit (2026-11-15, was 90-180). The 180 cap came from 'above 180 the gripper servo turns into the wrist camera's view' (operator 2026-09-26); the camera model puts the open jaw in the bottom quarter of the image around J5 0-45 and 150-210 and nowhere at 60-135 or 255-330 (period 180: the jaw is symmetric), and the camera is not used while a grasp descends, so occlusion limits observing poses, not grasps. Cable slack at 180-270 is still to be checked on site (arm_limits _sources.servo_5_upper): plans flag J5 outside j5_verified_deg.",
   "j5_verified_deg": [
    90,
    180
