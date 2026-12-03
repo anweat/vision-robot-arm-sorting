@@ -529,7 +529,7 @@ def _settle(backend, cmd5: Sequence[float], rb: list, st: dict) -> tuple[list, l
 def execute(sess: FlowSession, plan_src=None, console: str | None = None, really: bool = False,
             confirm: Callable[[str], str] | None = None, backend=None, tolerance_deg: float = 4.0,
             start_tolerance_deg: float = 3.0, stop_after: int | None = None, settle: dict | bool | None = None,
-            phases: Sequence[str] | None = None, grip_must_hold: bool = True, correct: bool = True,
+            phases: Sequence[str] | None = None, grip_must_hold: bool = True, correct: bool | None = None,
             motion: str = "steps") -> dict:
     """Run plan.json step by step and log each one to execution.jsonl.
 
@@ -566,8 +566,13 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
         raise RuntimeError(f"the plan has no steps of {list(phases)}")
     if chosen[0] > 0:
         start = list(p["steps"][chosen[0] - 1]["command"][:5])
-    groups = MV.runs(p["steps"], chosen, motion, correct)
     settings = p.get("tuning", {}).get("values", {}).get("execute", {})
+    if correct is None:
+        # D4/HT04 的调参入口：`execute.correct`（布尔，默认 true）。仿真 bench 用
+        # `--set execute.correct=false` 关掉，就能和开着修正跑同一条计划做对照（R07 的对照组）。
+        raw = settings.get("correct", True)
+        correct = bool(raw.get("enabled", True)) if isinstance(raw, dict) else bool(raw)
+    groups = MV.runs(p["steps"], chosen, motion, correct)
     air = settings.get("air", {})
     slow = settings.get('slow_descend', {})
     slow_enabled = slow.get('enabled', False)
