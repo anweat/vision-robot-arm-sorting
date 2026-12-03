@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-03",
+  "card": "HT06 / 44 R02 观察脚本 field 实机走一遍",
+  "device": "Dofbot 六舵机 + 腕部相机 640×480，Atlas 200I DK A2",
+  "build": "01a1bc8（planner-solve-tiers 合并 PR #11），部署 /root/arm-app",
+  "conditions": "台面清空、只有地图纸与两个桶；臂从观察位出发，逐视角停稳拍照；控制台速度默认（慢速）",
+  "run": "/root/arm-app/data/observe/field-1203-0936",
+  "views_before": [
+    {"name": "high_j1_100", "pose": [100, 125, 0, 0], "markers": [6, 7, 8, 45, 46, 47]},
+    {"name": "high_j1_70", "pose": [70, 125, 0, 0], "markers": [8, 9, 10, 47, 48, 49]},
+    {"name": "mid_j1_110", "pose": [110, 105, 15, 0], "markers": [6, 7, 45, 46]},
+    {"name": "high_j1_80", "pose": [80, 120, 0, 0], "markers": [8, 9, 10, 42, 47, 48]},
+    {"name": "side_j1_40", "pose": [40, 90, 30, 0], "markers": null,
+     "note": "拍的是桌面和线缆孔，纸面只在左下角；0 个码"},
+    {"name": "near_j1_62", "pose": [62, 106, 5, 0], "markers": [48]},
+    {"name": "near_j1_90", "pose": [90, 105, 5, 0], "markers": [42, 46, 47, 48]},
+    {"name": "near_j1_118", "pose": [118, 106, 5, 0], "markers": [7, 46]}
+  ],
+  "pose_candidates_tried": [
+    {"pose": [55, 90, 30, 0], "markers": [10, 49]},
+    {"pose": [55, 100, 20, 0], "markers": [10, 49]},
+    {"pose": [65, 95, 25, 0], "markers": [9, 10, 48, 49], "chosen": true},
+    {"pose": [140, 95, 25, 0], "markers": []}
+  ],
+  "change": "app/config/observe/field.yaml：side_j1_40 [40,90,30,0] → side_j1_65 [65,95,25,0]",
+  "verdict": {
+    "views_reached": "8/8，无接触（静态校验全部 ok；实机逐视角走完，日志 scan_view 8 条）",
+    "markers": "改前 7/8 有码（side 视角 0 个）；改后 side 视角实拍 4 个码 → 8/8",
+    "clearance": "side 视角离方台 +3.7 cm（原 side_j1_40 为 +3.4 cm），近视角仍只有 +0.3 cm",
+    "pass": true
+  },
+  "notes": [
+    "observe.py run 需要交互确认（“周围是否清空、是否有人在现场”）；不喂 yes 会一直停在起始位（今天第一次跑就卡了 10 分钟、0 帧）",
+    "近视角 near_j1_62 只看到 1 个码（48），符合“至少一个码”的标准，但覆盖偏低",
+    "settle_s=0.8、pause_s=0；本轮没量每个视角的实际等待时间（waited_s 为 None），需要时再补"
+  ]
+}
