@@ -1,0 +1,779 @@
+{
+  "session_date": "2026-11-25",
+  "device": "correct group device: Atlas 200I DK A2 + Dofbot",
+  "app_base_commit": "08b5070997f3954170a0c69fd3ec0a55e5404a23",
+  "result": "Two layers still standing; third-layer grasp blocked; waiting for physical reposition",
+  "tower_bottom_to_top": [
+    "red",
+    "yellow"
+  ],
+  "third_layer_grasp_executed": false,
+  "planning_limits_relaxed": false,
+  "first_scan": {
+    "scan_dir": "/root/arm-app-codex-08b5070/data/ops/codex_20261125/remaining-scan",
+    "registration": {
+      "method": "bundle",
+      "views": 5,
+      "map_origin_base_cm": [
+        -0.54,
+        6.51,
+        -1.36
+      ],
+      "yaw_deg": 2.54,
+      "spread_cm": [
+        0.42,
+        0.21,
+        0.21
+      ],
+      "bundle": {
+        "views": 5,
+        "with_codes": 5,
+        "codes": 21,
+        "reprojection_px_median": 1.65,
+        "correction_rot_deg_median": 1.2,
+        "correction_t_mm_median": 2.3,
+        "bias_rot_deg": [
+          2.44,
+          -0.91,
+          0.98
+        ],
+        "bias_t_mm": [
+          0.3,
+          -5.0,
+          0.8
+        ],
+        "origin_cm": [
+          -0.65,
+          7.95,
+          -1.36
+        ],
+        "yaw_deg": 3.14
+      }
+    },
+    "placed_by": "scan registration",
+    "registration_yaw_applied": false,
+    "table_z_m": -0.0087,
+    "objects": [
+      {
+        "id": 1,
+        "name": "b1",
+        "kind": "block",
+        "class": "recyclable",
+        "centre_m": [
+          -0.0354,
+          0.1831
+        ],
+        "yaw_deg": 3.0,
+        "size_m": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "sigma_xy_m": 0.0065,
+        "sigma_yaw_deg": 5.0,
+        "score": 0.621,
+        "colour": "blue",
+        "sticker": {
+          "label": "Newspaper",
+          "category": "recyclable",
+          "conf": 0.936,
+          "view": "view_00.jpg"
+        },
+        "views": 3,
+        "map_cm": [
+          -3.0,
+          11.8
+        ],
+        "source": "colour, detector agrees",
+        "roi": null,
+        "checks": {
+          "result": "no roi"
+        }
+      },
+      {
+        "id": 2,
+        "name": "b2",
+        "kind": "block",
+        "class": "kitchen",
+        "centre_m": [
+          0.085,
+          0.2503
+        ],
+        "yaw_deg": 12.3,
+        "size_m": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "sigma_xy_m": 0.0065,
+        "sigma_yaw_deg": 5.0,
+        "score": 0.433,
+        "colour": "green",
+        "sticker": {
+          "label": "Fish_bone",
+          "category": "kitchen",
+          "conf": 0.901,
+          "view": "view_02.jpg"
+        },
+        "views": 3,
+        "map_cm": [
+          9.04,
+          18.52
+        ],
+        "source": "colour, detector agrees",
+        "roi": {
+          "n": 3,
+          "map_cm": [
+            9.04,
+            18.52
+          ],
+          "yaw_deg": 12.3,
+          "spread_cm": 0.0,
+          "views": [
+            3,
+            4,
+            4
+          ]
+        },
+        "checks": {
+          "roi_vs_square_cm": 0.18,
+          "roi_vs_square_deg": 3.3,
+          "detector_vs_roi_cm": 0.07,
+          "detector_vs_square_cm": 0.11,
+          "result": "roi agrees"
+        }
+      },
+      {
+        "id": 3,
+        "name": "b3",
+        "kind": "block",
+        "class": null,
+        "centre_m": [
+          -0.1514,
+          0.2641
+        ],
+        "yaw_deg": 36.0,
+        "size_m": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "sigma_xy_m": 0.0065,
+        "sigma_yaw_deg": 5.0,
+        "score": 0.229,
+        "colour": null,
+        "sticker": null,
+        "views": null,
+        "map_cm": [
+          -14.6,
+          19.9
+        ],
+        "source": "no evidence: sticker not one of the model's 3 kinds and no coloured face on top",
+        "roi": null,
+        "checks": {
+          "result": "no roi"
+        }
+      },
+      {
+        "id": 4,
+        "name": "b4",
+        "kind": "block",
+        "class": "other",
+        "centre_m": [
+          0.0246,
+          0.2541
+        ],
+        "yaw_deg": -3.0,
+        "size_m": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "sigma_xy_m": 0.0065,
+        "sigma_yaw_deg": 5.0,
+        "score": 0.269,
+        "colour": "yellow",
+        "sticker": {
+          "label": "Fish_bone",
+          "category": "kitchen",
+          "conf": 0.909,
+          "view": "view_04.jpg"
+        },
+        "views": 5,
+        "map_cm": [
+          3.0,
+          18.9
+        ],
+        "source": "detector",
+        "roi": null,
+        "checks": {
+          "result": "no roi"
+        }
+      },
+      {
+        "id": 5,
+        "name": "b5",
+        "kind": "block",
+        "class": "hazardous",
+        "centre_m": [
+          -0.0004,
+          0.2111
+        ],
+        "yaw_deg": 39.0,
+        "size_m": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "sigma_xy_m": 0.0065,
+        "sigma_yaw_deg": 5.0,
+        "score": 0.218,
+        "colour": null,
+        "sticker": null,
+        "views": 1,
+        "map_cm": [
+          0.5,
+          14.6
+        ],
+        "source": "detector",
+        "roi": null,
+        "checks": {
+          "result": "no roi"
+        },
+        "noise": true
+      },
+      {
+        "id": 6,
+        "name": "b6",
+        "kind": "block",
+        "class": "hazardous",
+        "centre_m": [
+          0.0256,
+          0.3821
+        ],
+        "yaw_deg": 30.0,
+        "size_m": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "sigma_xy_m": 0.0065,
+        "sigma_yaw_deg": 5.0,
+        "score": 0.034,
+        "colour": null,
+        "sticker": null,
+        "views": 1,
+        "map_cm": [
+          3.1,
+          31.7
+        ],
+        "source": "detector",
+        "roi": null,
+        "checks": {
+          "result": "no roi"
+        },
+        "noise": true
+      },
+      {
+        "id": 7,
+        "name": "b7",
+        "kind": "block",
+        "class": "hazardous",
+        "centre_m": [
+          -0.1124,
+          0.1801
+        ],
+        "yaw_deg": 21.0,
+        "size_m": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "sigma_xy_m": 0.0065,
+        "sigma_yaw_deg": 5.0,
+        "score": 0.108,
+        "colour": null,
+        "sticker": null,
+        "views": 1,
+        "map_cm": [
+          -10.7,
+          11.5
+        ],
+        "source": "detector",
+        "roi": null,
+        "checks": {
+          "result": "no roi"
+        },
+        "noise": true
+      }
+    ],
+    "t": 1795630727.9985328
+  },
+  "green_pick_rejection": {
+    "ok": false,
+    "session": "/root/arm-app-codex-08b5070/data/ops/codex_20261125/third-layer-green",
+    "plans": [
+      {
+        "kind": "pick",
+        "ok": false,
+        "summary": {
+          "target": {
+            "x_cm": 8.5,
+            "y_cm": 25.03,
+            "yaw_deg": 12.3,
+            "size_mm": 30.0,
+            "label": 4,
+            "name": "floor_b2"
+          }
+        },
+        "reasons": [
+          "[full] pitches 97-143 reach it inside the joint limits",
+          "[full] pitch 143 J5 92.0 open: pads +0 mm: open fingers: gripper hits b2; pads +2 mm: open fingers: gripper hits b2; pads +4 mm: open fingers: gripper hits b2; no IK",
+          "[full] pitch 143 J5 92.0 narrow: pads +0 mm: open fingers: gripper hits b2; pads +2 mm: open fingers: gripper hits b2; pads +4 mm: open fingers: gripper hits b2; no IK",
+          "[full] pitch 143 J5 92.0 tight: pads +0 mm: open fingers: gripper hits b2; pads +2 mm: open fingers: gripper hits b2; pads +4 mm: open fingers: gripper hits b2; no IK",
+          "[full] pitch 142 J5 92.0 open: pads +0 mm: open fingers: gripper hits b2; pads +2 mm: open fingers: gripper hits b2; pads +4 mm: open fingers: gripper hits b2; pads +6 mm: open fingers: gripper hits b2",
+          "[full] pitch 142 J5 92.0 narrow: pads +0 mm: open fingers: gripper hits b2; pads +2 mm: open fingers: gripper hits b2; pads +4 mm: open fingers: gripper hits b2; pads +6 mm: open fingers: gripper hits b2",
+          "[full] pitch 142 J5 92.0 tight: pads +0 mm: open fingers: gripper hits b2; pads +2 mm: open fingers: gripper hits b2; pads +4 mm: open fingers: gripper hits b2; pads +6 mm: open fingers: gripper hits b2",
+          "[full] pitch 137 J5 92.0 open: pads +0 mm: open fingers: gripper hits b2; pads +2 mm: open fingers: gripper hits b2; pads +4 mm: open fingers: gripper hits b2; pads +6 mm: open fingers: gripper hits b2",
+          "[full] pitch 137 J5 92.0 narrow: pads +0 mm: open fingers: gripper hits b2; pads +2 mm: open fingers: gripper hits b2; pads +4 mm: open fingers: gripper hits b2; pads +6 mm: open fingers: gripper hits b2",
+          "[full] pitch 137 J5 92.0 tight: pads +0 mm: open fingers: gripper hits b2; pads +2 mm: open fingers: gripper hits b2; pads +4 mm: open fingers: gripper hits b2; pads +6 mm: open fingers: gripper hits b2",
+          "[full] pitch 132 J5 92.0 open: pads +0 mm: open fingers: gripper hits b2; pads +2 mm: open fingers: gripper hits b2; pads +4 mm: open fingers: gripper hits b2; pads +6 mm: open fingers: gripper hits b2",
+          "[full] pitch 132 J5 92.0 narrow: pads +0 mm: open fingers: gripper hits b2; pads +2 mm: open fingers: gripper hits b2; pads +4 mm: open fingers: gripper hits b2; pads +6 mm: open fingers: gripper hits b2",
+          "[full] pitch 132 J5 92.0 tight: pads +0 mm: open fingers: gripper hits b2; pads +2 mm: open fingers: gripper hits b2; pads +4 mm: open fingers: gripper hits b2; pads +6 mm: open fingers: gripper hits b2",
+          "[full] pitch 127 J5 92.0 open: pads +0 mm: open fingers: gripper hits b2; pads +2 mm: open fingers: gripper hits b2; pads +4 mm: open fingers: gripper hits b2; pads +6 mm: open fingers: gripper hits b2",
+          "[full] pitch 127 J5 92.0 narrow: pads +0 mm: open fingers: gripper hits b2; pads +2 mm: open fingers: gripper hits b2; pads +4 mm: open fingers: gripper hits b2; pads +6 mm: open fingers: gripper hits b2",
+          "[full] pitch 127 J5 92.0 tight: pads +0 mm: open fingers: gripper hits b2; pads +2 mm: open fingers: gripper hits b2; pads +4 mm: open fingers: gripper hits b2; pads +6 mm: open fingers: gripper hits b2",
+          "[full] pitch 97 J5 92.0 open: pads +0 mm: open fingers: platform, gripper hits b2, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits b2, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits b2, arm hits table (arm links); no IK",
+          "[full] pitch 97 J5 92.0 narrow: pads +0 mm: open fingers: platform, gripper hits b2, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits b2, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits b2, arm hits table (arm links); no IK",
+          "[full] pitch 97 J5 92.0 tight: pads +0 mm: open fingers: platform, gripper hits b2, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits b2, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits b2, arm hits table (arm links); no IK"
+        ]
+      }
+    ]
+  },
+  "hypothetical_reposition_only": [
+    {
+      "xy_m": [
+        -0.085,
+        0.255
+      ],
+      "hypothetical_only": true,
+      "blue_removed_from_workspace": true,
+      "ok": true,
+      "session": "/root/arm-app-codex-08b5070/data/ops/codex_20261125/third-single-pick-slot-1",
+      "parts": [
+        {
+          "kind": "pick",
+          "ok": true,
+          "tier": "full",
+          "j5_verified": true,
+          "reason": [
+            "pitch 141 J5 90 open: no hover with a clear way down",
+            "pitch 141 J5 90 narrow: no hover with a clear way down"
+          ]
+        },
+        {
+          "kind": "place",
+          "ok": true,
+          "tier": "full",
+          "j5_verified": true,
+          "reason": [
+            "[full] pitch 137 J5 180.0: the block would come down 57 deg off level",
+            "[full] pitch 138 J5 180.0: the block would come down 56 deg off level"
+          ]
+        },
+        {
+          "kind": "transit",
+          "ok": true,
+          "tier": null,
+          "j5_verified": true,
+          "reason": []
+        }
+      ]
+    }
+  ],
+  "second_scan_execution": {
+    "result": "completed",
+    "views": 5,
+    "final": {
+      "pose": [
+        90,
+        110,
+        14,
+        5,
+        92,
+        30
+      ],
+      "command": [
+        91,
+        110,
+        15,
+        5,
+        92,
+        30
+      ],
+      "error": "",
+      "armed": false,
+      "busy": false
+    }
+  },
+  "second_located": {
+    "scan_dir": "/root/arm-app-codex-08b5070/data/ops/codex_20261125/green-reposition-scan",
+    "registration": {
+      "method": "bundle",
+      "views": 2,
+      "map_origin_base_cm": [
+        0.31,
+        6.33,
+        -1.02
+      ],
+      "yaw_deg": 4.66,
+      "spread_cm": [
+        0.14,
+        0.11,
+        0.13
+      ],
+      "bundle": {
+        "views": 5,
+        "with_codes": 5,
+        "codes": 12,
+        "reprojection_px_median": 0.96,
+        "correction_rot_deg_median": 1.1,
+        "correction_t_mm_median": 2.7,
+        "bias_rot_deg": [
+          3.07,
+          -1.06,
+          0.92
+        ],
+        "bias_t_mm": [
+          0.3,
+          -4.4,
+          -1.2
+        ],
+        "origin_cm": [
+          -0.64,
+          8.02,
+          -1.02
+        ],
+        "yaw_deg": 3.36
+      }
+    },
+    "placed_by": "scan registration",
+    "registration_yaw_applied": false,
+    "table_z_m": -0.0087,
+    "objects": [
+      {
+        "id": 1,
+        "name": "b1",
+        "kind": "block",
+        "class": "recyclable",
+        "centre_m": [
+          -0.0269,
+          0.1803
+        ],
+        "yaw_deg": 3.0,
+        "size_m": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "sigma_xy_m": 0.0052,
+        "sigma_yaw_deg": 5.0,
+        "score": 0.654,
+        "colour": "blue",
+        "sticker": {
+          "label": "Newspaper",
+          "category": "recyclable",
+          "conf": 0.945,
+          "view": "view_00.jpg"
+        },
+        "views": 3,
+        "map_cm": [
+          -3.0,
+          11.7
+        ],
+        "source": "colour, detector agrees",
+        "roi": null,
+        "checks": {
+          "result": "no roi"
+        }
+      },
+      {
+        "id": 2,
+        "name": "b2",
+        "kind": "block",
+        "class": "kitchen",
+        "centre_m": [
+          0.0932,
+          0.2478
+        ],
+        "yaw_deg": 10.7,
+        "size_m": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "sigma_xy_m": 0.0052,
+        "sigma_yaw_deg": 5.0,
+        "score": 0.433,
+        "colour": "green",
+        "sticker": {
+          "label": "Fish_bone",
+          "category": "kitchen",
+          "conf": 0.893,
+          "view": "view_02.jpg"
+        },
+        "views": 3,
+        "map_cm": [
+          9.01,
+          18.45
+        ],
+        "source": "colour, detector agrees",
+        "roi": {
+          "n": 3,
+          "map_cm": [
+            9.01,
+            18.45
+          ],
+          "yaw_deg": 10.7,
+          "spread_cm": 0.0,
+          "views": [
+            3,
+            4,
+            4
+          ]
+        },
+        "checks": {
+          "roi_vs_square_cm": 0.12,
+          "roi_vs_square_deg": 1.7,
+          "detector_vs_roi_cm": 0.0,
+          "detector_vs_square_cm": 0.12,
+          "result": "roi agrees"
+        }
+      },
+      {
+        "id": 3,
+        "name": "b3",
+        "kind": "block",
+        "class": null,
+        "centre_m": [
+          -0.1429,
+          0.2623
+        ],
+        "yaw_deg": 30.0,
+        "size_m": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "sigma_xy_m": 0.0052,
+        "sigma_yaw_deg": 5.0,
+        "score": 0.234,
+        "colour": null,
+        "sticker": null,
+        "views": null,
+        "map_cm": [
+          -14.6,
+          19.9
+        ],
+        "source": "no evidence: sticker not one of the model's 3 kinds and no coloured face on top",
+        "roi": null,
+        "checks": {
+          "result": "no roi"
+        }
+      },
+      {
+        "id": 4,
+        "name": "b4",
+        "kind": "block",
+        "class": "other",
+        "centre_m": [
+          0.0331,
+          0.2523
+        ],
+        "yaw_deg": -3.0,
+        "size_m": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "sigma_xy_m": 0.0052,
+        "sigma_yaw_deg": 5.0,
+        "score": 0.274,
+        "colour": "yellow",
+        "sticker": {
+          "label": "Fish_bone",
+          "category": "kitchen",
+          "conf": 0.88,
+          "view": "view_04.jpg"
+        },
+        "views": 4,
+        "map_cm": [
+          3.0,
+          18.9
+        ],
+        "source": "detector",
+        "roi": null,
+        "checks": {
+          "result": "no roi"
+        }
+      },
+      {
+        "id": 5,
+        "name": "b5",
+        "kind": "block",
+        "class": "hazardous",
+        "centre_m": [
+          -0.1039,
+          0.1783
+        ],
+        "yaw_deg": 18.0,
+        "size_m": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "sigma_xy_m": 0.0052,
+        "sigma_yaw_deg": 5.0,
+        "score": 0.084,
+        "colour": null,
+        "sticker": null,
+        "views": 1,
+        "map_cm": [
+          -10.7,
+          11.5
+        ],
+        "source": "detector",
+        "roi": null,
+        "checks": {
+          "result": "no roi"
+        }
+      },
+      {
+        "id": 6,
+        "name": "b6",
+        "kind": "block",
+        "class": "hazardous",
+        "centre_m": [
+          0.0071,
+          0.2113
+        ],
+        "yaw_deg": 33.0,
+        "size_m": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "sigma_xy_m": 0.0052,
+        "sigma_yaw_deg": 5.0,
+        "score": 0.236,
+        "colour": null,
+        "sticker": null,
+        "views": 1,
+        "map_cm": [
+          0.4,
+          14.8
+        ],
+        "source": "detector",
+        "roi": null,
+        "checks": {
+          "result": "no roi"
+        }
+      },
+      {
+        "id": 7,
+        "name": "b7",
+        "kind": "block",
+        "class": "hazardous",
+        "centre_m": [
+          0.1011,
+          0.1553
+        ],
+        "yaw_deg": -6.0,
+        "size_m": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "sigma_xy_m": 0.0052,
+        "sigma_yaw_deg": 5.0,
+        "score": 0.076,
+        "colour": null,
+        "sticker": null,
+        "views": 1,
+        "map_cm": [
+          9.8,
+          9.2
+        ],
+        "source": "detector",
+        "roi": null,
+        "checks": {
+          "result": "no roi"
+        }
+      },
+      {
+        "id": 8,
+        "name": "b8",
+        "kind": "block",
+        "class": null,
+        "centre_m": [
+          0.0501,
+          0.1903
+        ],
+        "yaw_deg": -15.0,
+        "size_m": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "sigma_xy_m": 0.0052,
+        "sigma_yaw_deg": 5.0,
+        "score": 0.101,
+        "colour": null,
+        "sticker": null,
+        "views": 1,
+        "map_cm": [
+          4.7,
+          12.7
+        ],
+        "source": "detector",
+        "roi": null,
+        "checks": {
+          "result": "no roi"
+        }
+      }
+    ],
+    "t": 1795631216.3227773
+  },
+  "operator_latest": "New scan photo matches real scene; operator will adjust again and move hands away; completion not yet confirmed",
+  "final_status": {
+    "pose": [
+      90,
+      110,
+      14,
+      5,
+      92,
+      30
+    ],
+    "command": [
+      91,
+      110,
+      15,
+      5,
+      92,
+      30
+    ],
+    "error": "",
+    "armed": false,
+    "busy": false,
+    "grip": {
+      "action": "open",
+      "command": 30,
+      "readback": 30,
+      "at": 1795630100.959215,
+      "holding": false,
+      "result": null
+    }
+  },
+  "source_dir": "/root/arm-app-codex-08b5070/data/ops/codex_20261125",
+  "photo": "data/web/correct-device-20261125/green-reposition-view02.jpg"
+}

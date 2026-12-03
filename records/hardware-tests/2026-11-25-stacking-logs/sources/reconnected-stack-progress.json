@@ -1,0 +1,1512 @@
+{
+  "session_date": "2026-11-25",
+  "device": "Atlas 200I DK A2 + Dofbot",
+  "app_base_commit": "08b5070997f3954170a0c69fd3ec0a55e5404a23",
+  "first_layer": {
+    "colour": "red",
+    "pick": {
+      "result": {
+        "backend": "console",
+        "steps": 5,
+        "done": 5,
+        "ok": true,
+        "stopped": null,
+        "phases": [
+          "pick"
+        ],
+        "motion": "steps",
+        "rows": [
+          {
+            "event": "step",
+            "i": 0,
+            "plan": "pick",
+            "name": "to hover",
+            "kind": "move",
+            "sent": [
+              98,
+              45,
+              57,
+              24,
+              90
+            ],
+            "command": [
+              98,
+              45,
+              57,
+              24,
+              90,
+              30
+            ],
+            "readback": [
+              97,
+              45,
+              56,
+              24,
+              90,
+              30
+            ],
+            "seconds": 39.54,
+            "deviation_deg": 1
+          },
+          {
+            "event": "step",
+            "i": 1,
+            "plan": "pick",
+            "name": "open",
+            "kind": "gripper",
+            "sent": "open",
+            "command": [
+              98,
+              45,
+              57,
+              24,
+              90,
+              30
+            ],
+            "readback": [
+              97,
+              45,
+              56,
+              24,
+              90,
+              30
+            ],
+            "seconds": 1.78
+          },
+          {
+            "event": "step",
+            "i": 2,
+            "plan": "pick",
+            "name": "descend",
+            "kind": "move",
+            "sent": [
+              98,
+              45,
+              35,
+              45,
+              90
+            ],
+            "command": [
+              98,
+              45,
+              35,
+              45,
+              90,
+              30
+            ],
+            "readback": [
+              97,
+              45,
+              36,
+              45,
+              90,
+              30
+            ],
+            "seconds": 14.3,
+            "deviation_deg": 1
+          },
+          {
+            "event": "step",
+            "i": 3,
+            "plan": "pick",
+            "name": "grip",
+            "kind": "gripper",
+            "sent": "grip",
+            "command": [
+              98,
+              45,
+              35,
+              45,
+              90,
+              133
+            ],
+            "readback": [
+              97,
+              45,
+              36,
+              45,
+              90,
+              128
+            ],
+            "seconds": 1.81,
+            "grip_result": "holding"
+          },
+          {
+            "event": "step",
+            "i": 4,
+            "plan": "pick",
+            "name": "lift",
+            "kind": "move",
+            "sent": [
+              98,
+              45,
+              57,
+              24,
+              90
+            ],
+            "command": [
+              98,
+              45,
+              57,
+              24,
+              90,
+              133
+            ],
+            "readback": [
+              97,
+              45,
+              56,
+              25,
+              90,
+              127
+            ],
+            "seconds": 12.65,
+            "deviation_deg": 1
+          }
+        ]
+      },
+      "final": {
+        "pose": [
+          97,
+          45,
+          56,
+          25,
+          90,
+          127
+        ],
+        "command": [
+          98,
+          45,
+          57,
+          24,
+          90,
+          128
+        ],
+        "error": "",
+        "busy": false,
+        "armed": false,
+        "grip": {
+          "action": "grip",
+          "command": 133,
+          "readback": 128,
+          "at": 1795641383.6839733,
+          "holding": true,
+          "result": "holding"
+        }
+      }
+    },
+    "operator": {
+      "observed": "red held steady after lift",
+      "reply": "稳了"
+    },
+    "place": {
+      "result": {
+        "backend": "console",
+        "steps": 5,
+        "done": 5,
+        "ok": true,
+        "stopped": null,
+        "phases": [
+          "place",
+          "transit"
+        ],
+        "motion": "steps",
+        "rows": [
+          {
+            "event": "step",
+            "i": 5,
+            "plan": "place",
+            "name": "carry",
+            "kind": "move",
+            "sent": [
+              86,
+              33,
+              66,
+              26,
+              97
+            ],
+            "command": [
+              86,
+              33,
+              66,
+              26,
+              97,
+              133
+            ],
+            "readback": [
+              86,
+              33,
+              67,
+              26,
+              96,
+              127
+            ],
+            "seconds": 9.58,
+            "first_readback": [
+              86,
+              33,
+              64,
+              26,
+              96,
+              127
+            ],
+            "settle": [
+              {
+                "sent": [
+                  86.0,
+                  33.0,
+                  68,
+                  26.0,
+                  97.0
+                ],
+                "readback": [
+                  86,
+                  33,
+                  67,
+                  26,
+                  96,
+                  127
+                ]
+              }
+            ],
+            "deviation_deg": 1
+          },
+          {
+            "event": "step",
+            "i": 6,
+            "plan": "place",
+            "name": "lower",
+            "kind": "move",
+            "sent": [
+              86,
+              35,
+              57,
+              35,
+              97
+            ],
+            "command": [
+              86,
+              35,
+              57,
+              35,
+              97,
+              133
+            ],
+            "readback": [
+              86,
+              35,
+              57,
+              35,
+              96,
+              127
+            ],
+            "seconds": 9.7,
+            "first_readback": [
+              86,
+              33,
+              57,
+              35,
+              96,
+              127
+            ],
+            "settle": [
+              {
+                "sent": [
+                  86.0,
+                  37,
+                  57.0,
+                  35.0,
+                  97.0
+                ],
+                "readback": [
+                  86,
+                  35,
+                  57,
+                  35,
+                  96,
+                  127
+                ]
+              }
+            ],
+            "correction": {
+              "first": [
+                -0.06,
+                -0.0,
+                -0.0
+              ],
+              "nudges": [],
+              "applied": false,
+              "reason": "within the servo tolerance",
+              "held_model": "planned grasp",
+              "last_error_mm": [
+                -0.06,
+                -0.0,
+                -0.0
+              ],
+              "note": "held block 0.1 mm / -0.0 mm off at the readback -> 0.1 mm / -0.0 mm after 0 nudge(s)"
+            },
+            "deviation_deg": 1
+          },
+          {
+            "event": "step",
+            "i": 7,
+            "plan": "place",
+            "name": "release",
+            "kind": "gripper",
+            "sent": "open",
+            "command": [
+              86,
+              35,
+              57,
+              35,
+              97,
+              30
+            ],
+            "readback": [
+              86,
+              35,
+              57,
+              35,
+              96,
+              30
+            ],
+            "seconds": 1.86
+          },
+          {
+            "event": "step",
+            "i": 8,
+            "plan": "place",
+            "name": "back off",
+            "kind": "move",
+            "sent": [
+              86,
+              33,
+              66,
+              26,
+              97
+            ],
+            "command": [
+              86,
+              33,
+              66,
+              26,
+              97,
+              30
+            ],
+            "readback": [
+              86,
+              33,
+              67,
+              27,
+              96,
+              29
+            ],
+            "seconds": 7.7,
+            "first_readback": [
+              86,
+              34,
+              64,
+              27,
+              96,
+              30
+            ],
+            "settle": [
+              {
+                "sent": [
+                  86.0,
+                  33.0,
+                  68,
+                  26.0,
+                  97.0
+                ],
+                "readback": [
+                  86,
+                  33,
+                  67,
+                  27,
+                  96,
+                  29
+                ]
+              }
+            ],
+            "deviation_deg": 1
+          },
+          {
+            "event": "step",
+            "i": 9,
+            "plan": "transit",
+            "name": "transit",
+            "kind": "move",
+            "sent": [
+              91,
+              110,
+              15,
+              5,
+              92
+            ],
+            "command": [
+              91,
+              110,
+              15,
+              5,
+              92,
+              30
+            ],
+            "readback": [
+              90,
+              110,
+              15,
+              6,
+              92,
+              29
+            ],
+            "seconds": 46.44,
+            "deviation_deg": 1
+          }
+        ]
+      },
+      "final": {
+        "pose": [
+          90,
+          110,
+          15,
+          6,
+          92,
+          29
+        ],
+        "command": [
+          91,
+          110,
+          15,
+          5,
+          92,
+          30
+        ],
+        "error": "",
+        "busy": false,
+        "armed": false,
+        "grip": {
+          "action": "open",
+          "command": 30,
+          "readback": 30,
+          "at": 1795641581.4512458,
+          "holding": false,
+          "result": null
+        }
+      }
+    },
+    "fresh_base": {
+      "id": 3,
+      "name": "b3",
+      "kind": "block",
+      "class": "hazardous",
+      "centre_m": [
+        0.0249,
+        0.2561
+      ],
+      "yaw_deg": -12.4,
+      "size_m": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "sigma_xy_m": 0.0058,
+      "sigma_yaw_deg": 5.0,
+      "score": 0.624,
+      "colour": "red",
+      "sticker": {
+        "label": "Syringe",
+        "category": "hazardous",
+        "conf": 0.934,
+        "view": "view_02.jpg"
+      },
+      "views": 5,
+      "map_cm": [
+        2.74,
+        19.27
+      ],
+      "source": "colour, detector agrees",
+      "roi": {
+        "n": 3,
+        "map_cm": [
+          2.74,
+          19.27
+        ],
+        "yaw_deg": -12.4,
+        "spread_cm": 0.05,
+        "views": [
+          0,
+          4,
+          2
+        ]
+      },
+      "checks": {
+        "roi_vs_square_cm": 0.07,
+        "roi_vs_square_deg": 2.6,
+        "detector_vs_roi_cm": 0.05,
+        "detector_vs_square_cm": 0.1,
+        "result": "roi agrees"
+      }
+    },
+    "verified_upright_by_camera": true
+  },
+  "second_layer": {
+    "colour": "yellow",
+    "pick": {
+      "result": {
+        "backend": "console",
+        "steps": 5,
+        "done": 3,
+        "ok": false,
+        "stopped": "step 3 grip: grip reads 'not_closed', not holding",
+        "phases": [
+          "pick"
+        ],
+        "motion": "steps",
+        "rows": [
+          {
+            "event": "step",
+            "i": 0,
+            "plan": "pick",
+            "name": "to hover",
+            "kind": "move",
+            "sent": [
+              70,
+              39,
+              58,
+              32,
+              111
+            ],
+            "command": [
+              70,
+              39,
+              58,
+              32,
+              111,
+              29
+            ],
+            "readback": [
+              70,
+              39,
+              59,
+              32,
+              110,
+              29
+            ],
+            "seconds": 45.02,
+            "first_readback": [
+              70,
+              39,
+              56,
+              32,
+              110,
+              29
+            ],
+            "settle": [
+              {
+                "sent": [
+                  70.0,
+                  39.0,
+                  60,
+                  32.0,
+                  111.0
+                ],
+                "readback": [
+                  70,
+                  39,
+                  59,
+                  32,
+                  110,
+                  29
+                ]
+              }
+            ],
+            "deviation_deg": 1
+          },
+          {
+            "event": "step",
+            "i": 1,
+            "plan": "pick",
+            "name": "open",
+            "kind": "gripper",
+            "sent": "open",
+            "command": [
+              70,
+              39,
+              58,
+              32,
+              111,
+              30
+            ],
+            "readback": [
+              70,
+              39,
+              59,
+              32,
+              110,
+              29
+            ],
+            "seconds": 1.81
+          },
+          {
+            "event": "step",
+            "i": 2,
+            "plan": "pick",
+            "name": "descend",
+            "kind": "move",
+            "sent": [
+              70,
+              39,
+              44,
+              46,
+              111
+            ],
+            "command": [
+              70,
+              39,
+              44,
+              46,
+              111,
+              30
+            ],
+            "readback": [
+              70,
+              39,
+              44,
+              46,
+              110,
+              29
+            ],
+            "seconds": 10.78,
+            "deviation_deg": 1
+          },
+          {
+            "event": "step",
+            "i": 3,
+            "plan": "pick",
+            "name": "grip",
+            "kind": "gripper",
+            "sent": "grip",
+            "command": [
+              70,
+              39,
+              44,
+              46,
+              111,
+              133
+            ],
+            "readback": [
+              70,
+              39,
+              44,
+              46,
+              110,
+              29
+            ],
+            "seconds": 1.77,
+            "grip_result": "not_closed",
+            "problem": "grip reads 'not_closed', not holding"
+          }
+        ]
+      },
+      "final": {
+        "pose": [
+          70,
+          39,
+          44,
+          46,
+          110,
+          29
+        ],
+        "command": [
+          70,
+          39,
+          44,
+          46,
+          111,
+          133
+        ],
+        "error": "",
+        "busy": false,
+        "armed": false,
+        "grip": {
+          "action": "grip",
+          "command": 133,
+          "readback": 29,
+          "at": 1795641866.5462353,
+          "holding": false,
+          "result": "not_closed"
+        }
+      }
+    },
+    "withdraw_preview": {
+      "start": [
+        70,
+        39,
+        44,
+        46,
+        110,
+        29
+      ],
+      "waypoints": [
+        [
+          70,
+          39,
+          58,
+          32,
+          111,
+          30
+        ],
+        [
+          91,
+          110,
+          15,
+          5,
+          92,
+          30
+        ]
+      ],
+      "checks": [
+        {
+          "ok": false,
+          "failed": "gripper hits b3",
+          "limits_ok": true,
+          "platform_cm": null,
+          "platform_mesh_cm": 6.82,
+          "table_cm": 2.24,
+          "obstacles_cm": -0.3,
+          "worst_obstacle": "b3",
+          "arm_body_cm": 5.08,
+          "arm_body_hit": "b2",
+          "notes": []
+        },
+        {
+          "ok": true,
+          "failed": null,
+          "limits_ok": true,
+          "platform_cm": null,
+          "platform_mesh_cm": 4.63,
+          "table_cm": 4.78,
+          "obstacles_cm": 1.66,
+          "worst_obstacle": "b3",
+          "arm_body_cm": 6.74,
+          "arm_body_hit": "table (arm links)",
+          "notes": []
+        },
+        {
+          "ok": false,
+          "failed": "gripper hits b3",
+          "limits_ok": true,
+          "platform_cm": null,
+          "platform_mesh_cm": 6.82,
+          "table_cm": 2.24,
+          "obstacles_cm": -0.3,
+          "worst_obstacle": "b3",
+          "arm_body_cm": 5.08,
+          "arm_body_hit": "b2",
+          "notes": []
+        },
+        {
+          "ok": true,
+          "failed": null,
+          "limits_ok": true,
+          "platform_cm": null,
+          "platform_mesh_cm": 4.63,
+          "table_cm": 4.78,
+          "obstacles_cm": 1.66,
+          "worst_obstacle": "b3",
+          "arm_body_cm": 6.74,
+          "arm_body_hit": "table (arm links)",
+          "notes": []
+        }
+      ],
+      "console_preview": {
+        "start": [
+          70,
+          39,
+          44,
+          46,
+          110,
+          29
+        ],
+        "poses": [
+          [
+            70,
+            39,
+            58,
+            32,
+            111,
+            30
+          ],
+          [
+            91,
+            110,
+            15,
+            5,
+            92,
+            30
+          ]
+        ],
+        "stops": [
+          0,
+          1
+        ],
+        "segments": 29,
+        "stop_segments": 2,
+        "seconds": 29.6,
+        "margin_cm": 0.62,
+        "revision": 46
+      },
+      "ok": false
+    },
+    "withdraw_executed": true,
+    "place_executed": false,
+    "operator_observed_yellow_on_paper_and_no_jaw_contact": true,
+    "alternate_withdrawal_preview": {
+      "start": [
+        70,
+        39,
+        44,
+        46,
+        110,
+        29
+      ],
+      "waypoints": [
+        [
+          70,
+          41,
+          44,
+          44,
+          112,
+          29
+        ],
+        [
+          70,
+          39,
+          58,
+          32,
+          111,
+          30
+        ],
+        [
+          91,
+          110,
+          15,
+          5,
+          92,
+          30
+        ]
+      ],
+      "initial_margin_mm": [
+        -3.04,
+        -2.71,
+        -2.38,
+        -2.05,
+        -1.62,
+        -1.29,
+        -0.95,
+        -0.62,
+        -0.19,
+        0.14,
+        0.47,
+        8.26,
+        8.6
+      ],
+      "initial_min_bare_mm": 10.04,
+      "following": [
+        {
+          "ok": true,
+          "failed": null,
+          "limits_ok": true,
+          "platform_cm": null,
+          "platform_mesh_cm": 6.92,
+          "table_cm": 2.67,
+          "obstacles_cm": 0.5,
+          "worst_obstacle": "b3",
+          "arm_body_cm": 5.59,
+          "arm_body_hit": "b2",
+          "notes": []
+        },
+        {
+          "ok": true,
+          "failed": null,
+          "limits_ok": true,
+          "platform_cm": null,
+          "platform_mesh_cm": 4.63,
+          "table_cm": 4.78,
+          "obstacles_cm": 1.66,
+          "worst_obstacle": "b3",
+          "arm_body_cm": 6.74,
+          "arm_body_hit": "table (arm links)",
+          "notes": []
+        }
+      ],
+      "console_preview": {
+        "start": [
+          70,
+          39,
+          44,
+          46,
+          110,
+          29
+        ],
+        "poses": [
+          [
+            70,
+            41,
+            44,
+            44,
+            112,
+            29
+          ],
+          [
+            70,
+            39,
+            58,
+            32,
+            111,
+            30
+          ],
+          [
+            91,
+            110,
+            15,
+            5,
+            92,
+            30
+          ]
+        ],
+        "stops": [
+          0,
+          1,
+          2
+        ],
+        "segments": 30,
+        "stop_segments": 3,
+        "seconds": 30.9,
+        "margin_cm": 0.62,
+        "revision": 46
+      }
+    },
+    "alternate_withdrawal_executed": false,
+    "on_site_observation_pending": null,
+    "withdraw_result": {
+      "operator": "黄块在纸面；夹爪与红块、底座均有空隙",
+      "first_readback": {
+        "pose": [
+          70,
+          39,
+          44,
+          45,
+          111,
+          29
+        ],
+        "command": [
+          70,
+          41,
+          44,
+          44,
+          112,
+          29
+        ],
+        "armed": false,
+        "busy": false,
+        "error": "",
+        "age_s": 0.04405856132507324
+      },
+      "path_checks": [
+        {
+          "ok": true,
+          "failed": null,
+          "limits_ok": true,
+          "platform_cm": null,
+          "platform_mesh_cm": 6.74,
+          "table_cm": 2.04,
+          "obstacles_cm": 0.04,
+          "worst_obstacle": "b3",
+          "arm_body_cm": 5.01,
+          "arm_body_hit": "b2",
+          "notes": []
+        },
+        {
+          "ok": true,
+          "failed": null,
+          "limits_ok": true,
+          "platform_cm": null,
+          "platform_mesh_cm": 4.63,
+          "table_cm": 4.78,
+          "obstacles_cm": 1.66,
+          "worst_obstacle": "b3",
+          "arm_body_cm": 6.74,
+          "arm_body_hit": "table (arm links)",
+          "notes": []
+        }
+      ],
+      "final": {
+        "pose": [
+          90,
+          110,
+          15,
+          6,
+          92,
+          29
+        ],
+        "command": [
+          91,
+          110,
+          15,
+          5,
+          92,
+          30
+        ],
+        "armed": false,
+        "busy": false,
+        "error": "",
+        "age_s": 0.02062702178955078
+      }
+    },
+    "empty_gripper_followup": {
+      "result": "stopped on J6 readback mismatch without an object",
+      "last_events": [
+        {
+          "t": 1795642239.50386,
+          "event": "readback",
+          "target": [
+            90,
+            107,
+            17,
+            6,
+            93,
+            30
+          ],
+          "observed": [
+            89,
+            106,
+            18,
+            7,
+            93,
+            29
+          ],
+          "problems": [],
+          "kind": "trajectory"
+        },
+        {
+          "t": 1795642239.5912597,
+          "event": "command",
+          "target": [
+            91,
+            110,
+            15,
+            5,
+            92,
+            30
+          ],
+          "kind": "trajectory"
+        },
+        {
+          "t": 1795642241.0427606,
+          "event": "readback",
+          "target": [
+            91,
+            110,
+            15,
+            5,
+            92,
+            30
+          ],
+          "observed": [
+            90,
+            110,
+            15,
+            6,
+            92,
+            29
+          ],
+          "problems": [],
+          "kind": "trajectory"
+        },
+        {
+          "t": 1795642255.9382083,
+          "event": "trajectory",
+          "waypoints": [
+            [
+              90,
+              109,
+              15,
+              6,
+              92,
+              55
+            ],
+            [
+              90,
+              109,
+              15,
+              6,
+              92,
+              30
+            ]
+          ]
+        },
+        {
+          "t": 1795642257.812862,
+          "event": "command",
+          "target": [
+            91,
+            110,
+            15,
+            5,
+            92,
+            33
+          ],
+          "kind": "trajectory"
+        },
+        {
+          "t": 1795642258.96063,
+          "event": "readback",
+          "target": [
+            91,
+            110,
+            15,
+            5,
+            92,
+            33
+          ],
+          "observed": [
+            90,
+            109,
+            15,
+            6,
+            92,
+            29
+          ],
+          "problems": [],
+          "kind": "trajectory"
+        },
+        {
+          "t": 1795642259.0444243,
+          "event": "command",
+          "target": [
+            91,
+            110,
+            15,
+            5,
+            92,
+            36
+          ],
+          "kind": "trajectory"
+        },
+        {
+          "t": 1795642260.1922312,
+          "event": "readback",
+          "target": [
+            91,
+            110,
+            15,
+            5,
+            92,
+            36
+          ],
+          "observed": [
+            90,
+            110,
+            15,
+            6,
+            92,
+            29
+          ],
+          "problems": [],
+          "kind": "trajectory"
+        },
+        {
+          "t": 1795642260.2743118,
+          "event": "command",
+          "target": [
+            91,
+            110,
+            15,
+            5,
+            92,
+            38
+          ],
+          "kind": "trajectory"
+        },
+        {
+          "t": 1795642261.4294155,
+          "event": "readback",
+          "target": [
+            91,
+            110,
+            15,
+            5,
+            92,
+            38
+          ],
+          "observed": [
+            90,
+            110,
+            15,
+            6,
+            92,
+            29
+          ],
+          "problems": [
+            "servo 6: expected 38, read 29"
+          ],
+          "kind": "trajectory"
+        },
+        {
+          "t": 1795642261.4316769,
+          "event": "hold_at_readback",
+          "hold": [
+            90,
+            110,
+            15,
+            6,
+            92,
+            29
+          ]
+        },
+        {
+          "t": 1795642261.4319668,
+          "event": "fault",
+          "error": "遇到阻力或偏差，已停在当前读回位置：servo 6: expected 38, read 29"
+        }
+      ],
+      "final_status": {
+        "session": "console-reconnect-session-1795640599079212119",
+        "pose": [
+          90,
+          110,
+          15,
+          6,
+          92,
+          29
+        ],
+        "command": [
+          90,
+          110,
+          15,
+          6,
+          92,
+          29
+        ],
+        "error": "遇到阻力或偏差，已停在当前读回位置：servo 6: expected 38, read 29",
+        "busy": false,
+        "armed": false
+      }
+    }
+  },
+  "result": "Empty gripper recovered after power cycle; await map and blocks returned and re-scan before further stacking",
+  "source_dir": "/root/arm-app-codex-08b5070/data/ops/codex_20261125/new-scene-scan-1795640982659086899",
+  "gripper_recovery": {
+    "operator_power_cycle": true,
+    "operator_cleared_workspace": true,
+    "lift": {
+      "user_confirmation": "清空了",
+      "preflight": {
+        "assumption": "empty workspace requires physical confirmation",
+        "start": [
+          90,
+          101,
+          -3,
+          6,
+          92,
+          30
+        ],
+        "target": [
+          91,
+          110,
+          15,
+          5,
+          92,
+          30
+        ],
+        "first_command": [
+          90,
+          102,
+          0,
+          6,
+          92,
+          30
+        ],
+        "segments": 6,
+        "minimum_cm": {
+          "mesh": 0.114,
+          "table": 5.556,
+          "body": 6.736
+        },
+        "ok": true
+      },
+      "final": {
+        "pose": [
+          90,
+          110,
+          14,
+          6,
+          92,
+          30
+        ],
+        "command": [
+          91,
+          110,
+          15,
+          5,
+          92,
+          30
+        ],
+        "armed": false,
+        "busy": false,
+        "error": "",
+        "age_s": 0.025681734085083008
+      }
+    },
+    "small_empty_test": {
+      "check": {
+        "ok": true,
+        "failed": null,
+        "limits_ok": true,
+        "platform_cm": null,
+        "platform_mesh_cm": 4.54,
+        "table_cm": 11.4,
+        "obstacles_cm": 4.08,
+        "worst_obstacle": "unsurveyed-map",
+        "arm_body_cm": 6.74,
+        "arm_body_hit": "table (arm links)",
+        "notes": []
+      },
+      "waypoints": [
+        [
+          90,
+          110,
+          14,
+          6,
+          92,
+          55
+        ],
+        [
+          90,
+          110,
+          14,
+          6,
+          92,
+          30
+        ]
+      ],
+      "reached": [
+        [
+          90,
+          110,
+          14,
+          6,
+          92,
+          54
+        ],
+        [
+          90,
+          110,
+          14,
+          6,
+          92,
+          30
+        ]
+      ],
+      "final": {
+        "pose": [
+          90,
+          110,
+          14,
+          6,
+          92,
+          30
+        ],
+        "command": [
+          90,
+          110,
+          14,
+          6,
+          92,
+          30
+        ],
+        "error": "",
+        "armed": false,
+        "busy": false
+      },
+      "ok": true
+    },
+    "full_empty_test": {
+      "check": {
+        "ok": true,
+        "failed": null,
+        "limits_ok": true,
+        "platform_cm": null,
+        "platform_mesh_cm": 4.54,
+        "table_cm": 9.88,
+        "obstacles_cm": 2.55,
+        "worst_obstacle": "unsurveyed-map",
+        "arm_body_cm": 6.74,
+        "arm_body_hit": "table (arm links)",
+        "notes": []
+      },
+      "waypoints": [
+        [
+          90,
+          110,
+          14,
+          6,
+          92,
+          133
+        ],
+        [
+          90,
+          110,
+          14,
+          6,
+          92,
+          30
+        ]
+      ],
+      "reached": [
+        [
+          90,
+          110,
+          14,
+          6,
+          92,
+          132
+        ],
+        [
+          90,
+          110,
+          14,
+          6,
+          92,
+          30
+        ]
+      ],
+      "final": {
+        "pose": [
+          90,
+          110,
+          14,
+          6,
+          92,
+          30
+        ],
+        "command": [
+          90,
+          110,
+          14,
+          6,
+          92,
+          30
+        ],
+        "error": "",
+        "armed": false,
+        "busy": false
+      },
+      "ok": true
+    },
+    "loaded_grasp_after_recovery": null,
+    "workspace_rearranged": true
+  }
+}

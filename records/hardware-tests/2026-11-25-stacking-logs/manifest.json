@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "collected_on": "2026-11-29",
+  "experiment_date": "2026-11-25",
+  "device": "Atlas 200I DK A2 + Dofbot + wrist-mounted USB camera",
+  "app_base_commit": "08b5070997f3954170a0c69fd3ec0a55e5404a23",
+  "source_workspace": "vision-robot-arm-sorting-main",
+  "source_files": [
+    {
+      "file": "sources/first-table-pick-place.json",
+      "original_workspace_path": "records/hardware-tests/2026-11-25-first-table-pick-place.json",
+      "kind": "saved_experiment_record",
+      "copy_mode": "byte_for_byte",
+      "bytes": 61819,
+      "sha256": "0dd2e29195aee763d9229ca0f666f57b45a628cee6638e86a995ce5075735328"
+    },
+    {
+      "file": "sources/first-two-layer-stack.json",
+      "original_workspace_path": "records/hardware-tests/2026-11-25-first-two-layer-stack.json",
+      "kind": "saved_experiment_record",
+      "copy_mode": "byte_for_byte",
+      "bytes": 68702,
+      "sha256": "0865df8e1a3612aab9a50e2473433e2864def550fe8dccf1dae8ba11dfaa54cb"
+    },
+    {
+      "file": "sources/third-layer-progress.json",
+      "original_workspace_path": "records/hardware-tests/2026-11-25-third-layer-progress.json",
+      "kind": "saved_experiment_record",
+      "copy_mode": "byte_for_byte",
+      "bytes": 20016,
+      "sha256": "2bb14cd0f1797a266431f2fbacbf157c82b0727335e1d1ae36be396139d9017f"
+    },
+    {
+      "file": "sources/reconnected-stack-progress.json",
+      "original_workspace_path": "records/hardware-tests/2026-11-25-reconnected-stack-progress.json",
+      "kind": "saved_experiment_record",
+      "copy_mode": "byte_for_byte",
+      "bytes": 29915,
+      "sha256": "5dad692ab1ae2850581509afd996bfd4d719f2be121805d5d37375a92e3b44c8"
+    },
+    {
+      "file": "sources/reconnected-scene-scan.json",
+      "original_workspace_path": "records/hardware-tests/2026-11-25-reconnected-scene-scan.json",
+      "kind": "saved_experiment_record",
+      "copy_mode": "byte_for_byte",
+      "bytes": 6682,
+      "sha256": "bfddff414189661fb4695908361bab7451180ad1ef3f2a152937c912c80d06bd"
+    },
+    {
+      "file": "sources/first-pick-test.json",
+      "original_workspace_path": "data/web/correct-device-20261125/first-pick-test.json",
+      "kind": "saved_execution_response_record",
+      "copy_mode": "byte_for_byte",
+      "bytes": 1908,
+      "sha256": "df02a456cf0c717ac7e967388f1cb0e460429814c3bc08c2fe8b1614947fcb46"
+    },
+    {
+      "file": "sources/first-place-test.json",
+      "original_workspace_path": "data/web/correct-device-20261125/first-place-test.json",
+      "kind": "saved_execution_response_record",
+      "copy_mode": "byte_for_byte",
+      "bytes": 8359,
+      "sha256": "0f03a7fb71535f307a8808c81529274d1389ab08d9147c183c67edd175d065c6"
+    },
+    {
+      "file": "sources/two-layer-pick.json",
+      "original_workspace_path": "data/web/correct-device-20261125/two-layer/pick.json",
+      "kind": "saved_trial_capture",
+      "copy_mode": "byte_for_byte",
+      "bytes": 3322,
+      "sha256": "5e67cfb03e5bd1d24486adcde27e2959a335a310000923079746f814a0960ef3"
+    },
+    {
+      "file": "sources/two-layer-place.json",
+      "original_workspace_path": "data/web/correct-device-20261125/two-layer/place.json",
+      "kind": "saved_trial_capture",
+      "copy_mode": "byte_for_byte",
+      "bytes": 6856,
+      "sha256": "06a059c4f819e54a88893bf2c34a22ed74a8785794bc664d17f05b439f3bfbbd"
+    },
+    {
+      "file": "sources/two-layer-views.json",
+      "original_workspace_path": "data/web/correct-device-20261125/two-layer/views.json",
+      "kind": "saved_trial_capture",
+      "copy_mode": "byte_for_byte",
+      "bytes": 2588,
+      "sha256": "e031ec075e5bf77c94e59242f14463dbfd8a0a0bbf954f3835576848a7927ecf"
+    },
+    {
+      "file": "sources/two-layer-plan.json",
+      "original_workspace_path": "data/web/correct-device-20261125/two-layer/plan.json",
+      "kind": "saved_trial_capture",
+      "copy_mode": "byte_for_byte",
+      "bytes": 24917,
+      "sha256": "bf195cad197f9785b372a75975545c6e442ac7bbf8ae2aabc5ca4bb20d619644"
+    },
+    {
+      "file": "sources/two-layer-scene.json",
+      "original_workspace_path": "data/web/correct-device-20261125/two-layer/scene.json",
+      "kind": "saved_trial_capture",
+      "copy_mode": "byte_for_byte",
+      "bytes": 4224,
+      "sha256": "7cdb8740eb6b0759d6344eb0894517aaf26d583ebe9eb6aa424635d813670e24"
+    },
+    {
+      "file": "sources/two-layer-located.json",
+      "original_workspace_path": "data/web/correct-device-20261125/two-layer/located.json",
+      "kind": "saved_trial_capture",
+      "copy_mode": "byte_for_byte",
+      "bytes": 3346,
+      "sha256": "4705a1ff425b10e4d28a27914dfff36f15d12144102a578d71bc6ab432a8626c"
+    }
+  ],
+  "derived_logs": [
+    {
+      "file": "steps/initial-red-place.jsonl",
+      "source_file": "sources/first-place-test.json",
+      "source_json_pointer": "/execution/rows",
+      "row_count": 5,
+      "bytes": 2007,
+      "sha256": "8c2f2a74afd72a5d088b0b4252ab767d70e8414e4c5500c3d20c8a45b50edec2",
+      "transformation": "Array elements serialized one per line in existing order; no fields added or removed. JSON whitespace reformatted.",
+      "row_timestamps": "absent in source rows; not reconstructed",
+      "completeness": "saved executor rows for this call; not a continuous controller log"
+    },
+    {
+      "file": "steps/two-layer-yellow-pick.jsonl",
+      "source_file": "sources/two-layer-pick.json",
+      "source_json_pointer": "/execution/rows",
+      "row_count": 5,
+      "bytes": 901,
+      "sha256": "fa0248909fa5606261b6b473152b90f54e2a6f02d726ad6d1d47c51cd715de1b",
+      "transformation": "Array elements serialized one per line in existing order; no fields added or removed. JSON whitespace reformatted.",
+      "row_timestamps": "absent in source rows; not reconstructed",
+      "completeness": "saved executor rows for this call; not a continuous controller log"
+    },
+    {
+      "file": "steps/two-layer-yellow-place.jsonl",
+      "source_file": "sources/two-layer-place.json",
+      "source_json_pointer": "/execution/rows",
+      "row_count": 6,
+      "bytes": 1888,
+      "sha256": "758e1a566d251bbaf467784f54a4623bd02e8cde0389c0786f525ca3994d613d",
+      "transformation": "Array elements serialized one per line in existing order; no fields added or removed. JSON whitespace reformatted.",
+      "row_timestamps": "absent in source rows; not reconstructed",
+      "completeness": "saved executor rows for this call; not a continuous controller log"
+    },
+    {
+      "file": "steps/reconnected-red-pick.jsonl",
+      "source_file": "sources/reconnected-stack-progress.json",
+      "source_json_pointer": "/first_layer/pick/result/rows",
+      "row_count": 5,
+      "bytes": 902,
+      "sha256": "fafd638af8c8d87058e46817ac89490aeb18e3c42b05854b5573c537297350e9",
+      "transformation": "Array elements serialized one per line in existing order; no fields added or removed. JSON whitespace reformatted.",
+      "row_timestamps": "absent in source rows; not reconstructed",
+      "completeness": "saved executor rows for this call; not a continuous controller log"
+    },
+    {
+      "file": "steps/reconnected-red-place.jsonl",
+      "source_file": "sources/reconnected-stack-progress.json",
+      "source_json_pointer": "/first_layer/place/result/rows",
+      "row_count": 5,
+      "bytes": 1519,
+      "sha256": "0fc3ea35daa9a9835f7133691ffa4211d1517343479fda69c32aaf7688e46510",
+      "transformation": "Array elements serialized one per line in existing order; no fields added or removed. JSON whitespace reformatted.",
+      "row_timestamps": "absent in source rows; not reconstructed",
+      "completeness": "saved executor rows for this call; not a continuous controller log"
+    },
+    {
+      "file": "steps/reconnected-yellow-pick.jsonl",
+      "source_file": "sources/reconnected-stack-progress.json",
+      "source_json_pointer": "/second_layer/pick/result/rows",
+      "row_count": 4,
+      "bytes": 894,
+      "sha256": "02a4254d45f22cd14b2276356832d3e854c22b004919fbe9bdcf368506afe955",
+      "transformation": "Array elements serialized one per line in existing order; no fields added or removed. JSON whitespace reformatted.",
+      "row_timestamps": "absent in source rows; not reconstructed",
+      "completeness": "saved executor rows for this call; not a continuous controller log"
+    },
+    {
+      "file": "steps/gripper-fault-events.jsonl",
+      "source_file": "sources/reconnected-stack-progress.json",
+      "source_json_pointer": "/second_layer/empty_gripper_followup/last_events",
+      "row_count": 12,
+      "bytes": 1398,
+      "sha256": "9fa32a9feaa0f682f172594981170d69a067388b591faa5fcb05c4660fe0c5b4",
+      "transformation": "Array elements serialized one per line in existing order; no fields added or removed. JSON whitespace reformatted.",
+      "row_timestamps": "preserved t values",
+      "completeness": "saved last_events excerpt only"
+    }
+  ],
+  "completeness": {
+    "full_board_execution_jsonl_retrieved": false,
+    "full_console_session_retrieved": false,
+    "per_step_timestamps_added": false,
+    "note": "Local saved JSON records copied unchanged; JSONL files extract preserved arrays only. Board SSH connection closed during read-only retrieval attempt on 2026-11-29. No hardware test was rerun."
+  }
+}
