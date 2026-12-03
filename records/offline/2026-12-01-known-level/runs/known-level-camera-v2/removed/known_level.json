@@ -1,0 +1,44 @@
+{
+  "result": "missing",
+  "expected_layers": 2,
+  "expected_level": 1,
+  "expected_map_cm": [
+    3,
+    18.5
+  ],
+  "category": "kitchen",
+  "measured_map_cm": null,
+  "offset_mm": null,
+  "yaw_error_deg": null,
+  "tolerance_mm": 5.0,
+  "view_evidence": [
+    {
+      "view": 8,
+      "image": "inspection-00.jpg",
+      "gain": 0.4123,
+      "informative": true,
+      "matching_boxes": 0
+    },
+    {
+      "view": 9,
+      "image": "inspection-01.jpg",
+      "gain": 0.4492,
+      "informative": true,
+      "matching_boxes": 0
+    }
+  ],
+  "reason": "具有可观测条件的当前视角未找到足够匹配；不能排除遮挡",
+  "scene_updated": false,
+  "thresholds": {
+    "xy_search_radius_mm": 15,
+    "min_pair_quality": 0.6,
+    "missing_max_quality": 0.25,
+    "min_height_gain": 0.15,
+    "min_camera_baseline_mm": 20
+  },
+  "quality": 0.0,
+  "used_views": [
+    8,
+    9
+  ]
+}

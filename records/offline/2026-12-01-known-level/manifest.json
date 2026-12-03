@@ -1,0 +1,543 @@
+{
+  "date": "2026-12-01",
+  "evidence_type": "offline_and_simulation_camera_only",
+  "hardware_trials": 0,
+  "base_commit": "36008e6193f6ea804e6a5138841b101c6968bcc2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+  "files": [
+    {
+      "file": "runs/known-level-camera/world.before.json",
+      "source": "data/convergence-batch6/known-level-camera/world.before.json",
+      "sha256": "0bb158d161a2a4a06b3bdfd2d374bb0722b87c9818d631478d56c959c5ec81db",
+      "bytes": 2483
+    },
+    {
+      "file": "runs/known-level-camera/registration/flow.jsonl",
+      "source": "data/convergence-batch6/known-level-camera/registration/flow.jsonl",
+      "sha256": "30a6c0ee21ad26c494488867a8898846351f498ffc18c1a1f6b4de94732b0a59",
+      "bytes": 512
+    },
+    {
+      "file": "runs/known-level-camera/registration/scan/views.json",
+      "source": "data/convergence-batch6/known-level-camera/registration/scan/views.json",
+      "sha256": "be7c346b05bfff1b284827831806c1827ecc560c8e12c0a58781f1bec94260fe",
+      "bytes": 3392
+    },
+    {
+      "file": "runs/known-level-camera/registration/scan/view_00.jpg",
+      "source": "data/convergence-batch6/known-level-camera/registration/scan/view_00.jpg",
+      "sha256": "1f86f053fb180e1d18b8c0f335f2a0e824c65001bdd705fe6097fa61b7994886",
+      "bytes": 33639
+    },
+    {
+      "file": "runs/known-level-camera/registration/scan/view_01.jpg",
+      "source": "data/convergence-batch6/known-level-camera/registration/scan/view_01.jpg",
+      "sha256": "d760d95130068a724a8ef7ce4a60e77e30f6d09298d90817ffd9fae9725d690f",
+      "bytes": 36190
+    },
+    {
+      "file": "runs/known-level-camera/registration/scan/view_02.jpg",
+      "source": "data/convergence-batch6/known-level-camera/registration/scan/view_02.jpg",
+      "sha256": "37eeca95db46ca9b1f083795b3388864f68eb57a9b74229d5409c6abf3380a32",
+      "bytes": 31974
+    },
+    {
+      "file": "runs/known-level-camera/registration/scan/view_03.jpg",
+      "source": "data/convergence-batch6/known-level-camera/registration/scan/view_03.jpg",
+      "sha256": "40939468a6ff38e51de75ddc90eea4067b2c76a23c833a8625a94c8dced43793",
+      "bytes": 32927
+    },
+    {
+      "file": "runs/known-level-camera/registration/scan/view_04.jpg",
+      "source": "data/convergence-batch6/known-level-camera/registration/scan/view_04.jpg",
+      "sha256": "463a15d9d721bcf85730af31d9e95d6999373f9e8babd9644d26a02caae960e1",
+      "bytes": 24341
+    },
+    {
+      "file": "runs/known-level-camera/registration/scan/view_05.jpg",
+      "source": "data/convergence-batch6/known-level-camera/registration/scan/view_05.jpg",
+      "sha256": "56cf9044051a9f4c61052a9c5a0be36543e79aa93c9ee6743eb8bd72b2916ac2",
+      "bytes": 28013
+    },
+    {
+      "file": "runs/known-level-camera/registration/scan/view_06.jpg",
+      "source": "data/convergence-batch6/known-level-camera/registration/scan/view_06.jpg",
+      "sha256": "b5abcb6b3136a08bcdfd0e3b89b732c0022956107b470aca4cd7a814683c3f86",
+      "bytes": 29606
+    },
+    {
+      "file": "runs/known-level-camera/registration/scan/view_07.jpg",
+      "source": "data/convergence-batch6/known-level-camera/registration/scan/view_07.jpg",
+      "sha256": "4760854cfb9b38cb304ca8aad4ddbcc95504aa55a7ff9a2b7340f4cd8e1d589e",
+      "bytes": 28000
+    },
+    {
+      "file": "runs/known-level-camera-v2/inspection-plan.json",
+      "source": "data/convergence-batch6/known-level-camera-v2/inspection-plan.json",
+      "sha256": "049c1d23f55f3ae6f158039ae6c923c5bf9502716a9cdbc6fd5b339729a3e649",
+      "bytes": 179
+    },
+    {
+      "file": "runs/known-level-camera-v2/report.json",
+      "source": "data/convergence-batch6/known-level-camera-v2/report.json",
+      "sha256": "5605c98fae1f17346e32b112a268b3b73a53297facdc473bf15c20b59e0a6d76",
+      "bytes": 3310
+    },
+    {
+      "file": "runs/known-level-camera-v2/world.after-registration.json",
+      "source": "data/convergence-batch6/known-level-camera-v2/world.after-registration.json",
+      "sha256": "ed279783751e767c08db04597bee7b18bdce7100b83c82c9326503bf54c268d5",
+      "bytes": 2483
+    },
+    {
+      "file": "runs/known-level-camera-v2/world.before.json",
+      "source": "data/convergence-batch6/known-level-camera-v2/world.before.json",
+      "sha256": "950909ea4ce95d09c5735f92e262815ba58e325a03479e728f8c0bf78a832cee",
+      "bytes": 2483
+    },
+    {
+      "file": "runs/known-level-camera-v2/present/calibration-00.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/present/calibration-00.jpg",
+      "sha256": "dacc4687c3c8a6e1175c2649cf805b2daf4762058f59dce0cfa62152df99f783",
+      "bytes": 32789
+    },
+    {
+      "file": "runs/known-level-camera-v2/present/calibration-01.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/present/calibration-01.jpg",
+      "sha256": "78d745dadce0e3a842c800bd6a2825ff14c65fa31f2d62506ac09445ff63e504",
+      "bytes": 36155
+    },
+    {
+      "file": "runs/known-level-camera-v2/present/calibration-02.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/present/calibration-02.jpg",
+      "sha256": "4ff746623afb2075da5bf6190dfc99297ffdde17c35a2133066f13570c7a34e0",
+      "bytes": 31392
+    },
+    {
+      "file": "runs/known-level-camera-v2/present/calibration-03.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/present/calibration-03.jpg",
+      "sha256": "a52011f12ee1c63c3c5f85c1448f57e372f998b9ded88a986829eaf64fb74788",
+      "bytes": 32735
+    },
+    {
+      "file": "runs/known-level-camera-v2/present/calibration-04.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/present/calibration-04.jpg",
+      "sha256": "58891b0d2c52984ff4fb1b203e9b4018b618c4718a0c687e91f69be6b48f9d95",
+      "bytes": 24535
+    },
+    {
+      "file": "runs/known-level-camera-v2/present/calibration-05.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/present/calibration-05.jpg",
+      "sha256": "2f7e81f23af978765ef171a1ba8958937397a790f5429d6d55da36fb3b590938",
+      "bytes": 28033
+    },
+    {
+      "file": "runs/known-level-camera-v2/present/calibration-06.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/present/calibration-06.jpg",
+      "sha256": "8119906d47e4a6bb876d6aa79de9c36c0b1f83cdbe4dd850044c80817d17030a",
+      "bytes": 29377
+    },
+    {
+      "file": "runs/known-level-camera-v2/present/calibration-07.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/present/calibration-07.jpg",
+      "sha256": "de406f05d3177ec2a380877c335d47f127c699461be7c4297675f5dc70da9cc4",
+      "bytes": 27944
+    },
+    {
+      "file": "runs/known-level-camera-v2/present/inspection-00.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/present/inspection-00.jpg",
+      "sha256": "0b8b60a30309a92bd859e9795954a61e0eb0786093d72a988fb3a33456b581f9",
+      "bytes": 31672
+    },
+    {
+      "file": "runs/known-level-camera-v2/present/inspection-01.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/present/inspection-01.jpg",
+      "sha256": "4b03a798df21332845c7b7877c8325e5697c3f3c78c61f1547708c18d3b206e0",
+      "bytes": 31767
+    },
+    {
+      "file": "runs/known-level-camera-v2/present/known_level.json",
+      "source": "data/convergence-batch6/known-level-camera-v2/present/known_level.json",
+      "sha256": "2e318e1e78e782bf1ea7f8e19ad99b38323f327b246f0b386e7b80e00ab9ddf3",
+      "bytes": 962
+    },
+    {
+      "file": "runs/known-level-camera-v2/present/views.json",
+      "source": "data/convergence-batch6/known-level-camera-v2/present/views.json",
+      "sha256": "1ec8c050f9f16b288538ca9c75a78a380a744a261720b25e00ad9bae96714c60",
+      "bytes": 5028
+    },
+    {
+      "file": "runs/known-level-camera-v2/present/world.after.json",
+      "source": "data/convergence-batch6/known-level-camera-v2/present/world.after.json",
+      "sha256": "628c4c27b7ff933a1fa38fb738a76fe6da6ac53abfb63e66f014ca534df1ff74",
+      "bytes": 2483
+    },
+    {
+      "file": "runs/known-level-camera-v2/present/world.before.json",
+      "source": "data/convergence-batch6/known-level-camera-v2/present/world.before.json",
+      "sha256": "ed279783751e767c08db04597bee7b18bdce7100b83c82c9326503bf54c268d5",
+      "bytes": 2483
+    },
+    {
+      "file": "runs/known-level-camera-v2/registration/flow.jsonl",
+      "source": "data/convergence-batch6/known-level-camera-v2/registration/flow.jsonl",
+      "sha256": "941aa4c883f6d871c727211045c0b0c990581d9e1671e01bd29be8ce666730f5",
+      "bytes": 518
+    },
+    {
+      "file": "runs/known-level-camera-v2/removed/calibration-00.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/removed/calibration-00.jpg",
+      "sha256": "dacc4687c3c8a6e1175c2649cf805b2daf4762058f59dce0cfa62152df99f783",
+      "bytes": 32789
+    },
+    {
+      "file": "runs/known-level-camera-v2/removed/calibration-01.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/removed/calibration-01.jpg",
+      "sha256": "78d745dadce0e3a842c800bd6a2825ff14c65fa31f2d62506ac09445ff63e504",
+      "bytes": 36155
+    },
+    {
+      "file": "runs/known-level-camera-v2/removed/calibration-02.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/removed/calibration-02.jpg",
+      "sha256": "4ff746623afb2075da5bf6190dfc99297ffdde17c35a2133066f13570c7a34e0",
+      "bytes": 31392
+    },
+    {
+      "file": "runs/known-level-camera-v2/removed/calibration-03.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/removed/calibration-03.jpg",
+      "sha256": "a52011f12ee1c63c3c5f85c1448f57e372f998b9ded88a986829eaf64fb74788",
+      "bytes": 32735
+    },
+    {
+      "file": "runs/known-level-camera-v2/removed/calibration-04.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/removed/calibration-04.jpg",
+      "sha256": "58891b0d2c52984ff4fb1b203e9b4018b618c4718a0c687e91f69be6b48f9d95",
+      "bytes": 24535
+    },
+    {
+      "file": "runs/known-level-camera-v2/removed/calibration-05.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/removed/calibration-05.jpg",
+      "sha256": "2f7e81f23af978765ef171a1ba8958937397a790f5429d6d55da36fb3b590938",
+      "bytes": 28033
+    },
+    {
+      "file": "runs/known-level-camera-v2/removed/calibration-06.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/removed/calibration-06.jpg",
+      "sha256": "8119906d47e4a6bb876d6aa79de9c36c0b1f83cdbe4dd850044c80817d17030a",
+      "bytes": 29377
+    },
+    {
+      "file": "runs/known-level-camera-v2/removed/calibration-07.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/removed/calibration-07.jpg",
+      "sha256": "de406f05d3177ec2a380877c335d47f127c699461be7c4297675f5dc70da9cc4",
+      "bytes": 27944
+    },
+    {
+      "file": "runs/known-level-camera-v2/removed/inspection-00.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/removed/inspection-00.jpg",
+      "sha256": "62237569fa7b40ab2bd8abcbb0694eadd9194d9332ae9359d7f0363e59c9521c",
+      "bytes": 30523
+    },
+    {
+      "file": "runs/known-level-camera-v2/removed/inspection-01.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/removed/inspection-01.jpg",
+      "sha256": "20d2c13be4d25bb98117ce956fd253bcb9374abc2b01894624b0ba3e11dec4e1",
+      "bytes": 30804
+    },
+    {
+      "file": "runs/known-level-camera-v2/removed/known_level.json",
+      "source": "data/convergence-batch6/known-level-camera-v2/removed/known_level.json",
+      "sha256": "e87ae57a55c8235d95e48a2a134343e92ddad641b6a03ea77cb0a5d295ddecdd",
+      "bytes": 941
+    },
+    {
+      "file": "runs/known-level-camera-v2/removed/views.json",
+      "source": "data/convergence-batch6/known-level-camera-v2/removed/views.json",
+      "sha256": "5e31f30d3286503e63d31234170a415bbd351dbf763355a144a2130040f0c593",
+      "bytes": 5025
+    },
+    {
+      "file": "runs/known-level-camera-v2/removed/world.after.json",
+      "source": "data/convergence-batch6/known-level-camera-v2/removed/world.after.json",
+      "sha256": "7aaa520f27c6712e11082918325e57cc9d13aa2c7971604d882e284195ecf5ea",
+      "bytes": 1892
+    },
+    {
+      "file": "runs/known-level-camera-v2/removed/world.before.json",
+      "source": "data/convergence-batch6/known-level-camera-v2/removed/world.before.json",
+      "sha256": "7bc422f3980feddd667f7ba07e82871e25ac223f59e043a50f358cc244877ae0",
+      "bytes": 1891
+    },
+    {
+      "file": "runs/known-level-camera-v2/registration/scan/views.json",
+      "source": "data/convergence-batch6/known-level-camera-v2/registration/scan/views.json",
+      "sha256": "a3cf851aefd8af62aebcee5c2aaf762557fbcdd70e9c6a5cc91419da78deb12e",
+      "bytes": 3414
+    },
+    {
+      "file": "runs/known-level-camera-v2/registration/scan/view_00.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/registration/scan/view_00.jpg",
+      "sha256": "dacc4687c3c8a6e1175c2649cf805b2daf4762058f59dce0cfa62152df99f783",
+      "bytes": 32789
+    },
+    {
+      "file": "runs/known-level-camera-v2/registration/scan/view_01.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/registration/scan/view_01.jpg",
+      "sha256": "78d745dadce0e3a842c800bd6a2825ff14c65fa31f2d62506ac09445ff63e504",
+      "bytes": 36155
+    },
+    {
+      "file": "runs/known-level-camera-v2/registration/scan/view_02.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/registration/scan/view_02.jpg",
+      "sha256": "4ff746623afb2075da5bf6190dfc99297ffdde17c35a2133066f13570c7a34e0",
+      "bytes": 31392
+    },
+    {
+      "file": "runs/known-level-camera-v2/registration/scan/view_03.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/registration/scan/view_03.jpg",
+      "sha256": "a52011f12ee1c63c3c5f85c1448f57e372f998b9ded88a986829eaf64fb74788",
+      "bytes": 32735
+    },
+    {
+      "file": "runs/known-level-camera-v2/registration/scan/view_04.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/registration/scan/view_04.jpg",
+      "sha256": "58891b0d2c52984ff4fb1b203e9b4018b618c4718a0c687e91f69be6b48f9d95",
+      "bytes": 24535
+    },
+    {
+      "file": "runs/known-level-camera-v2/registration/scan/view_05.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/registration/scan/view_05.jpg",
+      "sha256": "2f7e81f23af978765ef171a1ba8958937397a790f5429d6d55da36fb3b590938",
+      "bytes": 28033
+    },
+    {
+      "file": "runs/known-level-camera-v2/registration/scan/view_06.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/registration/scan/view_06.jpg",
+      "sha256": "8119906d47e4a6bb876d6aa79de9c36c0b1f83cdbe4dd850044c80817d17030a",
+      "bytes": 29377
+    },
+    {
+      "file": "runs/known-level-camera-v2/registration/scan/view_07.jpg",
+      "source": "data/convergence-batch6/known-level-camera-v2/registration/scan/view_07.jpg",
+      "sha256": "de406f05d3177ec2a380877c335d47f127c699461be7c4297675f5dc70da9cc4",
+      "bytes": 27944
+    },
+    {
+      "file": "logs/app-tests.log",
+      "source": "data/convergence-batch6/app-tests.log",
+      "sha256": "5ce40b0df09e3c97578d8139abdc3b9004d1904aac93ca255e820f8e77c18a10",
+      "bytes": 7538
+    },
+    {
+      "file": "logs/cli-replay.log",
+      "source": "data/convergence-batch6/cli-replay.log",
+      "sha256": "354333bfa2842bad0d6133a109374fe9122e445655b23c9b616bc8b0fe60bb12",
+      "bytes": 1010
+    },
+    {
+      "file": "logs/dev-tests.log",
+      "source": "data/convergence-batch6/dev-tests.log",
+      "sha256": "3d7dcd42124d1ba0d70771cddf05bc73855903a57ee5ab6d23e0cdd6df182eb6",
+      "bytes": 656
+    },
+    {
+      "file": "logs/final-replay.log",
+      "source": "data/convergence-batch6/final-replay.log",
+      "sha256": "53e784449a4f4963d4311772ecbdbc8189f06d2d7fce7759c0d2d3d00289f375",
+      "bytes": 45
+    },
+    {
+      "file": "logs/known-level-camera-v2.log",
+      "source": "data/convergence-batch6/known-level-camera-v2.log",
+      "sha256": "81298f6625823d7d4add7efdcb334668eb8f6d6d7ff9be67fa648ed4f3078f6c",
+      "bytes": 4845
+    },
+    {
+      "file": "logs/known-level-camera.log",
+      "source": "data/convergence-batch6/known-level-camera.log",
+      "sha256": "a02d7ad1ccdfacecdcdd10ca0a153117b8ee7809886aa2b90469c9e921eee76c",
+      "bytes": 4325
+    },
+    {
+      "file": "logs/known-level-tests.log",
+      "source": "data/convergence-batch6/known-level-tests.log",
+      "sha256": "7f895b55f6a309e39e8e386be83fa96c7ab62039640621cddfaefb314fb7e410",
+      "bytes": 109
+    },
+    {
+      "file": "logs/known-poses-diverse.log",
+      "source": "data/convergence-batch6/known-poses-diverse.log",
+      "sha256": "a49fabb565768955678f22713f621a8a172f7c9cfa05f7aa85004f0154d1fb7c",
+      "bytes": 800
+    },
+    {
+      "file": "logs/known-poses.log",
+      "source": "data/convergence-batch6/known-poses.log",
+      "sha256": "f11ed35465b9072ef010eca2cfe73bb58f581d42162437b25099d83995b7d41f",
+      "bytes": 620
+    },
+    {
+      "file": "logs/stack-scan-tests.log",
+      "source": "data/convergence-batch6/stack-scan-tests.log",
+      "sha256": "43ab23e3741f77e81a4a6a5ec7e91cb5cc7a3a15a171e7cd4499e66620463a0d",
+      "bytes": 111
+    },
+    {
+      "file": "logs/app-tests.exit.txt",
+      "source": "data/convergence-batch6/app-tests.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/cli-replay.exit.txt",
+      "source": "data/convergence-batch6/cli-replay.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/dev-tests.exit.txt",
+      "source": "data/convergence-batch6/dev-tests.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/final-replay.exit.txt",
+      "source": "data/convergence-batch6/final-replay.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/known-level-camera-v2.exit.txt",
+      "source": "data/convergence-batch6/known-level-camera-v2.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/known-level-camera.exit.txt",
+      "source": "data/convergence-batch6/known-level-camera.exit",
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "bytes": 3
+    },
+    {
+      "file": "logs/known-level-tests.exit.txt",
+      "source": "data/convergence-batch6/known-level-tests.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/known-poses-diverse.exit.txt",
+      "source": "data/convergence-batch6/known-poses-diverse.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/known-poses.exit.txt",
+      "source": "data/convergence-batch6/known-poses.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/stack-scan-tests.exit.txt",
+      "source": "data/convergence-batch6/stack-scan-tests.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "known-poses.json",
+      "source": "data/convergence-batch6/known-poses.json",
+      "sha256": "f179b2487d4dea609f1e63e94a06097769ced6b3c0c9e46769ccb667777e1e06",
+      "bytes": 227
+    },
+    {
+      "file": "known-poses-diverse.json",
+      "source": "data/convergence-batch6/known-poses-diverse.json",
+      "sha256": "5776fb802a8f50a39f1450538b06a030a985368a8aa42a459b1d0e8152cfd29a",
+      "bytes": 228
+    },
+    {
+      "file": "final-replay.json",
+      "source": "data/convergence-batch6/final-replay.json",
+      "sha256": "f88f928e73ff62a26f2c3c538f0eb372e84c09fc5e2cb81729e49309d384cf5e",
+      "bytes": 3453
+    },
+    {
+      "file": "cli-replay.json",
+      "source": "data/convergence-batch6/cli-replay/known_level.json",
+      "sha256": "354333bfa2842bad0d6133a109374fe9122e445655b23c9b616bc8b0fe60bb12",
+      "bytes": 1010
+    },
+    {
+      "file": "source/app/src/pipeline/stack_scan.py",
+      "source": "app/src/pipeline/stack_scan.py",
+      "sha256": "56dc07816f846017ef4d040eb4f5a3ce1f4d221d0bad3988950cc5921e47e780",
+      "bytes": 67765
+    },
+    {
+      "file": "source/app/tests/test_known_level.py",
+      "source": "app/tests/test_known_level.py",
+      "sha256": "0bed2c397188aed856b7e762ad1de9ec1b20d09fd080c1c20885ef37bd2a3644",
+      "bytes": 2815
+    },
+    {
+      "file": "source/dev/tools/known_level_check.py",
+      "source": "dev/tools/known_level_check.py",
+      "sha256": "3a379e8a587c476b978868f7c73b13508a8309c6323993516d3acbd44b1ac398",
+      "bytes": 5300
+    },
+    {
+      "file": "source.patch.txt",
+      "source": "tracked app/dev worktree diff",
+      "sha256": "1b4537914f70b384ef33646a0061e831ef09f180c3b8daf37b9c70db76d04591",
+      "bytes": 11283
+    },
+    {
+      "file": "progress.json",
+      "source": "derived registration",
+      "sha256": "85ff13235263dd32ab18910300b3fdb7c88b20a1038386698a211b5960b6df4f"
+    },
+    {
+      "file": "acceptance-audit.json",
+      "source": "derived from retained reports",
+      "sha256": "8dbf290ad44463402b2a2b4a6c20f2db34130e8f7d0c9f1cabb8b2190f3e210b"
+    }
+  ],
+  "tests": {
+    "app_total": 471,
+    "app_skipped": 9,
+    "dev_total": 118,
+    "known_level_tests": 6,
+    "original_stack_scan_tests": 7,
+    "cli_replay": true
+  },
+  "model": {
+    "path": "D:\\30817\\vision-robot-arm-sorting-convergence\\app\\assets\\models\\blocks4\\v3\\best.onnx",
+    "backend": "onnx",
+    "sha256": "bb39115d21e8c4329dd396284ced6981acab1308fd3e9d9b77e7f5c77c983e05"
+  },
+  "conditions": {
+    "console": "http://127.0.0.1:8784",
+    "mode_verified": "simulation",
+    "sim_speed": 4,
+    "fault_stop_short_deg": 1.5,
+    "map": "map_a4_v4",
+    "tower_map_cm": [
+      3,
+      18.5
+    ],
+    "bins": null,
+    "current_frames": {
+      "present": 2,
+      "removed": 2
+    },
+    "registration_frames": 8
+  },
+  "limits": [
+    "Reused registration JPG copies are not fresh samples and are excluded from current object confirmation.",
+    "Camera simulation shares geometry with reconstruction. No physical accuracy, load, light or sticker validation.",
+    "Failed setup and insufficient baseline are retained, never counted as pair passes.",
+    "known_level.json and final-replay.json are derived outputs; raw JPEGs/metadata/logs retain original bytes.",
+    "No flow look ability or automatic tower-state update; only two-layer camera pair validated."
+  ]
+}

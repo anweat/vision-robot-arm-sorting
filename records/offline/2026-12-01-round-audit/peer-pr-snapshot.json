@@ -1,0 +1,78 @@
+{
+  "checked_date": "2026-12-01",
+  "source": "https://api.github.com/repos/anweat/vision-robot-arm-sorting/pulls?state=all&per_page=30&sort=updated&direction=desc",
+  "prs": [
+    {
+      "number": 11,
+      "title": "收敛离线实现与验证：计时、末段动作、双桶归类、叠塔与复看",
+      "state": "open",
+      "head": "4dd0a472e8bb65ab19938630035a4bb27381a0c9",
+      "repo": "Liuzy0685/vision-robot-arm-sorting",
+      "url": "https://github.com/anweat/vision-robot-arm-sorting/pull/11"
+    },
+    {
+      "number": 8,
+      "title": "记录叠罗汉实机方法、问题和两层结果",
+      "state": "open",
+      "head": "6d86de7dcc89c6b0c15ec8f895f42e1008e32219",
+      "repo": "Liuzy0685/vision-robot-arm-sorting",
+      "url": "https://github.com/anweat/vision-robot-arm-sorting/pull/8"
+    },
+    {
+      "number": 10,
+      "title": "前端：记录导出与会话筛选、实机三维整臂网格（T07/T12/HT03）",
+      "state": "open",
+      "head": "7797b9da07506ab2159ac35da61894aec706f51e",
+      "repo": "Yu-717/vision-robot-arm-sorting",
+      "url": "https://github.com/anweat/vision-robot-arm-sorting/pull/10"
+    },
+    {
+      "number": 9,
+      "title": "补齐离线验收与多端回归测试，记录仿真接触失败",
+      "state": "open",
+      "head": "08b5622c68455ac1f52fa4446ffcaa7455a95e24",
+      "repo": "Liuzy0685/vision-robot-arm-sorting",
+      "url": "https://github.com/anweat/vision-robot-arm-sorting/pull/9"
+    },
+    {
+      "number": 7,
+      "title": "midterm: ????/????/E5/??/????/??/???",
+      "state": "open",
+      "head": "f4290155468d2208cc94e83bce666f15106fecf4",
+      "repo": "LING-lab72/vision-robot-arm-sorting",
+      "url": "https://github.com/anweat/vision-robot-arm-sorting/pull/7"
+    },
+    {
+      "number": 5,
+      "title": "新版应用整理到 app/（板卡端、网页前端、手机 App），仓库归档整理，仿真换用新模型",
+      "state": "open",
+      "head": "feb4b85b424b68c06403c9dcd67a5144a840e2a1",
+      "repo": "anweat/vision-robot-arm-sorting",
+      "url": "https://github.com/anweat/vision-robot-arm-sorting/pull/5"
+    },
+    {
+      "number": 6,
+      "title": "规划器按实机记录改进：多种解法分档尝试（叠在 #5 上）",
+      "state": "closed",
+      "head": "38512d2a793c4cab669d304cebb71b31471562ac",
+      "repo": "anweat/vision-robot-arm-sorting",
+      "url": "https://github.com/anweat/vision-robot-arm-sorting/pull/6"
+    },
+    {
+      "number": 2,
+      "title": "F2 手机端：复用 F1 网页界面的 Android 应用",
+      "state": "open",
+      "head": "370c2c0672f2c9bab96288a4626d09cce0a71e23",
+      "repo": "Liuzy0685/vision-robot-arm-sorting",
+      "url": "https://github.com/anweat/vision-robot-arm-sorting/pull/2"
+    },
+    {
+      "number": 1,
+      "title": "F1 对外服务与电脑端网页：控制台代理、定时启动、未知物体告警页",
+      "state": "open",
+      "head": "fc8178ac0eb63fe66f065b6620d3730f1bd4d9e9",
+      "repo": "Yu-717/vision-robot-arm-sorting",
+      "url": "https://github.com/anweat/vision-robot-arm-sorting/pull/1"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ src/spatial/dofbot_kinematics.py). Map coordinates (map_cm) are only kept alongs
 from __future__ import annotations
 
 import json
+import copy
 import math
 import urllib.request
 import sys
@@ -31,6 +32,7 @@ from planning.release import Destination          # noqa: E402
 
 from . import moves as MV                          # noqa: E402
 from .session import FlowSession, load_json       # noqa: E402
+from .timing import Meter, stage                 # noqa: E402
 
 OBSERVE = [90, 105, 5, 5, 92]
 SIM_CONSOLE = "http://127.0.0.1:8770"
@@ -72,6 +74,7 @@ def _confirm_onsite(url: str, confirm: Callable[[str], str] | None, what: str) -
 
 # ------------------------------------------------------------------------------------------------ scan
 
+@stage("scan")
 def scan(sess: FlowSession, console: str | None = None, bins_design: str | None = None, really: bool = False,
          confirm: Callable[[str], str] | None = None, refine: bool = False,
          refine_near: Sequence[float] | None = None, observe: str | dict = "field") -> dict:
@@ -86,6 +89,11 @@ def scan(sess: FlowSession, console: str | None = None, bins_design: str | None 
     url = _use_console(console)
     if not really:
         raise RuntimeError("scan moves the arm: pass really=True (CLI --really)")
+    if isinstance(refine, dict):
+        from .refine_options import validate
+        validate(refine)
+        if not _is_sim(url):
+            raise RuntimeError('bounded refine candidate is simulation-only; hardware support pending')
     _confirm_onsite(url, confirm, "scan")
     import console_grasp as G
     import field_scan as FS
@@ -111,7 +119,11 @@ def scan(sess: FlowSession, console: str | None = None, bins_design: str | None 
                     R.use_bins(R.locate_bins(run, bins_design))  # look poses keep off the bins; blocks in them are done
                 scene = R.build_scene(run)
                 R.use_registration(scene["registration"])
-                R.refine(run, scene, lease)
+                if isinstance(refine, dict):
+                    from pipeline.observation import refine_bounded
+                    refine_bounded(run, scene, lease, refine)
+                else:
+                    R.refine(run, scene, lease)
         finally:
             R.needs_refine = weak
         refined = len(json.loads((run / "views.json").read_text(encoding="utf-8"))) - before
@@ -125,6 +137,7 @@ def scan(sess: FlowSession, console: str | None = None, bins_design: str | None 
 
 # ---------------------------------------------------------------------------------------------- locate
 
+@stage("locate")
 def locate(sess: FlowSession, scan_dir: str | Path | None = None, bins_design: str | None = None,
            apply_registration_yaw: bool = False, tuning=None) -> dict:
     """Views -> located.json: blocks (and bins) in the base frame with a position sigma.
@@ -137,6 +150,12 @@ def locate(sess: FlowSession, scan_dir: str | Path | None = None, bins_design: s
     t = tuning or planning.tuning.default()
     run_dir = Path(scan_dir) if scan_dir else sess.file("scan")
     scene = R.build_scene(run_dir)
+    if (run_dir/'bounded_observation.json').exists():
+        from pipeline.observation import weak
+        for cube in scene.get('cubes', []):
+            cube.update(position_source='scan', confirmation='uncertain' if weak(cube) else 'confirmed')
+            if cube['confirmation'] == 'confirmed':
+                cube['last_seen_at'] = time.time()
     reg = scene.get("registration") or {}
     if reg.get("views"):
         ox, oy = reg["map_origin_base_cm"][0] / 100, reg["map_origin_base_cm"][1] / 100
@@ -160,6 +179,10 @@ def locate(sess: FlowSession, scan_dir: str | Path | None = None, bins_design: s
             score=cube.get("score"), colour=cube.get("colour"), sticker=cube.get("sticker"),
             views=(cube.get("detector") or {}).get("views"),
             map_cm=cube["map_cm"], source=cube.get("found_by") or cube.get("source")))
+        if 'confirmation' in cube:
+            objects[-1].update(confirmation=cube['confirmation'], position_source=cube['position_source'])
+            if 'last_seen_at' in cube:
+                objects[-1]['last_seen_at'] = cube['last_seen_at']
     if bins_design:
         found = R.locate_bins(run_dir, bins_design)
         g = found.design["geometry_mm"]
@@ -180,6 +203,7 @@ def locate(sess: FlowSession, scan_dir: str | Path | None = None, bins_design: s
 
 # ------------------------------------------------------------------------------------------------- map
 
+@stage("map")
 def build_map(sess: FlowSession, located=None, extra_boxes: Sequence[dict] = (), cell_m: float | None = None,
               tuning=None) -> CollisionMap:
     """located.json (+ extra boxes {name, centre_m, size_m, yaw_deg}) -> collision_map.json.
@@ -218,7 +242,32 @@ def build_map(sess: FlowSession, located=None, extra_boxes: Sequence[dict] = (),
 
 # ------------------------------------------------------------------------------------------------ plan
 
+@stage("plan")
 def plan(sess: FlowSession, task, cmap=None) -> dict:
+    """Normal search, then an explicitly enabled finer pitch search on failure; checks stay identical."""
+    requested = copy.deepcopy(load_json(task))
+    first = _plan_once(sess, requested, cmap)
+    fine = first["tuning"]["values"].get("search", {}).get("fine_retry", {})
+    if first["ok"] or not fine.get("enabled", False):
+        return first
+    sess.save("plan.normal.json", first)
+    refined = copy.deepcopy(requested)
+    from planning.tuning import _merge
+    search = dict(pitch_step_deg=fine["pitch_step_deg"], pitch_max_tried=fine["pitch_max_tried"],
+                  grasp_candidate_limit=fine["grasp_candidate_limit"], fine_retry=dict(enabled=False))
+    refined["tuning"] = _merge(refined.get("tuning", {}), dict(search=search))
+    out = _plan_once(sess, refined, cmap)
+    sess.save("plan.fine.json", out)
+    out["requested_task"] = requested
+    out["planning_attempts"] = [dict(search="normal", ok=first["ok"], reasons=first["reasons"], timing=first["timing"]),
+                                dict(search="fine_pitch", ok=out["ok"], reasons=list(out["reasons"]), timing=dict(out["timing"]))]
+    out["timing"] = {key: first["timing"].get(key, 0) + out["timing"].get(key, 0)
+                     for key in set(first["timing"]) | set(out["timing"])}
+    sess.save("plan.json", out)
+    return out
+
+
+def _plan_once(sess: FlowSession, task, cmap=None) -> dict:
     """Collision map + task -> plan.json (pick, place, return MotionPlans).
 
     task: {"pick": <object id or name>,
@@ -235,13 +284,14 @@ def plan(sess: FlowSession, task, cmap=None) -> dict:
     start = list(task.get("start") or OBSERVE)
     target = Target.from_map(m, task["pick"], t.table_z)
     dest = destination(m, t, task["to"], target)
+    timing = {}
     pick, place = PP.plan_pick_and_place(w, start, target, dest, float(task.get("start_j6", 30)),
-                                         avoid_j5=[float(v) for v in task.get("avoid_j5", ())])
+                                         avoid_j5=[float(v) for v in task.get("avoid_j5", ())], timing=timing)
     out = dict(task=task, ok=False, tuning=t.to_dict(), map=dict(objects=len(m.objects), shape=list(m.shape),
                                                                  source=m.source,
                                                                  file=str(cmap) if isinstance(cmap, (str, Path))
                                                                  else str(sess.file("collision_map.json"))),
-               plans=[pick.to_dict()])
+               plans=[pick.to_dict()], timing=timing)
     if pick.ok:
         wp = w.without(target.label)
         out["plans"].append(place.to_dict())
@@ -337,7 +387,7 @@ class DryRun:
         cmd5 = [float(v) for v in cmd5]
         self.pose[:5] = self.tracking(self.pose[:5], cmd5) if self.tracking else cmd5
 
-    def gripper(self, action: str | None, j6: float) -> str:
+    def gripper(self, action: str | None, j6: float, preclose_j6=None) -> str:
         self.pose[5] = float(j6)
         return "dry-run"
 
@@ -370,6 +420,15 @@ class Console:
         import console_step
         self.cs = console_step
         self.session = console_step.Session(owner="flow-execute").__enter__()
+        self.motion_timings = []
+        self.original_speed = None
+        self.applied_speed = None
+
+    def _capture(self, response):
+        timing = response.get("motion_timing") if isinstance(response, dict) else None
+        if timing is not None:
+            self.motion_timings.append(timing)
+        return response
 
     def readback(self) -> list:
         return list(self.cs.status()["pose"])
@@ -378,30 +437,63 @@ class Console:
         target = [int(round(v)) for v in cmd5]
         if all(abs(a - b) <= 1 for a, b in zip(self.readback()[:5], target)):
             return                       # already there: the console refuses a preview of no motion
-        self.session.pose(target)
+        self._capture(self.session.pose(target))
 
-    def gripper(self, action: str | None, j6: float) -> str:
+    def gripper(self, action: str | None, j6: float, preclose_j6=None) -> str:
+        if preclose_j6 is not None:
+            status = self.cs.status()
+            if action != "grip" or not status.get("motion_options", {}).get("grip_preclose"):
+                raise RuntimeError("console does not support preclose; no grip was sent")
+            if (status.get("gripper") or {}).get("grip_command_deg") != round(j6):
+                raise RuntimeError("planned grip command differs from console calibration; no grip was sent")
+            self._capture(self.session.grip(action, preclose_deg=preclose_j6))
+            return f"preclose {preclose_j6}, grip"
         if action in self.ACTIONS:
-            self.session.grip(action)
+            self._capture(self.session.grip(action))
             return action
         left = int(round(j6 - self.readback()[5]))
         while left:
             d = next(s for s in (10, 5, 2, 1) if abs(left) >= s) * (1 if left > 0 else -1)
-            self.session.jog(6, d)
+            self._capture(self.session.jog(6, d))
             left -= d
         return f"jog J6 to {round(j6)}"
 
     def trajectory(self, waypoints, stops=()) -> list:
         """/api/trajectory: the console checks the whole chain, then moves through it, stopping at `stops`.
         The readback at the end of every waypoint (None where the arm was already there)."""
-        r = self.session.trajectory(waypoints, stops)
+        r = self._capture(self.session.trajectory(waypoints, stops))
         return list((r.get("trajectory") or {}).get("reached") or [])
 
     def grip_result(self) -> str | None:
         return (self.cs.status().get("grip") or {}).get("result")
 
+    def execution_policy(self, policy, slow_speed=None):
+        """Per-flow speed choice, leaving every controller resistance check intact."""
+        speed = self.cs.status().get("speed") or {}
+        if self.original_speed is None:
+            self.original_speed = speed.get("value")
+        target = slow_speed if policy == 'slow' else (speed.get("max") if policy == "air" else self.original_speed)
+        if target is None:
+            raise RuntimeError("console does not report speed limits; nothing sent for this step")
+        if not speed.get('min', 3) <= target <= speed.get('max', 40):
+            raise ValueError('execution policy speed outside console limits')
+        if speed.get("value") != target:
+            self.session._post("/api/speed", {"speed": target})
+        self.applied_speed = target
+
+    def check_features(self, preclose):
+        if preclose and not self.cs.status().get("motion_options", {}).get("grip_preclose"):
+            raise RuntimeError("console does not support preclose; no plan motion was sent")
+
     def close(self) -> None:
-        self.session.__exit__(None, None, None)
+        try:
+            if self.original_speed is not None:
+                current = (self.cs.status().get("speed") or {}).get("value")
+                # Do not overwrite an operator's manual speed change during the flow.
+                if current == self.applied_speed and current != self.original_speed:
+                    self.session._post("/api/speed", {"speed": self.original_speed})
+        finally:
+            self.session.__exit__(None, None, None)
 
 
 def settle_settings(overrides: dict | None = None) -> dict:
@@ -433,10 +525,11 @@ def _settle(backend, cmd5: Sequence[float], rb: list, st: dict) -> tuple[list, l
     return rb, done
 
 
+@stage("execute")
 def execute(sess: FlowSession, plan_src=None, console: str | None = None, really: bool = False,
             confirm: Callable[[str], str] | None = None, backend=None, tolerance_deg: float = 4.0,
             start_tolerance_deg: float = 3.0, stop_after: int | None = None, settle: dict | bool | None = None,
-            phases: Sequence[str] | None = None, grip_must_hold: bool = True, correct: bool = True,
+            phases: Sequence[str] | None = None, grip_must_hold: bool = True, correct: bool | None = None,
             motion: str = "steps") -> dict:
     """Run plan.json step by step and log each one to execution.jsonl.
 
@@ -462,12 +555,37 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
     bad = [s["name"] for s in p["steps"] if not s["check"]["ok"]]
     if bad:
         raise RuntimeError(f"steps with failed checks: {bad}")
+    for s in p["steps"]:
+        pre = s.get("preclose_j6")
+        if pre is not None and (s.get("kind") != "gripper" or s.get("action") != "grip"
+                                or type(pre) is not int or not 0 <= pre < s["command"][5]):
+            raise ValueError("preclose_j6 is only valid on a grip step below its final command")
     start = list(p["task"].get("start") or OBSERVE)
     chosen = [i for i, s in enumerate(p["steps"]) if phases is None or s["plan"] in phases]
     if not chosen:
         raise RuntimeError(f"the plan has no steps of {list(phases)}")
     if chosen[0] > 0:
         start = list(p["steps"][chosen[0] - 1]["command"][:5])
+    settings = p.get("tuning", {}).get("values", {}).get("execute", {})
+    if correct is None:
+        # D4/HT04 的调参入口：`execute.correct`（布尔，默认 true）。仿真 bench 用
+        # `--set execute.correct=false` 关掉，就能和开着修正跑同一条计划做对照（R07 的对照组）。
+        raw = settings.get("correct", True)
+        correct = bool(raw.get("enabled", True)) if isinstance(raw, dict) else bool(raw)
+    groups = MV.runs(p["steps"], chosen, motion, correct)
+    air = settings.get("air", {})
+    slow = settings.get('slow_descend', {})
+    slow_enabled = slow.get('enabled', False)
+    slow_speed = slow.get('speed_deg_s', 8)
+    if slow_enabled and (isinstance(slow_speed, bool) or not isinstance(slow_speed, (int, float)) or not 3 <= slow_speed <= 40):
+        raise ValueError('slow_descend.speed_deg_s must be in 3..40')
+    prefixes = air.get("step_prefixes", []) if air.get("enabled", False) else []
+    if prefixes:
+        if air.get("speed") != "max" or not isinstance(prefixes, list) or any(not isinstance(v, str) or not v for v in prefixes):
+            raise ValueError("air policy needs step_prefixes and speed=max")
+        groups = MV.policy_runs(p["steps"], chosen, motion, correct, prefixes)
+    if slow_enabled:
+        groups = MV.policy_runs(p['steps'], chosen, motion, correct, prefixes, slow=True)
     if backend is None:
         if not really:
             backend = DryRun(start + [float(p["task"].get("start_j6", 30))])
@@ -479,10 +597,12 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
     log_name = "execution.jsonl"
     result = dict(backend=backend.name, steps=len(chosen), done=0, ok=False, stopped=None,
                   phases=list(phases) if phases else None, motion=motion)
-    groups = MV.runs(p["steps"], chosen, motion, correct)
     rows = []
     grip_rb = None
+    backend = Meter(backend)
     try:
+        if hasattr(backend, "check_features"):
+            backend.check_features(any(p["steps"][i].get("preclose_j6") is not None for i in chosen))
         rb = backend.readback()
         off = max(abs(a - b) for a, b in zip(rb[:5], start))
         if off > start_tolerance_deg:
@@ -498,9 +618,20 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
                 break
             if stop_after is not None:
                 group = group[:stop_after - n]
+            backend.reset()
+            policy = "air" if MV.is_air(p["steps"][group[0]], prefixes) else "precise"
+            if slow_enabled and p['steps'][group[0]].get('name') == 'descend slow':
+                policy = 'slow'
+            if (prefixes or slow_enabled) and hasattr(backend, "execution_policy"):
+                if policy == 'slow':
+                    backend.execution_policy(policy, slow_speed=slow_speed)
+                else:
+                    backend.execution_policy(policy)
             if len(group) > 1:
-                rows_g, rb = _run_continuous(backend, p, group, st, correct, grip_rb, tolerance_deg)
+                rows_g, rb = _run_continuous(backend, p, group, None if policy == "air" else st,
+                                             correct, grip_rb, tolerance_deg, final_only=policy == "air")
                 for row in rows_g:
+                    row["execution_policy"] = policy
                     sess.append(log_name, row)
                     rows.append(row)
                 bad = next((row for row in rows_g if "problem" in row), None)
@@ -518,10 +649,20 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
                 backend.move(s["command"][:5])
                 sent = s["command"][:5]
             else:
-                sent = backend.gripper(s.get("action"), s["command"][5])
+                kwargs = dict(preclose_j6=s["preclose_j6"]) if s.get("preclose_j6") is not None else {}
+                j6_before = backend.readback()[5]
+                sent = backend.gripper(s.get("action"), s["command"][5], **kwargs)
+                if s.get("action") == "grip":
+                    # 2026-12-03 实机（两次）：合爪指令发下去了，但 J6 停在张开值不动（伺服偶发不响应，
+                    # 与 11-25 的记录同源）。回读完全没动就重发一次 —— 只会重发同一条合爪命令，
+                    # 不会掩盖“夹到异物的停住”（那种情况回读会变）。
+                    j6_after = backend.readback()[5]
+                    if j6_before is not None and j6_after is not None and abs(j6_after - j6_before) < 1.0:
+                        time.sleep(0.15)
+                        sent = backend.gripper(s.get("action"), s["command"][5], **kwargs)
             rb = backend.readback()
             fixes = []
-            if s["kind"] == "move" and st is not None:
+            if s["kind"] == "move" and st is not None and policy != "air":
                 first = rb
                 rb, fixes = _settle(backend, s["command"][:5], rb, st)
             if correct and s["kind"] == "move" and s["plan"] == "place" and s["name"] == "lower":
@@ -529,7 +670,9 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
             if s.get("action") == "grip":
                 grip_rb = rb              # where the pads really closed: the held block's model is rebuilt from it
             row = dict(event="step", i=i, plan=s["plan"], name=s["name"], kind=s["kind"], sent=sent,
-                       command=s["command"], readback=rb, seconds=round(time.time() - began, 2))
+                       command=s["command"], readback=rb, seconds=round(time.time() - began, 2), execution_policy=policy)
+            if s.get("preclose_j6") is not None:
+                row["preclose_j6"] = s["preclose_j6"]
             if fixes:
                 row.update(first_readback=first, settle=fixes)
             if fix is not None:
@@ -544,6 +687,9 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
                 row["grip_result"] = g
                 if g not in ("holding", "dry-run") and grip_must_hold:
                     row["problem"] = f"grip reads {g!r}, not holding"
+            retries = len(fixes) + sum(len(n.get("settle", [])) for n in (fix or {}).get("nudges", []))
+            row["timing"] = backend.finish(retries)
+            row["seconds"] = row["timing"]["total_s"]
             sess.append(log_name, row)
             rows.append(row)
             if "problem" in row:
@@ -553,6 +699,12 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
             result["done"] = n
         else:
             result["ok"] = result["stopped"] is None
+    except Exception as exc:
+        result["stopped"] = f"{type(exc).__name__}: {exc}"
+        sess.append(log_name, dict(event="execution_fault", reason=result["stopped"],
+                                   timing=backend.finish(), ok=False))
+        sess.append(log_name, dict(event="end", **result))
+        raise
     finally:
         backend.close()
     sess.append(log_name, dict(event="end", **result))
@@ -561,7 +713,7 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
 
 
 def _run_continuous(backend, p: dict, group: Sequence[int], st: dict | None, correct: bool, grip_rb,
-                    tolerance_deg: float) -> tuple[list[dict], list]:
+                    tolerance_deg: float, final_only: bool = False) -> tuple[list[dict], list]:
     """One run of steps as one trajectory (flow/moves.py); the settle and the readback correction at its end.
     Returns (rows, readback at the end)."""
     began = time.time()
@@ -591,9 +743,15 @@ def _run_continuous(backend, p: dict, group: Sequence[int], st: dict | None, cor
             dev = max(abs(a - b) for a, b in zip(at[:5], s["command"][:5]))
             row["deviation_deg"] = round(dev, 1)
             tol = tolerance_deg if (final or k in stop_at) else max(tolerance_deg, MV.PASS_TOLERANCE_DEG)
-            if dev > tol:
+            if dev > tol and (not final_only or final):
                 row["problem"] = f"readback {dev:.0f} deg off the command"
         rows.append(row)
+    retries = len(fixes) + sum(len(n.get("settle", [])) for n in (fix or {}).get("nudges", []))
+    if isinstance(backend, Meter):
+        rows[-1]["timing"] = backend.finish(retries)
+        rows[-1]["seconds"] = rows[-1]["timing"]["total_s"]
+        for row in rows:
+            row["timing_run"] = [group[0], group[-1]]
     return rows, rb
 
 

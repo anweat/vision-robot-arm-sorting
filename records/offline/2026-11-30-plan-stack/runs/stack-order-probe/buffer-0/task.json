@@ -1,0 +1,120 @@
+{
+ "pick": "tower_yellow",
+ "to": {
+  "table_m": [
+   0.03,
+   0.17
+  ]
+ },
+ "start": [
+  90,
+  110,
+  14,
+  5,
+  92
+ ],
+ "tuning": {
+  "errors": {
+   "target_xy_m": 0.005,
+   "target_yaw_deg": 5.0,
+   "obstacle_xy_m": 0.004,
+   "obstacle_height_m": 0.003,
+   "table_z_m": 0.002,
+   "arm_xy_m": 0.003,
+   "arm_z_m": 0.003
+  },
+  "combine": "rss",
+  "clearances": {
+   "neighbour_m": 0.004,
+   "target_open_m": 0.0005,
+   "target_touch_m": 0.0005,
+   "arm_body_m": 0.005,
+   "path_table_m": 0.01,
+   "fingertip_table_m": 0.002,
+   "closed_fingertip_table_m": 0.001,
+   "platform_mesh_m": 0.001,
+   "target_touch_inset_m": 0.005
+  },
+  "trims": {
+   "table_z_m": 0.0,
+   "pad_centre_height_m": 0.018,
+   "grasp_offset_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "place_offset_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "j5_trim_deg": 0.0,
+   "grip_command_deg": 133,
+   "prefer_pitch_deg": 150
+  },
+  "search": {
+   "cell_m": 0.015,
+   "z_min_above_table_m": 0.02,
+   "z_max_above_table_m": 0.26,
+   "xy_pad_m": 0.08,
+   "max_expansions": 6000,
+   "joint_cost_m_per_deg": 0.0004,
+   "clearance_cost_m": 0.01,
+   "clearance_band_m": 0.02,
+   "pitches_deg": [
+    150,
+    140,
+    160,
+    130,
+    170,
+    120,
+    180,
+    110,
+    185,
+    100,
+    90
+   ],
+   "edge_max_joint_deg": 6.0,
+   "coarse_stride": 3,
+   "shortcut": true,
+   "samples_per_m": 120,
+   "min_samples": 4,
+   "coarse_pad_m": 0.003,
+   "repairs": 4,
+   "heuristic_weight": 1.2,
+   "pitch_step_deg": 2,
+   "pitch_max_tried": 200,
+   "grasp_candidate_limit": 128
+  },
+  "map": {
+   "unknown_top_m": null,
+   "clear_platform": true,
+   "out_of_map_free": true,
+   "cell_m": 0.0025
+  },
+  "checks": {
+   "platform_hull": false,
+   "platform_links": [
+    "link3",
+    "link4"
+   ]
+  },
+  "execute": {
+   "settle_deg": 1.5,
+   "extra_deg": 3.0,
+   "tries": 2,
+   "joints": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "grasp_openings": {
+    "enabled": true,
+    "min_extra_gap_m": 0.008,
+    "j6_step_deg": 10
+   }
+  }
+ }
+}

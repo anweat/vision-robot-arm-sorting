@@ -11,6 +11,8 @@ Every step carries its own checks (full point set); a failed plan lists why each
 from __future__ import annotations
 
 from typing import Sequence
+import time
+import math
 
 from . import checks as K
 from . import config as C
@@ -45,6 +47,25 @@ def _legs(name: str, r: RT.Route, j6: float, held: bool, trim: list) -> list[Ste
     n = len(r.legs)
     return [Step("move", name if n == 1 else f"{name} {i + 1}/{n}", leg, j6, held, c,
                  note=r.method if i == 0 else "", trim=trim) for i, (leg, c) in enumerate(zip(r.legs, r.checks))]
+
+
+def _vertical(w, start, delta, rise, target_margin=None):
+    """Open-pad centre follows Z in 2 mm increments; every interpolated joint leg is checked."""
+    pad = GR.pad_centre(start, delta)
+    pitch = V.pitch_of(start)
+    count = max(1, math.ceil(abs(rise) / .002))
+    points, checks, last = [], [], start
+    for i in range(1, count + 1):
+        q = V.solve_tcp([pad[0], pad[1], pad[2] + rise * i / count], pitch, start[4], delta)
+        if q is None or not K.limits_ok(q + [start[4]]):
+            return None
+        q = q + [start[4]]
+        check = K.move_check(w, last, q, delta, None, target_margin=target_margin,
+                             table_margin=RT.table_allowance(w, last, q, delta, None))
+        if not check.ok:
+            return None
+        points.append(q); checks.append(check); last = q
+    return points, checks
 
 
 def plan_transit(w: K.World, start5: Sequence[float], goal5: Sequence[float], j6: float,
@@ -104,6 +125,14 @@ def touching(w: K.World, skip: Sequence = ()) -> K.World:
     return out
 
 
+def allowed_tiers(w):
+    configured = C.G.get('tiers', ['full'])
+    chosen = w.tuning.search.get('grasp_tiers', configured)
+    if not isinstance(chosen, list) or not chosen or any(v not in configured for v in chosen):
+        raise ValueError('grasp_tiers must be a non-empty subset of configured tiers')
+    return chosen
+
+
 def grasp_tiers(w: K.World, target: Target) -> list[tuple[str, K.World]]:
     """The worlds a grasp is solved in, strictest first (motion_planning.json grasp.tiers): "full" (every
     clearance), "touching" (the neighbouring blocks as exact boxes the gripper may come up to), "pipeline" (the
@@ -111,7 +140,7 @@ def grasp_tiers(w: K.World, target: Target) -> list[tuple[str, K.World]]:
     the target keep their checks in every tier, and the way to the hover still keeps clear of everything."""
     out = []
     others = [lab for lab in w.block_labels() if lab != target.label]
-    for tier in C.G.get("tiers", ["full"]):
+    for tier in allowed_tiers(w):
         if tier == "full":
             out.append((tier, w))
         elif tier == "touching":
@@ -158,7 +187,10 @@ def _pick_plans(w: K.World, wl: K.World, tier: str, start5, target: Target, star
     """Pick plans for one tier: grasp-local checks in `wl`; the way to the hover in `w` for the full tier, else
     in the touching world (neighbours as exact boxes -- never ignored on the way, only at the grasp)."""
     t = w.tuning
-    cands = GP.candidates(wl, target, prefer, why)
+    limit = t.search.get("grasp_candidate_limit", 8)
+    if type(limit) is not int or not 1 <= limit <= 128:
+        raise ValueError("grasp_candidate_limit must be an integer in 1..128")
+    cands = GP.candidates(wl, target, prefer, why, limit=limit)
     wt = GP.world_for(w if tier == "full" else touching(w, skip=(target.label,)), target)
     w_held = wl.without(target.label) if target.label else wl
     if target.support is not None:        # lifted off a block: it starts on it (corners of a block held with a
@@ -177,6 +209,27 @@ def _pick_plans(w: K.World, wl: K.World, tier: str, start5, target: Target, star
             why.append(f"pitch {cand.pitch} J5 {cand.j5}: no way to the hover ({r.reason})")
             continue
         h5, g5 = cand.hover, cand.grasp
+        descend = [Step("move", "descend", g5, o.j6, False, cand.checks["descend"],
+                        note="joint-linear from the hover", trim=trim)]
+        slow = t.raw.get('execute', {}).get('slow_descend', {})
+        if slow.get('enabled', False):
+            distance = slow.get('last_m', .02)
+            if isinstance(distance, bool) or not isinstance(distance, (int, float)) or not .001 <= distance <= .02:
+                raise ValueError('slow_descend.last_m must be in .001.. .02 m')
+            rise = min(distance, GR.pad_centre(h5, o.delta)[2] - GR.pad_centre(g5, o.delta)[2])
+            vertical = _vertical(wlt, g5, o.delta, rise, t_open) if rise > 0 else None
+            if vertical is None:
+                why.append('no checked vertical slow descent for this grasp')
+                continue
+            points, checks = vertical
+            mid = points[-1]
+            approach = K.move_check(wlt, h5, mid, o.delta, target_margin=t_open,
+                                    table_margin=RT.table_allowance(wlt, h5, mid, o.delta, None))
+            if not approach.ok:
+                continue
+            descend = [Step('move', 'descend approach', mid, o.j6, False, approach, trim=trim)]
+            descend += [Step('move', 'descend slow', q, o.j6, False, check, trim=trim)
+                        for q, check in zip(list(reversed(points[:-1])) + [g5], reversed(checks))]
         held = GR.held_from_grasp(g5, target.size, target.box(t.table_z).centre)
         open_check = K.sweep_check(wlt, h5, start_delta, o.delta, target_margin=t_open)
         lift_check = K.move_check(w_held, g5, h5, c_delta, held,
@@ -190,8 +243,9 @@ def _pick_plans(w: K.World, wl: K.World, tier: str, start5, target: Target, star
         steps += [
             Step("gripper", "open", h5, o.j6, False, open_check, action=o.action,
                  note=f"jaw {o.gap_m * 1000:.0f} mm; pads {back:.0f} mm back from closed", trim=trim),
-            Step("move", "descend", g5, o.j6, False, cand.checks["descend"], note="joint-linear from the hover", trim=trim),
+            *descend,
             Step("gripper", "grip", g5, grip, False, cand.checks["close"], action="grip",
+                 preclose_j6=GR.preclose_j6(target.size, t.raw.get("execute", {}).get("two_step_grip", {}), o, grip),
                  note=f"closes on {target.size * 1000:.0f} mm at J6 ~{GR.j6_for_width(target.size):.0f} (table); "
                       f"pads sweep {back:.0f} mm forward", trim=trim),
             Step("move", "lift", h5, grip, True, lift_check, trim=trim),
@@ -211,15 +265,30 @@ def _pick_plans(w: K.World, wl: K.World, tier: str, start5, target: Target, star
 
 def plan_pick_and_place(w: K.World, start5: Sequence[float], target: Target, dest: Destination,
                         start_j6: float = 30, prefer: float | None = None,
-                        avoid_j5: Sequence[float] = ()) -> tuple[MotionPlan, MotionPlan]:
+                        avoid_j5: Sequence[float] = (), timing: dict | None = None) -> tuple[MotionPlan, MotionPlan]:
     """The best grasp whose carried block can also be released at `dest` (the grasp fixes the block's pose
     in the fingers, and with it which release poses keep it level). Returns (pick, place)."""
     why: list = []
+    timing = {} if timing is None else timing
+    timing.update(pick_s=0.0, place_s=0.0, place_attempts=0)
     first = None
-    for pick in pick_plans(w, start5, target, start_j6, prefer, why, avoid_j5):
+    candidates = iter(pick_plans(w, start5, target, start_j6, prefer, why, avoid_j5))
+    while True:
+        began = time.perf_counter()
+        try:
+            pick = next(candidates)
+        except StopIteration:
+            break
+        finally:
+            timing["pick_s"] += time.perf_counter() - began
         first = first or pick
-        place = plan_place(w.without(target.label) if target.label else w, pick.end, pick.held, dest,
-                           from_tier=pick.summary.get("grasp_tier", "full"))
+        began = time.perf_counter()
+        timing["place_attempts"] += 1
+        try:
+            place = plan_place(w.without(target.label) if target.label else w, pick.end, pick.held, dest,
+                               from_tier=pick.summary.get("grasp_tier", "full"))
+        finally:
+            timing["place_s"] += time.perf_counter() - began
         if place.ok:
             pick.summary["chosen_for_place"] = True
             return pick, place
@@ -242,7 +311,7 @@ def plan_place(w: K.World, start5: Sequence[float], held: GR.Held, dest: Destina
     order = ("full", "touching")
     first = order.index(from_tier) if from_tier in order else len(order) - 1
     for tier, wl in (("full", w), ("touching", touching(w)))[first:]:
-        if tier not in C.G.get("tiers", ["full"]):
+        if tier not in allowed_tiers(w):
             continue
         n = len(why)
         plan = _plan_place(wl, start5, held, dest, prefer_pitch, why)
@@ -267,7 +336,18 @@ def _plan_place(w: K.World, start5, held: GR.Held, dest: Destination, prefer_pit
             a5, r5 = rel.above, rel.pose
             lower = K.move_check(wd, a5, r5, c_delta, held, table_margin=RT.table_allowance(wd, a5, r5, c_delta, held))
             back = K.move_check(after, r5, a5, o.delta, None, table_margin=RT.table_allowance(after, r5, a5, o.delta, None))
-            if not (lower.ok and back.ok):
+            retreat = None
+            if t.raw.get('execute', {}).get('vertical_retreat', {}).get('enabled', False):
+                rise = max(.01, rel.placed.centre[2] + rel.placed.half[2] + .01 - GR.lowest(r5, o.delta))
+                retreat = _vertical(after, r5, o.delta, rise)
+                if retreat is None:
+                    why.append('no checked vertical retreat above placed block')
+                    continue
+                route = RT.plan_route(after, retreat[0][-1], a5, o.delta, None)
+                if not route.ok:
+                    why.append('no checked route after vertical retreat')
+                    continue
+            if not lower.ok or (retreat is None and not back.ok):
                 why.append(f"pitch {rel.pitch} J5 {rel.j5}: {'lower' if not lower.ok else 'back off'}: "
                            f"{(lower if not lower.ok else back).failed()}")
                 continue
@@ -281,7 +361,12 @@ def _plan_place(w: K.World, start5, held: GR.Held, dest: Destination, prefer_pit
                               note=f"pads move back and apart ({o.gap_m * 1000:.0f} mm); the block is set down "
                                    + {"table": "on the table", "stack": f"on {dest.support.name if dest.support else ''}",
                                       "bin": "on the bin's floor"}[dest.into], trim=trim))
-            steps.append(Step("move", "back off", a5, o.j6, False, back, trim=trim))
+            if retreat is None:
+                steps.append(Step("move", "back off", a5, o.j6, False, back, trim=trim))
+            else:
+                steps += [Step('move', 'back off vertical', q, o.j6, False, check, trim=trim)
+                          for q, check in zip(*retreat)]
+                steps += _legs('back off', route, o.j6, False, trim)
         else:
             carry = RT.plan_route(w, start5, rel.pose, c_delta, held)
             if not carry.ok:

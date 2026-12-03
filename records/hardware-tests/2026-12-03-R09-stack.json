@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-03",
+  "card": "HT11 / 44 R09 叠积木（两层）",
+  "device": "Dofbot 六舵机 + 四连杆夹爪，3 cm 块两块",
+  "build": "01a1bc8，/root/arm-app；本轮新增：I2C 写重试、幻影 score 门槛、vertical_retreat 打开",
+  "runs": [
+    {"session": "ht11c", "what": "首次两层成功（无 score 门槛、无 vertical_retreat）",
+     "scan": "3 块（噪声 5）", "result": "放好 1", "note": "操作员目视：有一点歪"},
+    {"session": "ht11e", "what": "重试：scan 只认 2 块，但供块后方是 bin3，解算被拒（张爪撞桶）",
+     "scan": "2 块（噪声 3）", "result": "放好 0，跳过 1"},
+    {"session": "ht11f", "what": "重摆后：3–4 视角的假块漏过过滤并成了塔底，规划去叠不存在的块",
+     "scan": "4 块（噪声 5）", "result": "放好 0，跳过 3"},
+    {"session": "ht11g", "what": "加 score 门槛后干净通过",
+     "scan": "真块 2（b1 recyclable (4.3,26.1)、b2 other (-2.9,25.2)），噪声 6",
+     "plan": "b2 作塔底 → b1 叠上去，15 步（含竖直退开）",
+     "grasp": {"seconds": 23, "readback": 128, "result": "holding"},
+     "place": {"seconds": 28, "summary": "已放到 on b2"},
+     "result": "放好 1，夹空 0，跳过 0",
+     "plan_details": {"place_pitch": 139, "place_j5": 90, "target_base_cm": [-2.86, 25.2],
+                      "block_yaw_deg": 5.0, "block_level_deg": 1.4, "fall_cm": 0.6,
+                      "base_scanned_yaw_deg": -0.5, "top_scanned_yaw_deg": -1.0}}
+  ],
+  "outcome": {
+    "stack_built": true,
+    "quality": "两层塔立住，但操作员目视上层块偏心约 1–1.5 cm；规划本身是对齐的（目标=塔底中心，yaw 偏差 5.5°，在 aligned_tolerance_deg 12° 内）",
+    "measured": "扫描显示塔底 yaw -0.5°、上层 yaw -1.0°；偏转不是规划引入的",
+    "cause_hypothesis": "执行/标定误差：trims.place_offset_m 与 trims.grasp_offset_m 都是 0，从未在实机标定；1° 的关节残差在 25 cm 处约 4–5 mm，加上落块 6 mm 与指间块位偏差，累加约 1 cm"
+  },
+  "fixes_in_this_round": [
+    "app/src/adapters/safe_arm.py：write6 遇 I2C 错误重试 3 次（50 ms），避免一次 NAK 打断整步；i2c7 当天累计 70+ 次 NAK",
+    "app/src/flow/steps.py mark_noise：新增 min_score（无贴纸且 detector score 低于门槛 → 噪声）；实机同扫真实块 0.68/0.49、幻影 0.13/0.22",
+    "app/config/flows/*.yaml：scan 补 min_views: 3, min_score: 0.3",
+    "config/planning_tuning.json：execute.vertical_retreat.enabled = true（松爪后先竖直抬升再离开）"
+  ],
+  "next": [
+    "先做 HT09：把块放到已知桌面坐标、抓放后用扫描量落点偏差，标定 trims.place_offset_m（这一步做完再叠塔，偏心才有望收到 ±3 mm）",
+    "place 的张爪开口：现在放 30 mm 块也用 61 mm 全开，可考虑叠放时用更窄档（release_openings 目前最宽优先）",
+    "两层 5 次重复统计仍缺（本轮只有 1 次成功样本）"
+  ]
+}

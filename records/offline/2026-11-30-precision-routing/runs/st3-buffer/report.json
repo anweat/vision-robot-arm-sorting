@@ -1,0 +1,261 @@
+{
+ "scenario": "st3_buffer_20261125",
+ "seed": 3,
+ "blocks": {
+  "red": "b21",
+  "yellow": "b22",
+  "blue": "b23",
+  "green": "b24"
+ },
+ "faults": {
+  "stop_short_deg": 1.5,
+  "grip_miss": 0.0,
+  "pose_jitter_deg": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "servo_bias_deg": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "overrides": {
+  "tuning": {
+   "search": {
+    "fine_retry": {
+     "enabled": true
+    }
+   },
+   "execute": {
+    "grasp_openings": {
+     "enabled": true
+    }
+   }
+  },
+  "plan": {
+   "grasp.tiers": [
+    "full"
+   ]
+  }
+ },
+ "sim_speed": 4.0,
+ "cases": [
+  {
+   "case": "clear_top",
+   "block": "b22",
+   "to": {
+    "table_m": [
+     0.03,
+     0.17
+    ]
+   },
+   "planned": true,
+   "grasp": {
+    "pitch": 143,
+    "tier": "full",
+    "bottom_cm": 3.0
+   },
+   "release": {
+    "pitch": 157,
+    "j5": 95.5,
+    "mode": "set",
+    "into": "table",
+    "open_j6": 30.0,
+    "gap_mm": 61.4,
+    "level_deg": 14.1,
+    "fall_cm": 0.3
+   },
+   "execute_s": 7.27,
+   "executed": true,
+   "stopped": null,
+   "motion": "steps",
+   "stops": 10,
+   "steps": 10,
+   "correction": {
+    "first": [
+     -0.33,
+     3.55,
+     2.43
+    ],
+    "nudges": [
+     {
+      "goal": [
+       79.88,
+       74.29,
+       2.93,
+       34.02,
+       96.05
+      ],
+      "moved_deg": [
+       -0.29,
+       -0.1,
+       -0.51,
+       -0.61
+      ],
+      "settle": [
+       {
+        "sent": [
+         79.9,
+         74.3,
+         2.4,
+         33.4,
+         96.0
+        ],
+        "readback": [
+         80.17216978414518,
+         74.39265633615112,
+         3.4405925068498973,
+         34.490061328931574,
+         96.04939333049532,
+         129
+        ]
+       },
+       {
+        "sent": [
+         79.9,
+         74.3,
+         2.4,
+         33.6,
+         96.0
+        ],
+        "readback": [
+         80.17216978414518,
+         74.39265633615112,
+         3.0751910357841528,
+         34.22358507733236,
+         96.04939333049532,
+         129
+        ]
+       }
+      ],
+      "readback": [
+       80.17216978414518,
+       74.39265633615112,
+       3.0751910357841528,
+       34.22358507733236,
+       96.04939333049532,
+       129
+      ]
+     },
+     {
+      "goal": [
+       79.91,
+       74.26,
+       2.91,
+       34.1,
+       96.05
+      ],
+      "moved_deg": [
+       -0.26,
+       -0.13,
+       -0.17,
+       -0.12
+      ],
+      "settle": [],
+      "readback": [
+       80.17216978414518,
+       74.39265633615112,
+       3.0751910357841528,
+       34.22358507733236,
+       96.04939333049532,
+       129
+      ]
+     }
+    ],
+    "applied": true,
+    "reason": null,
+    "held_model": "grip readback",
+    "last_error_mm": [
+     -0.64,
+     1.23,
+     0.95
+    ],
+    "note": "held block 3.6 mm / +2.4 mm off at the readback -> 1.4 mm / +0.9 mm after 2 nudge(s)"
+   },
+   "truth": {
+    "landed": {
+     "on": "table",
+     "fall_mm": 4.7,
+     "offset_mm": null,
+     "toppled": false
+    },
+    "inside": null,
+    "perched": false,
+    "off_target_mm": 1.0,
+    "contacts": 0,
+    "block_contacts": 0,
+    "platform_contacts": 0
+   },
+   "ok": true
+  },
+  {
+   "case": "green_on_base",
+   "block": "b24",
+   "to": {
+    "stack_on": "b21"
+   },
+   "planned": true,
+   "grasp": {
+    "pitch": 141,
+    "tier": "full",
+    "bottom_cm": 0
+   },
+   "release": {
+    "pitch": 141,
+    "j5": 96.0,
+    "mode": "set",
+    "into": "stack",
+    "open_j6": 30.0,
+    "gap_mm": 61.4,
+    "level_deg": 2.5,
+    "fall_cm": 0.6
+   },
+   "execute_s": 7.77,
+   "executed": true,
+   "stopped": null,
+   "motion": "steps",
+   "stops": 11,
+   "steps": 11,
+   "correction": {
+    "first": [
+     0.51,
+     -0.27,
+     -0.75
+    ],
+    "nudges": [],
+    "applied": false,
+    "reason": "within the servo tolerance",
+    "held_model": "grip readback",
+    "last_error_mm": [
+     0.51,
+     -0.27,
+     -0.75
+    ],
+    "note": "held block 0.6 mm / -0.8 mm off at the readback -> 0.6 mm / -0.8 mm after 0 nudge(s)"
+   },
+   "truth": {
+    "landed": {
+     "on": "b21",
+     "fall_mm": 8.1,
+     "offset_mm": 1.6,
+     "toppled": false
+    },
+    "inside": null,
+    "perched": false,
+    "off_target_mm": 1.6,
+    "contacts": 0,
+    "block_contacts": 0,
+    "platform_contacts": 0
+   },
+   "ok": true
+  }
+ ],
+ "seconds": 18,
+ "ok": true
+}

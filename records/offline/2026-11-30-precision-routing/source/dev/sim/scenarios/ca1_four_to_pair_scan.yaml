@@ -1,0 +1,19 @@
+name: ca1_four_to_pair_scan
+title: 四类贴纸扫描定位后归入两桶（仿真感知在环）
+map: map_a4_v4
+bins: bins_acrylic_v2_pair
+locate: scan
+observe: field
+table_trim: false
+seed: 7
+faults: {stop_short_deg: 1.5}
+blocks:
+  - {tag: R, category: recyclable, map_cm: [-9, 18.5], yaw: 5}
+  - {tag: K, category: kitchen, map_cm: [-3, 18.5], yaw: 0}
+  - {tag: H, category: hazardous, map_cm: [3, 18.5], yaw: -5}
+  - {tag: O, category: other, map_cm: [9, 18.5], yaw: 10}
+cases:
+  - {name: recyclable, pick: R, to: {bin: auto}, expect: {inside: true}}
+  - {name: kitchen, pick: K, to: {bin: auto}, expect: {inside: true}}
+  - {name: hazardous, pick: H, to: {bin: auto}, expect: {inside: true}}
+  - {name: other, pick: O, to: {bin: auto}, expect: {inside: true}}

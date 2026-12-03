@@ -1,0 +1,10 @@
+{"t": 1796113177.324, "event": "scan", "scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch7\\ca1-final-scan\\hazardous\\scan", "console": "http://127.0.0.1:8784", "views": 8, "refine_views": 0, "observe": "field", "bin_views": false}
+{"t": 1796113177.325, "event": "phase_timing", "phase": "scan", "seconds": 16.675787, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch7\\ca1-final-scan\\hazardous", "details": {}}
+{"t": 1796113178.818, "event": "locate", "scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch7\\ca1-final-scan\\hazardous\\scan", "blocks": 3, "bins": 2, "placed_by": "scan registration"}
+{"t": 1796113178.821, "event": "phase_timing", "phase": "locate", "seconds": 1.495535, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch7\\ca1-final-scan\\hazardous", "details": {}}
+{"t": 1796113178.853, "event": "map", "objects": 5, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1796113178.853, "event": "phase_timing", "phase": "map", "seconds": 0.03112, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch7\\ca1-final-scan\\hazardous", "details": {}}
+{"t": 1796113179.973, "event": "plan", "ok": true, "steps": 11, "pick": "b2", "to": {"bin": "bin3"}, "reasons": []}
+{"t": 1796113179.974, "event": "phase_timing", "phase": "plan", "seconds": 1.102953, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch7\\ca1-final-scan\\hazardous", "details": {"pick_s": 0.7565839999997479, "place_s": 0.3120130000006611, "place_attempts": 1}}
+{"t": 1796113187.705, "event": "execute", "backend": "console", "steps": 11, "done": 11, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
+{"t": 1796113187.705, "event": "phase_timing", "phase": "execute", "seconds": 7.730901, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch7\\ca1-final-scan\\hazardous", "details": {}}

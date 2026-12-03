@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-03",
+  "finding": "J5 的真实可用上限约 172–175°，规划限位从 [90,270] 收紧到 [90,175]",
+  "build": "01a1bc8，/root/arm-app",
+  "why_it_matters": "motion_planning.json 的 J5 限位原本是课程限位 90–270，规划器据此算出了 J5 = 264.5 的抓取姿态；实机在这个角度附近顶住不动，整次抓取失败（servo 5: expected 178, read 172）",
+  "probe": {
+    "method": "从 J5 92 起每 10° 往上 jog，记录回读",
+    "results": [
+      {"target": 102, "readback": 101}, {"target": 112, "readback": 112},
+      {"target": 122, "readback": 122}, {"target": 132, "readback": 132},
+      {"target": 142, "readback": 142}, {"target": 152, "readback": 152},
+      {"target": 162, "readback": 162}, {"target": 172, "readback": 170},
+      {"target": 182, "readback": 174, "error": "遇到阻力或偏差，已停在当前读回位置：servo 5: expected 179, read 174"}
+    ],
+    "usable_upper_deg": 175,
+    "stall_deg": 174
+  },
+  "change": {
+    "file": "app/config/motion_planning.json",
+    "joint_limits_deg.5": "[90, 270] -> [90, 175]",
+    "note": "与 j5_verified_deg [90,180] 对齐；实机证据表明 180 也不可靠，取 175"
+  },
+  "consequences": [
+    "收紧后 `to: table` 的放置姿态可能解不出（桌面空位需要更大的 J5），`to: by_class`（桶口）不受影响",
+    "规划器会在 J5 每 180° 重复的等价角里选范围内的那支：264.5 与 84.5 同爪向，收紧后选 90（roll_zero 92 附近）"
+  ],
+  "related_docs": ["29 §6（夹爪与旋腕）", "43 §4（参数在哪）", "记录 2026-12-03-HT10-bin-place.json"]
+}

@@ -165,6 +165,24 @@ class StandaloneStepTest(Base):
         self.assertEqual(O.main(["--step", "check", "--session", s, "--block", "b1"]), 0)
         self.assertTrue((Path(s) / "blocks" / "b1" / "grasp.json").exists())
 
+    def test_mark_noise_uses_both_the_view_count_and_the_score(self):
+        """2026-12-03 实机：只按 views<3 过滤时，3–4 视角、score 0.13–0.22 的假块会漏进来，甚至被当成塔底。真块 score 0.48–0.68、有贴纸。"""
+        scene = dict(objects=[
+            dict(name='real', kind='block', views=6, score=0.52),
+            dict(name='far', kind='block', views=1, score=0.55),
+            dict(name='weak', kind='block', views=4, score=0.13),
+            dict(name='sticker', kind='block', views=1, score=0.10, sticker={'label': 'Syringe'}),
+        ])
+        noise = SP.mark_noise(scene, 3, 0.3)
+        self.assertEqual(sorted(noise), ['far', 'weak'])          # 视角不够 或 分数太低
+        self.assertTrue(scene['objects'][2]['noise'])
+        self.assertNotIn('sticker', noise)                        # 有贴纸的不算噪声
+        self.assertNotIn('real', noise)
+
+    def test_mark_noise_without_a_score_threshold_keeps_the_old_rule(self):
+        scene = dict(objects=[dict(name='weak', kind='block', views=4, score=0.13)])
+        self.assertEqual(SP.mark_noise(scene, 3), [])             # 只看视角数：4 >= 3，保留
+
     def test_check_only_validates(self):
         self.assertEqual(O.main(["--script", str(ROOT / "config" / "flows" / "sort.yaml"), "--check"]), 0)
 

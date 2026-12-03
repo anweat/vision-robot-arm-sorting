@@ -112,6 +112,11 @@ def candidates(w: K.World, carry5, held: GR.Held, dest: Destination, prefer_pitc
     c_delta = GR.contact(side)
     prefer = V.pitch_of(carry5) if prefer_pitch is None else prefer_pitch
     dx, dy, dz = offset(dest.x, dest.y, t.trims["place_offset_m"])
+    if dest.into == "stack":
+        # 2026-12-03 实机：place_offset_m 是按“桌面放置”标定的（落点整体朝臂侧偏 9 mm，补正后桌面偏差
+        # 1.7 mm）。叠放时这个偏移会把上层块推离塔顶 —— 实测把 3 cm 的块放到了塔外 1.1 cm、没叠上。
+        # 叠放的目标点就是塔底中心本身，不加桌面标定的偏移。
+        dx = dy = dz = 0.0
     tx, ty = dest.x + dx, dest.y + dy
     surface = t.table_z if dest.support_z is None else dest.support_z
     gap = C.R.get("stack_gap_m", C.R["table_gap_m"]) if dest.into == "stack" else C.R["table_gap_m"]
@@ -138,7 +143,7 @@ def candidates(w: K.World, carry5, held: GR.Held, dest: Destination, prefer_pitc
 def _at(w, carry5, held, dest, tx, ty, floor, surface, prefer, c_delta, why, limit) -> list[Release]:
     side = held.side
     out: list[Release] = []
-    for pitch in pitches(tx, ty, floor + side / 2, c_delta, prefer, dest, held, why):
+    for pitch in pitches(tx, ty, floor + side / 2, c_delta, prefer, dest, held, why, w.tuning):
         q0 = V.solve_tcp([tx, ty, floor + side / 2], pitch, C.ROLL_ZERO, c_delta)
         if q0 is None:
             why.append(f"pitch {pitch}: out of reach")
@@ -157,12 +162,12 @@ def _at(w, carry5, held, dest, tx, ty, floor, surface, prefer, c_delta, why, lim
     return out
 
 
-def pitches(tx, ty, z, c_delta, prefer: float, dest: Destination, held, why: list) -> list[float]:
+def pitches(tx, ty, z, c_delta, prefer: float, dest: Destination, held, why: list, tuning=None) -> list[float]:
     """Release pitches to try, nearest the carry's first. The approach angle open at the spot is solved
     (solver.pitch_range, as for a grasp): a block picked far out at a flat pitch is set down near the base
     only at a steep one. Turning the pitch turns the held block with it, so only pitches within the level
     limit for where it goes (plus the tilt the grasp already gave it) are kept; the level check decides."""
-    sc = C.G["pitch_scan"]
+    sc = V.pitch_scan(tuning)
     window = C.R["max_block_tilt_deg"][dest.tilt_key] + getattr(held, "tilt_deg", 0.0) + 2.0
     feasible = [p for p in V.pitch_range([tx, ty, z], C.ROLL_ZERO, c_delta, sc["from_deg"], sc["to_deg"],
                                          sc["resolution_deg"]) if abs(p - prefer) <= window]

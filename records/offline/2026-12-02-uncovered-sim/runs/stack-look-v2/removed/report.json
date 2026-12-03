@@ -1,0 +1,63 @@
+{
+ "case": "removed",
+ "flow": {
+  "state": "done",
+  "reason": "",
+  "seconds": 10.3,
+  "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\stack-look-v2\\removed",
+  "sorted": 0,
+  "missed": 0,
+  "skipped": 0,
+  "alarms": 1
+ },
+ "inspections": [],
+ "contacts": {
+  "contacts": 0,
+  "block_contacts": 0,
+  "platform_contacts": 0
+ },
+ "pass_branch": false,
+ "scene": {
+  "objects": [
+   {
+    "id": 1,
+    "name": "b7",
+    "kind": "block",
+    "class": "hazardous",
+    "centre_m": [
+     0.030699999999999998,
+     0.2525
+    ],
+    "yaw_deg": 0.0,
+    "size_m": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "sigma_xy_m": 0.002,
+    "bottom_m": 0.0
+   },
+   {
+    "id": 2,
+    "name": "b8",
+    "kind": "block",
+    "class": "kitchen",
+    "centre_m": [
+     0.0307,
+     0.2525
+    ],
+    "yaw_deg": 0.2,
+    "size_m": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "sigma_xy_m": 0.002,
+    "bottom_m": 0.03,
+    "placed_by_flow": true
+   }
+  ],
+  "table_z_m": -0.014199999999999999,
+  "placed_by": "simulator truth (dev/sim/harness.py)"
+ }
+}

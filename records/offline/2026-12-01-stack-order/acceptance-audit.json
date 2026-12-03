@@ -1,0 +1,70 @@
+{
+  "evidence_type": "simulation_audit_only",
+  "trials": [
+    {
+      "name": "stack-order-history",
+      "state": "stopped",
+      "goal": false,
+      "contacts": {
+        "contacts": 0,
+        "block_contacts": 0,
+        "platform_contacts": 0
+      },
+      "strict_no_contact_pass": false,
+      "cleared": 0,
+      "sorted": 0
+    },
+    {
+      "name": "stack-order-history-v2",
+      "state": "stopped",
+      "goal": false,
+      "contacts": {
+        "contacts": 0,
+        "block_contacts": 0,
+        "platform_contacts": 0
+      },
+      "strict_no_contact_pass": false,
+      "cleared": 2,
+      "sorted": 0
+    },
+    {
+      "name": "stack-order-history-v3",
+      "state": "done",
+      "goal": true,
+      "contacts": {
+        "contacts": 0,
+        "block_contacts": 0,
+        "platform_contacts": 0
+      },
+      "strict_no_contact_pass": true,
+      "cleared": 1,
+      "sorted": 1
+    },
+    {
+      "name": "stack-order-history-seed4",
+      "state": "done",
+      "goal": true,
+      "contacts": {
+        "contacts": 0,
+        "block_contacts": 0,
+        "platform_contacts": 0
+      },
+      "strict_no_contact_pass": true,
+      "cleared": 1,
+      "sorted": 1
+    },
+    {
+      "name": "stack-order-two",
+      "state": "done",
+      "goal": true,
+      "contacts": {
+        "contacts": 0,
+        "block_contacts": 0,
+        "platform_contacts": 0
+      },
+      "strict_no_contact_pass": true,
+      "cleared": 0,
+      "sorted": 1
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-03",
+  "card": "ST5（带载合爪）+ HT08 的带载一类",
+  "device": "Dofbot 六舵机 + 四连杆夹爪（3 cm 块由人扶在指间）",
+  "build": "01a1bc8（planner-solve-tiers 合并 PR #11），/root/arm-app",
+  "conditions": "臂在观察位 [90,106,4,5,91,28]，块夹在两指之间由人手扶住；只动 J6",
+  "command_deg": 133,
+  "readbacks": [
+    128,
+    128,
+    129,
+    129,
+    129,
+    129,
+    129,
+    129,
+    129,
+    129
+  ],
+  "results": [
+    "holding",
+    "holding",
+    "holding",
+    "holding",
+    "holding",
+    "holding",
+    "holding",
+    "holding",
+    "holding",
+    "holding"
+  ],
+  "failures": [],
+  "conclusion": "带载 10/10 holding，回读 128–129，没有一次“不动”；与空载 132 只差 3–4°，夹住/夹空的判据必须比这个窄"
+}

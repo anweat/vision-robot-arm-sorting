@@ -1,0 +1,681 @@
+{
+  "date": "2026-11-30",
+  "evidence_type": "offline_and_simulation_only",
+  "hardware_trials": 0,
+  "base_commit": "4e49a751b197ec8da7b1a437ee64646d0c72103a",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+  "files": [
+    {
+      "file": "runs/vertical-air-fine/report.json",
+      "source": "data/convergence-batch3/vertical-air-fine/report.json",
+      "sha256": "29f2f0ebc5ee21204c744210f9f43964543937c4830f5c1635365e46b362b69b",
+      "bytes": 8373
+    },
+    {
+      "file": "runs/vertical-air-fine/summary.json",
+      "source": "data/convergence-batch3/vertical-air-fine/summary.json",
+      "sha256": "d3390136f663b1393e36be2c228cf100e234f2a71705c96a52b1d8dfe29b74d0",
+      "bytes": 2193
+    },
+    {
+      "file": "runs/vertical-air-fine/bin_drop/execution.jsonl",
+      "source": "data/convergence-batch3/vertical-air-fine/bin_drop/execution.jsonl",
+      "sha256": "0f5d6d7e5e03692d28dc55c7d750ddafc0946550751f1168cd1e2aebb2e7a8fa",
+      "bytes": 15197
+    },
+    {
+      "file": "runs/vertical-air-fine/bin_drop/flow.jsonl",
+      "source": "data/convergence-batch3/vertical-air-fine/bin_drop/flow.jsonl",
+      "sha256": "b3eef7fec6ac37f8a6d17e63958863229ad904f23c2f252a9a56491de3818ebf",
+      "bytes": 1144
+    },
+    {
+      "file": "runs/vertical-air-fine/bin_drop/located.json",
+      "source": "data/convergence-batch3/vertical-air-fine/bin_drop/located.json",
+      "sha256": "26ea00bd2f9ca2e0fae766db1173a0db775367b0c2574636e3761bd9ed7a165f",
+      "bytes": 1731
+    },
+    {
+      "file": "runs/vertical-air-fine/bin_drop/plan.json",
+      "source": "data/convergence-batch3/vertical-air-fine/bin_drop/plan.json",
+      "sha256": "dde27a8b523b333a77bc92d1d5d68fe0d0d514894ee67017dd43519f3ff7aa86",
+      "bytes": 24285
+    },
+    {
+      "file": "runs/vertical-air-fine/bin_drop/task.json",
+      "source": "data/convergence-batch3/vertical-air-fine/bin_drop/task.json",
+      "sha256": "f81201de99f81aa3b9d965d37065927be11d7faa5d0d9a50100770e3e2d09a32",
+      "bytes": 410
+    },
+    {
+      "file": "runs/vertical-air-fine/bin_set/execution.jsonl",
+      "source": "data/convergence-batch3/vertical-air-fine/bin_set/execution.jsonl",
+      "sha256": "75f14f8cc145a801ddc45226052c5e400d8a63760c45bcdec442ff55f5d80dfc",
+      "bytes": 18116
+    },
+    {
+      "file": "runs/vertical-air-fine/bin_set/flow.jsonl",
+      "source": "data/convergence-batch3/vertical-air-fine/bin_set/flow.jsonl",
+      "sha256": "2213c84d7343cdb6b07f0b642db573c67e832d88572ca474d5e6723e54ed869a",
+      "bytes": 1147
+    },
+    {
+      "file": "runs/vertical-air-fine/bin_set/located.json",
+      "source": "data/convergence-batch3/vertical-air-fine/bin_set/located.json",
+      "sha256": "e1aeed13cae0d73b65924c6011a9053d4ddd6d2b1103d0f5857512ca342e7a42",
+      "bytes": 1715
+    },
+    {
+      "file": "runs/vertical-air-fine/bin_set/plan.json",
+      "source": "data/convergence-batch3/vertical-air-fine/bin_set/plan.json",
+      "sha256": "6aeee145b8ff4c75d8e0e407ca9a00f1925e52923773024571ffb05bbbfec44b",
+      "bytes": 27495
+    },
+    {
+      "file": "runs/vertical-air-fine/bin_set/task.json",
+      "source": "data/convergence-batch3/vertical-air-fine/bin_set/task.json",
+      "sha256": "af481a2cc2c84d315b1d2da455a33535a91f0b70ba08eb729946556b45cce8a3",
+      "bytes": 410
+    },
+    {
+      "file": "runs/vertical-air-fine/stack/execution.jsonl",
+      "source": "data/convergence-batch3/vertical-air-fine/stack/execution.jsonl",
+      "sha256": "b14783418d47c6b13111ca398158ed93ad89c1e02e0023d08abc2b35c62daffa",
+      "bytes": 13570
+    },
+    {
+      "file": "runs/vertical-air-fine/stack/flow.jsonl",
+      "source": "data/convergence-batch3/vertical-air-fine/stack/flow.jsonl",
+      "sha256": "4a847064b56041ad4066e51442526e12bead6d3ed350c9160744db1fbb339ee2",
+      "bytes": 1130
+    },
+    {
+      "file": "runs/vertical-air-fine/stack/located.json",
+      "source": "data/convergence-batch3/vertical-air-fine/stack/located.json",
+      "sha256": "10ccf34674c3ecc5cc7b411f2e066864038df89f9a7ec51e5fa358bf299b1103",
+      "bytes": 1730
+    },
+    {
+      "file": "runs/vertical-air-fine/stack/plan.json",
+      "source": "data/convergence-batch3/vertical-air-fine/stack/plan.json",
+      "sha256": "373c5ee288d54eeacfb44bbeb92f7649cf9ec7278335bdcd7e7a770e657e62e5",
+      "bytes": 25238
+    },
+    {
+      "file": "runs/vertical-air-fine/stack/task.json",
+      "source": "data/convergence-batch3/vertical-air-fine/stack/task.json",
+      "sha256": "53d7d9ee67fd9ea2092a1f786be329b951137f13d55bc1e3d4b8005b8d360535",
+      "bytes": 316
+    },
+    {
+      "file": "runs/vertical-air-fine/stack2/execution.jsonl",
+      "source": "data/convergence-batch3/vertical-air-fine/stack2/execution.jsonl",
+      "sha256": "f070755f6dd6777180d8ad09801a76cd64a443126f523ec83bdbb532e9ef2e63",
+      "bytes": 17837
+    },
+    {
+      "file": "runs/vertical-air-fine/stack2/flow.jsonl",
+      "source": "data/convergence-batch3/vertical-air-fine/stack2/flow.jsonl",
+      "sha256": "065cddc48fcda1b696d523a967f499548617e1cd7ef5793fca391d47023553f1",
+      "bytes": 1132
+    },
+    {
+      "file": "runs/vertical-air-fine/stack2/located.json",
+      "source": "data/convergence-batch3/vertical-air-fine/stack2/located.json",
+      "sha256": "25aabd449dc91e4ca513235866733b0240771e7e7f81bfc30392b515feeaed6e",
+      "bytes": 1730
+    },
+    {
+      "file": "runs/vertical-air-fine/stack2/plan.json",
+      "source": "data/convergence-batch3/vertical-air-fine/stack2/plan.json",
+      "sha256": "e6eb85fdbf030fd7398a8bd310072987c87023bc883279778a907b68b4c7832e",
+      "bytes": 27415
+    },
+    {
+      "file": "runs/vertical-air-fine/stack2/task.json",
+      "source": "data/convergence-batch3/vertical-air-fine/stack2/task.json",
+      "sha256": "9b98a2bc99116e796e6da712d07b7d35a91f41e0f5171d439fc02f7b47cccdea",
+      "bytes": 394
+    },
+    {
+      "file": "runs/vertical-air-fine/unstack/execution.jsonl",
+      "source": "data/convergence-batch3/vertical-air-fine/unstack/execution.jsonl",
+      "sha256": "61bd7384e57edb939103634707dc83925618c2fc05bed388cc635c3546b98714",
+      "bytes": 18333
+    },
+    {
+      "file": "runs/vertical-air-fine/unstack/flow.jsonl",
+      "source": "data/convergence-batch3/vertical-air-fine/unstack/flow.jsonl",
+      "sha256": "90ab7a687e5d0ef083af1ae8e444282555c8e334026779cab780ecb7e624f336",
+      "bytes": 1142
+    },
+    {
+      "file": "runs/vertical-air-fine/unstack/located.json",
+      "source": "data/convergence-batch3/vertical-air-fine/unstack/located.json",
+      "sha256": "da6107d9f646de2c1017d0d70cabb7a1b93d709f66092253264a902e511afed9",
+      "bytes": 1715
+    },
+    {
+      "file": "runs/vertical-air-fine/unstack/plan.json",
+      "source": "data/convergence-batch3/vertical-air-fine/unstack/plan.json",
+      "sha256": "b06f7e520d3d98f44a0772aef9baf18ce7b30c6c2fb307f6010415a54ee7ee1c",
+      "bytes": 29554
+    },
+    {
+      "file": "runs/vertical-air-fine/unstack/task.json",
+      "source": "data/convergence-batch3/vertical-air-fine/unstack/task.json",
+      "sha256": "d33d663259a39b8e5bedc7dcdb767cdd0d60dd8eaec9fe9ef265b44901d7d87d",
+      "bytes": 410
+    },
+    {
+      "file": "runs/scan-place-air-fine/report.json",
+      "source": "data/convergence-batch3/scan-place-air-fine/report.json",
+      "sha256": "8f26a29243ba190ffc6425aee91c980dddd7fdb95b50bd0260d5935461ba19a4",
+      "bytes": 3056
+    },
+    {
+      "file": "runs/scan-place-air-fine/summary.json",
+      "source": "data/convergence-batch3/scan-place-air-fine/summary.json",
+      "sha256": "34345f21ef7550ef958e18da889b31c9eca13aef55e766c037afff59cc993ec3",
+      "bytes": 1662
+    },
+    {
+      "file": "runs/scan-place-air-fine/kitchen/execution.jsonl",
+      "source": "data/convergence-batch3/scan-place-air-fine/kitchen/execution.jsonl",
+      "sha256": "4bdb06e061245b6e779f17d02d67b8dfd28338922650068ebd335d94edacbe4f",
+      "bytes": 11902
+    },
+    {
+      "file": "runs/scan-place-air-fine/kitchen/flow.jsonl",
+      "source": "data/convergence-batch3/scan-place-air-fine/kitchen/flow.jsonl",
+      "sha256": "9b95830d0b4fdeff25d19bdbbe5ad10d6342bbc06023adfdebbe533812ddfea0",
+      "bytes": 2111
+    },
+    {
+      "file": "runs/scan-place-air-fine/kitchen/located.json",
+      "source": "data/convergence-batch3/scan-place-air-fine/kitchen/located.json",
+      "sha256": "a40686eabe4e2e6691553655c790846489ef10d9e1d32751733771d43f5725f0",
+      "bytes": 2571
+    },
+    {
+      "file": "runs/scan-place-air-fine/kitchen/plan.json",
+      "source": "data/convergence-batch3/scan-place-air-fine/kitchen/plan.json",
+      "sha256": "a2b7a64cc85419ec3c94a6a4023ad77a32fdf9de6972bf8e7a6deb23d90ac77e",
+      "bytes": 25391
+    },
+    {
+      "file": "runs/scan-place-air-fine/kitchen/task.json",
+      "source": "data/convergence-batch3/scan-place-air-fine/kitchen/task.json",
+      "sha256": "2fa7b8bb8708ff89738bbd189dc1f34074bdf707b21468e9233ea0e43e538415",
+      "bytes": 372
+    },
+    {
+      "file": "runs/scan-place-air-fine/other/execution.jsonl",
+      "source": "data/convergence-batch3/scan-place-air-fine/other/execution.jsonl",
+      "sha256": "b9687fb03e3c11bd1217a518c40679d19353d03855c170a700f8a77f15af78eb",
+      "bytes": 12409
+    },
+    {
+      "file": "runs/scan-place-air-fine/other/flow.jsonl",
+      "source": "data/convergence-batch3/scan-place-air-fine/other/flow.jsonl",
+      "sha256": "7fe5121ef539fed0ab207c6a5232732e49ddb0effdcd3a6ccc42305be28eb752",
+      "bytes": 2094
+    },
+    {
+      "file": "runs/scan-place-air-fine/other/located.json",
+      "source": "data/convergence-batch3/scan-place-air-fine/other/located.json",
+      "sha256": "f944d94006bd114a5c265149e8917576661bf1869cfdea720fbadaa487057564",
+      "bytes": 2993
+    },
+    {
+      "file": "runs/scan-place-air-fine/other/plan.json",
+      "source": "data/convergence-batch3/scan-place-air-fine/other/plan.json",
+      "sha256": "53cc63ca5e3ff404b68a601952d8e610805c21685bf1b9e161265b4d3a26feb3",
+      "bytes": 25369
+    },
+    {
+      "file": "runs/scan-place-air-fine/other/task.json",
+      "source": "data/convergence-batch3/scan-place-air-fine/other/task.json",
+      "sha256": "dc300933cc3c7830be14dc20d25d57c231e9b5ac0c9eb3b5140392261092bb74",
+      "bytes": 372
+    },
+    {
+      "file": "runs/scan-place-air-fine/other/scan/scene.json",
+      "source": "data/convergence-batch3/scan-place-air-fine/other/scan/scene.json",
+      "sha256": "380c8739663bcfb50db5b9f632de2e6cadc337ecd211b877ae0005f0b8b26989",
+      "bytes": 5975
+    },
+    {
+      "file": "runs/scan-place-air-fine/other/scan/views.json",
+      "source": "data/convergence-batch3/scan-place-air-fine/other/scan/views.json",
+      "sha256": "f2205949fd9e1e6be41549bcbf7db67be73d2abf1c080dd27ceb36662571fdd8",
+      "bytes": 3399
+    },
+    {
+      "file": "runs/scan-place-air-fine/kitchen/scan/scene.json",
+      "source": "data/convergence-batch3/scan-place-air-fine/kitchen/scan/scene.json",
+      "sha256": "035c94a8430e74437d42b7d266b92dcd1894631dc8bbd25a7b7757eca43ab9d2",
+      "bytes": 5498
+    },
+    {
+      "file": "runs/scan-place-air-fine/kitchen/scan/views.json",
+      "source": "data/convergence-batch3/scan-place-air-fine/kitchen/scan/views.json",
+      "sha256": "820ec7fc420a64d5e76071aed7d6d2ae3b3eb5f5eed62d9fbf305e5debda0b28",
+      "bytes": 3401
+    },
+    {
+      "file": "runs/stack-order-probe/report.json",
+      "source": "data/convergence-batch3/stack-order-probe/report.json",
+      "sha256": "dda1bd55c63ca5930ff73ffb0559cce566c492b2d942284d35b50a3e6498e60b",
+      "bytes": 173158
+    },
+    {
+      "file": "runs/stack-order-probe/buffer-0/flow.jsonl",
+      "source": "data/convergence-batch3/stack-order-probe/buffer-0/flow.jsonl",
+      "sha256": "19c7c91b2a106bbaa83ca3362083b253eacc2df67b904c8ee78f4636bd9e809d",
+      "bytes": 768
+    },
+    {
+      "file": "runs/stack-order-probe/buffer-0/plan.json",
+      "source": "data/convergence-batch3/stack-order-probe/buffer-0/plan.json",
+      "sha256": "65a7fade631351f7f0a86d5c9a1ba3174a9add3478d0332c5480bc4d45c962f2",
+      "bytes": 28561
+    },
+    {
+      "file": "runs/stack-order-probe/buffer-0/task.json",
+      "source": "data/convergence-batch3/stack-order-probe/buffer-0/task.json",
+      "sha256": "9240ec0423aa33ded4519cfb0ff269f794747549fea21babb13585ae9901e17d",
+      "bytes": 2105
+    },
+    {
+      "file": "runs/stack-order-probe/probe-0/flow.jsonl",
+      "source": "data/convergence-batch3/stack-order-probe/probe-0/flow.jsonl",
+      "sha256": "2314155d89afebb033da9cf9ff6e9ad041389136e32eab5306de51151eb286bd",
+      "bytes": 639
+    },
+    {
+      "file": "runs/stack-order-probe/probe-0/located.json",
+      "source": "data/convergence-batch3/stack-order-probe/probe-0/located.json",
+      "sha256": "1eb63f8f78cdf2a8c3b95d77721891ca75574b49ad2c8657f367ecb29efa2063",
+      "bytes": 3514
+    },
+    {
+      "file": "runs/stack-order-probe/probe-0/pick-plan.json",
+      "source": "data/convergence-batch3/stack-order-probe/probe-0/pick-plan.json",
+      "sha256": "b426d9979c29815bb2259228f4e84d2c3eaf7e9d618a7e935afae97979c68ab1",
+      "bytes": 6545
+    },
+    {
+      "file": "runs/stack-order-probe/probe-1/flow.jsonl",
+      "source": "data/convergence-batch3/stack-order-probe/probe-1/flow.jsonl",
+      "sha256": "880d53fa856786007cd93f6c1e110efae21a8370cda11cb59b2c7e66670c37b8",
+      "bytes": 637
+    },
+    {
+      "file": "runs/stack-order-probe/probe-1/located.json",
+      "source": "data/convergence-batch3/stack-order-probe/probe-1/located.json",
+      "sha256": "1eb63f8f78cdf2a8c3b95d77721891ca75574b49ad2c8657f367ecb29efa2063",
+      "bytes": 3514
+    },
+    {
+      "file": "runs/stack-order-probe/probe-1/pick-plan.json",
+      "source": "data/convergence-batch3/stack-order-probe/probe-1/pick-plan.json",
+      "sha256": "7f0a0e121fedf2ce075aa7b1dfa6b03992e9f73e5d90e7305e18938e018b1819",
+      "bytes": 75201
+    },
+    {
+      "file": "runs/stack-order-probe/probe-2/flow.jsonl",
+      "source": "data/convergence-batch3/stack-order-probe/probe-2/flow.jsonl",
+      "sha256": "3a6bdf77c374fabf8c65896892fe53c497dc1ac55b7ed6a6d6bd8bd5deee42e8",
+      "bytes": 639
+    },
+    {
+      "file": "runs/stack-order-probe/probe-2/located.json",
+      "source": "data/convergence-batch3/stack-order-probe/probe-2/located.json",
+      "sha256": "f24e6edd25388154f57dcead15ac89b08752367341763e4372c4893ab4362fb1",
+      "bytes": 2595
+    },
+    {
+      "file": "runs/stack-order-probe/probe-2/pick-plan.json",
+      "source": "data/convergence-batch3/stack-order-probe/probe-2/pick-plan.json",
+      "sha256": "921ba6bdc2ae574b3a732a704d2e3565dd2c55a022f1cd098b656bebc602b511",
+      "bytes": 7830
+    },
+    {
+      "file": "runs/stack-order-probe/probe-3/flow.jsonl",
+      "source": "data/convergence-batch3/stack-order-probe/probe-3/flow.jsonl",
+      "sha256": "4e3159a953d851a49869184f9e919509bea790fa565e5f66e02762f4b84292c8",
+      "bytes": 640
+    },
+    {
+      "file": "runs/stack-order-probe/probe-3/located.json",
+      "source": "data/convergence-batch3/stack-order-probe/probe-3/located.json",
+      "sha256": "69c02d6e793b5f05ca301df1f2a4bb9ae943b7e7969b25260b8d17ac92938eed",
+      "bytes": 2602
+    },
+    {
+      "file": "runs/stack-order-probe/probe-3/pick-plan.json",
+      "source": "data/convergence-batch3/stack-order-probe/probe-3/pick-plan.json",
+      "sha256": "7f0a0e121fedf2ce075aa7b1dfa6b03992e9f73e5d90e7305e18938e018b1819",
+      "bytes": 75201
+    },
+    {
+      "file": "runs/stack-order-probe/probe-4/flow.jsonl",
+      "source": "data/convergence-batch3/stack-order-probe/probe-4/flow.jsonl",
+      "sha256": "fbda3627511ea2cd5b0c765a23a12955ad69b5c6657cea99f4df90ae075c90b3",
+      "bytes": 640
+    },
+    {
+      "file": "runs/stack-order-probe/probe-4/located.json",
+      "source": "data/convergence-batch3/stack-order-probe/probe-4/located.json",
+      "sha256": "5615ca1496029c4197ce93b92d54d66222afdb4f7b5a0ea2f280d97041ca9bd2",
+      "bytes": 1683
+    },
+    {
+      "file": "runs/stack-order-probe/probe-4/pick-plan.json",
+      "source": "data/convergence-batch3/stack-order-probe/probe-4/pick-plan.json",
+      "sha256": "5a0ebe2ee296db99d9fd99f94519226635cbfdc3227e29f1ccef0ed0ce354586",
+      "bytes": 7879
+    },
+    {
+      "file": "runs/stack-order-probe/buffer-0/after-model/flow.jsonl",
+      "source": "data/convergence-batch3/stack-order-probe/buffer-0/after-model/flow.jsonl",
+      "sha256": "5f0ac6fa48b52f139cceb7b2f04413d7f55ad332b7d87ba489e90762747940af",
+      "bytes": 334
+    },
+    {
+      "file": "runs/stack-order-probe/buffer-0/after-model/located.json",
+      "source": "data/convergence-batch3/stack-order-probe/buffer-0/after-model/located.json",
+      "sha256": "d5b78fdbf2c88228fe59c342771cace0122cdae32c3ab280658b65bdd981d18b",
+      "bytes": 3513
+    },
+    {
+      "file": "runs/stack-order-probe/buffer-0/after-model/pick-plan.json",
+      "source": "data/convergence-batch3/stack-order-probe/buffer-0/after-model/pick-plan.json",
+      "sha256": "c6cf0e70b5e9c7b348eb1ffb4eadd1a9aa28f8a05ab9afaef4f676bde6282f38",
+      "bytes": 7725
+    },
+    {
+      "file": "runs/unstack-exact-replay/collision_map.json",
+      "source": "data/convergence-batch3/unstack-exact-replay/collision_map.json",
+      "sha256": "f06d3b4e15b3e532df0f8984d6b0b966e0edb57005649b4ea9055467fd424add",
+      "bytes": 544428
+    },
+    {
+      "file": "runs/unstack-exact-replay/flow.jsonl",
+      "source": "data/convergence-batch3/unstack-exact-replay/flow.jsonl",
+      "sha256": "6e35a7f49aad747f30582142b7b307f824d318e348b98f2e9f129a7d84de55be",
+      "bytes": 846
+    },
+    {
+      "file": "runs/unstack-exact-replay/plan.fine.json",
+      "source": "data/convergence-batch3/unstack-exact-replay/plan.fine.json",
+      "sha256": "c974c24d0db9f9e986374709302c842c24033de0adc0e0b271506bbd2af9c59f",
+      "bytes": 28579
+    },
+    {
+      "file": "runs/unstack-exact-replay/plan.json",
+      "source": "data/convergence-batch3/unstack-exact-replay/plan.json",
+      "sha256": "2019d4fc675acbabec11f11cf2a1af290bb64571f7a18da66e08f94ab41b9c9e",
+      "bytes": 30857
+    },
+    {
+      "file": "runs/unstack-exact-replay/plan.normal.json",
+      "source": "data/convergence-batch3/unstack-exact-replay/plan.normal.json",
+      "sha256": "2f1a4eb192b08c1de01deabc68a35c78c944ef865f21130378559e1a6663ff63",
+      "bytes": 17743
+    },
+    {
+      "file": "runs/unstack-exact-replay/task.json",
+      "source": "data/convergence-batch3/unstack-exact-replay/task.json",
+      "sha256": "5f5fa7e29eaad60d521101ada329ae3fe6b9b0a389fb4951e7a99b45d736cadd",
+      "bytes": 502
+    },
+    {
+      "file": "runs/unstack-probe/32/flow.jsonl",
+      "source": "data/convergence-batch3/unstack-probe/32/flow.jsonl",
+      "sha256": "e6cf1b87545f8b6d34aff70eeeb2e160a59fa4fe2f63969bfa0ecd7f5be46927",
+      "bytes": 718
+    },
+    {
+      "file": "runs/unstack-probe/32/plan.json",
+      "source": "data/convergence-batch3/unstack-probe/32/plan.json",
+      "sha256": "33e83ffca4436e40c6a3221e32b204af51bfd0bda8f1beac650bd822c89e6ab9",
+      "bytes": 17388
+    },
+    {
+      "file": "runs/unstack-probe/32/task.json",
+      "source": "data/convergence-batch3/unstack-probe/32/task.json",
+      "sha256": "530c33c1bee99b85dccea1b7ec646043f518021d71abcda891c3f181be9df0ce",
+      "bytes": 346
+    },
+    {
+      "file": "runs/unstack-probe/8/flow.jsonl",
+      "source": "data/convergence-batch3/unstack-probe/8/flow.jsonl",
+      "sha256": "52f7da46fc683f562ece999d245b2555bd1edf38ad907ff71a7aa8085b89503a",
+      "bytes": 715
+    },
+    {
+      "file": "runs/unstack-probe/8/plan.json",
+      "source": "data/convergence-batch3/unstack-probe/8/plan.json",
+      "sha256": "e2b76de410909604cc56b6610a6790541b70bf49801ba4110c5412844c12d410",
+      "bytes": 17386
+    },
+    {
+      "file": "runs/unstack-probe/8/task.json",
+      "source": "data/convergence-batch3/unstack-probe/8/task.json",
+      "sha256": "530c33c1bee99b85dccea1b7ec646043f518021d71abcda891c3f181be9df0ce",
+      "bytes": 346
+    },
+    {
+      "file": "runs/unstack-pitch-probe/1/flow.jsonl",
+      "source": "data/convergence-batch3/unstack-pitch-probe/1/flow.jsonl",
+      "sha256": "4a8042efa69e6635d5fe30d4801422693672a688d44832f42671680d557f886f",
+      "bytes": 432
+    },
+    {
+      "file": "runs/unstack-pitch-probe/1/plan.json",
+      "source": "data/convergence-batch3/unstack-pitch-probe/1/plan.json",
+      "sha256": "88615f76fee75ccffe9d3bdd8c5ad73a79ce5a4e168591e2f2ee93a3b121be53",
+      "bytes": 28204
+    },
+    {
+      "file": "runs/unstack-pitch-probe/1/task.json",
+      "source": "data/convergence-batch3/unstack-pitch-probe/1/task.json",
+      "sha256": "530c33c1bee99b85dccea1b7ec646043f518021d71abcda891c3f181be9df0ce",
+      "bytes": 346
+    },
+    {
+      "file": "runs/unstack-pitch-probe/2/flow.jsonl",
+      "source": "data/convergence-batch3/unstack-pitch-probe/2/flow.jsonl",
+      "sha256": "d920e81fbd0f6b5a28c0cca704e229362cf9e64ba05cec5d41656cd06fccd623",
+      "bytes": 433
+    },
+    {
+      "file": "runs/unstack-pitch-probe/2/plan.json",
+      "source": "data/convergence-batch3/unstack-pitch-probe/2/plan.json",
+      "sha256": "8d772bd5ad338da606d8ffeabf569eb31e4efadd69e94fcbc8f4ecd261c85a82",
+      "bytes": 28134
+    },
+    {
+      "file": "runs/unstack-pitch-probe/2/task.json",
+      "source": "data/convergence-batch3/unstack-pitch-probe/2/task.json",
+      "sha256": "530c33c1bee99b85dccea1b7ec646043f518021d71abcda891c3f181be9df0ce",
+      "bytes": 346
+    },
+    {
+      "file": "logs/app-tests.log",
+      "source": "data/convergence-batch3/app-tests.log",
+      "sha256": "adbdf23fbf1d8ec266d9b3d8c483580b9b68fb5ceec96a65fd09243a978f1aed",
+      "bytes": 7512
+    },
+    {
+      "file": "logs/dev-tests.log",
+      "source": "data/convergence-batch3/dev-tests.log",
+      "sha256": "bf5cba84e076f329599fc715920b81bf542f655611708653aed892a868bc91b6",
+      "bytes": 653
+    },
+    {
+      "file": "logs/exact-replay.log",
+      "source": "data/convergence-batch3/exact-replay.log",
+      "sha256": "5d64bb16b58f73f4245ecfecf3eabfab8bf6f38309c250bc2caf86a339c1d3e1",
+      "bytes": 62
+    },
+    {
+      "file": "logs/scan-place-air-fine.log",
+      "source": "data/convergence-batch3/scan-place-air-fine.log",
+      "sha256": "eb8fcc21d3fd99217a10d864f7507f791e02844257ce3b6b48fa902d3fb8c17b",
+      "bytes": 7664
+    },
+    {
+      "file": "logs/stack-order-probe.log",
+      "source": "data/convergence-batch3/stack-order-probe.log",
+      "sha256": "438fa6d0bae28754f72a026613e75e10a5520afa053ef76de33a0a235ddfbe8c",
+      "bytes": 398
+    },
+    {
+      "file": "logs/vertical-air-fine.log",
+      "source": "data/convergence-batch3/vertical-air-fine.log",
+      "sha256": "7eb7a03702c50e69e9acc0f6b09ad60dc0502f296735d20c2da07619809f4350",
+      "bytes": 5828
+    },
+    {
+      "file": "logs/app-tests.exit.txt",
+      "source": "data/convergence-batch3/app-tests.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/dev-tests.exit.txt",
+      "source": "data/convergence-batch3/dev-tests.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/exact-replay.exit.txt",
+      "source": "data/convergence-batch3/exact-replay.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/scan-place-air-fine.exit.txt",
+      "source": "data/convergence-batch3/scan-place-air-fine.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/stack-order-probe.exit.txt",
+      "source": "data/convergence-batch3/stack-order-probe.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "logs/vertical-air-fine.exit.txt",
+      "source": "data/convergence-batch3/vertical-air-fine.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3
+    },
+    {
+      "file": "acceptance-audit.json",
+      "source": "data/convergence-batch3/acceptance-audit.json",
+      "sha256": "590689b72d224582a2ba0719927d4c9b4588d5476949f9e9238c586c08ee3c3c",
+      "bytes": 4551
+    },
+    {
+      "file": "exact-replay-result.json",
+      "source": "data/convergence-batch3/exact-replay-result.json",
+      "sha256": "c120bd7e7efbae04161b1ae5b1bc1c850da3c837e6c9b35dc38ef23acfb10588",
+      "bytes": 2385
+    },
+    {
+      "file": "exact-source-task.json",
+      "source": "data/convergence-batch2/vertical-sp3/unstack/task.json",
+      "sha256": "530c33c1bee99b85dccea1b7ec646043f518021d71abcda891c3f181be9df0ce",
+      "bytes": 346
+    },
+    {
+      "file": "config/planning_tuning.json",
+      "source": "app/config/planning_tuning.json",
+      "sha256": "03a95de99fcad57440f94990be70acf610ae0fff43a64ab092ff660a53ab730b",
+      "bytes": 7461
+    },
+    {
+      "file": "config/motion_planning.json",
+      "source": "app/config/motion_planning.json",
+      "sha256": "cbdfb557671253083482d499237a2740c08afd27fcf0340a023ea8a7f5b72513",
+      "bytes": 9623
+    },
+    {
+      "file": "config/arm_limits.json",
+      "source": "app/config/arm_limits.json",
+      "sha256": "6a20edd0a522aea4e8c42132ebec57fb19c217a5deda3c9c71ff57e3b7c577b5",
+      "bytes": 7840
+    },
+    {
+      "file": "config/vertical.yaml",
+      "source": "dev/sim/scenarios/vertical.yaml",
+      "sha256": "837b9124582ce393cb0a604901c00db4343c716738b9c6314269baab3b67d1fb",
+      "bytes": 1468
+    },
+    {
+      "file": "config/scan_place.yaml",
+      "source": "dev/sim/scenarios/scan_place.yaml",
+      "sha256": "5ee2af6ae943bfbc49b22813feb30eedda971fa86f59fbf20c8048cd8f673dfb",
+      "bytes": 1050
+    },
+    {
+      "file": "source.patch.txt",
+      "source": "git diff of tracked app/dev changes before commit",
+      "sha256": "5428f3c230be10b1abee245dbf65ab17ee26fef82fce53557981a11699a75596",
+      "bytes": 9843
+    },
+    {
+      "file": "progress.json",
+      "source": "derived registration",
+      "sha256": "ca942175edf9329ff1021f2cb7012672748b62b9361292b2be73bb80c92d2163"
+    },
+    {
+      "file": "replay-exact.py",
+      "source": "standalone replay driver",
+      "sha256": "017e8643208e40be5203bc0f2b1502a300375eaa840c18c91ca4e71a702fc0fe",
+      "bytes": 783
+    }
+  ],
+  "tests": {
+    "app_tests": 444,
+    "app_skipped": 9,
+    "dev_tests": 115
+  },
+  "conditions": {
+    "sim_speed": 4,
+    "fault_stop_short_deg": 1.5,
+    "seeds": {
+      "vertical": 3,
+      "scan_place": 7
+    },
+    "enabled": [
+      "execute.air",
+      "search.fine_retry"
+    ],
+    "default_enabled": false
+  },
+  "excluded": [
+    "scan images",
+    "collision map arrays except exact replay"
+  ],
+  "limits": [
+    "No hardware verification. Scenario completion is separate from strict contact acceptance.",
+    "Counterfactual removal probes are diagnostic only, never execution.",
+    "Snapshot hashes describe bytes retained in records; source patch covers tracked pre-commit changes."
+  ],
+  "source_worktree_sha256": {
+    "app/tests/test_fine_pitch_retry.py": "dd17da59e1e9751e6dc0d4132a7f2d1cb24758dd50c4a69c19b60ffdf2f40248",
+    "dev/tools/stack_order_probe.py": "b05a4df973b144b52bbb38c4f7e6da421e920dc883b5b4cdbe4326f5434930da",
+    "app/src/flow/stages.py": "4aa1e73f83ce7b3c1d04b4c23a5eba50b5840f9ac8725b0e5fa889494e2b755e",
+    "app/src/planning/solver.py": "120933e8acb306ffb0092a38e3b0a393c04073c6cfb438b58a6450ee4503a524",
+    "app/src/planning/planner.py": "5c87b654a1f42f53392da8c49ca2ba894330a40e7cd97c289fee5ca981d92808",
+    "app/src/planning/grasp.py": "cd639ed21fafe55fb68f07cbf816d9eee8b00e3579d346bdd89009f0c8735599",
+    "app/src/planning/release.py": "64038e8b24f2188d14c7658275407be6844dcba7abe18f0ce31804d378cafbeb"
+  }
+}

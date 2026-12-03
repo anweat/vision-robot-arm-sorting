@@ -1,0 +1,29 @@
+{
+ "pick": "b20",
+ "to": {
+  "stack_on": "b17"
+ },
+ "start": [
+  88.97979848278156,
+  102.60454788524302,
+  5.008455671596602,
+  6.584861472827946,
+  93.20237893803376
+ ],
+ "start_j6": 30,
+ "tuning": {
+  "search": {
+   "grasp_tiers": [
+    "full"
+   ],
+   "fine_retry": {
+    "enabled": true
+   }
+  },
+  "execute": {
+   "grasp_openings": {
+    "enabled": true
+   }
+  }
+ }
+}

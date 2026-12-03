@@ -1,0 +1,439 @@
+{
+  "date": "2026-11-30",
+  "evidence_type": "offline_reconstruction",
+  "sources": [
+    {
+      "file": "first-two-layer-stack.json",
+      "sha256": "0865df8e1a3612aab9a50e2473433e2864def550fe8dccf1dae8ba11dfaa54cb"
+    },
+    {
+      "file": "third-layer-progress.json",
+      "sha256": "2bb14cd0f1797a266431f2fbacbf157c82b0727335e1d1ae36be396139d9017f"
+    }
+  ],
+  "located": {
+    "objects": [
+      {
+        "id": 1,
+        "name": "tower_red",
+        "kind": "block",
+        "class": "hazardous",
+        "centre_m": [
+          0.0214,
+          0.2351
+        ],
+        "yaw_deg": -2.2,
+        "size_m": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "sigma_xy_m": 0.0058,
+        "sigma_yaw_deg": 5.0,
+        "score": 0.631,
+        "colour": "red",
+        "sticker": {
+          "label": "Syringe",
+          "category": "hazardous",
+          "conf": 0.942,
+          "view": "view_00.jpg"
+        },
+        "views": 4,
+        "map_cm": [
+          2.59,
+          16.92
+        ],
+        "source": "colour, detector agrees",
+        "roi": {
+          "n": 2,
+          "map_cm": [
+            2.59,
+            16.92
+          ],
+          "yaw_deg": -2.2,
+          "spread_cm": 0.0,
+          "views": [
+            0,
+            1
+          ]
+        },
+        "checks": {
+          "roi_vs_square_cm": 0.09,
+          "roi_vs_square_deg": 0.8,
+          "detector_vs_roi_cm": 0.05,
+          "detector_vs_square_cm": 0.09,
+          "result": "roi agrees"
+        },
+        "bottom_m": 0.0
+      },
+      {
+        "id": 2,
+        "name": "tower_yellow",
+        "kind": "block",
+        "class": "hazardous",
+        "centre_m": [
+          0.0214,
+          0.2351
+        ],
+        "yaw_deg": -2.2,
+        "size_m": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "sigma_xy_m": 0.0058,
+        "sigma_yaw_deg": 5.0,
+        "score": 0.631,
+        "colour": "yellow",
+        "sticker": {
+          "label": "Syringe",
+          "category": "hazardous",
+          "conf": 0.942,
+          "view": "view_00.jpg"
+        },
+        "views": 4,
+        "map_cm": [
+          2.59,
+          16.92
+        ],
+        "source": "colour, detector agrees",
+        "roi": {
+          "n": 2,
+          "map_cm": [
+            2.59,
+            16.92
+          ],
+          "yaw_deg": -2.2,
+          "spread_cm": 0.0,
+          "views": [
+            0,
+            1
+          ]
+        },
+        "checks": {
+          "roi_vs_square_cm": 0.09,
+          "roi_vs_square_deg": 0.8,
+          "detector_vs_roi_cm": 0.05,
+          "detector_vs_square_cm": 0.09,
+          "result": "roi agrees"
+        },
+        "bottom_m": 0.03
+      },
+      {
+        "id": 3,
+        "name": "floor_blue",
+        "kind": "block",
+        "class": "recyclable",
+        "centre_m": [
+          -0.0354,
+          0.1831
+        ],
+        "yaw_deg": 3.0,
+        "size_m": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "sigma_xy_m": 0.0065,
+        "sigma_yaw_deg": 5.0,
+        "score": 0.621,
+        "colour": "blue",
+        "sticker": {
+          "label": "Newspaper",
+          "category": "recyclable",
+          "conf": 0.936,
+          "view": "view_00.jpg"
+        },
+        "views": 3,
+        "map_cm": [
+          -3.0,
+          11.8
+        ],
+        "source": "colour, detector agrees",
+        "roi": null,
+        "checks": {
+          "result": "no roi"
+        },
+        "bottom_m": 0.0
+      },
+      {
+        "id": 4,
+        "name": "floor_green",
+        "kind": "block",
+        "class": "kitchen",
+        "centre_m": [
+          0.085,
+          0.2503
+        ],
+        "yaw_deg": 12.3,
+        "size_m": [
+          0.03,
+          0.03,
+          0.03
+        ],
+        "sigma_xy_m": 0.0065,
+        "sigma_yaw_deg": 5.0,
+        "score": 0.433,
+        "colour": "green",
+        "sticker": {
+          "label": "Fish_bone",
+          "category": "kitchen",
+          "conf": 0.901,
+          "view": "view_02.jpg"
+        },
+        "views": 3,
+        "map_cm": [
+          9.04,
+          18.52
+        ],
+        "source": "colour, detector agrees",
+        "roi": {
+          "n": 3,
+          "map_cm": [
+            9.04,
+            18.52
+          ],
+          "yaw_deg": 12.3,
+          "spread_cm": 0.0,
+          "views": [
+            3,
+            4,
+            4
+          ]
+        },
+        "checks": {
+          "roi_vs_square_cm": 0.18,
+          "roi_vs_square_deg": 3.3,
+          "detector_vs_roi_cm": 0.07,
+          "detector_vs_square_cm": 0.11,
+          "result": "roi agrees"
+        },
+        "bottom_m": 0.0
+      }
+    ],
+    "table_z_m": -0.0087,
+    "placed_by": "PR8 replay: confirmed tower model + remaining-scan floor objects"
+  },
+  "source_commit": "6d86de7dcc89c6b0c15ec8f895f42e1008e32219",
+  "results": [
+    {
+      "dense_openings": false,
+      "ok": false,
+      "summary": {
+        "target": {
+          "x_cm": 8.5,
+          "y_cm": 25.03,
+          "yaw_deg": 12.3,
+          "size_mm": 30.0,
+          "label": 4,
+          "name": "floor_green"
+        }
+      },
+      "reasons": [
+        "[full] pitches 99-143 reach it inside the joint limits",
+        "[full] pitch 143 J5 92.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 92.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 92.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 270.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 270.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 270.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 139 J5 92.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 92.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 92.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 270.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 270.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 270.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 92.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 92.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 92.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 270.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 270.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 270.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 92.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 92.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 92.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 270.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 270.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 270.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 92.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 92.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 92.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 270.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 270.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 270.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 99 J5 92.0 open: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 92.0 narrow: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 92.0 tight: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 270.0 open: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 270.0 narrow: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 270.0 tight: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK"
+      ]
+    },
+    {
+      "dense_openings": true,
+      "ok": false,
+      "summary": {
+        "target": {
+          "x_cm": 8.5,
+          "y_cm": 25.03,
+          "yaw_deg": 12.3,
+          "size_mm": 30.0,
+          "label": 4,
+          "name": "floor_green"
+        }
+      },
+      "reasons": [
+        "[full] pitches 99-143 reach it inside the joint limits",
+        "[full] pitch 143 J5 92.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 92.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 92.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 270.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 270.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 270.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 143 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; no IK",
+        "[full] pitch 139 J5 92.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 92.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 92.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 270.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 270.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 270.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 139 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 92.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 92.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 92.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 270.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 270.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 270.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 134 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 92.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 92.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 92.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 270.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 270.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 270.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 129 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 92.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 92.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 92.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 92.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 270.0 open: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 270.0 narrow: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 270.0 tight: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 124 J5 270.0 j6: pads +0 mm: open fingers: gripper hits tower_yellow; pads +2 mm: open fingers: gripper hits tower_yellow; pads +4 mm: open fingers: gripper hits tower_yellow; pads +6 mm: open fingers: gripper hits tower_yellow",
+        "[full] pitch 99 J5 92.0 open: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 92.0 j6: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 92.0 j6: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 92.0 j6: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 92.0 j6: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 92.0 j6: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 92.0 j6: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 92.0 narrow: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 92.0 j6: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 92.0 j6: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 92.0 tight: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 92.0 j6: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 270.0 open: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 270.0 j6: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 270.0 j6: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 270.0 j6: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 270.0 j6: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 270.0 j6: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 270.0 j6: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 270.0 narrow: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 270.0 j6: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 270.0 j6: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 270.0 tight: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK",
+        "[full] pitch 99 J5 270.0 j6: pads +0 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +2 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); pads +4 mm: open fingers: platform, gripper hits tower_yellow, arm hits table (arm links); no IK"
+      ]
+    }
+  ],
+  "limits": [
+    "Known tower levels are a block-size model; no fresh height or position measurement.",
+    "Only full-clearance picks; no touching/pipeline tiers and no controller contact.",
+    "Unverified/noisy detections are excluded, as in the original four-object reconstruction."
+  ]
+}

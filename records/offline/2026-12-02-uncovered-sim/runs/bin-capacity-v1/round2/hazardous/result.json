@@ -1,0 +1,12 @@
+{
+ "round": 2,
+ "category": "hazardous",
+ "id": "b21",
+ "count_before": 2,
+ "planned": true,
+ "executed": true,
+ "correct": true,
+ "reasons": [],
+ "stopped": null,
+ "actual_bin": 3
+}

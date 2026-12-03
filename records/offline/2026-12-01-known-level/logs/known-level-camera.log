@@ -1,0 +1,27 @@
+{"t": 1796094697.376062, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch6\\known-level-camera\\registration\\scan", "view": 0, "pose": [98.637830672207, 124.24296971627392, 0.42275676659955574, 1.133706306235836, 92.927553495013, 30], "name": "high_j1_100", "markers": null, "official": []}
+{"t": 1796094699.601571, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch6\\known-level-camera\\registration\\scan", "view": 1, "pose": [70.71551466482907, 124.34874224681933, 0.3907384655879391, 1.025975897873162, 92.70821407317906, 30], "name": "high_j1_70", "markers": null, "official": []}
+{"t": 1796094701.5053446, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch6\\known-level-camera\\registration\\scan", "view": 2, "pose": [108.60074926365964, 105.16358676889665, 14.173099130864173, 0.3579238929228303, 92.48780654412109, 30], "name": "mid_j1_110", "markers": null, "official": []}
+{"t": 1796094703.5470827, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch6\\known-level-camera\\registration\\scan", "view": 3, "pose": [80.13473654179339, 118.86359411705034, 1.3151555562341621, 0.3579238929228303, 92.43549425360413, 30], "name": "high_j1_80", "markers": null, "official": []}
+{"t": 1796094705.377388, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch6\\known-level-camera\\registration\\scan", "view": 4, "pose": [40.94522101061721, 91.26761636350727, 29.635446566907216, 0.3579238929228303, 92.17570143981278, 30], "name": "side_j1_40", "markers": null, "official": []}
+{"t": 1796094707.4718602, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch6\\known-level-camera\\registration\\scan", "view": 5, "pose": [61.13607057795269, 105.41318588601575, 5.555209910502781, 0.3579238929228303, 92.05458805641723, 30], "name": "near_j1_62", "markers": null, "official": []}
+{"t": 1796094709.5553384, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch6\\known-level-camera\\registration\\scan", "view": 6, "pose": [89.24454524218517, 105.05906806062704, 5.034173863502987, 0.18584274663664757, 92.05458805641723, 30], "name": "near_j1_90", "markers": null, "official": []}
+{"t": 1796094711.6555328, "event": "scan_view", "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch6\\known-level-camera\\registration\\scan", "view": 7, "pose": [117.29256187735557, 105.62396899107233, 5.034173863502987, 0.18584274663664757, 92.05458805641723, 30], "name": "near_j1_118", "markers": null, "official": []}
+Traceback (most recent call last):
+  File "D:\30817\vision-robot-arm-sorting-convergence\dev\tools\known_level_check.py", line 89, in <module>
+    a=p.parse_args();r=run(a.console,a.out);sys.exit(0 if r['pass_both'] else 1)
+                       ~~~^^^^^^^^^^^^^^^^^
+  File "D:\30817\vision-robot-arm-sorting-convergence\dev\tools\known_level_check.py", line 58, in run
+    scan,_=S.load(registration)
+           ~~~~~~^^^^^^^^^^^^^^
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\src\pipeline\stack_scan.py", line 604, in load
+    scan = S.Scan(run)
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\src\pipeline\scene.py", line 55, in __init__
+    self.views = json.loads((self.run / "views.json").read_text())
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 787, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch6\\known-level-camera\\registration\\views.json'

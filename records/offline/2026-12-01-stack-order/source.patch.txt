@@ -1,0 +1,261 @@
+diff --git a/app/config/flows/stack.yaml b/app/config/flows/stack.yaml
+index a042838..0279862 100644
+--- a/app/config/flows/stack.yaml
++++ b/app/config/flows/stack.yaml
+@@ -19,6 +19,8 @@ steps:
+     on_result:
+       empty: [{step: led, with: {color: "off"}}, {stop: 桌上没有找到物块}]
+   - for_each: blocks
++    # 离线候选：改为 stack_plan 可重排完整规划，并在受阻时最多中转两次塔顶；
++    # 中转后恢复两层即收尾，内部启用 full 档、加密张爪和失败搜索。未实机验证，默认仍为 reach。
+     order: reach
+     do:
+       - step: plan
+diff --git a/app/src/flow/capabilities.py b/app/src/flow/capabilities.py
+index ed3f7d7..5b13ab7 100644
+--- a/app/src/flow/capabilities.py
++++ b/app/src/flow/capabilities.py
+@@ -184,7 +184,7 @@ CAPABILITIES: dict[str, dict] = {
+ CONTROL = {
+     "step": dict(keys=["step", "with", "on_result", "note"], label="执行一项能力"),
+     "for_each": dict(keys=["for_each", "order", "do", "note"], label="对每一块",
+-                     help="对扫描到的每一块依次执行 do；order：reach 由近及远 / scene 按扫描顺序"),
++                       help="对扫描到的每一块依次执行 do；order：reach 由近及远 / scene 按扫描顺序 / stack_plan 离线候选：重排完整可行规划，受阻时最多中转两次塔顶，中转后恢复两层即收尾（需 plan/grasp/check/place 叠塔循环，未实机验证）"),
+     "retry": dict(keys=["retry", "note"], label="重试",
+                   help="retry: {times, until, do, else}：do 最多做 times 次，最后一步结果是 until 就停；都不行做 else"),
+     "repeat": dict(keys=["repeat", "note"], label="重复",
+@@ -200,7 +200,7 @@ TOP_KEYS = ["name", "title", "description", "version", "speed", "motion", "stop_
+ MOTIONS = ["steps", "continuous"]   # top-level `motion`: how grasp / place send their steps (flow/moves.py)
+ RECORDS = ["sorted", "missed", "skipped"]
+ THEN = ["skip_block", "stop", "continue"]
+-ORDERS = ["reach", "scene"]
++ORDERS = ["reach", "scene", "stack_plan"]
+ 
+ 
+ def catalog() -> dict:
+diff --git a/app/src/flow/orchestrator.py b/app/src/flow/orchestrator.py
+index 57a8ad1..8afde15 100644
+--- a/app/src/flow/orchestrator.py
++++ b/app/src/flow/orchestrator.py
+@@ -88,6 +88,8 @@ class Runner:
+         self.block_alarmed = False
+         self.block_started = 0.0
+         self.counts = dict(sorted=0, missed=0, skipped=0, alarms=0)
++        self.cleared = 0
++        self.stack_sorted = set()
+         self.last: SP.Outcome | None = None
+         self.retrying = 0
+ 
+@@ -112,6 +114,8 @@ class Runner:
+             self.emit("stopped", reason=reason)
+         out = dict(state=state, reason=reason, seconds=round(time.time() - began, 1), session=str(self.ctx.sess.path),
+                    **self.counts)
++        if self.cleared:
++            out['cleared'] = self.cleared
+         self.emit("step", session=sid, step="flow", state=state, path="",
+                   summary=reason or f"放好 {self.counts['sorted']}，夹空 {self.counts['missed']}，跳过 {self.counts['skipped']}")
+         self.ctx.sess.save("flow_result.json", out)
+@@ -121,6 +125,8 @@ class Runner:
+         """Before anything moves: a script that needs a capability the board does not have yet is refused whole,
+         rather than stopping halfway with the arm somewhere in the middle of the table."""
+         c = FS.check(self.script)
++        if not c['ok']:
++            raise StopFlow('脚本校验失败：' + '；'.join(e['message'] for e in c['errors']))
+         if c["unavailable"]:
+             raise StopFlow("脚本用到了还不可用的能力：" + "；".join(
+                 f"{u}（{CAPABILITIES[u]['needs']}）" for u in c["unavailable"]))
+@@ -182,7 +188,17 @@ class Runner:
+     def for_each(self, a: dict, path: str = "") -> None:
+         if self.ctx.scene is None:
+             raise StopFlow("for_each blocks 之前没有扫描结果")
+-        for block in SP.order_blocks(self.ctx.scene, a.get("order", "reach")):
++        from . import stack_order
++        blocks = (stack_order.blocks(self.ctx, int(a['do'][0]['with'].get('levels', SP.TOWER_LEVELS)))
++                  if a.get('order') == 'stack_plan' else SP.order_blocks(self.ctx.scene, a.get('order', 'reach')))
++        try:
++            self._each_blocks(blocks, a, path)
++        except stack_order.StackBlocked as exc:
++            raise StopFlow(str(exc)) from exc
++        self.ctx.block = None
++
++    def _each_blocks(self, blocks, a, path):
++        for block in blocks:
+             self.ctx.block = dict(block)
+             self.block_alarmed = False
+             self.block_started = time.time()
+@@ -194,7 +210,6 @@ class Runner:
+             limit = int(self.script.get("stop_after_alarms", 3))
+             if self.alarm_streak >= limit:
+                 raise StopFlow(f"连续 {limit} 块报警，整轮停止")
+-        self.ctx.block = None
+ 
+     def retry(self, r: dict, in_block: bool, path: str = "") -> None:
+         for attempt in range(1, r["times"] + 1):
+@@ -235,6 +250,17 @@ class Runner:
+         cube, cat = SP.map_cm(b), b.get("class")
+         seconds = round(time.time() - self.block_started, 1)
+         why = reason or (self.last.summary if self.last else "")
++        if what == 'sorted' and b.get('_stack_buffer'):
++            if b['name'] in self.stack_sorted:
++                self.stack_sorted.remove(b['name'])
++                self.counts['sorted'] -= 1
++            self.cleared += 1
++            self.emit('pipeline_cleared',cube=cube,category=cat,bin='table',seconds=seconds,source='flow')
++            return
++        if what == 'sorted' and b.get('_stack_attempt'):
++            if b['name'] in self.stack_sorted:
++                return
++            self.stack_sorted.add(b['name'])
+         self.counts[what] += 1
+         if what == "sorted":
+             self.emit("pipeline_sorted", cube=cube, category=cat, bin=b.get("bin", "table"), seconds=seconds,
+diff --git a/app/src/flow/script.py b/app/src/flow/script.py
+index 2b7de81..e180499 100644
+--- a/app/src/flow/script.py
++++ b/app/src/flow/script.py
+@@ -89,6 +89,22 @@ class _Checker:
+                 self.err(at, f"{at}：for_each 不能嵌套")
+             if a.get("order", "reach") not in ORDERS:
+                 self.err(at, f"{at}：order 只允许 {ORDERS}")
++            if a.get('order') == 'stack_plan':
++                actions = a.get('do') if isinstance(a.get('do'), list) else []
++                first = actions[0] if actions and isinstance(actions[0], dict) else {}
++                params = first.get('with') if isinstance(first.get('with'), dict) else {}
++                names = [v.get('step') for v in actions if isinstance(v, dict)]
++                if (first.get('step') != 'plan' or params.get('to') != 'stack' or params.get('on') != 'top'
++                        or not all(n in names for n in ['grasp', 'check', 'place'])):
++                    self.err(at, 'stack_plan 需要以 plan(to=stack,on=top) 开始，并包含 grasp/check/place')
++                elif not names.index('grasp') < names.index('check') < names.index('place'):
++                    self.err(at, 'stack_plan 必须先 grasp，再 check，最后 place')
++                def scans(value):
++                    if isinstance(value, dict):
++                        return value.get('step') in ('scan', 'relocate') or any(scans(v) for v in value.values())
++                    return isinstance(value, list) and any(scans(v) for v in value)
++                if scans(actions):
++                    self.err(at, 'stack_plan 循环内不能重扫或重新定位，以免丢失已知叠层')
+             self.actions(a.get("do"), f"{at}.do", True)
+         elif kind == "retry":
+             r = a["retry"]
+diff --git a/app/src/flow/steps.py b/app/src/flow/steps.py
+index 7c49910..2f322f3 100644
+--- a/app/src/flow/steps.py
++++ b/app/src/flow/steps.py
+@@ -77,7 +77,10 @@ class Context:
+     def block_session(self) -> FlowSession:
+         if not self.block:
+             raise RuntimeError("no block chosen: run inside for_each, or pass --block")
+-        return FlowSession(self.sess.path / "blocks" / self.block["name"])
++        folder = self.sess.path / "blocks" / self.block["name"]
++        if self.block.get('_stack_attempt'):
++            folder = folder / self.block['_stack_attempt']
++        return FlowSession(folder)
+ 
+     def make_backend(self):
+         return self.backend() if self.backend else None
+@@ -222,7 +225,11 @@ def _scene_after_place(ctx: Context) -> None:
+     ST.build_map(after)
+     ctx.scene, ctx.map_path = scene, after.file("collision_map.json")
+     if "stack_on" in dest:
++        if obj['name'] in ctx.tower:
++            ctx.tower.remove(obj['name'])
+         ctx.tower.append(obj["name"])
++    elif ctx.tower and ctx.tower[-1] == obj['name']:
++        ctx.tower.pop()
+ 
+ 
+ # ---------------------------------------------------------------------------------------------- steps
+@@ -283,10 +290,24 @@ def plan(ctx: Context, to="by_class", table_m=None, start=None, tuning=None, on=
+     to=stack, on=top: onto the tower this run is building (ctx.tower); with no tower yet the current block is
+     its base and stays where it is (result `base`)."""
+     ctx.load_latest()
+-    current = _find(ctx.scene, ctx.block)          # the latest scan names blocks afresh: match by position
++    if ctx.block.get('_stack_tuning'):
++        tuning = ctx.block['_stack_tuning']
++        start = ctx.block['_stack_start'][:5]
++    if ctx.block.get('_stack_buffer'):
++        to, table_m = 'table', ctx.block['_stack_buffer']
++    if ctx.block.get('_stack_attempt'):
++        # This loop forbids rescans and retains exact model identities. XY alone aliases
++        # a tower top to its support because they occupy the same horizontal position.
++        current = next((o for o in blocks(ctx.scene) if o['name'] == ctx.block['name']), None)
++    else:
++        current = _find(ctx.scene, ctx.block)      # the latest scan names blocks afresh: match by position
+     if current is None:
+         return Outcome("gone", f"当前场景里找不到 {ctx.block['name']}")
+     name = current["name"]
++    if to == 'stack' and on == 'top' and len(ctx.tower) >= int(levels):
++        return Outcome('no_destination', f'塔已经 {len(ctx.tower)} 层（上限 {levels}）')
++    if name in ctx.tower and name != ctx.tower[-1]:
++        return Outcome('rejected', '不能从已知塔的中间取块')
+     if to == "by_class":
+         from pipeline.bin_routing import scene_bin, capacity
+         cls = ctx.block.get("class")
+@@ -339,6 +360,8 @@ def plan(ctx: Context, to="by_class", table_m=None, start=None, tuning=None, on=
+         task = dict(pick=name, to=dest)
+         if start:
+             task["start"] = list(start)
++        if ctx.block.get('_stack_start'):
++            task['start_j6'] = ctx.block['_stack_start'][5]
+         if tuning:
+             task["tuning"] = tuning
+         if ctx.block.get("failed_j5"):             # a retry: close the jaw across the other faces
+@@ -440,6 +463,9 @@ def place(ctx: Context, motion: str | None = None, **_) -> Outcome:
+         return Outcome("failed", f"放置中途停止：{r['stopped']}", dict(stopped=r["stopped"]))
+     ctx.sorted.append(ctx.block)
+     _scene_after_place(ctx)
++    if ctx.block.get('_stack_buffer'):
++        ctx.sorted = [b for b in ctx.sorted if b['name'] != ctx.block['name']]
++        ctx.block['_stack_buffer_complete'] = True
+     return Outcome("done", f"已放到 {ctx.block.get('bin', '目标位')}")
+ 
+ 
+diff --git a/app/src/planning/planner.py b/app/src/planning/planner.py
+index 859ded4..56fd895 100644
+--- a/app/src/planning/planner.py
++++ b/app/src/planning/planner.py
+@@ -125,6 +125,14 @@ def touching(w: K.World, skip: Sequence = ()) -> K.World:
+     return out
+ 
+ 
++def allowed_tiers(w):
++    configured = C.G.get('tiers', ['full'])
++    chosen = w.tuning.search.get('grasp_tiers', configured)
++    if not isinstance(chosen, list) or not chosen or any(v not in configured for v in chosen):
++        raise ValueError('grasp_tiers must be a non-empty subset of configured tiers')
++    return chosen
++
++
+ def grasp_tiers(w: K.World, target: Target) -> list[tuple[str, K.World]]:
+     """The worlds a grasp is solved in, strictest first (motion_planning.json grasp.tiers): "full" (every
+     clearance), "touching" (the neighbouring blocks as exact boxes the gripper may come up to), "pipeline" (the
+@@ -132,7 +140,7 @@ def grasp_tiers(w: K.World, target: Target) -> list[tuple[str, K.World]]:
+     the target keep their checks in every tier, and the way to the hover still keeps clear of everything."""
+     out = []
+     others = [lab for lab in w.block_labels() if lab != target.label]
+-    for tier in C.G.get("tiers", ["full"]):
++    for tier in allowed_tiers(w):
+         if tier == "full":
+             out.append((tier, w))
+         elif tier == "touching":
+@@ -303,7 +311,7 @@ def plan_place(w: K.World, start5: Sequence[float], held: GR.Held, dest: Destina
+     order = ("full", "touching")
+     first = order.index(from_tier) if from_tier in order else len(order) - 1
+     for tier, wl in (("full", w), ("touching", touching(w)))[first:]:
+-        if tier not in C.G.get("tiers", ["full"]):
++        if tier not in allowed_tiers(w):
+             continue
+         n = len(why)
+         plan = _plan_place(wl, start5, held, dest, prefer_pitch, why)
+diff --git a/app/src/web/js/scripttree.js b/app/src/web/js/scripttree.js
+index 6662863..0c0951e 100644
+--- a/app/src/web/js/scripttree.js
++++ b/app/src/web/js/scripttree.js
+@@ -33,7 +33,7 @@ export function describe(a, catalog) {
+     return { kind, icon: cap?.moves ? "●" : "○", title: cap?.label ?? a.step, code: a.step, sub: paramText(cap, a.with),
+              status: cap?.status ?? "unknown", cap };
+   }
+-  if (kind === "for_each") return { kind, icon: "⟳", title: "对每一块", code: "for_each", sub: a.order === "scene" ? "按扫描顺序" : "由近及远" };
++  if (kind === "for_each") return { kind, icon: "⟳", title: "对每一块", code: "for_each", sub: ({ scene: "按扫描顺序", stack_plan: "先叠放可行的块，受阻时中转塔顶" })[a.order] || "由近及远" };
+   if (kind === "retry") return { kind, icon: "↻", title: "重试", code: "retry", sub: `最多 ${a.retry?.times ?? "?"} 次${a.retry?.until ? `，直到 ${esc(a.retry.until)}` : ""}` };
+   if (kind === "repeat") return { kind, icon: "⟲", title: "重复", code: "repeat", sub: `${a.repeat?.times ?? "?"} 遍` };
+   if (kind === "alarm") return { kind, icon: "⚠", title: "报警", code: "alarm", sub: `${esc(a.alarm)} → ${THEN_TEXT[a.then ?? "continue"] ?? esc(a.then)}${a.summary ? ` · ${esc(a.summary)}` : ""}` };

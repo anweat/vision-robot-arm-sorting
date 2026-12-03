@@ -1,0 +1,47 @@
+{
+ "id": "b25",
+ "category": "kitchen",
+ "colour": "green",
+ "up": "colour_green",
+ "held": false,
+ "inside": null,
+ "perched": false,
+ "landed": null,
+ "map_cm": [
+  3.0,
+  18.5
+ ],
+ "base_cm": [
+  3.07,
+  25.25,
+  0.08
+ ],
+ "yaw_deg": 0.0,
+ "on_map": true,
+ "base_T_block": [
+  [
+   1.0,
+   0.0,
+   0.0,
+   0.0307
+  ],
+  [
+   0.0,
+   1.0,
+   0.0,
+   0.2525
+  ],
+  [
+   0.0,
+   0.0,
+   1.0,
+   0.0008
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ]
+}

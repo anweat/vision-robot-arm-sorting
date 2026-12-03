@@ -1,0 +1,78 @@
+{
+ "objects": [
+  {
+   "id": 1,
+   "name": "b11",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    0.021099999999999997,
+    0.2346
+   ],
+   "yaw_deg": -2.2,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.002,
+   "bottom_m": 0.0
+  },
+  {
+   "id": 2,
+   "name": "b12",
+   "kind": "block",
+   "class": "other",
+   "centre_m": [
+    0.021099999999999997,
+    0.2346
+   ],
+   "yaw_deg": -2.2,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.002,
+   "bottom_m": 0.03
+  },
+  {
+   "id": 3,
+   "name": "b13",
+   "kind": "block",
+   "class": "recyclable",
+   "centre_m": [
+    -0.035699999999999996,
+    0.1826
+   ],
+   "yaw_deg": 3.0,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.002,
+   "bottom_m": 0.0
+  },
+  {
+   "id": 4,
+   "name": "b14",
+   "kind": "block",
+   "class": "kitchen",
+   "centre_m": [
+    0.08470000000000001,
+    0.2498
+   ],
+   "yaw_deg": 12.3,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.002,
+   "bottom_m": 0.0
+  }
+ ],
+ "table_z_m": -0.014199999999999999,
+ "placed_by": "simulator truth (dev/sim/harness.py)"
+}

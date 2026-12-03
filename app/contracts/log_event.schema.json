@@ -25,6 +25,109 @@
    "if": {
     "properties": {
      "event": {
+      "const": "look_result"
+     }
+    },
+    "required": [
+     "event"
+    ]
+   },
+   "then": {
+    "description": "[stable] 已知塔高复看候选；不自动改几何",
+    "properties": {
+     "target": {
+      "type": "string"
+     },
+     "result": {
+      "type": "string"
+     },
+     "layers": {
+      "type": "integer"
+     },
+     "details": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "target",
+     "result",
+     "layers",
+     "details"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "event": {
+      "const": "observe_round"
+     }
+    },
+    "required": [
+     "event"
+    ]
+   },
+   "then": {
+    "description": "[stable] 有上限的二次观察候选轮次",
+    "properties": {
+     "round": {
+      "type": "integer"
+     },
+     "views": {
+      "type": "integer"
+     },
+     "states": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "round",
+     "views",
+     "states"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "event": {
+      "const": "phase_timing"
+     }
+    },
+    "required": [
+     "event"
+    ]
+   },
+   "then": {
+    "description": "[stable] 流程阶段的本机单调时钟耗时；details 为分项，仿真不代表板上性能",
+    "properties": {
+     "phase": {
+      "type": "string"
+     },
+     "seconds": {
+      "type": "number"
+     },
+     "ok": {
+      "type": "boolean"
+     },
+     "session": {
+      "type": "string"
+     },
+     "details": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "phase",
+     "seconds",
+     "ok"
+    ]
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "event": {
       "const": "pipeline_start"
      }
     },

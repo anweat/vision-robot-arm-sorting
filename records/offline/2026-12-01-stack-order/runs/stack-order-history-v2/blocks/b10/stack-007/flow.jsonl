@@ -1,0 +1,6 @@
+{"t": 1796093417.489, "event": "plan", "ok": true, "steps": 10, "pick": "b10", "to": {"table_m": [0.09, 0.23]}, "reasons": []}
+{"t": 1796093417.49, "event": "phase_timing", "phase": "plan", "seconds": 0.464488, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch5\\stack-order-history-v2\\blocks\\b10\\stack-007", "details": {"pick_s": 0.4120994000002156, "place_s": 0.029942699999992328, "place_attempts": 1}}
+{"t": 1796093420.825, "event": "execute", "backend": "console", "steps": 5, "done": 5, "ok": true, "stopped": null, "phases": ["pick"], "motion": "steps"}
+{"t": 1796093420.825, "event": "phase_timing", "phase": "execute", "seconds": 3.333812, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch5\\stack-order-history-v2\\blocks\\b10\\stack-007", "details": {}}
+{"t": 1796093424.283, "event": "execute", "backend": "console", "steps": 5, "done": 5, "ok": true, "stopped": null, "phases": ["place", "transit"], "motion": "steps"}
+{"t": 1796093424.283, "event": "phase_timing", "phase": "execute", "seconds": 3.448377, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch5\\stack-order-history-v2\\blocks\\b10\\stack-007", "details": {}}

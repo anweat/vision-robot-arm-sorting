@@ -1,0 +1,82 @@
+ok
+{"t": 1796095089.2400248, "event": "step", "session": "alone", "step": "scan", "state": "started"}
+{"t": 1796095089.2758615, "event": "step", "session": "alone", "step": "scan", "state": "done", "result": "done", "summary": "找到 2 块、1 个桶"}
+{"result": "done", "summary": "找到 2 块、1 个桶", "data": {"blocks": 2, "dir": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmp4_xod02w\\alone\\scan_01", "noise": []}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmp4_xod02w\\alone"}
+{"t": 1796095089.287496, "event": "step", "session": "alone", "step": "plan", "state": "started", "block": "b1"}
+{"t": 1796095090.6542532, "event": "step", "session": "alone", "step": "plan", "state": "done", "result": "ok", "summary": "11 步，去 bin2", "block": "b1"}
+{"result": "ok", "summary": "11 步，去 bin2", "data": {"steps": 11, "tiers": {"grasp": "full", "place": "full"}, "aligned": true}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmp4_xod02w\\alone"}
+{"t": 1796095090.6669128, "event": "step", "session": "alone", "step": "plan", "state": "started", "block": "b2"}
+{"t": 1796095090.6678562, "event": "step", "session": "alone", "step": "plan", "state": "failed", "result": "no_destination", "summary": "b2（other）没有对应的桶", "block": "b2"}
+{"result": "no_destination", "summary": "b2（other）没有对应的桶", "data": {}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmp4_xod02w\\alone"}
+{"t": 1796095090.68033, "event": "step", "session": "alone", "step": "grasp", "state": "started", "block": "b1"}
+{"t": 1796095090.6900814, "event": "step", "session": "alone", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b1"}
+{"result": "done", "summary": "抓取 5 步完成", "data": {}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmp4_xod02w\\alone"}
+{"t": 1796095090.7032511, "event": "step", "session": "alone", "step": "check", "state": "started", "block": "b1"}
+{"t": 1796095090.7051575, "event": "step", "session": "alone", "step": "check", "state": "done", "result": "holding", "summary": "夹住（读回 133.0°）", "block": "b1"}
+................................s..............................................................................................................................................................................................................................................................ss...........................C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 404: 'Not Found'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+.C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 501: 'Not Implemented'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 409: 'Conflict'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+..C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 400: 'Bad Request'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+...............................................sss.......................................sss.......................................C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 403: 'Forbidden'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+....----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 57213)
+.Traceback (most recent call last):
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 498, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 464, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+----------------------------------------
+C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 415: 'Unsupported Media Type'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+..........----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 55250)
+Traceback (most recent call last):
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 498, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 464, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+----------------------------------------
+....C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 401: 'Unauthorized'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+..
+----------------------------------------------------------------------
+Ran 471 tests in 131.943s
+
+OK (skipped=9)
+{"result": "holding", "summary": "夹住（读回 133.0°）", "data": {"grip_result": "holding", "j6_at_grip": 133.0, "j6_after_lift": 133.0}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmp4_xod02w\\alone"}
+{"t": 1796095096.183, "event": "plan", "label": "", "execute": false, "current": [90, 104, 5, 6, 95, 11], "target": [70, 105, 5, 5, 95, 11], "segments": 4, "keep_out_margin_cm": 1.7}

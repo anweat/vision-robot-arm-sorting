@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-03",
+  "card": "HT09 / 44 R07 桌面抓放与放下前修正（标定 trims.place_offset_m）",
+  "device": "Dofbot 六舵机 + 四连杆夹爪，3 cm 块一块",
+  "build": "01a1bc8 + 当天修复（I2C 重试、幻影 score 门槛、vertical_retreat）",
+  "runs": [
+    {
+      "session": "ht09b",
+      "order": 1,
+      "what": "标定样本",
+      "block": "b1 other (1.9, 24.8) cm, yaw -4.0",
+      "plan": {"to": "table", "steps": 24, "target_base_cm": [-1.00, 19.00], "place_j5": 92.5, "place_level_deg": 5.0},
+      "grasp": {"first_attempt": "check=jammed（J6 停在 29°，夹爪没合；重试后 holding 129°）", "readback": 129},
+      "place": {"result": "done", "summary": "已放到 table"},
+      "measured": {"actual_base_cm": [-0.94, 18.09], "dx_cm": 0.06, "dy_cm": -0.91, "distance_cm": 0.91,
+                   "yaw_deg": 6.5},
+      "diagnosis": "块落在计划点靠近臂的一侧约 9 mm；扫描本身约 3 mm 误差，所以真实偏差约 0.6–1.2 cm"
+    },
+    {
+      "session": "ht09b",
+      "order": 2,
+      "what": "标定后验证（同一块、换目标）",
+      "plan": {"to": "table", "table_m": [0.02, 0.20], "target_base_cm": [2.04, 20.90]},
+      "grasp": {"result": "holding", "readback": 128},
+      "place": {"result": "done"},
+      "measured": {"actual_base_cm": [2.20, 20.97], "dx_cm": 0.16, "dy_cm": 0.07, "distance_cm": 0.17}
+    }
+  ],
+  "calibration": {
+    "parameter": "planning_tuning.json trims.place_offset_m",
+    "before": [0.0, 0.0, 0.0],
+    "after": [0.0091, 0.0005, 0.0],
+    "frame": "[radial outward, lateral left, up] 米（grasp.offset 按 bearing 折算成 base dx,dy）",
+    "method": "取标定样本的偏差 (dx +0.06, dy -0.91 cm)，按目标点 bearing 折算成径向外 9.1 mm"
+  },
+  "verdict": {
+    "pass": true,
+    "why": "标定后同块的落点偏差 1.7 mm（标定前 9.1 mm），在 ±3 mm 量级内"
+  },
+  "observations": [
+    "首轮 grasp 的合爪指令 133 发下去了但 J6 停在 29°（check=jammed），重试一次即 holding 129° —— 与 11-25 记录的“夹爪偶发不响应”一致；单独用 /api/gripper 的 wide/open/grip 试，四次都正常（11/30/132/29），说明是偶发而不是接线问题",
+    "place 的 level 5.0°（在 max_block_tilt_deg.table 17° 内），落地后重扫 yaw 6.5°，与计划差 1.5°",
+    "两次 place 都用了 vertical_retreat（步骤数 24 / 15）"
+  ],
+  "next": [
+    "用标定后的参数重跑 HT11 两层叠放，看偏心是否从 1–1.5 cm 收到 ±3 mm",
+    "place_offset 只有 2 个样本、方向集中在 y；建议再采 2–3 次不同方位（x 左右各一次）以确认各向同性",
+    "J6 偶发不响应：若频率升高，考虑在 grasp 的合爪后加一次“回读没动就重发”的保护（类似 GR2 分步合爪）"
+  ]
+}

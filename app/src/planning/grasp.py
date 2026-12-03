@@ -89,7 +89,7 @@ class Grasp:
                     open_gap_mm=round(self.opening.gap_m * 1000, 1), pad_cm=[round(v * 100, 2) for v in self.pad],
                     hover_rise_cm=round(self.rise * 100, 1), aligned=self.aligned,
                     residual_deg=None if self.residual_deg is None else round(self.residual_deg, 1),
-                    tilt_deg=round(self.tilt_deg, 1), room_mm=round(self.room_m * 1000, 1),
+                    tilt_deg=round(self.tilt_deg, 1), room_mm=None if not math.isfinite(self.room_m) else round(self.room_m * 1000, 1),
                     checks={k: c.to_dict() for k, c in self.checks.items()})
 
 
@@ -124,7 +124,7 @@ def candidates(w: K.World, target: Target, prefer: float | None = None, explain:
     dx, dy, dz = offset(target.x, target.y, t.trims["grasp_offset_m"])
     base = [target.x + dx, target.y + dy, t.table_z + target.bottom + float(t.trims["pad_centre_height_m"]) + dz]
     out: list[Grasp] = []
-    sc = C.G["pitch_scan"]
+    sc = V.pitch_scan(t)
     max_tilt = float(C.G.get("max_grasp_tilt_deg", 90.0))      # a jaw tilted further meets the block's edges
     feasible = V.pitch_range(base, C.ROLL_ZERO, c_delta, sc["from_deg"], sc["to_deg"], sc["resolution_deg"])
     if not feasible:
@@ -140,7 +140,7 @@ def candidates(w: K.World, target: Target, prefer: float | None = None, explain:
         rolls = [r for r in V.roll_candidates(q0, target.yaw_deg, squaring_deg=float(C.G.get("squaring_max_deg", 0.0)))
                  if r["tilt_deg"] <= max_tilt]
         for roll in rolls[:4]:
-            for opening in GR.OPENINGS:
+            for opening in GR.grasp_openings(target.size, t.raw.get("execute", {}).get("grasp_openings", {})):
                 note: list = []
                 g = _one(wt, target, base, pitch, roll, opening, c_delta, note)
                 if g is not None:

@@ -1,0 +1,13 @@
+{"t": 1796193921.473, "event": "step", "session": "normal", "step": "flow", "state": "started", "summary": "stack_look_check", "path": ""}
+{"t": 1796193921.474, "event": "step", "session": "normal", "step": "scan", "state": "started", "path": "steps[0]"}
+{"t": 1796193921.503, "event": "step", "session": "normal", "step": "scan", "state": "done", "result": "done", "summary": "找到 2 块、0 个桶", "path": "steps[0]"}
+{"t": 1796193921.507, "event": "step", "session": "normal", "step": "plan", "state": "started", "block": "b1", "path": "steps[1].do[0]"}
+{"t": 1796193921.508, "event": "step", "session": "normal", "step": "plan", "state": "failed", "result": "base", "summary": "b1 作塔底，不动", "block": "b1", "path": "steps[1].do[0]"}
+{"t": 1796193921.508, "event": "step", "session": "normal", "step": "plan", "state": "started", "block": "b2", "path": "steps[1].do[0]"}
+{"t": 1796193922.323, "event": "step", "session": "normal", "step": "plan", "state": "done", "result": "ok", "summary": "11 步，去 on b1（爪面未对正 17.9°，靠合爪扳正）", "block": "b2", "path": "steps[1].do[0]"}
+{"t": 1796193922.323, "event": "step", "session": "normal", "step": "grasp", "state": "started", "block": "b2", "path": "steps[1].do[1]"}
+{"t": 1796193922.382, "event": "step", "session": "normal", "step": "grasp", "state": "failed", "result": "failed", "summary": "RuntimeError: the arm stands at [117, 106, 5, 0, 92], the plan starts at [90, 105, 5, 5, 92] (27 deg off): plan again from here", "block": "b2", "path": "steps[1].do[1]"}
+{"t": 1796193922.382, "event": "alarm", "kind": "grasp_failed", "summary": "RuntimeError: the arm stands at [117, 106, 5, 0, 92], the plan starts at [90, 105, 5, 5, 92] (27 deg off): plan again from here", "block": "b2", "needs_ack": true}
+{"t": 1796193922.383, "event": "step", "session": "normal", "step": "home", "state": "started", "path": "steps[2]"}
+{"t": 1796193923.239, "event": "step", "session": "normal", "step": "home", "state": "done", "result": "done", "summary": "已回观察位", "path": "steps[2]"}
+{"t": 1796193923.239, "event": "step", "session": "normal", "step": "flow", "state": "done", "path": "", "summary": "放好 0，夹空 0，跳过 0"}

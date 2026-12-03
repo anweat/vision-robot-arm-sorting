@@ -1,0 +1,48 @@
+{
+  "evidence_type": "simulation_final_world_only",
+  "hardware_trials": 0,
+  "scenario": "ca1_four_to_pair_scan",
+  "seed": 7,
+  "placements": [
+    {
+      "id": "b7",
+      "category": "recyclable",
+      "expected_bin": 2,
+      "actual_bin": 2,
+      "correct": true
+    },
+    {
+      "id": "b8",
+      "category": "kitchen",
+      "expected_bin": 2,
+      "actual_bin": 2,
+      "correct": true
+    },
+    {
+      "id": "b9",
+      "category": "hazardous",
+      "expected_bin": 3,
+      "actual_bin": 3,
+      "correct": true
+    },
+    {
+      "id": "b10",
+      "category": "other",
+      "expected_bin": 3,
+      "actual_bin": 3,
+      "correct": true
+    }
+  ],
+  "all_four_executed": true,
+  "all_four_final_correct": true,
+  "contacts": {
+    "contacts": 0,
+    "block_contacts": 3,
+    "platform_contacts": 0
+  },
+  "strict_no_contact_pass": false,
+  "limits": [
+    "Per-case scans are used; this does not validate a no-rescan application flow or SP4.",
+    "Final membership uses simulator geometry, not hardware evidence."
+  ]
+}

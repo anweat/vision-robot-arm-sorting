@@ -201,6 +201,13 @@ def dedupe(cubes: list[dict]) -> list[dict]:
     return [c for c in cubes if c in kept]
 
 
+def _coverage(weight, r0, r1, c0, c1) -> float:
+    """An off-image candidate has zero observed area, never a NaN confidence."""
+    h, w = weight.shape[:2]
+    region = weight[max(0, r0):min(h, max(0, r1)), max(0, c0):min(w, max(0, c1))]
+    return float((region > 0.05).mean()) if region.size else 0.0
+
+
 def build_scene(run: Path) -> dict:
     scan = S.Scan(run)
     reg = scan.register()
@@ -220,7 +227,7 @@ def build_scene(run: Path) -> dict:
         colour, share = top_colour(top, c)
         # coverage at the cube: a cube at the edge of what the views saw is only partly measured
         r0, r1, c0, c1 = max(0, c["row"] - 18), c["row"] + 18, max(0, c["col"] - 18), c["col"] + 18
-        coverage = float((weight[r0:r1, c0:c1] > 0.05).mean())
+        coverage = _coverage(weight, r0, r1, c0, c1)
         cubes.append(dict(map_cm=[round(x * 100, 2), round(y * 100, 2)], yaw_deg=round(yaw_map, 1), score=c["score"],
                           fill=c["fill"], colour=colour, colour_share=share, coverage=round(coverage, 2),
                           px=[c["col"], c["row"]], img_yaw=c["yaw_deg"]))
@@ -259,7 +266,7 @@ def build_scene(run: Path) -> dict:
         r0, r1, c0, c1 = max(0, r["row"] - 18), r["row"] + 18, max(0, r["col"] - 18), r["col"] + 18
         cubes.append(dict(map_cm=[round(x * 100, 2), round(y * 100, 2)], yaw_deg=round((-r["yaw_deg"] + 45) % 90 - 45, 1),
                           score=r["score"], fill=None, colour=colour, colour_share=share,
-                          coverage=round(float((weight[r0:r1, c0:c1] > 0.05).mean()), 2),
+                          coverage=round(_coverage(weight, r0, r1, c0, c1), 2),
                           px=[r["col"], r["row"]], img_yaw=r["yaw_deg"], detector=k, found_by="detector"))
     cubes = dedupe(cubes)
     found = [f for f in found if any(c["px"] == [f["col"], f["row"]] for c in cubes)]

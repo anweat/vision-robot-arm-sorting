@@ -1,0 +1,163 @@
+diff --git a/app/config/flows/stack.yaml b/app/config/flows/stack.yaml
+index 251c20b..a042838 100644
+--- a/app/config/flows/stack.yaml
++++ b/app/config/flows/stack.yaml
+@@ -1,11 +1,14 @@
+ # 预设动作「叠积木」（网关 run_preset stack、网页「手动操作」的预设按钮）。2026-11-21 新写，只在仿真里跑过。
+ # 扫描 → 由近及远：第一块当塔底不动，后面的逐块叠到塔顶，塔到 3 块就停 → 回观察位。
++# ST1 两层摆放（map_a4_v4，地图坐标 cm）：塔底 (+3,18.5)，供块 (-9,18.5)，中心相隔 12 cm。
++# 只摆这两块，塔底离底座更近，reach 会先选它；三层需另核对供块间距与路径。
++# 2026-11-30 仅完成说明和 ST2 几何核算，注册、全程搬运及稳定性待实机验证。
+ # 叠好的位置不靠重扫：普通扫描把每块都当成放在桌面上，看不出叠层（docs/current/41），
+ # 所以放好后按规划的落点更新场景（steps._scene_after_place），下一块据此规划。也因此空爪时不重扫重试，
+ # 只张爪退回、跳过这一块。叠放的规划见 docs/current/40；对齐和松爪后会不会带歪下面的块，实机都没看过。
+ name: stack
+ title: 叠积木（预设动作）
+-description: 扫描 → 第一块作塔底，后面的逐块叠上去（最多 3 层）→ 回观察位；不进桶
++description: v4 两层先摆塔底 (+3,18.5)、供块 (-9,18.5) 地图 cm，相隔 12 cm；扫描后最近块作塔底，逐块叠放（上限 3 层）；未实机验收
+ speed: 20
+ stop_after_alarms: 2
+ steps:
+diff --git a/app/config/planning_tuning.json b/app/config/planning_tuning.json
+index 587d2ef..2862d91 100644
+--- a/app/config/planning_tuning.json
++++ b/app/config/planning_tuning.json
+@@ -46,6 +46,10 @@
+   "prefer_pitch_deg": 150
+  },
+  "search": {
++  "pitch_step_deg": null,
++  "pitch_max_tried": null,
++  "grasp_candidate_limit": 8,
++  "fine_retry": {"enabled": false, "pitch_step_deg": 2, "pitch_max_tried": 200, "grasp_candidate_limit": 128},
+   "_note": "A* over a lattice of FK tip positions; each node is an IK pose. cell: lattice spacing; z range above the table; costs: metres of tip travel + joint_cost per degree of the largest joint change; clearance_cost adds cost near obstacles (metres at zero clearance, falls off linearly over clearance_band_m). coarse_stride / coarse_pad_m: the lattice checks use every n-th point with the clearances grown by the pad; the final legs are re-checked with all points, and a leg that fails there is barred and A* runs again (up to `repairs` times). heuristic_weight > 1 trades optimality for speed.",
+   "cell_m": 0.015,
+   "z_min_above_table_m": 0.02,
+diff --git a/app/src/flow/stages.py b/app/src/flow/stages.py
+index 3be9df0..3d09aec 100644
+--- a/app/src/flow/stages.py
++++ b/app/src/flow/stages.py
+@@ -7,6 +7,7 @@ src/spatial/dofbot_kinematics.py). Map coordinates (map_cm) are only kept alongs
+ from __future__ import annotations
+ 
+ import json
++import copy
+ import math
+ import urllib.request
+ import sys
+@@ -224,6 +225,30 @@ def build_map(sess: FlowSession, located=None, extra_boxes: Sequence[dict] = (),
+ 
+ @stage("plan")
+ def plan(sess: FlowSession, task, cmap=None) -> dict:
++    """Normal search, then an explicitly enabled finer pitch search on failure; checks stay identical."""
++    requested = copy.deepcopy(load_json(task))
++    first = _plan_once(sess, requested, cmap)
++    fine = first["tuning"]["values"].get("search", {}).get("fine_retry", {})
++    if first["ok"] or not fine.get("enabled", False):
++        return first
++    sess.save("plan.normal.json", first)
++    refined = copy.deepcopy(requested)
++    from planning.tuning import _merge
++    search = dict(pitch_step_deg=fine["pitch_step_deg"], pitch_max_tried=fine["pitch_max_tried"],
++                  grasp_candidate_limit=fine["grasp_candidate_limit"], fine_retry=dict(enabled=False))
++    refined["tuning"] = _merge(refined.get("tuning", {}), dict(search=search))
++    out = _plan_once(sess, refined, cmap)
++    sess.save("plan.fine.json", out)
++    out["requested_task"] = requested
++    out["planning_attempts"] = [dict(search="normal", ok=first["ok"], reasons=first["reasons"], timing=first["timing"]),
++                                dict(search="fine_pitch", ok=out["ok"], reasons=list(out["reasons"]), timing=dict(out["timing"]))]
++    out["timing"] = {key: first["timing"].get(key, 0) + out["timing"].get(key, 0)
++                     for key in set(first["timing"]) | set(out["timing"])}
++    sess.save("plan.json", out)
++    return out
++
++
++def _plan_once(sess: FlowSession, task, cmap=None) -> dict:
+     """Collision map + task -> plan.json (pick, place, return MotionPlans).
+ 
+     task: {"pick": <object id or name>,
+diff --git a/app/src/planning/grasp.py b/app/src/planning/grasp.py
+index 61f3247..1c57931 100644
+--- a/app/src/planning/grasp.py
++++ b/app/src/planning/grasp.py
+@@ -124,7 +124,7 @@ def candidates(w: K.World, target: Target, prefer: float | None = None, explain:
+     dx, dy, dz = offset(target.x, target.y, t.trims["grasp_offset_m"])
+     base = [target.x + dx, target.y + dy, t.table_z + target.bottom + float(t.trims["pad_centre_height_m"]) + dz]
+     out: list[Grasp] = []
+-    sc = C.G["pitch_scan"]
++    sc = V.pitch_scan(t)
+     max_tilt = float(C.G.get("max_grasp_tilt_deg", 90.0))      # a jaw tilted further meets the block's edges
+     feasible = V.pitch_range(base, C.ROLL_ZERO, c_delta, sc["from_deg"], sc["to_deg"], sc["resolution_deg"])
+     if not feasible:
+diff --git a/app/src/planning/planner.py b/app/src/planning/planner.py
+index 26a7cb8..c459841 100644
+--- a/app/src/planning/planner.py
++++ b/app/src/planning/planner.py
+@@ -159,7 +159,10 @@ def _pick_plans(w: K.World, wl: K.World, tier: str, start5, target: Target, star
+     """Pick plans for one tier: grasp-local checks in `wl`; the way to the hover in `w` for the full tier, else
+     in the touching world (neighbours as exact boxes -- never ignored on the way, only at the grasp)."""
+     t = w.tuning
+-    cands = GP.candidates(wl, target, prefer, why)
++    limit = t.search.get("grasp_candidate_limit", 8)
++    if type(limit) is not int or not 1 <= limit <= 128:
++        raise ValueError("grasp_candidate_limit must be an integer in 1..128")
++    cands = GP.candidates(wl, target, prefer, why, limit=limit)
+     wt = GP.world_for(w if tier == "full" else touching(w, skip=(target.label,)), target)
+     w_held = wl.without(target.label) if target.label else wl
+     if target.support is not None:        # lifted off a block: it starts on it (corners of a block held with a
+diff --git a/app/src/planning/release.py b/app/src/planning/release.py
+index 03ef8b3..363f4b6 100644
+--- a/app/src/planning/release.py
++++ b/app/src/planning/release.py
+@@ -138,7 +138,7 @@ def candidates(w: K.World, carry5, held: GR.Held, dest: Destination, prefer_pitc
+ def _at(w, carry5, held, dest, tx, ty, floor, surface, prefer, c_delta, why, limit) -> list[Release]:
+     side = held.side
+     out: list[Release] = []
+-    for pitch in pitches(tx, ty, floor + side / 2, c_delta, prefer, dest, held, why):
++    for pitch in pitches(tx, ty, floor + side / 2, c_delta, prefer, dest, held, why, w.tuning):
+         q0 = V.solve_tcp([tx, ty, floor + side / 2], pitch, C.ROLL_ZERO, c_delta)
+         if q0 is None:
+             why.append(f"pitch {pitch}: out of reach")
+@@ -157,12 +157,12 @@ def _at(w, carry5, held, dest, tx, ty, floor, surface, prefer, c_delta, why, lim
+     return out
+ 
+ 
+-def pitches(tx, ty, z, c_delta, prefer: float, dest: Destination, held, why: list) -> list[float]:
++def pitches(tx, ty, z, c_delta, prefer: float, dest: Destination, held, why: list, tuning=None) -> list[float]:
+     """Release pitches to try, nearest the carry's first. The approach angle open at the spot is solved
+     (solver.pitch_range, as for a grasp): a block picked far out at a flat pitch is set down near the base
+     only at a steep one. Turning the pitch turns the held block with it, so only pitches within the level
+     limit for where it goes (plus the tilt the grasp already gave it) are kept; the level check decides."""
+-    sc = C.G["pitch_scan"]
++    sc = V.pitch_scan(tuning)
+     window = C.R["max_block_tilt_deg"][dest.tilt_key] + getattr(held, "tilt_deg", 0.0) + 2.0
+     feasible = [p for p in V.pitch_range([tx, ty, z], C.ROLL_ZERO, c_delta, sc["from_deg"], sc["to_deg"],
+                                          sc["resolution_deg"]) if abs(p - prefer) <= window]
+diff --git a/app/src/planning/solver.py b/app/src/planning/solver.py
+index 38cde79..51e063b 100644
+--- a/app/src/planning/solver.py
++++ b/app/src/planning/solver.py
+@@ -11,6 +11,23 @@ import dofbot_kinematics as kin   # noqa: E402
+ import gripper_geometry as gg     # noqa: E402
+ 
+ 
++def pitch_scan(tuning=None) -> dict:
++    """Search resolution only; no changes to geometric limits or tolerances."""
++    out = dict(C.G["pitch_scan"])
++    search = tuning.search if tuning is not None else {}
++    if search.get("pitch_step_deg") is not None:
++        step = search["pitch_step_deg"]
++        if isinstance(step, bool) or not isinstance(step, (int, float)) or not math.isfinite(step) or step < out["resolution_deg"]:
++            raise ValueError("pitch_step_deg must be finite and at least pitch resolution")
++        out["step_deg"] = float(step)
++    if search.get("pitch_max_tried") is not None:
++        limit = search["pitch_max_tried"]
++        if type(limit) is not int or not 1 <= limit <= 200:
++            raise ValueError("pitch_max_tried must be an integer in 1..200")
++        out["max_tried"] = limit
++    return out
++
++
+ def _ik(x: float, y: float, z: float, pitch_deg: float) -> list[float] | None:
+     """dofbot_kinematics.inverse without its 0.1 deg rounding (the TCP iteration below needs a smooth map)."""
+     r = math.hypot(x, y)

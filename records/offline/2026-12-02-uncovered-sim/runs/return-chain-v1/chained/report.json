@@ -1,0 +1,75 @@
+{
+ "mode": "chained",
+ "cases": [
+  {
+   "id": "b42",
+   "planned": true,
+   "executed": true,
+   "chain": true,
+   "fallback": null,
+   "transition_moves": 2,
+   "stopped": null
+  },
+  {
+   "id": "b43",
+   "planned": true,
+   "executed": true,
+   "chain": true,
+   "fallback": null,
+   "transition_moves": 3,
+   "stopped": null
+  },
+  {
+   "id": "b44",
+   "planned": true,
+   "executed": true,
+   "chain": true,
+   "fallback": null,
+   "transition_moves": 2,
+   "stopped": null
+  },
+  {
+   "id": "b45",
+   "planned": true,
+   "executed": true,
+   "chain": false,
+   "fallback": null,
+   "transition_moves": 2,
+   "stopped": null
+  }
+ ],
+ "placements": [
+  {
+   "id": "b42",
+   "category": "recyclable",
+   "actual_bin": 2,
+   "correct": true
+  },
+  {
+   "id": "b43",
+   "category": "kitchen",
+   "actual_bin": 2,
+   "correct": true
+  },
+  {
+   "id": "b44",
+   "category": "hazardous",
+   "actual_bin": 3,
+   "correct": true
+  },
+  {
+   "id": "b45",
+   "category": "other",
+   "actual_bin": 3,
+   "correct": true
+  }
+ ],
+ "transition_moves": 9,
+ "completed": 4,
+ "contacts": {
+  "contacts": 0,
+  "block_contacts": 0,
+  "platform_contacts": 0
+ },
+ "strict_pass": true
+}

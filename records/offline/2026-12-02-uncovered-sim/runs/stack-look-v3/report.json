@@ -1,0 +1,246 @@
+{
+ "date": "2026-12-02",
+ "hardware_trials": 0,
+ "cases": [
+  {
+   "case": "normal",
+   "flow": {
+    "state": "done",
+    "reason": "",
+    "seconds": 41.1,
+    "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\stack-look-v3\\normal",
+    "sorted": 1,
+    "missed": 0,
+    "skipped": 0,
+    "alarms": 0
+   },
+   "inspections": [
+    {
+     "result": "confirmed",
+     "expected_layers": 2,
+     "expected_level": 1,
+     "expected_map_cm": [
+      3.000969636289217,
+      18.495256148212338
+     ],
+     "category": "kitchen",
+     "measured_map_cm": [
+      3.151,
+      18.495
+     ],
+     "offset_mm": 1.5,
+     "yaw_error_deg": null,
+     "tolerance_mm": 5.0,
+     "view_evidence": [
+      {
+       "view": 8,
+       "image": "current-00.jpg",
+       "gain": 0.3204,
+       "informative": true,
+       "cut_boxes": 0,
+       "matching_boxes": 1
+      },
+      {
+       "view": 9,
+       "image": "current-01.jpg",
+       "gain": 0.36,
+       "informative": true,
+       "cut_boxes": 0,
+       "matching_boxes": 1
+      }
+     ],
+     "reason": "固定预期高度下的两视角拟合；偏差仅为模型/图像估计",
+     "scene_updated": false,
+     "thresholds": {
+      "xy_search_radius_mm": 15,
+      "min_pair_quality": 0.6,
+      "missing_max_quality": 0.25,
+      "min_height_gain": 0.15,
+      "min_camera_baseline_mm": 20
+     },
+     "quality": 0.9379,
+     "used_views": [
+      8,
+      9
+     ],
+     "layers": 2,
+     "target": "b10",
+     "scene_geometry_updated": false
+    }
+   ],
+   "contacts": {
+    "contacts": 0,
+    "block_contacts": 0,
+    "platform_contacts": 0
+   },
+   "pass_branch": true,
+   "scene": {
+    "objects": [
+     {
+      "id": 1,
+      "name": "b9",
+      "kind": "block",
+      "class": "hazardous",
+      "centre_m": [
+       0.030699999999999998,
+       0.2525
+      ],
+      "yaw_deg": 0.0,
+      "size_m": [
+       0.03,
+       0.03,
+       0.03
+      ],
+      "sigma_xy_m": 0.002,
+      "bottom_m": 0.0,
+      "position_source": "execution",
+      "confirmation": "confirmed",
+      "last_seen_at": 1796194200.6786613
+     },
+     {
+      "id": 2,
+      "name": "b10",
+      "kind": "block",
+      "class": "kitchen",
+      "centre_m": [
+       0.0307,
+       0.2525
+      ],
+      "yaw_deg": 0.2,
+      "size_m": [
+       0.03,
+       0.03,
+       0.03
+      ],
+      "sigma_xy_m": 0.002,
+      "bottom_m": 0.03,
+      "placed_by_flow": true,
+      "position_source": "execution",
+      "confirmation": "confirmed",
+      "last_seen_at": 1796194200.6786613
+     }
+    ],
+    "table_z_m": -0.014199999999999999,
+    "placed_by": "simulator truth (dev/sim/harness.py)"
+   }
+  },
+  {
+   "case": "removed",
+   "flow": {
+    "state": "stopped",
+    "reason": "报警 look_missing：具有可观测条件的当前视角未找到足够匹配；不能排除遮挡",
+    "seconds": 45.4,
+    "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\stack-look-v3\\removed",
+    "sorted": 0,
+    "missed": 0,
+    "skipped": 0,
+    "alarms": 1
+   },
+   "inspections": [
+    {
+     "result": "missing",
+     "expected_layers": 2,
+     "expected_level": 1,
+     "expected_map_cm": [
+      3.001138817063337,
+      18.490581254499045
+     ],
+     "category": "kitchen",
+     "measured_map_cm": null,
+     "offset_mm": null,
+     "yaw_error_deg": null,
+     "tolerance_mm": 5.0,
+     "view_evidence": [
+      {
+       "view": 8,
+       "image": "current-00.jpg",
+       "gain": 0.3196,
+       "informative": true,
+       "cut_boxes": 0,
+       "matching_boxes": 0
+      },
+      {
+       "view": 9,
+       "image": "current-01.jpg",
+       "gain": 0.36,
+       "informative": true,
+       "cut_boxes": 0,
+       "matching_boxes": 0
+      }
+     ],
+     "reason": "具有可观测条件的当前视角未找到足够匹配；不能排除遮挡",
+     "scene_updated": false,
+     "thresholds": {
+      "xy_search_radius_mm": 15,
+      "min_pair_quality": 0.6,
+      "missing_max_quality": 0.25,
+      "min_height_gain": 0.15,
+      "min_camera_baseline_mm": 20
+     },
+     "quality": 0.0,
+     "used_views": [
+      8,
+      9
+     ],
+     "layers": 2,
+     "target": "b12",
+     "scene_geometry_updated": false
+    }
+   ],
+   "contacts": {
+    "contacts": 0,
+    "block_contacts": 0,
+    "platform_contacts": 0
+   },
+   "pass_branch": true,
+   "scene": {
+    "objects": [
+     {
+      "id": 1,
+      "name": "b11",
+      "kind": "block",
+      "class": "hazardous",
+      "centre_m": [
+       0.030699999999999998,
+       0.2525
+      ],
+      "yaw_deg": 0.0,
+      "size_m": [
+       0.03,
+       0.03,
+       0.03
+      ],
+      "sigma_xy_m": 0.002,
+      "bottom_m": 0.0,
+      "position_source": "execution",
+      "confirmation": "missing"
+     },
+     {
+      "id": 2,
+      "name": "b12",
+      "kind": "block",
+      "class": "kitchen",
+      "centre_m": [
+       0.0307,
+       0.2525
+      ],
+      "yaw_deg": 0.2,
+      "size_m": [
+       0.03,
+       0.03,
+       0.03
+      ],
+      "sigma_xy_m": 0.002,
+      "bottom_m": 0.03,
+      "placed_by_flow": true,
+      "position_source": "execution",
+      "confirmation": "missing"
+     }
+    ],
+    "table_z_m": -0.014199999999999999,
+    "placed_by": "simulator truth (dev/sim/harness.py)"
+   }
+  }
+ ],
+ "pass_both": true
+}

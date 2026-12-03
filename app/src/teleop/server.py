@@ -103,6 +103,10 @@ class App:
                     phone=self.phone.info() if self.phone else None,
                     localization=self.locator.snapshot() if self.locator else None)
 
+    def motion_response(self, result):
+        """Keep the App's camera/localization fields when attaching controller timing."""
+        return dict(self.status(), motion_timing=result.get('motion_timing'))
+
     def poll(self):
         while not self.closed.wait(.3):
             self.control.refresh()
@@ -124,7 +128,7 @@ class App:
         elif path == '/api/stop':
             c.stop()
         elif path == '/api/jog':
-            c.jog(owner, body.get('joint'), body.get('delta'), body.get('revision'))
+            return self.motion_response(c.jog(owner, body.get('joint'), body.get('delta'), body.get('revision')))
         elif path == '/api/profile':
             raise ValueError('限位档已取消：控制台只有一套限位，速度用 /api/speed 调（文档 32 §1）')
         elif path == '/api/takeover':
@@ -134,7 +138,7 @@ class App:
         elif path == '/api/goto':
             if body.get('dry'):
                 return c.plan_goto(body.get('pose'), body.get('named'))
-            c.goto(owner, body.get('pose'), body.get('named'))
+            return self.motion_response(c.goto(owner, body.get('pose'), body.get('named')))
         elif path == '/api/trajectory':      # a series of poses as one continuous move (docs/current/42 §4)
             if body.get('dry'):
                 return c.plan_trajectory(body.get('waypoints'), body.get('stops'))
@@ -147,7 +151,10 @@ class App:
         elif path == '/api/cartesian':
             c.cartesian(owner, body.get('axis'), body.get('amount'), body.get('revision'))
         elif path == '/api/gripper':
-            c.gripper(owner, body.get('action'), body.get('revision'))
+            if body.get('preclose_deg') is not None:
+                return self.motion_response(c.gripper(owner, body.get('action'), body.get('revision'),
+                                                       preclose_deg=body['preclose_deg']))
+            return self.motion_response(c.gripper(owner, body.get('action'), body.get('revision')))
         elif path == '/api/record':
             if type(body.get('on')) is not bool:
                 raise ValueError('录制参数必须是布尔值')
@@ -155,7 +162,7 @@ class App:
         elif path == '/api/pose/plan':
             return c.plan_pose(body.get('target'))
         elif path == '/api/pose/execute':
-            c.move_to_pose(owner, body.get('plan_id'), body.get('revision'))
+            return self.motion_response(c.move_to_pose(owner, body.get('plan_id'), body.get('revision')))
         elif path == '/api/home/plan':
             return c.plan_home()
         elif path == '/api/home/execute':

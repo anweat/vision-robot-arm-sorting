@@ -1,0 +1,13 @@
+test_direct_look_refuses_hardware_and_dry_run (test_observation_candidates.CandidateTest.test_direct_look_refuses_hardware_and_dry_run) ... ok
+test_limits_and_unknown_keys_are_rejected_before_run (test_observation_candidates.CandidateTest.test_limits_and_unknown_keys_are_rejected_before_run) ... ok
+test_missing_look_stops_loop_and_does_not_record_sorted (test_observation_candidates.CandidateTest.test_missing_look_stops_loop_and_does_not_record_sorted) ... ok
+test_real_script_is_refused_before_earlier_home (test_observation_candidates.CandidateTest.test_real_script_is_refused_before_earlier_home) ... ok
+test_refine_options_accept_old_modes_and_bounded_object (test_observation_candidates.CandidateTest.test_refine_options_accept_old_modes_and_bounded_object) ... ok
+test_repeated_pose_never_consumes_another_image (test_observation_candidates.CandidateTest.test_repeated_pose_never_consumes_another_image) ... ok
+test_single_view_is_weak_even_with_good_coverage (test_observation_candidates.CandidateTest.test_single_view_is_weak_even_with_good_coverage) ... ok
+test_tower_observation_does_not_overwrite_execution_geometry (test_observation_candidates.CandidateTest.test_tower_observation_does_not_overwrite_execution_geometry) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.314s
+
+OK

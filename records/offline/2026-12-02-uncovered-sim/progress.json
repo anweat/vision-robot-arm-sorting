@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-02",
+  "performed_by": "Codex",
+  "base_commit": "afa64cac6bb1b9b15213cf2f4aa4a5ef2c669dbe",
+  "hardware_trials": 0,
+  "entries": [
+    {
+      "id": "ST4",
+      "status": "simulated_post_place_flow_confirm_stop_pair_passed_hardware_pending"
+    },
+    {
+      "id": "SP4",
+      "status": "experimental_chain_safe_but_transition_count_not_reduced",
+      "accepted": false
+    },
+    {
+      "id": "CA1/HT10",
+      "status": "two_round_capacity_failed_5_of_8_contact_findings",
+      "accepted": false
+    },
+    {
+      "id": "OB1/OB3/OB4_subset",
+      "status": "bounded_scan_and_identity_guards_passed_perception_not_accepted",
+      "accepted": false
+    }
+  ],
+  "tests": {
+    "app_total": 483,
+    "app_skipped": 9,
+    "app_failed": 1,
+    "app_http_errors": 1,
+    "app_full_pass": false,
+    "dev_total": 122,
+    "dev_failed": 0,
+    "candidate_regressions": 12,
+    "affected_modules_recheck_pass": true
+  },
+  "previous_batch": "records/offline/2026-12-01-round-audit/progress.json"
+}

@@ -51,6 +51,39 @@ def contact(width: float = C.BLOCK) -> float:
     return gg.contact_delta(width)
 
 
+def grasp_openings(width: float, settings: dict) -> tuple:
+    """GR3: widest-to-narrowest candidates, including between the three legacy openings."""
+    if not settings.get("enabled", False):
+        return OPENINGS
+    extra = float(settings.get("min_extra_gap_m", .008))
+    step = settings.get("j6_step_deg", 10)
+    if not math.isfinite(extra) or extra < .008 or type(step) is not int or not 1 <= step <= 30:
+        raise ValueError("grasp openings: clearance >= 8 mm and integer J6 step 1..30 required")
+    candidates = list(OPENINGS)
+    angles = list(range(int(min(o.j6 for o in OPENINGS)), 181, step))
+    angles.append(int(math.floor(j6_for_width(width + extra))))
+    for j6 in angles:
+        if any(abs(o.j6 - j6) < .5 for o in candidates):
+            continue
+        delta = delta_for_j6(j6)
+        candidates.append(Opening("j6", j6, delta, gg.gap_for_delta(delta)))
+    return tuple(sorted((o for o in candidates if o.gap_m >= width + extra - 1e-9), key=lambda o: -o.gap_m))
+
+
+def preclose_j6(width: float, settings: dict, opened: Opening, grip: float) -> int | None:
+    """GR2 intermediate command, with actual rounded jaw gap checked against the 4..6 mm window."""
+    if not settings.get("enabled", False):
+        return None
+    extra = float(settings.get("extra_gap_m", .005))
+    if not math.isfinite(extra) or not .004 <= extra <= .006:
+        raise ValueError("preclose extra_gap_m must be 4..6 mm")
+    cmd = int(round(j6_for_width(width + extra)))
+    gap = gg.gap_for_delta(delta_for_j6(cmd))
+    if not opened.j6 < cmd < grip or not width + .004 - 1e-9 <= gap <= width + .006 + 1e-9:
+        raise ValueError("preclose command does not fit between the planned opening and final grip")
+    return cmd
+
+
 @lru_cache(maxsize=512)
 def delta_for_j6(j6: float) -> float:
     return gg.delta_for_j6(j6)

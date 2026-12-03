@@ -1,0 +1,281 @@
+{
+ "revision": 269,
+ "block_side_cm": 3.0,
+ "table_z_cm": -1.42,
+ "holding": null,
+ "blocks": [
+  {
+   "id": "b13",
+   "category": "hazardous",
+   "colour": "red",
+   "up": "colour_red",
+   "held": false,
+   "inside": null,
+   "perched": false,
+   "landed": null,
+   "map_cm": [
+    3.0,
+    18.5
+   ],
+   "base_cm": [
+    3.07,
+    25.25,
+    0.08
+   ],
+   "yaw_deg": 0.0,
+   "on_map": true,
+   "base_T_block": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0307
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.2525
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0008
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "b14",
+   "category": "kitchen",
+   "colour": "green",
+   "up": "colour_green",
+   "held": false,
+   "inside": null,
+   "perched": false,
+   "landed": null,
+   "map_cm": [
+    3.0,
+    18.5
+   ],
+   "base_cm": [
+    3.07,
+    25.25,
+    3.08
+   ],
+   "yaw_deg": 0.0,
+   "on_map": true,
+   "base_T_block": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0307
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.2525
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0308
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "b15",
+   "category": "recyclable",
+   "colour": "blue",
+   "up": "colour_blue",
+   "held": false,
+   "inside": null,
+   "perched": false,
+   "landed": null,
+   "map_cm": [
+    -3.0,
+    18.5
+   ],
+   "base_cm": [
+    -2.93,
+    25.25,
+    0.08
+   ],
+   "yaw_deg": 35.0,
+   "on_map": true,
+   "base_T_block": [
+    [
+     0.81915,
+     -0.57358,
+     0.0,
+     -0.0293
+    ],
+    [
+     0.57358,
+     0.81915,
+     0.0,
+     0.2525
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0008
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "b16",
+   "category": "other",
+   "colour": "yellow",
+   "up": "colour_yellow",
+   "held": false,
+   "inside": null,
+   "perched": false,
+   "landed": null,
+   "map_cm": [
+    -7.0,
+    17.0
+   ],
+   "base_cm": [
+    -6.93,
+    23.75,
+    0.08
+   ],
+   "yaw_deg": -30.0,
+   "on_map": true,
+   "base_T_block": [
+    [
+     0.86603,
+     0.5,
+     0.0,
+     -0.0693
+    ],
+    [
+     -0.5,
+     0.86603,
+     0.0,
+     0.2375
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0008
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "props": [],
+ "faces": {
+  "recyclable": [
+   "zip_top_can",
+   "book",
+   "newspaper",
+   "old_school_bag",
+   "colour_blue",
+   "plain"
+  ],
+  "kitchen": [
+   "fish_bone",
+   "egg_shell",
+   "watermelon_rind",
+   "apple_core",
+   "colour_green",
+   "plain"
+  ],
+  "hazardous": [
+   "used_batteries",
+   "syringe",
+   "expired_tablets",
+   "expired_cosmetics",
+   "colour_red",
+   "plain"
+  ],
+  "other": [
+   "disposable_chopsticks",
+   "cigarette_butts",
+   "toilet_paper",
+   "peach_pit",
+   "colour_yellow",
+   "plain"
+  ]
+ },
+ "faults": {
+  "grip_miss": 0.0,
+  "stop_short_deg": 1.5
+ },
+ "contacts": {
+  "count": 0,
+  "recent": []
+ },
+ "block_contacts": {
+  "count": 0,
+  "recent": []
+ },
+ "platform_contacts": {
+  "count": 0,
+  "recent": []
+ },
+ "map": {
+  "name": "map_a4_v4",
+  "base_from_map_cm": [
+   0.07,
+   6.75,
+   -1.42
+  ],
+  "page_cm": [
+   29.7,
+   21.0
+  ],
+  "markers": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   32,
+   37,
+   42,
+   45,
+   46,
+   47,
+   48,
+   49
+  ]
+ },
+ "evidence": "simulation: model geometry and an assumed grasp rule, not measurements"
+}

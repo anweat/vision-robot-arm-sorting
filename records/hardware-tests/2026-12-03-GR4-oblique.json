@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-03",
+  "card": "GR4 合爪判据实测（= HT08），含 37 的 T14",
+  "device": "Dofbot 六舵机 + 四连杆夹爪，3 cm 块由人扶在指间、绕竖直轴偏约 20°",
+  "build": "01a1bc8，/root/arm-app",
+  "command_deg": 133,
+  "readbacks": [
+    128,
+    128,
+    128,
+    128,
+    128
+  ],
+  "results": [
+    "holding",
+    "holding",
+    "holding",
+    "holding",
+    "holding"
+  ],
+  "classes": {
+    "empty": {
+      "readbacks": [
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132,
+        132
+      ],
+      "n": 10,
+      "result": "empty"
+    },
+    "straight": {
+      "readbacks": [
+        128,
+        128,
+        129,
+        129,
+        129,
+        129,
+        129,
+        129,
+        129,
+        129
+      ],
+      "n": 10,
+      "result": "holding"
+    },
+    "oblique_20deg": {
+      "readbacks": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "n": 5,
+      "result": "holding"
+    },
+    "oblique_held_20deg_run2": {
+      "readbacks": [
+        124,
+        124,
+        125,
+        125,
+        125
+      ],
+      "results": [
+        "holding",
+        "holding",
+        "holding",
+        "holding",
+        "holding"
+      ],
+      "n": 5,
+      "note": "块按正面对齐放好、绕竖直轴偏 20°，人手扶住不让转（上一次摆位错误已作废）"
+    },
+    "diagonal_45deg": {
+      "readbacks": [
+        112,
+        112,
+        113,
+        113,
+        113
+      ],
+      "results": [
+        "holding",
+        "holding",
+        "holding",
+        "holding",
+        "holding"
+      ],
+      "n": 5,
+      "note": "块转 45°（两条相对的棱对着指面），人手扶住；合爪回读 112–113，仍判 holding"
+    }
+  },
+  "separation": {
+    "empty": 132,
+    "straight_0deg": "128–129",
+    "oblique_20deg": "124–125",
+    "diagonal_45deg": "112–113",
+    "rule": "回读按对齐程度单调下降：越斜，夹爪停得越开",
+    "thresholds_deg": {
+      "aligned": "126.5–130.5",
+      "oblique_20": "<=126.5 且 >=118",
+      "diagonal_45": "<118",
+      "empty": ">=131"
+    }
+  },
+  "conclusion": "合爪回读能分四类，且单调：空载 132、正夹 128–129、斜夹 20° 124–125、对角 45° 112–113。控制台在这四种情况下都判 holding——所以 holding 只表示「夹住了」，不代表「夹正了」；对齐程度只能从回读本身读出来。叠放前可以用回读判断是否需要重新夹（<126.5 视为没夹正）。自由放置的斜夹会被合爪扳正（回读落回 128），与 steps.py 的「靠合爪扳正」一致。",
+  "todo": [
+    "扳正造成的位移量未测（HT09 里量落点偏差）",
+    "斜夹时按 aligned 重新夹一次能否复位（未测）",
+    "不同块尺寸（若以后换 4 cm 块）时这些档位要重测"
+  ],
+  "operator_note": "操作员反馈：块摆进去时确实是 20°，但合爪的力直接把块扳成了正夹——所以这一组的回读在物理上就是正夹的回读，不能用来判断“回读能否分开斜夹”。"
+}
