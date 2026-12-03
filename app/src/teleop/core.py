@@ -207,6 +207,7 @@ class Controller:
                         runtime=dict(enforce_platform=self.base_cfg.get('runtime', {}).get('enforce_platform', False),
                                      enforce_table=self.base_cfg.get('runtime', {}).get('enforce_table', False)),
                         keep_out=safe_arm.workspace.load_keep_out(self.cfg),
+                        motion_options=dict(grip_preclose=True),
                         signal=dict(led=self.led, beep=self.last_beep),
                         standard_keep_out=safe_arm.workspace.load_keep_out(self.base_cfg))
 
@@ -443,22 +444,33 @@ class Controller:
             raise ValueError(f'步长须在 0–{top}' + ('°' if axis == 'pitch' else ' cm'))
         return self._move(owner, plan=lambda current: cartesian_goal(current, axis, amount, self.cfg), kind='cartesian')
 
-    def gripper(self, owner, action, revision=None):
+    def gripper(self, owner, action, revision=None, preclose_deg=None):
         g = self.cfg.get('gripper')
         if not g:
             raise ValueError('配置中没有夹爪标定')
         targets = {'wide': g['open_wide_deg'], 'open': g['open_deg'], 'grip': g['grip_command_deg']}
         if action not in targets:
             raise ValueError('夹爪动作只允许 wide / open / grip')
-        status = self._move(owner, plan=lambda current: [current[:5] + [targets[action]]],
-                            kind='gripper', skip=[6] if action == 'grip' else [])
+        if preclose_deg is not None and (action != 'grip' or type(preclose_deg) is not int
+                                        or not 0 <= preclose_deg < targets['grip']):
+            raise ValueError('预合爪只用于 grip，须为最终合爪角度以下的整数')
+        def goals(current):
+            if preclose_deg is not None:
+                if current[5] >= preclose_deg:
+                    raise ValueError('预合爪角度必须比当前开口更合拢')
+                return [current[:5] + [preclose_deg], current[:5] + [targets[action]]]
+            return [current[:5] + [targets[action]]]
+        status = self._move(owner, plan=goals, kind='gripper', skip=[6] if action == 'grip' else [],
+                            preclose=preclose_deg is not None)
         reading = status['pose'][5]
         result = safe_arm.grip_state(reading, g) if action == 'grip' else None
         with self.gate:
             self.grip = dict(action=action, command=targets[action], readback=reading, at=time.time(),
                              holding=result == 'holding', result=result)
+            if preclose_deg is not None:
+                self.grip['preclose_deg'] = preclose_deg
             self.log('gripper', **self.grip)
-        return self.status()
+        return dict(self.status(), motion_timing=status.get('motion_timing'))
 
     # ---- stick driving --------------------------------------------------------------------------------
     def drive(self, owner, mode, v, wrist=0):
@@ -688,12 +700,14 @@ class Controller:
         return result
 
     def _move(self, owner, revision=None, joint=None, delta=None, plan=None, kind='jog', skip=(), timing=None, claim=True,
-              flow=None):
+              flow=None, preclose=False):
         """`timing`: segment length in s for drive segments (their settle is short); else the speed's timing.
         `claim=False` (the drive loop): only an owner whose lease is still alive may move, so a stop that lands
         between two drive segments is never undone by the next segment taking control again.
         `flow` (trajectory): the segments not in flow['stops'] are passed through -- motion.pass_settle_ms instead of
         the settle, readback held to motion.pass_tolerance_deg; flow['reached'][waypoint] gets each waypoint's readback."""
+        began = time.perf_counter()
+        trace = dict(clock='controller perf_counter', time_scale=self.time_scale, segments=[])
         with self.gate:
             if self.busy:
                 raise ValueError('正在运动；指令不排队')
@@ -726,7 +740,11 @@ class Controller:
                     goal[joint-1] += delta
                     goals = safe_arm.plan_segments(base, goal, motion['max_step_deg']) or [goal]
                 if not goals:
-                    return self.status()
+                    trace.update(total_s=time.perf_counter() - began, other_s=time.perf_counter() - began)
+                    return dict(self.status(), motion_timing=trace)
+                if preclose and (kind != 'gripper' or len(goals) != 2
+                                 or any(g[:5] != base[:5] for g in goals)):
+                    raise PlanRejected('无中间回读的预合爪只允许同姿态的两步 J6 动作')
                 # check the whole chain before sending anything, so a later segment cannot strand the arm midway;
                 # a start already inside an enforced keep-out may only move so the margin does not get worse
                 previous = list(current)
@@ -751,6 +769,9 @@ class Controller:
                         seg_ms, settle_ms = motion['segment_ms'], motion.get('pass_settle_ms', 0)
                     else:
                         seg_ms, settle_ms = motion['segment_ms'], motion['settle_ms']
+                    unchecked_preclose = preclose and n == 0
+                    if unchecked_preclose:
+                        settle_ms = 0
                     with self.gate:
                         if self.owner != owner or time.monotonic() >= self.deadline:
                             raise ValueError('已停止或操作权超时')
@@ -758,10 +779,27 @@ class Controller:
                             raise ValueError('画面过期')
                         self.target = goal
                         self.log('command', current=current, target=goal, margin_cm=margin*100, kind=kind)
+                        sent_at = time.perf_counter()
                         self.arm.write6(goal, int(seg_ms / self.time_scale))
+                        sent_s = time.perf_counter() - sent_at
                         self.command = list(goal)
+                    wait_at = time.perf_counter()
                     time.sleep((seg_ms+settle_ms)/1000/self.time_scale)
+                    wait_s = time.perf_counter() - wait_at
+                    if unchecked_preclose:
+                        trace['segments'].append(dict(index=n, speed_deg_s=motion.get('speed_deg_s', self.speed),
+                            send_s=sent_s, wait_s=wait_s, readback_s=0., segment_ms=seg_ms, settle_ms=0,
+                            readback_checked=False, preclose=True))
+                        current = list(goal)  # commanded state only; not logged or published as an observed pose
+                        continue
+                    read_at = time.perf_counter()
                     observed = self.arm.read()
+                    read_s = time.perf_counter() - read_at
+                    segment_timing = dict(index=n, speed_deg_s=motion.get('speed_deg_s', self.speed), send_s=sent_s,
+                                          wait_s=wait_s, readback_s=read_s, segment_ms=seg_ms, settle_ms=settle_ms)
+                    if flow is not None:
+                        segment_timing['waypoint'] = next(i for end, i in sorted(flow['ends'].items()) if end >= n)
+                    trace['segments'].append(segment_timing)
                     if len(observed) != 6 or any(v is None or not math.isfinite(v) for v in observed):
                         raise ValueError('动作后回读失败；停止后续指令，不自动退回')
                     problems = safe_arm.check_reached(observed, goal, motion.get('pass_tolerance_deg', 2*tolerance)
@@ -769,7 +807,7 @@ class Controller:
                     with self.gate:
                         self.pose, self.observed_at = list(observed), time.time()
                     self.log('readback', target=goal, observed=observed, problems=problems, kind=kind,
-                             **(dict(passing=passing) if flow is not None else {}))
+                             timing=segment_timing, **(dict(passing=passing) if flow is not None else {}))
                     if flow is not None and n in flow['ends']:
                         flow['reached'][flow['ends'][n]] = list(observed)
                     if problems:
@@ -789,9 +827,12 @@ class Controller:
             with self.gate:
                 self.error, self.deadline = str(exc), 0
                 self.observed_at = 0
-                self.log('fault', error=str(exc))
+                self.log('fault', error=str(exc), motion_timing=trace)
             raise
         finally:
             with self.gate:
                 self.busy = False
-        return self.status()
+        trace['total_s'] = time.perf_counter() - began
+        trace['other_s'] = max(0, trace['total_s'] - sum(s[k] for s in trace['segments']
+                                                       for k in ('send_s', 'wait_s', 'readback_s')))
+        return dict(self.status(), motion_timing=trace)

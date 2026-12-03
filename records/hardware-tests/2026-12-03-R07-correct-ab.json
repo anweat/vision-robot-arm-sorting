@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-03",
+  "card": "HT04 / 44 D4 的对照实验（仿真）：place 的 correct 开关",
+  "what": "同一条 vertical 场景（5 例：stack / stack2 / unstack / bin_set / bin_drop），只在执行时开关放下前修正（planning/correct.py），比较落点偏差",
+  "device": "仿真控制台 dev/sim/sim_server.py（本机，不接硬件）",
+  "command": {
+    "on": "python dev/sim/bench.py run vertical --repeat 1",
+    "off": "python dev/sim/bench.py run vertical --repeat 1 --set execute.correct=false"
+  },
+  "results_mm": {
+    "correct_on": {"stack": 2.1, "stack2": 1.5, "unstack": 0.7, "bin_set": 10.1, "bin_drop": 2.3},
+    "correct_off": {"stack": 2.6, "stack2": 1.8, "unstack": 2.9, "bin_set": 8.7, "bin_drop": 5.8}
+  },
+  "summary": {
+    "median_mm": {"on": 2.1, "off": 2.6},
+    "mean_mm": {"on": 3.34, "off": 4.36},
+    "by_case": {"stack": "-0.5", "stack2": "-0.3", "unstack": "-2.2", "bin_set": "+1.4", "bin_drop": "-3.5"}
+  },
+  "conclusion": [
+    "修正开：中位数 2.1 mm、平均 3.34 mm；关：2.6 / 4.36 mm",
+    "改善最大的是 unstack（2.9→0.7 mm）与 bin_drop（5.8→2.3 mm）；bin_set 略差（8.7→10.1 mm，桶壁约束下修正步被拒的次数多）",
+    "结论：默认开是对的；只有进桶下放（bin_set）这一档，修正的收益不确定，实机 R08 时要单独看"
+  ],
+  "implementation": {
+    "knob": "planning_tuning.json 的 execute.correct（布尔，默认 true）；bench 用 --set execute.correct=false 覆盖",
+    "plumbing": "能力表 place 的 correct 参数（默认 true）→ steps.place → stages.execute(correct=…)；execute 的 correct 为 None 时读 tuning"
+  },
+  "limits": "仿真结论，不等于实机；R07 的实机对照（开/关各几块）仍待做"
+}

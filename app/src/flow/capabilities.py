@@ -52,8 +52,8 @@ CAPABILITIES: dict[str, dict] = {
         params=dict(bins=P("str", "桶设计", None, help=BINS_HELP),
                     observe=P("str", "观察脚本", "field", advanced=True,
                               help="按哪份观察脚本走扫描位姿（app/config/observe/<名字>.yaml；默认 field 整场扫描）"),
-                    refine=P("enum", "近看补拍", False, enum=[False, True, "block"],
-                             help="true：补拍看不全/得分低的块；block：只近看当前这一块"),
+                    refine=P("refine", "近看补拍", False,
+                             help="true：原有单轮近看；block：原有当前块近看；对象 {mode: weak/all, rounds: 2, max_views: 8} 为仅限仿真的有界候选"),
                     min_views=P("int", "幻影门槛", 0, min=0, max=8,
                                 help="少于这么多视角看到、又没有贴纸的检测按扫描噪声去掉；0 不过滤。只用在开头那次带近看补拍的扫描："
                                      "实机 2026-11-19 用 3 去掉 3 个幻影、没误伤真块；仿真 2026-11-20 不近看的扫描里真块只有 1–2 个视角，"
@@ -61,6 +61,13 @@ CAPABILITIES: dict[str, dict] = {
                     source=P("str", "离线场景", None, advanced=True,
                              help="用这份 located.json 代替真扫描（回放、测试用）")),
         results=["done", "empty", "failed"], success=["done"]),
+    "look": dict(
+        group="vision", label="叠塔放后复看（仿真候选）", moves=True, block=False, status="unavailable", simulation_only=True, failure_action="stop",
+        needs="仅本机仿真已接；实机端保持拒绝，需现场验证后再开放",
+        help="按执行场景的已知塔层核对；不改几何、不自动扶正，非 confirmed 默认停止",
+        params=dict(at=P("enum", "目标", "tower", enum=["tower"]),
+                    registration=P("str", "注册扫描目录", None, advanced=True)),
+        results=["confirmed", "offset", "missing", "uncertain", "failed"], success=["confirmed"]),
     "relocate": dict(
         group="vision", label="找回当前块", moves=False, block=True, status="ready",
         help="在最新一次扫描里按位置找回当前处理的块（重扫后用）",
@@ -102,7 +109,10 @@ CAPABILITIES: dict[str, dict] = {
         results=["done", "failed"], success=["done"]),
     "place": dict(
         group="grasp", label="放置", moves=True, block=True, status="ready",
-        help="搬到目标位、松手、回观察位", params=dict(motion=P("enum", "动作方式", None, enum=["steps", "continuous"],
+        help="搬到目标位、松手、回观察位", params=dict(
+            correct=P("bool", "放下前修正", True,
+                      help="D4/HT04：松手前按读回把块挪到计划位置（planning/correct.py，最多 TRIES 次小步，每步都过规划检查）。默认开；correct: false 用于 R07 的「关修正」对照"),
+            motion=P("enum", "动作方式", None, enum=["steps", "continuous"],
                                 help="steps：每一步停下、读回核对再走下一步；continuous：合爪、放下前修正之间的各步连成一条轨迹一次发出，"
                                      "只在张爪处和末尾停（docs/current/42 §4，未上实机）。不填按脚本顶层 motion")),
         results=["done", "failed"], success=["done"]),
@@ -184,7 +194,7 @@ CAPABILITIES: dict[str, dict] = {
 CONTROL = {
     "step": dict(keys=["step", "with", "on_result", "note"], label="执行一项能力"),
     "for_each": dict(keys=["for_each", "order", "do", "note"], label="对每一块",
-                     help="对扫描到的每一块依次执行 do；order：reach 由近及远 / scene 按扫描顺序"),
+                       help="对扫描到的每一块依次执行 do；order：reach 由近及远 / scene 按扫描顺序 / stack_plan 离线候选：重排完整可行规划，受阻时最多中转两次塔顶，中转后恢复两层即收尾（需 plan/grasp/check/place 叠塔循环，未实机验证）"),
     "retry": dict(keys=["retry", "note"], label="重试",
                   help="retry: {times, until, do, else}：do 最多做 times 次，最后一步结果是 until 就停；都不行做 else"),
     "repeat": dict(keys=["repeat", "note"], label="重复",
@@ -200,7 +210,7 @@ TOP_KEYS = ["name", "title", "description", "version", "speed", "motion", "stop_
 MOTIONS = ["steps", "continuous"]   # top-level `motion`: how grasp / place send their steps (flow/moves.py)
 RECORDS = ["sorted", "missed", "skipped"]
 THEN = ["skip_block", "stop", "continue"]
-ORDERS = ["reach", "scene"]
+ORDERS = ["reach", "scene", "stack_plan"]
 
 
 def catalog() -> dict:

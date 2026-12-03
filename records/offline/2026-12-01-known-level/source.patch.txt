@@ -1,0 +1,195 @@
+diff --git a/app/src/pipeline/stack_scan.py b/app/src/pipeline/stack_scan.py
+index 39f00c5..61a141d 100644
+--- a/app/src/pipeline/stack_scan.py
++++ b/app/src/pipeline/stack_scan.py
+@@ -37,6 +37,7 @@ whole is part of it.
+ 
+     python3 src/pipeline/stack_scan.py scan [--console URL] [--bins DESIGN] [--out DIR]   # moves the arm
+     python3 src/pipeline/stack_scan.py measure <run_dir> [--bins DESIGN] [--located out.json]
++    python3 src/pipeline/stack_scan.py verify <run_dir> --layers 2 --map-cm 3,18.5 [--category kitchen]
+ """
+ from __future__ import annotations
+ 
+@@ -891,12 +892,15 @@ def columns(sol: Solver, hyps: list[Hyp]) -> list[dict]:
+ 
+ 
+ def plan_views(cols: list[dict], base_T_map: np.ndarray, current: list, bins: list[dict] = (),
+-               max_views: int = MAX_HEIGHT_VIEWS) -> list[dict]:
++               max_views: int = MAX_HEIGHT_VIEWS, min_baseline_m: float = 0.0) -> list[dict]:
+     """Height views for the block columns: poses under which each column's level hypotheses fall furthest apart
+     in the image (`gain`, in block sizes), every hypothesis's cube whole in frame, the gripper out of the columns, the move
+     clear of console_grasp.check_path with the block places (column_obstacles) and bins as obstacles. Greedy cover, most gain first."""
+     import console_grasp as G
+     from map_registration import load_intrinsics
++    if (isinstance(min_baseline_m, bool) or not isinstance(min_baseline_m, (int, float))
++            or not math.isfinite(min_baseline_m) or min_baseline_m < 0):
++        raise ValueError('min_baseline_m must be finite and non-negative')
+     if not cols:
+         return []
+     k, _ = load_intrinsics()
+@@ -940,7 +944,7 @@ def plan_views(cols: list[dict], base_T_map: np.ndarray, current: list, bins: li
+         gain = pair.min(axis=2)                                               # (N, C)
+         good = np.nonzero(gain.max(axis=1) >= 0.2)[0]
+         for i in good:
+-            cands.append((j1, qs[i], gain[i]))
++            cands.append((j1, qs[i], gain[i], T[i, :3, 3]))
+     if not cands:
+         return []
+     obstacles = column_obstacles(cols, base_T_map, bins)
+@@ -949,7 +953,7 @@ def plan_views(cols: list[dict], base_T_map: np.ndarray, current: list, bins: li
+     try:
+         # each column wants two views' worth of gain (CREDIT_CAP): one view seldom shows a far stack whole and
+         # well apart from its other levels, and a block seen whole once only scores 0.8 (doc 41 §3)
+-        chosen, have, here = [], np.zeros(len(cols)), list(current)
++        chosen, have, here, camera_centres = [], np.zeros(len(cols)), list(current), []
+ 
+         def adds(g):
+             return np.minimum(np.minimum(g, GAIN_GOAL), CREDIT_CAP - have).clip(0)
+@@ -959,17 +963,20 @@ def plan_views(cols: list[dict], base_T_map: np.ndarray, current: list, bins: li
+                 break
+             ranked = sorted(cands, key=lambda c: -adds(c[2]).sum() + 0.002 * abs(c[0] - here[0]))
+             pick = None
+-            for j1, q, g in ranked[:400]:
++            for j1, q, g, camera_centre in ranked[:400]:
+                 if adds(g).sum() < 0.08:
+                     break
++                if min_baseline_m and any(np.linalg.norm(camera_centre-c) < min_baseline_m for c in camera_centres):
++                    continue
+                 pose = [int(j1), int(q[1]), int(q[2]), int(q[3])]
+                 if any(pose == c["pose"] for c in chosen) or not path_ok(here, pose):
+                     continue
+-                pick = (pose, g)
++                pick = (pose, g, camera_centre)
+                 break
+             if pick is None:
+                 break
+             chosen.append(dict(pose=pick[0], gain=[round(float(x), 2) for x in pick[1]]))
++            camera_centres.append(pick[2])
+             have = have + adds(pick[1])
+             here = pick[0]
+         return chosen
+@@ -1086,6 +1093,107 @@ def scan(run: Path | None = None, console: str | None = None, bins_design: str |
+     return run
+ 
+ 
++def verify_known_views(views, layers: int, map_cm, category: str | None = None,
++                       tolerance_mm: float = 5.0) -> dict:
++    """ST4: fit XY at one known top height; never infer supports or update a located scene.
++
++    Two independent, whole-frame views with height parallax are required. Cached registration
++    frames are excluded. A missing result means unobserved at this hypothesis, not physical absence.
++    """
++    if type(layers) is not int or not 1 <= layers <= len(LEVELS):
++        raise ValueError('layers must be an integer in 1..3')
++    if (not isinstance(map_cm, (list, tuple)) or len(map_cm) != 2 or
++            any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in map_cm)):
++        raise ValueError('map_cm must contain two finite numbers')
++    if isinstance(tolerance_mm, bool) or not isinstance(tolerance_mm, (int, float)) or not 0 < tolerance_mm <= 15:
++        raise ValueError('tolerance_mm must be in (0,15]')
++    expected = np.asarray(map_cm, float) / 100
++    level = layers - 1
++    use = [v for v in views if not v.meta.get('registration_only')]
++    solver = Solver(use)
++    result = dict(result='uncertain',expected_layers=layers,expected_level=level,expected_map_cm=list(map_cm),
++                  category=category,measured_map_cm=None,offset_mm=None,yaw_error_deg=None,
++                  tolerance_mm=tolerance_mm,view_evidence=[],reason='',scene_updated=False)
++    result['thresholds'] = dict(xy_search_radius_mm=15,min_pair_quality=.6,missing_max_quality=.25,
++                                min_height_gain=.15,min_camera_baseline_mm=20)
++    offsets = np.arange(-.015, .015 + 1e-9, .0015)
++    gx, gy = np.meshgrid(offsets, offsets)
++    xy = expected + np.stack([gx.ravel(), gy.ravel()], axis=-1)
++    qualities, accepted = [], []
++    for v in use:
++        pred, whole, visible = solver.predict(v, expected, z_centre(level))
++        neighbour = max(0, level-1) if level else 1
++        nc, _, nv = solver.predict(v, expected, z_centre(neighbour))
++        centre = (pred[..., :2] + pred[..., 2:]) / 2
++        other = (nc[..., :2] + nc[..., 2:]) / 2
++        size = np.sqrt(np.maximum(1, (pred[..., 2]-pred[..., 0])*(pred[..., 3]-pred[..., 1])))
++        gain = float(np.min(np.linalg.norm(centre-other,axis=-1)/size))
++        informative = bool(whole.all() and visible.all() and nv.all() and gain >= .15)
++        row = dict(view=v.index,image=v.meta.get('image'),gain=round(gain,4),informative=informative)
++        result['view_evidence'].append(row)
++        if not informative:
++            continue
++        boxes = [b for b in v.boxes if not b.cut and (category is None or b.category == category) and b.conf >= DET_CONF]
++        row['cut_boxes'] = int(sum(b.cut and (category is None or b.category == category) for b in v.boxes))
++        q = np.zeros((len(xy),len(YAWS)))
++        for b in boxes:
++            m, wh, vis = solver.match_any(v,level,0.,xy,z_centre(level),YAWS,b)
++            q = np.maximum(q,np.where(wh & vis,m,0.))
++        row['matching_boxes'] = len(boxes)
++        qualities.append(q);accepted.append(v)
++    pairs = [(i,j) for i in range(len(accepted)) for j in range(i+1,len(accepted))
++             if np.linalg.norm(accepted[i].pose.centre-accepted[j].pose.centre) >= .02]
++    if not pairs:
++        result['reason']='需要至少两个完整、具有高度视差且相机基线不小于 2 cm 的当前视角'
++        return result
++    best = None
++    penalty = .01*np.linalg.norm(xy-expected,axis=1)[:,None]/.015
++    for i,j in pairs:
++        quality = np.minimum(qualities[i],qualities[j])
++        flat = int(np.argmax(quality-penalty));index,yaw = np.unravel_index(flat,quality.shape)
++        score = float(quality[index,yaw])
++        ranking = float((quality-penalty)[index,yaw])
++        if best is None or ranking > best[0]:
++            best = (ranking,score,index,yaw,i,j)
++    _,score,index,yaw,i,j = best
++    result['quality'] = round(score,4)
++    result['used_views'] = [accepted[i].index,accepted[j].index]
++    if score >= .6:
++        offset = float(np.linalg.norm(xy[index]-expected)*1000)
++        result.update(result='confirmed' if offset <= tolerance_mm else 'offset',
++                      measured_map_cm=[round(float(v)*100,3) for v in xy[index]],offset_mm=round(offset,3),
++                      reason='固定预期高度下的两视角拟合；偏差仅为模型/图像估计')
++    elif (max(float(q.max()) for q in qualities) < .25
++          and not any(row.get('cut_boxes') for row in result['view_evidence'])):
++        result.update(result='missing',reason='具有可观测条件的当前视角未找到足够匹配；不能排除遮挡')
++    else:
++        result['reason']='有部分匹配，但两个独立视角不足以确认同一预期高度'
++    return result
++
++
++def verify_known(run: Path, layers: int, map_cm, category: str | None = None) -> dict:
++    """Saved images -> derived known_level.json, without motion or multi-level hypothesis search."""
++    run = Path(run)
++    _, views = load(run)
++    result = verify_known_views(views,layers,map_cm,category)
++    (run/'known_level.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
++    return result
++
++
++def plan_known_views(layers: int, map_cm, base_T_map, current, bins=(), max_views: int = 3) -> list[dict]:
++    """Geometry-only view selection at the known tower centre; no image-level height search.
++
++    Existing adjacent-height projections choose informative poses. Verification still fits only
++    the expected top height. Require independent camera positions, retaining all path checks.
++    """
++    verify_known_views([],layers,map_cm)  # validate the public known-height inputs
++    if type(max_views) is not int or not 2 <= max_views <= 3:
++        raise ValueError('known-level inspection requires 2..3 views')
++    xy = np.asarray(map_cm,float)/100
++    columns = [dict(levels={lv:xy.copy() for lv in LEVELS},ids=set())]
++    return plan_views(columns,base_T_map,current,bins,max_views=max_views,min_baseline_m=.02)
++
++
+ def main(argv=None) -> int:
+     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+     sub = ap.add_subparsers(dest="cmd", required=True)
+@@ -1099,7 +1207,16 @@ def main(argv=None) -> int:
+     m.add_argument("--bins")
+     m.add_argument("--located", type=Path)
+     m.add_argument("--no-roi", action="store_true")
++    v = sub.add_parser('verify',help='offline: only verify the known top layer in saved current views')
++    v.add_argument('run',type=Path)
++    v.add_argument('--layers',type=int,required=True)
++    v.add_argument('--map-cm',required=True,help='expected tower centre x,y in map centimetres')
++    v.add_argument('--category')
+     a = ap.parse_args(argv)
++    if a.cmd == 'verify':
++        result = verify_known(a.run,a.layers,[float(x) for x in a.map_cm.split(',')],a.category)
++        print(json.dumps(result,ensure_ascii=False,indent=2))
++        return 0 if result['result']=='confirmed' else 1
+     run = scan(a.out, a.console, a.bins) if a.cmd == "scan" else a.run
+     res = measure(run, a.bins, roi=not getattr(a, "no_roi", False))
+     for b in res["blocks"]:

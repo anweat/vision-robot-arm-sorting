@@ -72,6 +72,7 @@ class Step:
     action: str | None = None
     note: str = ""
     trim: list = field(default_factory=lambda: [0.0] * 6)
+    preclose_j6: int | None = None
 
     @property
     def command(self) -> list[int]:
@@ -79,9 +80,12 @@ class Step:
         return [round(v + d) for v, d in zip(list(self.joints) + [self.j6], self.trim)]
 
     def to_dict(self) -> dict:
-        return dict(kind=self.kind, name=self.name, joints=[_r(v) for v in self.joints], j6=_r(self.j6),
+        out = dict(kind=self.kind, name=self.name, joints=[_r(v) for v in self.joints], j6=_r(self.j6),
                     command=self.command, trim=[_r(v, 2) for v in self.trim], held=self.held, action=self.action,
                     note=self.note, check=self.check.to_dict())
+        if self.preclose_j6 is not None:
+            out["preclose_j6"] = self.preclose_j6
+        return out
 
 
 @dataclass

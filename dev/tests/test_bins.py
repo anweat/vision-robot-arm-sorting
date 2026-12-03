@@ -280,8 +280,13 @@ class DecideBinsTest(unittest.TestCase):
         self.assertEqual((far['skip'], far['bin']), (None, '2'))
 
     def test_a_block_with_no_bin_for_its_category_is_skipped(self):
-        job = self.decide(self.cube('recyclable', (0.0, 14.1)))[(0.0, 14.1)]
+        job = self.decide(self.cube('unknown', (0.0, 14.1)))[(0.0, 14.1)]
         self.assertIn('no bin', job['skip'])
+
+    def test_four_categories_use_the_pair_mapping(self):
+        for category, number in [('recyclable','2'),('kitchen','2'),('hazardous','3'),('other','3')]:
+            job = self.decide(self.cube(category, (0.0, 14.1)))[(0.0, 14.1)]
+            self.assertEqual((job['skip'],job['bin']),(None,number))
 
     def test_with_no_count_the_scan_is_all_there_is_and_afterwards_the_count_wins(self):
         inside_bin_3 = self.cube('hazardous', (-9.5, 7.3))          # the floor sticker taken for a block
@@ -310,8 +315,9 @@ class DecideBinsTest(unittest.TestCase):
 
     def test_a_full_count_closes_the_bin_for_its_category(self):
         PIPE.STATE_FILE.write_text('{"bins_acrylic_v2_pair": {"2": 4, "3": 0}}')
-        job = self.decide(self.cube('kitchen', (0.5, 15.1)))[(0.5, 15.1)]
-        self.assertIn('full', job['skip'])
+        for category in ['kitchen', 'recyclable']:
+            job = self.decide(self.cube(category, (0.5, 15.1)))[(0.5, 15.1)]
+            self.assertIn('full', job['skip'])
         self.assertIn('bin_full', [e for e, _ in self.events])
 
 

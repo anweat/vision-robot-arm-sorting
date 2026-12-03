@@ -1,0 +1,203 @@
+{
+ "objects": [
+  {
+   "id": 1,
+   "name": "tower_red",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    0.0214,
+    0.2351
+   ],
+   "yaw_deg": -2.2,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.0058,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.631,
+   "colour": "red",
+   "sticker": {
+    "label": "Syringe",
+    "category": "hazardous",
+    "conf": 0.942,
+    "view": "view_00.jpg"
+   },
+   "views": 4,
+   "map_cm": [
+    2.59,
+    16.92
+   ],
+   "source": "colour, detector agrees",
+   "roi": {
+    "n": 2,
+    "map_cm": [
+     2.59,
+     16.92
+    ],
+    "yaw_deg": -2.2,
+    "spread_cm": 0.0,
+    "views": [
+     0,
+     1
+    ]
+   },
+   "checks": {
+    "roi_vs_square_cm": 0.09,
+    "roi_vs_square_deg": 0.8,
+    "detector_vs_roi_cm": 0.05,
+    "detector_vs_square_cm": 0.09,
+    "result": "roi agrees"
+   },
+   "bottom_m": 0.0
+  },
+  {
+   "id": 2,
+   "name": "tower_yellow",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    0.0214,
+    0.2351
+   ],
+   "yaw_deg": -2.2,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.0058,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.631,
+   "colour": "yellow",
+   "sticker": {
+    "label": "Syringe",
+    "category": "hazardous",
+    "conf": 0.942,
+    "view": "view_00.jpg"
+   },
+   "views": 4,
+   "map_cm": [
+    2.59,
+    16.92
+   ],
+   "source": "colour, detector agrees",
+   "roi": {
+    "n": 2,
+    "map_cm": [
+     2.59,
+     16.92
+    ],
+    "yaw_deg": -2.2,
+    "spread_cm": 0.0,
+    "views": [
+     0,
+     1
+    ]
+   },
+   "checks": {
+    "roi_vs_square_cm": 0.09,
+    "roi_vs_square_deg": 0.8,
+    "detector_vs_roi_cm": 0.05,
+    "detector_vs_square_cm": 0.09,
+    "result": "roi agrees"
+   },
+   "bottom_m": 0.03
+  },
+  {
+   "id": 3,
+   "name": "floor_blue",
+   "kind": "block",
+   "class": "recyclable",
+   "centre_m": [
+    -0.0354,
+    0.1831
+   ],
+   "yaw_deg": 3.0,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.0065,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.621,
+   "colour": "blue",
+   "sticker": {
+    "label": "Newspaper",
+    "category": "recyclable",
+    "conf": 0.936,
+    "view": "view_00.jpg"
+   },
+   "views": 3,
+   "map_cm": [
+    -3.0,
+    11.8
+   ],
+   "source": "colour, detector agrees",
+   "roi": null,
+   "checks": {
+    "result": "no roi"
+   },
+   "bottom_m": 0.0
+  },
+  {
+   "id": 4,
+   "name": "floor_green",
+   "kind": "block",
+   "class": "kitchen",
+   "centre_m": [
+    0.085,
+    0.2503
+   ],
+   "yaw_deg": 12.3,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.0065,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.433,
+   "colour": "green",
+   "sticker": {
+    "label": "Fish_bone",
+    "category": "kitchen",
+    "conf": 0.901,
+    "view": "view_02.jpg"
+   },
+   "views": 3,
+   "map_cm": [
+    9.04,
+    18.52
+   ],
+   "source": "colour, detector agrees",
+   "roi": {
+    "n": 3,
+    "map_cm": [
+     9.04,
+     18.52
+    ],
+    "yaw_deg": 12.3,
+    "spread_cm": 0.0,
+    "views": [
+     3,
+     4,
+     4
+    ]
+   },
+   "checks": {
+    "roi_vs_square_cm": 0.18,
+    "roi_vs_square_deg": 3.3,
+    "detector_vs_roi_cm": 0.07,
+    "detector_vs_square_cm": 0.11,
+    "result": "roi agrees"
+   },
+   "bottom_m": 0.0
+  }
+ ],
+ "table_z_m": -0.0087,
+ "placed_by": "PR8 replay: confirmed tower model + remaining-scan floor objects"
+}

@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03",
+  "card": "HT11 叠塔复测（place_offset 标定后）",
+  "build": "01a1bc8 + 当天修复；trims.place_offset_m = [0.0091, 0.0005, 0]",
+  "run": {
+    "session": "ht11h",
+    "scan": "真块 2：b1 other (3.1,23.5)、b2 kitchen (-3.0,23.0)",
+    "flow": "b2 作塔底 → b1 叠上去，15 步；grasp 19 s、check holding 127°、place 26 s",
+    "result": "放好 1，夹空 0，跳过 0",
+    "plan_target": [-3.19, 23.9],
+    "plan_yaw": 6.0,
+    "rescan_after": {"block": "b2", "centre_cm": [-4.12, 23.09], "yaw_deg": 12.0},
+    "offset_vs_target_cm": {"dx": -0.93, "dy": -0.81, "distance": 1.23},
+    "offset_vs_base_centre_cm": {"base": [-3.0, 23.0], "top": [-4.12, 23.09], "distance": 1.12}
+  },
+  "comparison": {
+    "before_calibration": {"session": "ht11g", "offset": "目视 1–1.5 cm", "plan_vs_actual": "未量化"},
+    "table_place_calibration": {"sample": "目标 (-1.00,19.00)→(-0.94,18.09)", "error_cm": 0.91, "direction": "-y（朝向臂）"},
+    "table_place_after": {"sample": "目标 (2.04,20.90)→(2.20,20.97)", "error_cm": 0.17, "direction": "+x/+y"},
+    "stack_after": {"error_cm": 1.23, "direction": "-x/-y"}
+  },
+  "analysis": "两次桌面放置（同一块）在标定前后从 0.91 cm 收到 0.17 cm，说明 base 系 trim 对‘桌面放置’有效。但叠塔这一轮的偏差方向（-x/-y）与标定样本（-y）不同，一个 base 系固定 trim 解释不了；两种可能：(a) 误差随姿态/朝向变（gripper 系），(b) 塔上块的扫描中心本身有偏差（只能看到上层，下层贴纸边会拉偏中心估计）。",
+  "verdict": {
+    "stack_built": true,
+    "precision": "偏心 1.1–1.2 cm，未达到 ±3 mm 目标",
+    "not_conclusive": "用塔上块的重扫结果做精度评价不可靠；应以桌面放置的多方向样本为准"
+  },
+  "next": [
+    "做 2–3 次桌面放置，目标分布在 x = +4 / -4 / +2 等不同方位，量偏差拟合 base 系两分量；只有拟合稳定（各向差异 < 3 mm）才回到叠塔",
+    "若要评估叠塔精度，用‘上层块相对下层块’的近看（refine: block）而不是整场重扫",
+    "J6 偶发不响应今天出现 2 次（HT09 首轮、以及 11-25 同类记录），建议在 grasp 的合爪后加一次回读重发保护"
+  ]
+}

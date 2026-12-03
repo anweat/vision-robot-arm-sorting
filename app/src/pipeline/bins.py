@@ -129,6 +129,13 @@ class BinSet:
         self.slots: dict[int, list[int]] = {}      # per bin, the slot indices the arm can reach (decide_bins fills it)
 
     def of_category(self, category: str) -> Bin | None:
+        if __package__:
+            from .bin_routing import routes
+        else:  # run.py also imports this module directly from src/pipeline
+            from bin_routing import routes
+        mapping = routes(self.name)
+        if mapping is not None:
+            return self.bins.get(mapping.get(category))
         return next((b for b in self.bins.values() if b.category == category), None)
 
     def containing(self, base_xy, margin_m: float = 0.0) -> Bin | None:

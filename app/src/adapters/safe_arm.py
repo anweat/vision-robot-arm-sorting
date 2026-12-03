@@ -221,12 +221,25 @@ class Arm:
             time.sleep(0.02)
         return out
 
+    I2C_RETRIES = 3             # 2026-12-03: the expansion board occasionally does not ACK on i2c7
+    I2C_RETRY_S = 0.05          # ("slave address not acknowledged", 70+ times in one session); a NAK used to
+                                # abort a whole step, so the same write is re-sent a couple of times first.
+
     def write6(self, pose: Sequence[int], duration_ms: int) -> None:
-        buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            self.dev.Arm_serial_servo_write6(*pose, duration_ms)
-        if buf.getvalue().strip():
-            raise MotionError(f"Arm_serial_servo_write6 reported: {buf.getvalue().strip()}")
+        """Send one six-servo command. An I2C error is re-sent (same pose, same duration, so re-sending is
+        harmless); anything else, or the last attempt failing, raises as before."""
+        text = ""
+        for attempt in range(self.I2C_RETRIES):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                self.dev.Arm_serial_servo_write6(*pose, duration_ms)
+            text = buf.getvalue().strip()
+            if not text:
+                return
+            if "I2C" not in text.upper() or attempt == self.I2C_RETRIES - 1:
+                break
+            time.sleep(self.I2C_RETRY_S)
+        raise MotionError(f"Arm_serial_servo_write6 reported: {text}")
 
 
 class Logger:

@@ -1,0 +1,169 @@
+{
+  "evidence_type": "simulation_audit_only",
+  "runs": [
+    {
+      "file": "data\\convergence-batch3\\vertical-air-fine\\report.json",
+      "sha256": "29f2f0ebc5ee21204c744210f9f43964543937c4830f5c1635365e46b362b69b",
+      "scenario": "vertical",
+      "overrides": {
+        "tuning": {
+          "execute": {
+            "air": {
+              "enabled": true
+            }
+          },
+          "search": {
+            "fine_retry": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      "seed": 3,
+      "sim_speed": 4.0,
+      "cases": [
+        {
+          "case": "stack",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 6.86,
+          "off_target_mm": 2.0
+        },
+        {
+          "case": "stack2",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 2,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 10.32,
+          "off_target_mm": 0.7
+        },
+        {
+          "case": "unstack",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 1,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 10.38,
+          "off_target_mm": 1.7
+        },
+        {
+          "case": "bin_set",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 10.32,
+          "off_target_mm": 4.0
+        },
+        {
+          "case": "bin_drop",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 2,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 9.02,
+          "off_target_mm": 6.1
+        }
+      ],
+      "strict_no_contact_pass": false
+    },
+    {
+      "file": "data\\convergence-batch3\\scan-place-air-fine\\report.json",
+      "sha256": "8f26a29243ba190ffc6425aee91c980dddd7fdb95b50bd0260d5935461ba19a4",
+      "scenario": "scan_place",
+      "overrides": {
+        "fault": {
+          "stop_short_deg": 1.5
+        },
+        "tuning": {
+          "execute": {
+            "air": {
+              "enabled": true
+            }
+          },
+          "search": {
+            "fine_retry": {
+              "enabled": true
+            }
+          }
+        }
+      },
+      "seed": 7,
+      "sim_speed": 4.0,
+      "cases": [
+        {
+          "case": "kitchen",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 0,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": true,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 5.29,
+          "off_target_mm": 0.8
+        },
+        {
+          "case": "other",
+          "planned": true,
+          "executed": true,
+          "scenario_ok": true,
+          "contacts": {
+            "contacts": 0,
+            "block_contacts": 2,
+            "platform_contacts": 0
+          },
+          "strict_no_contact_pass": false,
+          "reasons": [],
+          "stopped": null,
+          "execute_s": 5.95,
+          "off_target_mm": 6.1
+        }
+      ],
+      "strict_no_contact_pass": false
+    }
+  ],
+  "note": "scenario_ok is the original bench verdict; strict acceptance additionally requires execution and all three contact counters equal to zero."
+}

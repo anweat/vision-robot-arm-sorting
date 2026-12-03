@@ -70,13 +70,15 @@ def load(name_or_path) -> dict:
 
 # ---------------------------------------------------------------------------------------------------- one run
 
-def resolve_to(to: dict, sim: H.Sim, ids: dict, block: dict, world: dict) -> dict:
+def resolve_to(to: dict, sim: H.Sim, ids: dict, block: dict, world: dict, bins_design=None) -> dict:
     """A case's `to` with tags turned into the simulator's ids and `bin: auto` into the bin of the block's class."""
     to = dict(to)
     if "stack_on" in to:
         to["stack_on"] = ids[to["stack_on"]]
     if to.get("bin") == "auto":
-        to["bin"] = sim.bin_of(block["category"], world)
+        from pipeline.bin_routing import scene_bin
+        target = scene_bin(sim.located(bins_design, world)['objects'], block['category'])
+        to["bin"] = target['name'] if target else None
         if to["bin"] is None:
             raise RuntimeError(f"no bin stands for {block['category']}")
     return to
@@ -132,7 +134,11 @@ def run_once(sim: H.Sim, sc: dict, ov: H.Overrides, seed: int, out: Path) -> dic
             row = dict(case=name, block=block_id)
             try:
                 pick = locate_case(sim, sess, sc, w, block_id)
-                to = resolve_to(case["to"], sim, ids, b0, w)
+                detected = next(o for o in sess.load('located.json')['objects'] if o['name'] == pick)
+                row.update(category_truth=b0['category'], category_located=detected.get('class'))
+                route_block = dict(b0, category=detected.get('class'))
+                to = resolve_to(case["to"], sim, ids, route_block, w, sc.get('bins'))
+                expected_to = resolve_to(case['to'], sim, ids, b0, w, sc.get('bins'))
                 ST.build_map(sess, tuning=tu)
                 rb = sim.pose()
                 task = dict(pick=pick, to=to, start=rb[:5], start_j6=rb[5], tuning=tuning)
@@ -169,6 +175,12 @@ def run_once(sim: H.Sim, sc: dict, ov: H.Overrides, seed: int, out: Path) -> dic
                                 off_target_mm=round(math.dist(b["base_cm"][:2], want) * 10, 1),
                                 **{k: c1[k] - c0[k] for k in c0})
             row["ok"] = judge(case.get("expect") or {}, landed, b, ids, ex["ok"])
+            if 'bin' in to:
+                actual = next((f"bin{p['number']}" for p in w2['props']
+                               if p.get('id') == b.get('inside') and p.get('number') is not None), None)
+                row['truth']['inside_bin'] = actual
+                row['truth']['expected_bin'] = expected_to['bin']
+                row['ok'] = row['ok'] and actual == expected_to['bin']
             report["cases"].append(row)
             print(json.dumps(row, ensure_ascii=False))
     finally:

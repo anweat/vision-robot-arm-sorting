@@ -1,0 +1,423 @@
+{
+ "backend": "console",
+ "steps": 5,
+ "done": 5,
+ "ok": true,
+ "stopped": null,
+ "phases": [
+  "pick"
+ ],
+ "motion": "steps",
+ "rows": [
+  {
+   "event": "step",
+   "i": 0,
+   "plan": "pick",
+   "name": "to hover",
+   "kind": "move",
+   "sent": [
+    85,
+    52,
+    58,
+    17,
+    96
+   ],
+   "command": [
+    85,
+    52,
+    58,
+    17,
+    96,
+    30
+   ],
+   "readback": [
+    86.20093423400768,
+    52.06520683493644,
+    57.16757975491298,
+    15.883778225287983,
+    95.05316794230866,
+    30
+   ],
+   "seconds": 1.289599,
+   "execution_policy": "precise",
+   "deviation_deg": 1.2,
+   "timing": {
+    "total_s": 1.289599,
+    "command_rpc_s": 1.276704,
+    "readback_rpc_s": 0.012846,
+    "other_s": 5e-05,
+    "resend_count": 0,
+    "controller": [
+     {
+      "clock": "controller perf_counter",
+      "time_scale": 4.0,
+      "segments": [
+       {
+        "index": 0,
+        "speed_deg_s": 20.0,
+        "send_s": 0.0026628999999047664,
+        "wait_s": 0.15019069999993917,
+        "readback_s": 1.1800000038419967e-05,
+        "segment_ms": 400,
+        "settle_ms": 200
+       },
+       {
+        "index": 1,
+        "speed_deg_s": 20.0,
+        "send_s": 0.002554600000166829,
+        "wait_s": 0.15059980000000905,
+        "readback_s": 9.399999953529914e-06,
+        "segment_ms": 400,
+        "settle_ms": 200
+       },
+       {
+        "index": 2,
+        "speed_deg_s": 20.0,
+        "send_s": 0.0028322999999090825,
+        "wait_s": 0.15041969999992943,
+        "readback_s": 8.299999990413198e-06,
+        "segment_ms": 400,
+        "settle_ms": 200
+       },
+       {
+        "index": 3,
+        "speed_deg_s": 20.0,
+        "send_s": 0.0032223000000612956,
+        "wait_s": 0.15055920000008882,
+        "readback_s": 1.1900000117748277e-05,
+        "segment_ms": 400,
+        "settle_ms": 200
+       },
+       {
+        "index": 4,
+        "speed_deg_s": 20.0,
+        "send_s": 0.00249959999996463,
+        "wait_s": 0.1506127000000106,
+        "readback_s": 1.1900000117748277e-05,
+        "segment_ms": 400,
+        "settle_ms": 200
+       },
+       {
+        "index": 5,
+        "speed_deg_s": 20.0,
+        "send_s": 0.0031426999998984684,
+        "wait_s": 0.15009349999991173,
+        "readback_s": 1.1899999890374602e-05,
+        "segment_ms": 400,
+        "settle_ms": 200
+       },
+       {
+        "index": 6,
+        "speed_deg_s": 20.0,
+        "send_s": 0.0025215999999090855,
+        "wait_s": 0.1504085000001396,
+        "readback_s": 1.929999984895403e-05,
+        "segment_ms": 400,
+        "settle_ms": 200
+       }
+      ],
+      "total_s": 1.1737801000001582,
+      "other_s": 0.10137550000035844
+     }
+    ],
+    "segment_count": 7,
+    "speed_deg_s": [
+     20.0
+    ]
+   }
+  },
+  {
+   "event": "step",
+   "i": 1,
+   "plan": "pick",
+   "name": "open",
+   "kind": "gripper",
+   "sent": "open",
+   "command": [
+    85,
+    52,
+    58,
+    17,
+    96,
+    30
+   ],
+   "readback": [
+    86.20093423400768,
+    52.06520683493644,
+    57.16757975491298,
+    16.875801405898525,
+    95.16030511810155,
+    30
+   ],
+   "seconds": 0.210136,
+   "execution_policy": "precise",
+   "timing": {
+    "total_s": 0.210136,
+    "command_rpc_s": 0.19778,
+    "readback_rpc_s": 0.012324,
+    "other_s": 3.2e-05,
+    "resend_count": 0,
+    "controller": [
+     {
+      "clock": "controller perf_counter",
+      "time_scale": 4.0,
+      "segments": [
+       {
+        "index": 0,
+        "speed_deg_s": 20.0,
+        "send_s": 0.0028362999998989835,
+        "wait_s": 0.15018340000005992,
+        "readback_s": 9.69999996414117e-06,
+        "segment_ms": 400,
+        "settle_ms": 200
+       }
+      ],
+      "total_s": 0.16985269999986485,
+      "other_s": 0.01682329999994181
+     }
+    ],
+    "segment_count": 1,
+    "speed_deg_s": [
+     20.0
+    ]
+   }
+  },
+  {
+   "event": "step",
+   "i": 2,
+   "plan": "pick",
+   "name": "descend",
+   "kind": "move",
+   "sent": [
+    85,
+    56,
+    30,
+    40,
+    96
+   ],
+   "command": [
+    85,
+    56,
+    30,
+    40,
+    96,
+    30
+   ],
+   "readback": [
+    85.3888682110321,
+    54.94209828638422,
+    30.107464863280434,
+    39.02740008990073,
+    95.94930645194684,
+    30
+   ],
+   "seconds": 0.779904,
+   "execution_policy": "precise",
+   "deviation_deg": 1.1,
+   "timing": {
+    "total_s": 0.779904,
+    "command_rpc_s": 0.77717,
+    "readback_rpc_s": 0.002699,
+    "other_s": 3.5e-05,
+    "resend_count": 0,
+    "controller": [
+     {
+      "clock": "controller perf_counter",
+      "time_scale": 4.0,
+      "segments": [
+       {
+        "index": 0,
+        "speed_deg_s": 20.0,
+        "send_s": 0.0026662000000214903,
+        "wait_s": 0.15051360000006753,
+        "readback_s": 7.599999889862374e-06,
+        "segment_ms": 400,
+        "settle_ms": 200
+       },
+       {
+        "index": 1,
+        "speed_deg_s": 20.0,
+        "send_s": 0.002598000000034517,
+        "wait_s": 0.15056299999992007,
+        "readback_s": 9.999999974752427e-06,
+        "segment_ms": 400,
+        "settle_ms": 200
+       },
+       {
+        "index": 2,
+        "speed_deg_s": 20.0,
+        "send_s": 0.002463499999976193,
+        "wait_s": 0.15038000000004104,
+        "readback_s": 7.999999979801942e-06,
+        "segment_ms": 400,
+        "settle_ms": 200
+       },
+       {
+        "index": 3,
+        "speed_deg_s": 20.0,
+        "send_s": 0.002731199999971068,
+        "wait_s": 0.15020190000018374,
+        "readback_s": 9.500000032858225e-06,
+        "segment_ms": 400,
+        "settle_ms": 200
+       }
+      ],
+      "total_s": 0.6676253000000543,
+      "other_s": 0.05547279999996135
+     }
+    ],
+    "segment_count": 4,
+    "speed_deg_s": [
+     20.0
+    ]
+   }
+  },
+  {
+   "event": "step",
+   "i": 3,
+   "plan": "pick",
+   "name": "grip",
+   "kind": "gripper",
+   "sent": "grip",
+   "command": [
+    85,
+    56,
+    30,
+    40,
+    96,
+    133
+   ],
+   "readback": [
+    85.35808193101288,
+    55.311994427566276,
+    30.107464863280434,
+    39.499501139901554,
+    95.94930645194684,
+    129
+   ],
+   "seconds": 0.195912,
+   "execution_policy": "precise",
+   "grip_result": "holding",
+   "timing": {
+    "total_s": 0.195912,
+    "command_rpc_s": 0.172787,
+    "readback_rpc_s": 0.023094,
+    "other_s": 3.1e-05,
+    "resend_count": 0,
+    "controller": [
+     {
+      "clock": "controller perf_counter",
+      "time_scale": 4.0,
+      "segments": [
+       {
+        "index": 0,
+        "speed_deg_s": 20.0,
+        "send_s": 0.0026688000000376633,
+        "wait_s": 0.1501824999998007,
+        "readback_s": 1.0800000154631562e-05,
+        "segment_ms": 400,
+        "settle_ms": 200
+       }
+      ],
+      "total_s": 0.166783599999917,
+      "other_s": 0.01392149999992398
+     }
+    ],
+    "segment_count": 1,
+    "speed_deg_s": [
+     20.0
+    ]
+   }
+  },
+  {
+   "event": "step",
+   "i": 4,
+   "plan": "pick",
+   "name": "lift",
+   "kind": "move",
+   "sent": [
+    85,
+    52,
+    58,
+    17,
+    96
+   ],
+   "command": [
+    85,
+    52,
+    58,
+    17,
+    96,
+    133
+   ],
+   "readback": [
+    85.03408825229033,
+    53.10063013201691,
+    57.971198793449744,
+    18.328907772237187,
+    95.94930645194684,
+    129
+   ],
+   "seconds": 0.80889,
+   "execution_policy": "precise",
+   "deviation_deg": 1.3,
+   "timing": {
+    "total_s": 0.80889,
+    "command_rpc_s": 0.803234,
+    "readback_rpc_s": 0.00561,
+    "other_s": 4.6e-05,
+    "resend_count": 0,
+    "controller": [
+     {
+      "clock": "controller perf_counter",
+      "time_scale": 4.0,
+      "segments": [
+       {
+        "index": 0,
+        "speed_deg_s": 20.0,
+        "send_s": 0.002987899999880028,
+        "wait_s": 0.1500628000001143,
+        "readback_s": 1.2299999980314169e-05,
+        "segment_ms": 400,
+        "settle_ms": 200
+       },
+       {
+        "index": 1,
+        "speed_deg_s": 20.0,
+        "send_s": 0.0035731000000396307,
+        "wait_s": 0.1504434000000856,
+        "readback_s": 1.3999999964653398e-05,
+        "segment_ms": 400,
+        "settle_ms": 200
+       },
+       {
+        "index": 2,
+        "speed_deg_s": 20.0,
+        "send_s": 0.007691700000123092,
+        "wait_s": 0.15045880000002398,
+        "readback_s": 1.5599999869664316e-05,
+        "segment_ms": 400,
+        "settle_ms": 200
+       },
+       {
+        "index": 3,
+        "speed_deg_s": 20.0,
+        "send_s": 0.004263000000037209,
+        "wait_s": 0.1504175000000032,
+        "readback_s": 1.3000000080864993e-05,
+        "segment_ms": 400,
+        "settle_ms": 200
+       }
+      ],
+      "total_s": 0.6909290000000965,
+      "other_s": 0.07097589999989395
+     }
+    ],
+    "segment_count": 4,
+    "speed_deg_s": [
+     20.0
+    ]
+   }
+  }
+ ]
+}

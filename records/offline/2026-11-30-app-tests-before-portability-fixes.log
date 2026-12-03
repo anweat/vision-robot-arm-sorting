@@ -1,0 +1,137 @@
+.........................s........................................................................E...................................................................................ok
+{"t": 1796029285.6034575, "event": "step", "session": "alone", "step": "scan", "state": "started"}
+{"t": 1796029285.6289062, "event": "step", "session": "alone", "step": "scan", "state": "done", "result": "done", "summary": "找到 2 块、1 个桶"}
+{"result": "done", "summary": "找到 2 块、1 个桶", "data": {"blocks": 2, "dir": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmpr_j8w008\\alone\\scan_01", "noise": []}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmpr_j8w008\\alone"}
+{"t": 1796029285.6361036, "event": "step", "session": "alone", "step": "plan", "state": "started", "block": "b1"}
+{"t": 1796029286.6081812, "event": "step", "session": "alone", "step": "plan", "state": "done", "result": "ok", "summary": "11 步，去 bin2", "block": "b1"}
+{"result": "ok", "summary": "11 步，去 bin2", "data": {"steps": 11, "tiers": {"grasp": "full", "place": "full"}, "aligned": true}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmpr_j8w008\\alone"}
+{"t": 1796029286.6158714, "event": "step", "session": "alone", "step": "plan", "state": "started", "block": "b2"}
+{"t": 1796029286.6164916, "event": "step", "session": "alone", "step": "plan", "state": "failed", "result": "no_destination", "summary": "b2（other）没有对应的桶", "block": "b2"}
+{"result": "no_destination", "summary": "b2（other）没有对应的桶", "data": {}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmpr_j8w008\\alone"}
+{"t": 1796029286.6291132, "event": "step", "session": "alone", "step": "grasp", "state": "started", "block": "b1"}
+{"t": 1796029286.640295, "event": "step", "session": "alone", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b1"}
+{"result": "done", "summary": "抓取 5 步完成", "data": {}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmpr_j8w008\\alone"}
+{"t": 1796029286.6532986, "event": "step", "session": "alone", "step": "check", "state": "started", "block": "b1"}
+{"t": 1796029286.6555624, "event": "step", "session": "alone", "step": "check", "state": "done", "result": "holding", "summary": "夹住（读回 133.0°）", "block": "b1"}
+.....................................................................EE...........................C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 404: 'Not Found'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+.C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 501: 'Not Implemented'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 409: 'Conflict'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+..C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 400: 'Bad Request'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+.....................................sss.......................................sss.......................................C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 403: 'Forbidden'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+...----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 63672)
+.Traceback (most recent call last):
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 498, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 464, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+.----------------------------------------
+C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 415: 'Unsupported Media Type'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+..........----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 49193)
+Traceback (most recent call last):
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 498, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\http\server.py", line 464, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+----------------------------------------
+..FFC:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 401: 'Unauthorized'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+..
+======================================================================
+ERROR: test_the_checked_in_schema_is_the_one_the_code_generates (test_log_contract.ContractTest.test_the_checked_in_schema_is_the_one_the_code_generates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\tests\test_log_contract.py", line 66, in test_the_checked_in_schema_is_the_one_the_code_generates
+    on_disk = json.loads((ROOT / 'contracts/log_event.schema.json').read_text(encoding='utf-8'))
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\pathlib\__init__.py", line 788, in read_text
+    return f.read()
+           ~~~~~~^^
+  File "<frozen codecs>", line 325, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc1 in position 753: invalid start byte
+
+======================================================================
+ERROR: test_execute_writes_six_values_in_small_steps (test_safe_arm.SafeArmTest.test_execute_writes_six_values_in_small_steps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\tests\test_safe_arm.py", line 211, in test_execute_writes_six_values_in_small_steps
+    arm, fake = self.make(execute=True)
+                ~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\tests\test_safe_arm.py", line 200, in make
+    return safe_arm.SafeArm(execute=execute, log_dir=Path(tempfile.mkdtemp()), arm=fake), fake
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\src\adapters\safe_arm.py", line 331, in __init__
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+
+======================================================================
+ERROR: test_resistance_retreats_to_last_verified_pose (test_safe_arm.SafeArmTest.test_resistance_retreats_to_last_verified_pose)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\tests\test_safe_arm.py", line 225, in test_resistance_retreats_to_last_verified_pose
+    arm = safe_arm.SafeArm(execute=True, log_dir=Path(tempfile.mkdtemp()), arm=fake)
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\src\adapters\safe_arm.py", line 331, in __init__
+    import fcntl
+ModuleNotFoundError: No module named 'fcntl'
+
+======================================================================
+FAIL: test_the_default_start_runs_the_verified_pipeline_with_its_options (test_web_serve.StartTaskChoiceTest.test_the_default_start_runs_the_verified_pipeline_with_its_options)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\tests\test_web_serve.py", line 543, in test_the_default_start_runs_the_verified_pipeline_with_its_options
+    self.assertTrue(cmd[1].endswith('src/pipeline/task.py'))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_the_step_flow_is_still_there_when_asked_for (test_web_serve.StartTaskChoiceTest.test_the_step_flow_is_still_there_when_asked_for)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\30817\vision-robot-arm-sorting-convergence\app\tests\test_web_serve.py", line 551, in test_the_step_flow_is_still_there_when_asked_for
+    self.assertTrue(cmd[1].endswith('src/flow/orchestrator.py'))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 425 tests in 94.432s
+
+FAILED (failures=2, errors=3, skipped=7)
+{"result": "holding", "summary": "夹住（读回 133.0°）", "data": {"grip_result": "holding", "j6_at_grip": 133.0, "j6_after_lift": 133.0}, "session": "C:\\Users\\Liuziyi\\AppData\\Local\\Temp\\tmpr_j8w008\\alone"}
+{"t": 1796029291.917, "event": "plan", "label": "", "execute": false, "current": [90, 104, 5, 6, 95, 11], "target": [70, 105, 5, 5, 95, 11], "segments": 4, "keep_out_margin_cm": 1.7}

@@ -88,6 +88,8 @@ class Runner:
         self.block_alarmed = False
         self.block_started = 0.0
         self.counts = dict(sorted=0, missed=0, skipped=0, alarms=0)
+        self.cleared = 0
+        self.stack_sorted = set()
         self.last: SP.Outcome | None = None
         self.retrying = 0
 
@@ -112,6 +114,8 @@ class Runner:
             self.emit("stopped", reason=reason)
         out = dict(state=state, reason=reason, seconds=round(time.time() - began, 1), session=str(self.ctx.sess.path),
                    **self.counts)
+        if self.cleared:
+            out['cleared'] = self.cleared
         self.emit("step", session=sid, step="flow", state=state, path="",
                   summary=reason or f"放好 {self.counts['sorted']}，夹空 {self.counts['missed']}，跳过 {self.counts['skipped']}")
         self.ctx.sess.save("flow_result.json", out)
@@ -121,9 +125,23 @@ class Runner:
         """Before anything moves: a script that needs a capability the board does not have yet is refused whole,
         rather than stopping halfway with the arm somewhere in the middle of the table."""
         c = FS.check(self.script)
-        if c["unavailable"]:
+        if not c['ok']:
+            raise StopFlow('脚本校验失败：' + '；'.join(e['message'] for e in c['errors']))
+        def bounded(a):
+            if isinstance(a, dict):
+                if a.get('step') == 'scan' and isinstance((a.get('with') or {}).get('refine'), dict):
+                    return True
+                return any(bounded(v) for v in a.values())
+            return isinstance(a, list) and any(bounded(v) for v in a)
+        if self.ctx.really and ('look' in c['uses'] or bounded(self.script)):
+            if not SP.ST._is_sim(SP.ST._use_console(self.ctx.console)):
+                raise StopFlow('复看/有界补拍候选仅限仿真，整份脚本在任何动作前拒绝实机执行')
+        unavailable = [u for u in c['unavailable'] if not (
+            CAPABILITIES[u].get('simulation_only') and self.ctx.really
+            and SP.ST._is_sim(SP.ST._use_console(self.ctx.console)))]
+        if unavailable:
             raise StopFlow("脚本用到了还不可用的能力：" + "；".join(
-                f"{u}（{CAPABILITIES[u]['needs']}）" for u in c["unavailable"]))
+                f"{u}（{CAPABILITIES[u]['needs']}）" for u in unavailable))
 
     def actions(self, actions, in_block: bool, path: str = "steps") -> None:
         for i, a in enumerate(actions):
@@ -176,13 +194,28 @@ class Runner:
             elif self.retrying:                     # inside retry.do: end this attempt, let retry judge
                 raise AttemptFailed(out.result)
             else:                                   # nobody said what to do with this result
-                self.alarm(f"{name}_{out.result}", "skip_block" if in_block else "stop", out.summary)
+                self.alarm(f"{name}_{out.result}", CAPABILITIES[name].get("failure_action", "skip_block" if in_block else "stop"), out.summary)
         return out
 
     def for_each(self, a: dict, path: str = "") -> None:
         if self.ctx.scene is None:
             raise StopFlow("for_each blocks 之前没有扫描结果")
-        for block in SP.order_blocks(self.ctx.scene, a.get("order", "reach")):
+        if a.get("order") == "stack_plan":
+            # 2026-12-03：orchestrator.py 是被当脚本直接跑的（__package__ 为空），相对 import 会抛
+            # “attempted relative import with no known parent package”。以前这句写在分支外面，
+            # 于是任何带 for_each 的脚本（包括 stack.yaml 的 order: reach）都会在扫描后崩掉。
+            from flow import stack_order
+            blocks = stack_order.blocks(self.ctx, int(a['do'][0]['with'].get('levels', SP.TOWER_LEVELS)))
+            try:
+                self._each_blocks(blocks, a, path)
+            except stack_order.StackBlocked as exc:
+                raise StopFlow(str(exc)) from exc
+        else:
+            self._each_blocks(SP.order_blocks(self.ctx.scene, a.get("order", "reach")), a, path)
+        self.ctx.block = None
+
+    def _each_blocks(self, blocks, a, path):
+        for block in blocks:
             self.ctx.block = dict(block)
             self.block_alarmed = False
             self.block_started = time.time()
@@ -194,7 +227,6 @@ class Runner:
             limit = int(self.script.get("stop_after_alarms", 3))
             if self.alarm_streak >= limit:
                 raise StopFlow(f"连续 {limit} 块报警，整轮停止")
-        self.ctx.block = None
 
     def retry(self, r: dict, in_block: bool, path: str = "") -> None:
         for attempt in range(1, r["times"] + 1):
@@ -235,6 +267,17 @@ class Runner:
         cube, cat = SP.map_cm(b), b.get("class")
         seconds = round(time.time() - self.block_started, 1)
         why = reason or (self.last.summary if self.last else "")
+        if what == 'sorted' and b.get('_stack_buffer'):
+            if b['name'] in self.stack_sorted:
+                self.stack_sorted.remove(b['name'])
+                self.counts['sorted'] -= 1
+            self.cleared += 1
+            self.emit('pipeline_cleared',cube=cube,category=cat,bin='table',seconds=seconds,source='flow')
+            return
+        if what == 'sorted' and b.get('_stack_attempt'):
+            if b['name'] in self.stack_sorted:
+                return
+            self.stack_sorted.add(b['name'])
         self.counts[what] += 1
         if what == "sorted":
             self.emit("pipeline_sorted", cube=cube, category=cat, bin=b.get("bin", "table"), seconds=seconds,

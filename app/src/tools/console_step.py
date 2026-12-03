@@ -102,8 +102,11 @@ class Session:
     def cart(self, axis, amount):
         return self._post('/api/cartesian', {'axis': axis, 'amount': amount, 'revision': self.revision})
 
-    def grip(self, action):
-        return self._post('/api/gripper', {'action': action, 'revision': self.revision})
+    def grip(self, action, preclose_deg=None):
+        body = {'action': action, 'revision': self.revision}
+        if preclose_deg is not None:
+            body['preclose_deg'] = preclose_deg
+        return self._post('/api/gripper', body)
 
     def trajectory(self, waypoints, stops=()):
         """A series of poses as one continuous move (/api/trajectory, docs/current/42 §4): the console checks the

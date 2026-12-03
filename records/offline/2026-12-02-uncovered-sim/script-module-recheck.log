@@ -1,0 +1,32 @@
+test_catalog_is_json_and_complete (test_script.CheckTest.test_catalog_is_json_and_complete) ... ok
+test_parse_errors_are_reported_not_raised (test_script.CheckTest.test_parse_errors_are_reported_not_raised) ... ok
+test_problems_point_at_their_line (test_script.CheckTest.test_problems_point_at_their_line) ... ok
+test_required_param (test_script.CheckTest.test_required_param) ... ok
+test_shipped_scripts_have_no_errors (test_script.CheckTest.test_shipped_scripts_have_no_errors) ... ok
+test_warnings_do_not_block (test_script.CheckTest.test_warnings_do_not_block) ... ok
+test_list_get_check (test_script.GatewayTest.test_list_get_check) ... C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 404: 'Not Found'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_run_preset_is_the_script (test_script.GatewayTest.test_run_preset_is_the_script) ... C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 501: 'Not Implemented'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 409: 'Conflict'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_run_script_refuses_before_spawning (test_script.GatewayTest.test_run_script_refuses_before_spawning) ... ok
+test_save_writes_an_event_and_conflicts (test_script.GatewayTest.test_save_writes_an_event_and_conflicts) ... C:\Users\Liuziyi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 400: 'Bad Request'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_dance_is_joints_and_light (test_script.RunTest.test_dance_is_joints_and_light) ... ok
+test_every_capability_has_an_implementation (test_script.RunTest.test_every_capability_has_an_implementation) ... ok
+test_gripper_check_runs_and_steps_carry_paths (test_script.RunTest.test_gripper_check_runs_and_steps_carry_paths) ... ok
+test_repeat_and_wait_gesture (test_script.RunTest.test_repeat_and_wait_gesture) ... ok
+test_resistance_is_logged_as_stall (test_script.RunTest.test_resistance_is_logged_as_stall) ... ok
+test_scan_noise_filter (test_script.RunTest.test_scan_noise_filter) ... ok
+test_unavailable_capability_is_refused_before_anything_moves (test_script.RunTest.test_unavailable_capability_is_refused_before_anything_moves) ... ok
+test_led_and_beep (test_script.SignalTest.test_led_and_beep) ... ok
+test_save_conflict_delete (test_script.StoreTest.test_save_conflict_delete) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 11.503s
+
+OK

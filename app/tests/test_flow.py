@@ -70,6 +70,31 @@ class FlowTest(unittest.TestCase):
         self.assertFalse(r["ok"])
         self.assertEqual(r["done"], 3)
 
+    def test_a_grip_the_servo_ignored_is_sent_once_more(self):
+        """2026-12-03 实机两次：合爪指令发下去了，J6 停在张开值不动（伺服偶发不响应）。execute 要重发一次。"""
+
+        class Forgetful(ST.DryRun):
+            def __init__(self, start6, ignore=1):
+                super().__init__(start6)
+                self.ignore, self.grips = ignore, 0
+
+            def gripper(self, action, j6, preclose_j6=None):
+                if action == "grip":
+                    self.grips += 1
+                    if self.grips <= self.ignore:
+                        return "ignored"            # 伺服吞了这条命令：pose 不变
+                return super().gripper(action, j6, preclose_j6=preclose_j6)
+
+        p = ST.plan(self.sess, dict(pick="b1", to={"table_m": [-0.05, 0.20]}))
+        self.assertTrue(p["ok"], p["reasons"])
+        arm = Forgetful(list(ST.OBSERVE) + [30])
+        r = ST.execute(self.sess, backend=arm)
+        self.assertTrue(r["ok"], r.get("stopped"))
+        self.assertEqual(arm.grips, 2)              # 第一次被吞，重发一次
+        rows = [json.loads(line) for line in self.sess.file("execution.jsonl").read_text().splitlines()]
+        grip = next(row for row in rows if row["event"] == "step" and row["name"] == "grip")
+        self.assertAlmostEqual(grip["readback"][5], grip["command"][5], delta=0.5)   # 重发后确实合上了
+
     def test_settle_brings_a_short_servo_onto_the_command(self):
         p = ST.plan(self.sess, dict(pick="b1", to={"table_m": [-0.05, 0.20]}))
 

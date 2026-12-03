@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-03",
+  "card": "HT08 / 44 R06（空载部分）",
+  "device": "Dofbot 六舵机 + 四连杆夹爪，Atlas 200I DK A2",
+  "build": "planner-solve-tiers 合并 PR #11 后 01a1bc8，部署到 /root/arm-app",
+  "conditions": "臂在观察位 [90,106,4,5,91,28]，夹爪里空的；只动 J6，不移动臂、不发声",
+  "rows": [
+    {
+      "action": "wide",
+      "i": 0,
+      "before": 28,
+      "after": 10,
+      "ok": true
+    },
+    {
+      "action": "wide",
+      "i": 1,
+      "before": 10,
+      "after": 10,
+      "ok": true
+    },
+    {
+      "action": "wide",
+      "i": 2,
+      "before": 10,
+      "after": 10,
+      "ok": true
+    },
+    {
+      "action": "wide",
+      "i": 3,
+      "before": 10,
+      "after": 10,
+      "ok": true
+    },
+    {
+      "action": "wide",
+      "i": 4,
+      "before": 10,
+      "after": 10,
+      "ok": true
+    },
+    {
+      "action": "open",
+      "i": 0,
+      "before": 10,
+      "after": 29,
+      "ok": true
+    },
+    {
+      "action": "open",
+      "i": 1,
+      "before": 29,
+      "after": 30,
+      "ok": true
+    },
+    {
+      "action": "open",
+      "i": 2,
+      "before": 30,
+      "after": 30,
+      "ok": true
+    },
+    {
+      "action": "open",
+      "i": 3,
+      "before": 30,
+      "after": 30,
+      "ok": true
+    },
+    {
+      "action": "open",
+      "i": 4,
+      "before": 30,
+      "after": 30,
+      "ok": true
+    },
+    {
+      "action": "grip",
+      "i": 0,
+      "before": 30,
+      "after": 132,
+      "ok": true
+    },
+    {
+      "action": "grip",
+      "i": 1,
+      "before": 132,
+      "after": 132,
+      "ok": true
+    },
+    {
+      "action": "grip",
+      "i": 2,
+      "before": 132,
+      "after": 132,
+      "ok": true
+    },
+    {
+      "action": "grip",
+      "i": 3,
+      "before": 132,
+      "after": 132,
+      "ok": true
+    },
+    {
+      "action": "grip",
+      "i": 4,
+      "before": 132,
+      "after": 132,
+      "ok": true
+    },
+    {
+      "action": "grip",
+      "i": 5,
+      "before": 132,
+      "after": 132,
+      "ok": true
+    },
+    {
+      "action": "grip",
+      "i": 6,
+      "before": 132,
+      "after": 132,
+      "ok": true
+    },
+    {
+      "action": "grip",
+      "i": 7,
+      "before": 132,
+      "after": 132,
+      "ok": true
+    },
+    {
+      "action": "grip",
+      "i": 8,
+      "before": 132,
+      "after": 132,
+      "ok": true
+    },
+    {
+      "action": "grip",
+      "i": 9,
+      "before": 132,
+      "after": 132,
+      "ok": true
+    }
+  ],
+  "summary": {
+    "wide": [
+      10
+    ],
+    "open": [
+      29,
+      30
+    ],
+    "grip_empty": [
+      132
+    ],
+    "grip_failures": 0
+  },
+  "probe_empty": "gripper_probe.py empty：J6 166→175 全程 lag +0.04~+0.87°，contact: none up to 175",
+  "conclusion": "空载合爪 10/10 都到 132（没有出现 10⑤ 记录的「22 次里 6 次不动」）；空载合爪与夹空可用同一阈值判定",
+  "todo": "带载 10 次合爪（ST5）与斜夹 20°（GR4）需要夹爪里放块，待现场配合；张爪档位逐档实测同此"
+}

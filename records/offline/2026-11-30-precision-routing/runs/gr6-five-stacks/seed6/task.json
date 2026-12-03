@@ -1,0 +1,29 @@
+{
+ "pick": "b32",
+ "to": {
+  "stack_on": "b31"
+ },
+ "start": [
+  85.99996507859186,
+  88.66334949120825,
+  13.397124835407062,
+  9.02615774587844,
+  98.76940816409592
+ ],
+ "start_j6": 30,
+ "tuning": {
+  "trims": {
+   "table_z_m": -0.0055
+  },
+  "execute": {
+   "vertical_retreat": {
+    "enabled": true
+   }
+  },
+  "search": {
+   "fine_retry": {
+    "enabled": true
+   }
+  }
+ }
+}

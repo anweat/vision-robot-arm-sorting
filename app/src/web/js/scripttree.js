@@ -33,7 +33,7 @@ export function describe(a, catalog) {
     return { kind, icon: cap?.moves ? "●" : "○", title: cap?.label ?? a.step, code: a.step, sub: paramText(cap, a.with),
              status: cap?.status ?? "unknown", cap };
   }
-  if (kind === "for_each") return { kind, icon: "⟳", title: "对每一块", code: "for_each", sub: a.order === "scene" ? "按扫描顺序" : "由近及远" };
+  if (kind === "for_each") return { kind, icon: "⟳", title: "对每一块", code: "for_each", sub: ({ scene: "按扫描顺序", stack_plan: "先叠放可行的块，受阻时中转塔顶" })[a.order] || "由近及远" };
   if (kind === "retry") return { kind, icon: "↻", title: "重试", code: "retry", sub: `最多 ${a.retry?.times ?? "?"} 次${a.retry?.until ? `，直到 ${esc(a.retry.until)}` : ""}` };
   if (kind === "repeat") return { kind, icon: "⟲", title: "重复", code: "repeat", sub: `${a.repeat?.times ?? "?"} 遍` };
   if (kind === "alarm") return { kind, icon: "⚠", title: "报警", code: "alarm", sub: `${esc(a.alarm)} → ${THEN_TEXT[a.then ?? "continue"] ?? esc(a.then)}${a.summary ? ` · ${esc(a.summary)}` : ""}` };

@@ -11,6 +11,23 @@ import dofbot_kinematics as kin   # noqa: E402
 import gripper_geometry as gg     # noqa: E402
 
 
+def pitch_scan(tuning=None) -> dict:
+    """Search resolution only; no changes to geometric limits or tolerances."""
+    out = dict(C.G["pitch_scan"])
+    search = tuning.search if tuning is not None else {}
+    if search.get("pitch_step_deg") is not None:
+        step = search["pitch_step_deg"]
+        if isinstance(step, bool) or not isinstance(step, (int, float)) or not math.isfinite(step) or step < out["resolution_deg"]:
+            raise ValueError("pitch_step_deg must be finite and at least pitch resolution")
+        out["step_deg"] = float(step)
+    if search.get("pitch_max_tried") is not None:
+        limit = search["pitch_max_tried"]
+        if type(limit) is not int or not 1 <= limit <= 200:
+            raise ValueError("pitch_max_tried must be an integer in 1..200")
+        out["max_tried"] = limit
+    return out
+
+
 def _ik(x: float, y: float, z: float, pitch_deg: float) -> list[float] | None:
     """dofbot_kinematics.inverse without its 0.1 deg rounding (the TCP iteration below needs a smooth map)."""
     r = math.hypot(x, y)

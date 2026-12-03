@@ -1,0 +1,5 @@
+*.py -text
+*.js -text
+*.yaml -text
+source/** -whitespace
+source.patch.txt -text -whitespace
