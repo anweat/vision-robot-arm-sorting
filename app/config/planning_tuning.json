@@ -37,13 +37,14 @@
    0.0
   ],
   "place_offset_m": [
-   0.0,
-   0.0,
+   0.0091,
+   0.0005,
    0.0
   ],
   "j5_trim_deg": 0.0,
   "grip_command_deg": 133,
-  "prefer_pitch_deg": 150
+  "prefer_pitch_deg": 150,
+  "_place_offset_note": "2026-12-03 实机标定（HT09 首次）：目标 (-1.00,19.00) cm，重扫实测 (-0.94,18.09) cm，dx +0.06、dy -0.91 cm —— 块落在计划点靠近臂的一侧约 9 mm。按 bearing 折算成 [径向, 左, 上] 写在这里；只有 1 个样本（扫描本身约 3 mm 误差），还需再做 2–3 次确认。"
  },
  "search": {
   "pitch_step_deg": null,
