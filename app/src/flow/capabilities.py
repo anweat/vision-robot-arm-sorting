@@ -109,7 +109,10 @@ CAPABILITIES: dict[str, dict] = {
         results=["done", "failed"], success=["done"]),
     "place": dict(
         group="grasp", label="放置", moves=True, block=True, status="ready",
-        help="搬到目标位、松手、回观察位", params=dict(motion=P("enum", "动作方式", None, enum=["steps", "continuous"],
+        help="搬到目标位、松手、回观察位", params=dict(
+            correct=P("bool", "放下前修正", True,
+                      help="D4/HT04：松手前按读回把块挪到计划位置（planning/correct.py，最多 TRIES 次小步，每步都过规划检查）。默认开；correct: false 用于 R07 的「关修正」对照"),
+            motion=P("enum", "动作方式", None, enum=["steps", "continuous"],
                                 help="steps：每一步停下、读回核对再走下一步；continuous：合爪、放下前修正之间的各步连成一条轨迹一次发出，"
                                      "只在张爪处和末尾停（docs/current/42 §4，未上实机）。不填按脚本顶层 motion")),
         results=["done", "failed"], success=["done"]),

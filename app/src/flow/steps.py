@@ -403,10 +403,11 @@ def plan(ctx: Context, to="by_class", table_m=None, start=None, tuning=None, on=
                    dict(steps=len(p["steps"]), tiers=tiers, aligned=aligned))
 
 
-def _execute(ctx: Context, phases, grip_must_hold=True, motion: str | None = None) -> dict:
+def _execute(ctx: Context, phases, grip_must_hold=True, motion: str | None = None,
+             correct: bool = True) -> dict:
     return ST.execute(ctx.block_session(), console=ctx.console, really=ctx.really, confirm=lambda _q: "yes",
                       backend=ctx.make_backend(), phases=phases, grip_must_hold=grip_must_hold,
-                      motion=motion or ctx.motion)
+                      motion=motion or ctx.motion, correct=correct)
 
 
 def grasp(ctx: Context, motion: str | None = None, **_) -> Outcome:
@@ -471,9 +472,13 @@ def back_off(ctx: Context, **_) -> Outcome:
     return Outcome("done", "已张爪退回观察位")
 
 
-def place(ctx: Context, motion: str | None = None, **_) -> Outcome:
-    """S6: carry, release, return (the plan's `place` and `transit` steps)."""
-    r = _execute(ctx, ("place", "transit"), motion=motion)
+def place(ctx: Context, motion: str | None = None, correct: bool = True, **_) -> Outcome:
+    """S6: carry, release, return (the plan's `place` and `transit` steps).
+
+    `correct` (D4/HT04, 2026-12-03): before the release, compare where the held block is by the readback with
+    where the plan puts it and take up to planning.correct.TRIES small moves to get there (planning/correct.py).
+    On by default; `correct: false` in a script gives R07 the "without correction" comparison run."""
+    r = _execute(ctx, ("place", "transit"), motion=motion, correct=bool(correct))
     if not r["ok"]:
         return Outcome("failed", f"放置中途停止：{r['stopped']}", dict(stopped=r["stopped"]))
     ctx.sorted.append(ctx.block)
