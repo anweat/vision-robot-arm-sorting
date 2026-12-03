@@ -1,5 +1,7 @@
 import random
+import shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -70,7 +72,19 @@ class ExecuteTest(unittest.TestCase):
             return real_plan_for(cube, prefer)
 
         R.plan_for = plan_for
-        return R.execute('run', dict(cubes=[j['cube'] for j in jobs], registration={}), jobs,
+        # A missed grip makes execute() rescan (field_scan.scan). Unstubbed, that reached whatever console was
+        # on the default port and left run/retry_* folders wherever the tests were started (2026-12-03): the
+        # rescan here always fails, so the block is never found again, and the run folder is a temp dir.
+        import field_scan as SC
+
+        def no_rescan(run=None, session=None, **kw):
+            raise RuntimeError('no rescan in unit tests')
+
+        saved_scan, SC.scan = SC.scan, no_rescan
+        self.addCleanup(setattr, SC, 'scan', saved_scan)
+        run = tempfile.mkdtemp(prefix='pipeline_execute_')
+        self.addCleanup(shutil.rmtree, run, True)
+        return R.execute(run, dict(cubes=[j['cube'] for j in jobs], registration={}), jobs,
                          None, rng=random.Random(5))
 
     def test_blocks_with_free_bins_are_sorted_in_order(self):
