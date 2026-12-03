@@ -94,7 +94,10 @@ def official_on_cubes(scan: S.Scan, cubes: list[dict]) -> None:
             if "bbox" not in d or d.get("conf", 0) < SB.SORTING["model_min_conf"]:
                 continue
             x0, y0, x1, y1 = d["bbox"]
-            p = pose.pixel_to_plane(((x0 + x1) / 2, (y0 + y1) / 2), scan.k, scan.dist, z=S.BLOCK)
+            try:
+                p = pose.pixel_to_plane(((x0 + x1) / 2, (y0 + y1) / 2), scan.k, scan.dist, z=S.BLOCK)
+            except ValueError:      # the box centre's ray never meets the table (above the horizon): not a cube
+                continue
             near = min(cubes, key=lambda c: math.dist(c["map_cm"], (p[0] * 100, p[1] * 100)), default=None)
             if near is None or math.dist(near["map_cm"], (p[0] * 100, p[1] * 100)) > 2.5:
                 continue
@@ -118,7 +121,12 @@ def detector_clusters(scan: S.Scan) -> list[dict]:
         h, w = img.shape[:2]
         for d in det.detect(img, conf=DET_MIN_CONF):
             x0, y0, x1, y1 = d["bbox"]
-            p = pose.pixel_to_plane(((x0 + x1) / 2, (y0 + y1) / 2), scan.k, scan.dist, z=S.BLOCK / 2)
+            try:
+                p = pose.pixel_to_plane(((x0 + x1) / 2, (y0 + y1) / 2), scan.k, scan.dist, z=S.BLOCK / 2)
+            except ValueError:
+                # 2026-12-03 hardware (hw1203pm_ht09): a tilted close-look view, the .om detector boxed something
+                # above the horizon; the cast raised and threw away the whole 5-minute scan. Such a box is no block.
+                continue
             c = dict(xy=[p[0] * 100, p[1] * 100], category=d["category"], conf=d["conf"], view=v,
                      bbox=[round(float(b), 1) for b in d["bbox"]])
             if x0 <= 2 or y0 <= 2 or x1 >= w - 3 or y1 >= h - 3:

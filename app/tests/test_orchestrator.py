@@ -165,6 +165,14 @@ class StandaloneStepTest(Base):
         self.assertEqual(O.main(["--step", "check", "--session", s, "--block", "b1"]), 0)
         self.assertTrue((Path(s) / "blocks" / "b1" / "grasp.json").exists())
 
+    def test_a_second_step_scan_gets_its_own_directory(self):
+        """2026-12-03 实机：第二次 --step scan 写回了 scan_01，覆盖了第一次的照片。"""
+        s = str(self.dir / "twice")
+        for _ in range(2):
+            self.assertEqual(O.main(["--step", "scan", "--session", s, "--source", str(self.located)]), 0)
+        self.assertTrue((Path(s) / "scan_01").is_dir())
+        self.assertTrue((Path(s) / "scan_02").is_dir())
+
     def test_mark_noise_uses_both_the_view_count_and_the_score(self):
         """2026-12-03 实机：只按 views<3 过滤时，3–4 视角、score 0.13–0.22 的假块会漏进来，甚至被当成塔底。真块 score 0.48–0.68、有贴纸。"""
         scene = dict(objects=[
@@ -178,6 +186,16 @@ class StandaloneStepTest(Base):
         self.assertTrue(scene['objects'][2]['noise'])
         self.assertNotIn('sticker', noise)                        # 有贴纸的不算噪声
         self.assertNotIn('real', noise)
+
+    def test_mark_noise_keeps_a_low_score_block_seen_from_many_views(self):
+        """2026-12-03 下午实机（hw1203pm_ht09）：绿块 7 个视角、score 0.225，被 0.3 门槛误删。
+        当天真块 6–8 视角、0.225–0.39；幻影 1–4 视角。"""
+        scene = dict(objects=[
+            dict(name='green', kind='block', views=7, score=0.225),
+            dict(name='phantom4', kind='block', views=4, score=0.22),
+            dict(name='phantom3', kind='block', views=3, score=0.117),
+        ])
+        self.assertEqual(sorted(SP.mark_noise(scene, 3, 0.3)), ['phantom3', 'phantom4'])
 
     def test_mark_noise_without_a_score_threshold_keeps_the_old_rule(self):
         scene = dict(objects=[dict(name='weak', kind='block', views=4, score=0.13)])

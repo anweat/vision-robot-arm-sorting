@@ -126,6 +126,9 @@ def blocks(scene: dict) -> list[dict]:
             and not in_bin(o, scene)]
 
 
+SCORE_VIEWS = 5     # mark_noise: from this many views a detection is a block whatever its detector score
+
+
 def mark_noise(scene: dict, min_views: int, min_score: float = 0.0) -> list[str]:
     """Detections seen from fewer than `min_views` views and carrying no sticker are scan noise (PR #7,
     2026-11-19: real blocks are seen from 5-8 views; run 20261119_175630 dropped 3 phantoms, no real block).
@@ -134,14 +137,20 @@ def mark_noise(scene: dict, min_views: int, min_score: float = 0.0) -> list[str]
     2026-12-03 (实机叠塔): the view count alone lets 3-4-view phantoms through. In that scan the two real
     blocks scored 0.66 and 0.48 while the phantoms scored 0.13 and 0.22, so `min_score` (when given) drops a
     detection whose detector score is below it and which carries no sticker. A block with no sticker and no
-    score is kept -- absence of a score is not evidence of a phantom."""
+    score is kept -- absence of a score is not evidence of a phantom.
+
+    2026-12-03 下午（hw1203pm_ht09）: score alone does not separate them -- a real green block seen from 7 views
+    scored 0.225 and was dropped, while the morning's phantoms (0.13/0.22) were seen from only 3-4 views. Real
+    blocks today: 6-8 views, 0.225-0.39; phantoms 1-4 views. So `min_score` only judges detections seen from
+    fewer than SCORE_VIEWS views; a block seen that often is real whatever its score."""
     out = []
     for o in scene.get("objects", []):
         if o.get("kind") != "block" or o.get("sticker"):
             continue
         v, s = o.get("views"), o.get("score")
         too_few = bool(min_views) and v is not None and v < min_views
-        too_weak = bool(min_score) and s is not None and s < min_score
+        too_weak = (bool(min_score) and s is not None and s < min_score
+                    and (v is None or v < SCORE_VIEWS))
         if too_few or too_weak:
             o["noise"] = True
             out.append(o["name"])
@@ -249,6 +258,10 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
     <session>/scan_<n>/. `source`: use this located.json instead of scanning (no arm motion; for replaying a
     recorded scene)."""
     ctx.scans += 1
+    # `--step scan` starts a fresh Context each call (scans = 0): without this the second scan of a session wrote
+    # into scan_01 and overwrote the first one's views (2026-12-03 实机 hw1203pm_ht09).
+    while (ctx.sess.path / f"scan_{ctx.scans:02d}").exists():
+        ctx.scans += 1
     sub = FlowSession(ctx.sess.path / f"scan_{ctx.scans:02d}")
     if source:
         sub.save("located.json", load_json(source))
