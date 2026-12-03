@@ -58,6 +58,9 @@ CAPABILITIES: dict[str, dict] = {
                                 help="少于这么多视角看到、又没有贴纸的检测按扫描噪声去掉；0 不过滤。只用在开头那次带近看补拍的扫描："
                                      "实机 2026-11-19 用 3 去掉 3 个幻影、没误伤真块；仿真 2026-11-20 不近看的扫描里真块只有 1–2 个视角，"
                                      "用 3 会把真块当噪声（近端带 y < 11 cm 带补拍也会）"),
+                    min_score=P("num", "幻影分数门槛", 0.0, min=0.0, max=1.0, advanced=True,
+                                help="没贴纸、检测分数低于此值的按扫描噪声去掉；0 不过滤。实机 2026-12-03 同扫：真块 0.68/0.49，"
+                                     "幻影 0.13/0.22，脚本统一用 0.3（与 min_views 一起用）"),
                     source=P("str", "离线场景", None, advanced=True,
                              help="用这份 located.json 代替真扫描（回放、测试用）")),
         results=["done", "empty", "failed"], success=["done"]),

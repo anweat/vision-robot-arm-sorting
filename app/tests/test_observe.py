@@ -11,7 +11,8 @@ for sub in ("pipeline", "adapters", "tools", "tasks", "flow"):
 import capture as CAP  # noqa: E402
 import observe as OB  # noqa: E402
 
-OLD_FIELD = [[100, 125, 0, 0], [70, 125, 0, 0], [110, 105, 15, 0], [80, 120, 0, 0], [40, 90, 30, 0],
+# 2026-12-03（R02 实机）：side 视角 [40, 90, 30, 0] 拍到桌面和线缆孔，改成 [65, 95, 25, 0]（app/config/observe/field.yaml）
+OLD_FIELD = [[100, 125, 0, 0], [70, 125, 0, 0], [110, 105, 15, 0], [80, 120, 0, 0], [65, 95, 25, 0],
              [62, 106, 5, 0], [90, 105, 5, 0], [118, 106, 5, 0]]
 
 
