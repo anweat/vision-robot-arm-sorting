@@ -200,13 +200,18 @@ class Runner:
     def for_each(self, a: dict, path: str = "") -> None:
         if self.ctx.scene is None:
             raise StopFlow("for_each blocks 之前没有扫描结果")
-        from . import stack_order
-        blocks = (stack_order.blocks(self.ctx, int(a['do'][0]['with'].get('levels', SP.TOWER_LEVELS)))
-                  if a.get('order') == 'stack_plan' else SP.order_blocks(self.ctx.scene, a.get('order', 'reach')))
-        try:
-            self._each_blocks(blocks, a, path)
-        except stack_order.StackBlocked as exc:
-            raise StopFlow(str(exc)) from exc
+        if a.get("order") == "stack_plan":
+            # 2026-12-03：orchestrator.py 是被当脚本直接跑的（__package__ 为空），相对 import 会抛
+            # “attempted relative import with no known parent package”。以前这句写在分支外面，
+            # 于是任何带 for_each 的脚本（包括 stack.yaml 的 order: reach）都会在扫描后崩掉。
+            from flow import stack_order
+            blocks = stack_order.blocks(self.ctx, int(a['do'][0]['with'].get('levels', SP.TOWER_LEVELS)))
+            try:
+                self._each_blocks(blocks, a, path)
+            except stack_order.StackBlocked as exc:
+                raise StopFlow(str(exc)) from exc
+        else:
+            self._each_blocks(SP.order_blocks(self.ctx.scene, a.get("order", "reach")), a, path)
         self.ctx.block = None
 
     def _each_blocks(self, blocks, a, path):
