@@ -156,6 +156,16 @@ class RunTest(unittest.TestCase):
             if e["event"] in L.EVENTS:
                 self.assertEqual(L.validate(dict(t=1.0, **{k: v for k, v in e.items() if v is not None})), [], e)
 
+    def test_gripper_check_stops_when_the_gripper_servo_does_not_move(self):
+        """2026-12-03 实机：J6 锁死（not_closed），自检却报「已合拢」整轮通过。"""
+        script = O.load_script(ROOT / "config" / "flows" / "gripper_check.yaml")
+        arm = Arm()
+        arm.grip_result = lambda: "not_closed"
+        out, events = self.run_script(script, arm)
+        self.assertNotEqual(out["state"], "done", out)
+        grip = [e for e in events if e["event"] == "step" and e["step"] == "gripper" and e["state"] != "started"][-1]
+        self.assertEqual(grip["result"], "failed")
+
     def test_repeat_and_wait_gesture(self):
         script = dict(steps=[dict(repeat=dict(times=3, do=[dict(step="speed", **{"with": dict(value=10)})])),
                              dict(step="wait_gesture", **{"with": dict(label="ok", timeout_s=1)},

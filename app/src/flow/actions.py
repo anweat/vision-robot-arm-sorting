@@ -110,6 +110,9 @@ def gripper(ctx: Context, action: str = "open", **_) -> Outcome:
         except Exception as exc:
             return Outcome("failed", f"夹爪 {action} 失败：{exc}")
         result = (r.get("grip") or {}).get("result") if isinstance(r, dict) else None
+    if action == "grip" and result == "not_closed":
+        # 2026-12-03 实机：J6 锁死后连发 6 次合爪都停在 29°，这里却一直报「已合拢」，gripper_check 三轮全“通过”。
+        return Outcome("failed", "夹爪没有合拢：舵机不响应（读回仍在张开位），先给机械臂断电重上电")
     if action == "grip" and result in ("holding", "empty"):
         return Outcome(result, "合爪：夹住" if result == "holding" else "合爪：空爪")
     return Outcome("done", {"open": "已张开", "grip": "已合拢", "wide": "已张到最大"}.get(action, action))

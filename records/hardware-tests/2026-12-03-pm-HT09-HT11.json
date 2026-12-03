@@ -1,0 +1,129 @@
+{
+ "date": "2026-12-03 14:44–15:25（板卡时钟）",
+ "cards": "HT08 快检 / HT09 多方位桌面放置 / HT11 两层叠放复测（验证 f08781e：叠放不加 place_offset）",
+ "device": "Atlas 200I DK A2（davinci-mini）+ Dofbot 六舵机、四连杆夹爪；网线直连 192.168.137.100；地图 map_a4_v4，亚克力双桶 bins_acrylic_v2_pair",
+ "build": "integration/1203（planner-solve-tiers + PR #12/#8/#10 + b779f8d），部署时保留板上现场配置：joint_limits_deg.5 = [90,175]、execute.vertical_retreat = true、trims.place_offset_m = [0.0091, 0.0005, 0]；运行中在板上热修 8549e4c 的三处",
+ "session": "/root/arm-app/data/flow/hw1203pm_ht09（单步 orchestrator.py --step）、hw1203pm_gripper",
+ "startup": {
+  "observation": "上电前控制台回读全 None，dmesg 自控制台启动起持续 i2c7 slave address not acknowledged；机械臂上电后回读恢复，需重启控制台清掉锁存的“关节回读失败”",
+  "load_avg_18": "昇腾驱动内核线程常驻 D 状态（bbox/dcc/hi_vdec 等），CPU 97% 空闲，不是故障"
+ },
+ "HT08_quick": {
+  "flow": "gripper_check",
+  "result": "到观察位 10.7 s；张开、空爪合拢（empty）、再张开均正常"
+ },
+ "HT09_table_place": {
+  "method": "单步 scan → plan(to: table, table_m 底座系) → grasp → check → place → 重扫；偏差用未动块在两次扫描间的平均漂移扣除配准差",
+  "samples": [
+   {
+    "block": "黄（贴纸 Newspaper）",
+    "target_base_cm": [
+     3.0,
+     20.5
+    ],
+    "measured_base_cm": [
+     3.69,
+     20.98
+    ],
+    "registration_drift_cm": [
+     0.21,
+     0.05
+    ],
+    "corrected_offset_cm": [
+     0.48,
+     0.43
+    ],
+    "distance_cm": 0.64,
+    "radial_out_mm": 5,
+    "lateral_right_mm": 4,
+    "grasp_s": 21.1,
+    "check": "holding 128",
+    "place_s": 28.2
+   },
+   {
+    "block": "绿（厨余）",
+    "target_base_cm": [
+     -2.5,
+     23.5
+    ],
+    "measured_base_cm": [
+     -2.15,
+     24.21
+    ],
+    "raw_offset_cm": [
+     0.35,
+     0.71
+    ],
+    "distance_cm": 0.79,
+    "radial_out_mm": 7,
+    "lateral_right_mm": 4,
+    "note": "同期三块未动块漂移 2–6 mm，扣除后约 1.0 cm；按原始值记",
+    "grasp_s": 17.7,
+    "check": "holding 129",
+    "place_s": 42.7
+   }
+  ],
+  "rejected_targets": [
+   "(3.5, 24)：table_m 当成地图坐标填错（实为底座系），撞 b2/bin2",
+   "(−3, 20.5)、(−3.5, 22)：张开的爪碰 bin3，或放下姿态无逆解（J5 ≤ 175 后放下时爪向转不过来）",
+   "红块（偏角 −32.5°）去 (−3, 20.5)：full/touching 都不通过"
+  ],
+  "verdict": "两样本方向一致：在已加 +9.1 mm 径向补正后，落点仍径向向外 5–7 mm、向右约 4 mm；与上午单样本（目标 (−1,19) 偏内 9 mm）矛盾。重扫测量本身漂移 2–6 mm，不足以把 place_offset 定到 3 mm 级，本次不改标定值"
+ },
+ "HT11_stack": {
+  "attempt_1": {
+   "plan": "绿叠黄，15 步，4.4 s",
+   "grasp_s": 18.8,
+   "check": "empty（读回 132）",
+   "evidence": "to hover 一步夹爪读回 122（指令 30），张爪后 29；下探/合爪均到位",
+   "after": "近看重扫：绿块从 (−2.15, 24.21) 被推到 (−1.98, 25.98)，偏角 −0.8° → −27°，即下探时爪碰到块近边把它推走"
+  },
+  "attempt_2": {
+   "plan": "16 步，5.5 s，爪面未对正 29.9° 靠合爪扳正",
+   "grasp_s": 22.0,
+   "check": "holding 128",
+   "place_s": 29.4
+  },
+  "result": "两层立住；腕部相机近看目测上层相对下层偏心 < 3–4 mm、转角差几度（上午误加 place_offset 时偏 1.1–1.2 cm）。整场扫描把塔当一块、塔顶视差大，不能用它量偏心；本条为目测，未量化",
+  "verdict": "f08781e 定性有效"
+ },
+ "timing_s": {
+  "scan_refine_true": [
+   323.6,
+   338.7
+  ],
+  "scan_refine_block": [
+   145.2,
+   142.5
+  ],
+  "scan_breakdown_example": "scan_01 第二次：8 个整场视角约 52 s（约 7 s/个）→ 建场景约 20 s → 5 个近看约 175 s（约 35 s/个）→ 再建场景约 44 s；之后 ST.locate 又整套重建 40–53 s",
+  "plan": "4.4–7.2",
+  "grasp": "17.7–22.0",
+  "place": "28.2–42.7"
+ },
+ "bugs_found_and_fixed": [
+  "近看视角检测框在地平线以上 → pixel_to_plane 抛 ValueError，整次扫描作废（run.py，8549e4c）",
+  "幻影分数门槛 0.3 删掉 7 视角真块（score 0.225）（steps.mark_noise，8549e4c）",
+  "单步 --step scan 第二次写回 scan_01、覆盖照片（steps.scan，8549e4c）"
+ ],
+ "bugs_found_open": [
+  "单步模式 blocks/<名字>/ 跨扫描共用，而扫描会重新编号：place 提示文字读到旧块的“table”（计划实为 stack_on b1）",
+  "扫描中途异常时臂停在最后一个近看位姿，下一步 grasp 因起点偏 14° 拒绝；需手动回观察位",
+  "第一次扫描漏掉了中间靠前（底座 −1.7, 17.3）的一块，第二次 6 视角看到——近排覆盖不足（R02 已知近排 30%）"
+ ],
+ "stack_demo": {
+  "session": "/root/arm-app/data/flow/hw1203pm_stack_demo（config/flows/stack.yaml，levels 3）",
+  "scene": "扫描到 3 块（地图 cm）：b3 (0.4, 9.85) 5 视角、b2 (4.0, 16.9) 10 视角、b1 (−5.9, 18.2) 9 视角；5 个幻影按新规则去掉",
+  "timing_s": {
+   "scan": 308.2,
+   "layer2_plan": 6.6,
+   "layer2_grasp": 22.3,
+   "layer2_place": 28.6,
+   "layer3_plan": 5.7,
+   "layer3_grasp": 20.1
+  },
+  "layer2": "b3 作塔底不动；b2 叠上去：夹住 129°，已放到 on b3。观察位相机画面里两层立住（偏心未量）",
+  "layer3": "b1 规划 15 步通过；grip 一步控制台发了两次合爪（15fc332 的重发），J6 两次都停在 29°（指令 133），check=jammed → 张爪退回、红灯、整轮停",
+  "J6_non_response_count_today": "上午 HT09 首轮 1 次、下午叠塔演示 1 次（两次指令都不动）；11-25 同类记录。重发一次不够，判断为 6 号舵机/接线的硬件问题，需换舵机或查线"
+ }
+}

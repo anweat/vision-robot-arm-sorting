@@ -137,7 +137,7 @@ CAPABILITIES: dict[str, dict] = {
         results=["done", "failed"], success=["done"]),
     "gripper": dict(
         group="motion", label="夹爪", moves=True, block=False, status="ready",
-        help="张开 / 合拢 / 张到最大；合拢后按回读给出 holding 或 empty",
+        help="张开 / 合拢 / 张到最大；合拢后按回读给出 holding 或 empty，舵机没动（not_closed）给 failed",
         params=dict(action=P("enum", "动作", "open", enum=["open", "grip", "wide"], required=True)),
         results=["done", "holding", "empty", "failed"], success=["done", "holding", "empty"]),
     "speed": dict(
