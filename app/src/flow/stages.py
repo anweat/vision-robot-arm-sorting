@@ -645,7 +645,16 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
                 sent = s["command"][:5]
             else:
                 kwargs = dict(preclose_j6=s["preclose_j6"]) if s.get("preclose_j6") is not None else {}
+                j6_before = backend.readback()[5]
                 sent = backend.gripper(s.get("action"), s["command"][5], **kwargs)
+                if s.get("action") == "grip":
+                    # 2026-12-03 实机（两次）：合爪指令发下去了，但 J6 停在张开值不动（伺服偶发不响应，
+                    # 与 11-25 的记录同源）。回读完全没动就重发一次 —— 只会重发同一条合爪命令，
+                    # 不会掩盖“夹到异物的停住”（那种情况回读会变）。
+                    j6_after = backend.readback()[5]
+                    if j6_before is not None and j6_after is not None and abs(j6_after - j6_before) < 1.0:
+                        time.sleep(0.15)
+                        sent = backend.gripper(s.get("action"), s["command"][5], **kwargs)
             rb = backend.readback()
             fixes = []
             if s["kind"] == "move" and st is not None and policy != "air":
