@@ -9,7 +9,7 @@ steps:
       do:
         - step: back_off
         - step: scan
-          with: {bins: bins_acrylic_v2_pair, min_views: 3}
+          with: {bins: bins_acrylic_v2_pair, min_views: 3, min_score: 0.3}
         - step: relocate
           on_result:
             gone: [{stop: 重扫后找不到这一块}]

@@ -15,7 +15,7 @@ steps:
   - step: led
     with: {color: blue}
   - step: scan
-    with: {bins: bins_acrylic_v2_pair, refine: true, min_views: 3}
+    with: {bins: bins_acrylic_v2_pair, refine: true, min_views: 3, min_score: 0.3}
     on_result:
       empty: [{step: led, with: {color: "off"}}, {stop: 桌上没有找到物块}]
   - for_each: blocks

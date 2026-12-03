@@ -126,14 +126,23 @@ def blocks(scene: dict) -> list[dict]:
             and not in_bin(o, scene)]
 
 
-def mark_noise(scene: dict, min_views: int) -> list[str]:
+def mark_noise(scene: dict, min_views: int, min_score: float = 0.0) -> list[str]:
     """Detections seen from fewer than `min_views` views and carrying no sticker are scan noise (PR #7,
     2026-11-19: real blocks are seen from 5-8 views; run 20261119_175630 dropped 3 phantoms, no real block).
-    A block whose view count is unknown (an older located.json) is kept."""
+    A block whose view count is unknown (an older located.json) is kept.
+
+    2026-12-03 (实机叠塔): the view count alone lets 3-4-view phantoms through. In that scan the two real
+    blocks scored 0.66 and 0.48 while the phantoms scored 0.13 and 0.22, so `min_score` (when given) drops a
+    detection whose detector score is below it and which carries no sticker. A block with no sticker and no
+    score is kept -- absence of a score is not evidence of a phantom."""
     out = []
     for o in scene.get("objects", []):
-        v = o.get("views")
-        if o.get("kind") == "block" and min_views and v is not None and v < min_views and not o.get("sticker"):
+        if o.get("kind") != "block" or o.get("sticker"):
+            continue
+        v, s = o.get("views"), o.get("score")
+        too_few = bool(min_views) and v is not None and v < min_views
+        too_weak = bool(min_score) and s is not None and s < min_score
+        if too_few or too_weak:
             o["noise"] = True
             out.append(o["name"])
     return out
@@ -235,7 +244,7 @@ def _scene_after_place(ctx: Context) -> None:
 # ---------------------------------------------------------------------------------------------- steps
 
 def scan(ctx: Context, bins: str | None = None, source: str | None = None, refine=False, min_views: int = 0,
-         observe: str = "field", **_) -> Outcome:
+         min_score: float = 0.0, observe: str = "field", **_) -> Outcome:
     """S1: scan poses -> views -> back to the observe pose -> located.json -> collision map, in
     <session>/scan_<n>/. `source`: use this located.json instead of scanning (no arm motion; for replaying a
     recorded scene)."""
@@ -255,9 +264,9 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
             raise RuntimeError(f"扫描后回观察位失败：{back.summary}")
         ST.locate(sub, bins_design=bins)
     noise = []
-    if min_views:
+    if min_views or min_score:
         located = sub.load("located.json")
-        noise = mark_noise(located, int(min_views))
+        noise = mark_noise(located, int(min_views), float(min_score or 0.0))
         sub.save("located.json", located)
     if isinstance(refine, dict) and ctx.scene is not None and ctx.tower:
         from pipeline.observation import reconcile_towers
