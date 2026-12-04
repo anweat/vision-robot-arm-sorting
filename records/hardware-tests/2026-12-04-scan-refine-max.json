@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-04",
+  "card": "扫描提速：近看限量（refine_max）+ 电脑端算力核对",
+  "device": "Atlas 200I DK A2 + Dofbot 六舵机；build = integration/1203 + refine_max 改动",
+  "why": "扫描时长过长（12-03 实测 324–339 s），其中近看 5 个视角约 175 s（35 s/个）是最大头",
+  "change": {
+    "what": "scan 的 refine 支持上限：只补拍最弱的 N 块（按 score / coverage 升序），0 = 原行为（全补）",
+    "where": [
+      "app/src/flow/stages.py（scan 的 refine 段）",
+      "app/src/flow/steps.py（透传 refine_max）",
+      "app/src/flow/capabilities.py（能力表声明 refine_max）"
+    ],
+    "usage": "with: {bins: bins_acrylic_v2_pair, refine: true, refine_max: 2, min_views: 3, min_score: 0.3}"
+  },
+  "measured": {
+    "session": "/root/arm-app/data/flow/scan_refmax2",
+    "baseline_s": [
+      324,
+      339
+    ],
+    "with_refine_max_2_s": 200,
+    "saved_s": "124–139（约 40%）",
+    "result_scene": "2 块真块（hazardous (6.6,23.9)、recyclable (1.1,25.0)）；8 个幻影按 min_views/min_score 去掉",
+    "views": "整场 8 视角 + 近看 2 个"
+  },
+  "pc_compute_check": {
+    "why": "文档 49 §2.3 的搬迁门槛：位置差 ≤ 2 mm、朝向差 ≤ 2°",
+    "how": "把板上 12-03 下午的一次真实扫描（hw1203pm_ht09/scan_01，13 张照片）拷到电脑，两边各跑一次 locate",
+    "timing": {
+      "board_s": "40–53",
+      "pc_s": 8.8
+    },
+    "result": {
+      "registration_yaw_deg": {
+        "board": 1.28,
+        "pc": 1.31,
+        "ok": true
+      },
+      "registration_origin_mm": {
+        "board_cm": [
+          -1.69,
+          5.54
+        ],
+        "pc_cm": [
+          -1.54,
+          5.78
+        ],
+        "diff_mm": 25
+      },
+      "codes_used": {
+        "board": 24,
+        "pc": 33
+      },
+      "matched_blocks_mm": [
+        1.6,
+        3.6
+      ],
+      "matched_blocks_yaw_deg": [
+        0.7,
+        0.5
+      ]
+    },
+    "conclusion": "电脑端快 5 倍（8.8 s vs 40–53 s），但配准原点差 25 mm、块位置差 1.6–3.6 mm，超过文档的 2 mm 门槛。根因是两边的 aruco 码检出不同（24 vs 33 个），正是 49 §2.3 警告的 OpenCV 版本差。直接搬会引入系统性偏移，需先对齐 OpenCV 版本，或让电脑端复用板上的配准结果（板端只做检测与码，几何在电脑算）。"
+  },
+  "next": [
+    "若继续走电脑端：先固定两边 OpenCV 版本（或复用板上 registration）再复测 2 mm/2° 门槛",
+    "把 refine_max 接进 stack/sort 预设（演示时固定 2），并观察是否影响抓取成功率",
+    "整场视角的去留也能量：逐视角做一次“去掉后结果不变”的检查（文档 48 §7 第 2 条）"
+  ]
+}

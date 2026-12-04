@@ -77,7 +77,8 @@ def _confirm_onsite(url: str, confirm: Callable[[str], str] | None, what: str) -
 @stage("scan")
 def scan(sess: FlowSession, console: str | None = None, bins_design: str | None = None, really: bool = False,
          confirm: Callable[[str], str] | None = None, refine: bool = False,
-         refine_near: Sequence[float] | None = None, observe: str | dict = "field") -> dict:
+         refine_near: Sequence[float] | None = None, observe: str | dict = "field",
+         refine_max: int = 0) -> dict:
     """Visit the poses of the observation script `observe` (config/observe/<name>.yaml, src/pipeline/observe.py;
     default the field scan) and save the views to <session>/scan/.
     Moves the arm: needs really=True, and an on-site confirmation unless the console is the simulator.
@@ -119,6 +120,13 @@ def scan(sess: FlowSession, console: str | None = None, bins_design: str | None 
                     R.use_bins(R.locate_bins(run, bins_design))  # look poses keep off the bins; blocks in them are done
                 scene = R.build_scene(run)
                 R.use_registration(scene["registration"])
+                if refine_max and not isinstance(refine, dict) and refine_near is None:
+                    # 2026-12-04：近看是扫描耗时的大头（实机 5 个视角 175 s、约 35 s/个）。只补最弱的
+                    # 前 N 块（score/coverage 升序），其余块用整场视角的结果；0 = 全补（原行为）。
+                    weak_list = [c for c in scene["cubes"] if R.needs_refine(c)]
+                    weak_list.sort(key=lambda c: (float(c.get("score") or 0.0), float(c.get("coverage") or 0.0)))
+                    keep = {id(c) for c in weak_list[:int(refine_max)]}
+                    R.needs_refine = lambda cube, _keep=keep: id(cube) in _keep
                 if isinstance(refine, dict):
                     from pipeline.observation import refine_bounded
                     refine_bounded(run, scene, lease, refine)
