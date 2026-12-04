@@ -1143,13 +1143,14 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(dict(timers=self.state.timers.list, **self.state.timers.status()))
 
         # 腕部相机：直接转控制台的画面。仿真时是合成渲染，实机时是真相机，路径同名同义。
-        if path in ("/api/frame", "/api/frame/stream"):
+        # （/api/frame/stream 已删，Z1.8：它转发控制台的 /stream.mjpg，控制台没有这条路由，实机必然 502；
+        #  仿真上又按单张读一条无限流，30 s 超时。没有任何页面或 App 调用它。）
+        if path == "/api/frame":
             console = self.state.console
             if console is None:
                 return self._fail("未接控制台，没有画面", status=404)
-            upstream = "/api/frame" if path == "/api/frame" else "/stream.mjpg"
             try:
-                return self._send(console.request(upstream), mime="image/jpeg")
+                return self._send(console.request("/api/frame"), mime="image/jpeg")
             except ValueError as exc:
                 return self._fail(str(exc), status=502)
 
