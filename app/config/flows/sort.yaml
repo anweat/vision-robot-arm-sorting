@@ -9,7 +9,7 @@ stop_after_alarms: 3       # 连续这么多块报警就整轮停
 
 steps:
   - step: scan             # S1 扫描识别：扫描位姿 → 识别 → 近看补拍看不全/得分低的块 → located.json → 碰撞地图
-    with: {bins: bins_acrylic_v2_pair, refine: true, min_views: 3, min_score: 0.3}
+    with: {bins: bins_acrylic_v2_pair, refine: true, refine_max: 2, min_views: 3, min_score: 0.3, speed: 30}   # 2026-12-04 提速：近看最多 2 块、扫描期间 30°/s（实测 324-339 s → 138 s）
     on_result:
       empty: [{stop: 桌上没有找到物块}]
 
