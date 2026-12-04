@@ -341,6 +341,10 @@ def plan(ctx: Context, to="by_class", table_m=None, start=None, tuning=None, on=
     if to == "by_class":
         from pipeline.bin_routing import scene_bin, capacity
         cls = ctx.block.get("class")
+        if current.get("class_uncertain") or not cls:
+            # 2026-12-04 实机：蓝色块被弱判成 kitchen 0.222 直接进了厨余桶。类别不确定就不硬分。
+            return Outcome("class_uncertain",
+                           f"{ctx.block['name']} 类别不确定（{current.get('class_votes') or '无投票'}），不做按类分桶")
         target = scene_bin(ctx.scene.get("objects", []), cls)
         if target is None:
             return Outcome("no_destination", f"{ctx.block['name']}（{cls or '类别未知'}）没有对应的桶")

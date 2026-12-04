@@ -20,6 +20,7 @@ steps:
         with: {to: by_class}
         on_result:
           rejected: [{record: skipped}, {next_block: true}]
+          class_uncertain: [{record: skipped}, {next_block: true}]
           no_destination: [{record: skipped}, {next_block: true}]
       - step: grasp        # S3 抓取：下探、合爪、抬起
         on_result:

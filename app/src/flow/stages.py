@@ -186,6 +186,8 @@ def locate(sess: FlowSession, scan_dir: str | Path | None = None, bins_design: s
             sigma_xy_m=round(sigma, 4), sigma_yaw_deg=float(t.errors["target_yaw_deg"]),
             score=cube.get("score"), colour=cube.get("colour"), sticker=cube.get("sticker"),
             views=(cube.get("detector") or {}).get("views"),
+            class_conf=cube.get("class_conf"), class_votes=cube.get("class_votes"),
+            class_source=cube.get("source"), class_uncertain=cube.get("class_uncertain", False),
             map_cm=cube["map_cm"], source=cube.get("found_by") or cube.get("source")))
         if 'confirmation' in cube:
             objects[-1].update(confirmation=cube['confirmation'], position_source=cube['position_source'])
