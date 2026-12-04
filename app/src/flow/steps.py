@@ -270,8 +270,15 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
             raise RuntimeError("scan moves the arm: run with --really (or give `source:` a located.json)")
         # refine: true -- a close view of the weakly seen blocks; "block" -- of the current block (a retry)
         near = ctx.block["centre_m"] if refine == "block" and ctx.block else None
-        ST.scan(sub, console=ctx.console, bins_design=bins, really=True, confirm=lambda _q: "yes",
-                refine=refine if isinstance(refine, dict) else refine is True, refine_near=near, observe=observe)
+        try:
+            ST.scan(sub, console=ctx.console, bins_design=bins, really=True, confirm=lambda _q: "yes",
+                    refine=refine if isinstance(refine, dict) else refine is True, refine_near=near, observe=observe)
+        except Exception as exc:
+            # Z1.2 (docs/current/52): a scan that fails midway left the arm at its last (close-look) view, and the
+            # next grasp was refused for starting 14 deg off the observe pose (2026-12-03 实机 hw1203pm_ht09).
+            back = home(ctx)
+            note = "已回观察位" if back.result == "done" else f"回观察位也失败：{back.summary}"
+            raise RuntimeError(f"扫描失败：{exc}；{note}") from exc
         back = home(ctx)                 # plans start at the observe pose; the scan ends at its last view
         if back.result != "done":
             raise RuntimeError(f"扫描后回观察位失败：{back.summary}")

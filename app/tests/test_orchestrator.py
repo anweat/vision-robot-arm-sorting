@@ -154,6 +154,21 @@ class FlowRunTest(Base):
         with self.assertRaises(RuntimeError):
             SP.scan(ctx)
 
+    def test_a_scan_that_fails_midway_returns_to_the_observe_pose(self):
+        """Z1.2（52）：2026-12-03 实机扫描中途出错，臂停在最后一个近看位，下一步 grasp 因起点偏 14° 被拒。"""
+        arm = Arm()
+        arm.pose[:5] = [90, 85, 25, 0, 90]                 # left at a close-look pose
+        ctx = SP.Context(sess=FlowSession(self.dir / "x"), backend=lambda: arm, really=True)
+        real = ST.scan
+
+        def broken(*a, **k):
+            raise ValueError("pixel_to_plane: ray above the horizon")
+        ST.scan = broken
+        self.addCleanup(setattr, ST, "scan", real)
+        with self.assertRaisesRegex(RuntimeError, "扫描失败.*已回观察位"):
+            SP.scan(ctx)
+        self.assertEqual(arm.pose[:5], list(ST.OBSERVE))
+
 
 class StandaloneStepTest(Base):
     def test_steps_run_alone_from_the_session_files(self):
