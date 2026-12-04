@@ -94,6 +94,11 @@ class FlowTest(unittest.TestCase):
         rows = [json.loads(line) for line in self.sess.file("execution.jsonl").read_text().splitlines()]
         grip = next(row for row in rows if row["event"] == "step" and row["name"] == "grip")
         self.assertAlmostEqual(grip["readback"][5], grip["command"][5], delta=0.5)   # 重发后确实合上了
+        # Z1.7（52）：重发要留痕：第一次发了什么、J6 前后的回读
+        r6 = grip["grip_resend"]
+        self.assertEqual(r6["first_sent"], "ignored")
+        self.assertEqual(r6["j6_before"], r6["j6_after_first"])
+        self.assertAlmostEqual(r6["j6_after_resend"], grip["command"][5], delta=0.5)
 
     def test_settle_brings_a_short_servo_onto_the_command(self):
         p = ST.plan(self.sess, dict(pick="b1", to={"table_m": [-0.05, 0.20]}))

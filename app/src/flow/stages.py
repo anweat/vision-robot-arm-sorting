@@ -644,7 +644,7 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
             i = group[0]
             s = p["steps"][i]
             began = time.time()
-            fix = None
+            fix = resend = None
             if s["kind"] == "move":
                 backend.move(s["command"][:5])
                 sent = s["command"][:5]
@@ -659,7 +659,12 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
                     j6_after = backend.readback()[5]
                     if j6_before is not None and j6_after is not None and abs(j6_after - j6_before) < 1.0:
                         time.sleep(0.15)
+                        first_sent = sent
                         sent = backend.gripper(s.get("action"), s["command"][5], **kwargs)
+                        # Z1.7 (docs/current/52): the resend was invisible in execution.jsonl -- `sent` was
+                        # overwritten and the J6 that did not move was not kept
+                        resend = dict(j6_before=j6_before, j6_after_first=j6_after, first_sent=first_sent,
+                                      j6_after_resend=backend.readback()[5])
             rb = backend.readback()
             fixes = []
             if s["kind"] == "move" and st is not None and policy != "air":
@@ -677,6 +682,8 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
                 row.update(first_readback=first, settle=fixes)
             if fix is not None:
                 row["correction"] = fix
+            if resend is not None:
+                row["grip_resend"] = resend
             if s["kind"] == "move" and not (fix and fix.get("nudges")):   # a nudged pose is off on purpose
                 dev = max(abs(a - b) for a, b in zip(rb[:5], s["command"][:5]))
                 row["deviation_deg"] = round(dev, 1)
