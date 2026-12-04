@@ -265,6 +265,32 @@ class Controller:
             self.log('speed', by=owner)
         return self.status()
 
+    # ---- where a move starts from ------------------------------------------------------------------
+    def _j6_held(self, current) -> bool:
+        """The gripper is closed on a block: J6 was last commanded to the grip and the readback said holding.
+        Its readback then legitimately sits below the command (133 commanded, 128-129 square, 124 at 20 deg,
+        112 at 45 deg: 2026-12-03 HT08/GR4), so it must neither pull the command down to the readback nor count
+        as a joint that failed to reach its goal (Z1.1, docs/current/52)."""
+        g = self.grip or {}
+        return bool(self.command is not None and g.get('action') == 'grip' and g.get('holding')
+                    and self.command[5] == g.get('command')
+                    and abs(self.command[5] - current[5]) > self.cfg['motion']['readback_tolerance_deg'])
+
+    def _start_base(self, current):
+        """(base, arm_synced): J1-J5 keep their last command while the readback agrees with it within the
+        readback tolerance, else start from the readback; J6 keeps its command when it agrees or while the
+        gripper holds a block. Before 2026-12-04 the six joints were judged together, so a grip that read back
+        <= 128 (5 deg under 133) made every later move send J6 = readback: no squeeze left, and the slip check
+        (the jaw closing further after the lift) could no longer see anything."""
+        if self.command is None:
+            return list(current), False
+        tol = self.cfg['motion']['readback_tolerance_deg']
+        arm_synced = all(abs(c - r) <= tol for c, r in zip(self.command[:5], current[:5]))
+        base = list(self.command[:5]) if arm_synced else list(current[:5])
+        keep_j6 = abs(self.command[5] - current[5]) <= tol or self._j6_held(current)
+        base.append(self.command[5] if keep_j6 else current[5])
+        return base, arm_synced
+
     # ---- moves --------------------------------------------------------------------------------------
     def plan_goto(self, target=None, named=None):
         """Check the whole path to an absolute pose (None = keep that joint) or a named pose; nothing is sent."""
@@ -353,8 +379,7 @@ class Controller:
             if self.busy or time.time()-self.observed_at > 2:
                 raise ValueError('需要静止且新鲜的回读')
             start = list(self.pose)
-            base = list(self.command) if self.command is not None and all(
-                abs(c-r) <= self.cfg['motion']['readback_tolerance_deg'] for c, r in zip(self.command, start)) else start
+            base = self._start_base(start)[0]
             poses = self._resolve([int(round(v)) for v in base], waypoints)
             goals, ends, stop_at = self._chain(start, poses, stops)
             previous, margins = list(start), []
@@ -600,8 +625,8 @@ class Controller:
                 current = self.arm.read()
                 if len(current) != 6 or any(v is None or not math.isfinite(v) for v in current):
                     raise ValueError('关节回读失败')
-                synced = self.command is not None and all(abs(c-r) <= tolerance for c, r in zip(self.command, current))
-                tail = list(self.command[4:6]) if synced else list(current[4:6])   # J5/J6 keep their command
+                held_base, synced = self._start_base(current)
+                tail = held_base[4:6]          # J5 keeps its command while the arm agrees; J6 while it holds
                 q0 = read4()
                 j2 = (float(self.command[1]) if synced else q0[1]) if lock_j2 else None
                 fk = kin.forward(q0 if j2 is None else [q0[0], j2, q0[2], q0[3]])
@@ -727,8 +752,10 @@ class Controller:
                     raise ValueError('关节回读失败')
                 motion = self.cfg['motion']
                 tolerance = motion['readback_tolerance_deg']
-                synced = self.command is not None and all(abs(c-r) <= tolerance for c, r in zip(self.command, current))
-                base = list(self.command) if synced else list(current)
+                base, _ = self._start_base(current)
+                # a jaw on a block reads below its command: while a segment keeps J6 at that command, its J6
+                # readback is not a failed move, and stopping the arm must not loosen the grip
+                held_j6 = base[5] if self._j6_held(current) else None
                 if plan:
                     self.fresh_readback = list(current)  # what this very move just read, for plans that check it
                     try:
@@ -802,8 +829,10 @@ class Controller:
                     trace['segments'].append(segment_timing)
                     if len(observed) != 6 or any(v is None or not math.isfinite(v) for v in observed):
                         raise ValueError('动作后回读失败；停止后续指令，不自动退回')
+                    keeps_grip = held_j6 is not None and goal[5] == held_j6
                     problems = safe_arm.check_reached(observed, goal, motion.get('pass_tolerance_deg', 2*tolerance)
-                                                      if passing else tolerance, skip)
+                                                      if passing else tolerance,
+                                                      tuple(skip) + (6,) if keeps_grip else skip)
                     with self.gate:
                         self.pose, self.observed_at = list(observed), time.time()
                     self.log('readback', target=goal, observed=observed, problems=problems, kind=kind,
@@ -813,6 +842,8 @@ class Controller:
                     if problems:
                         # hold where the arm actually is, so no servo keeps pushing into the obstacle
                         hold = [o if o is not None else g for o, g in zip(observed, goal)]
+                        if keeps_grip:
+                            hold[5] = goal[5]
                         self.arm.write6(hold, int(motion['segment_ms'] / self.time_scale))
                         self.command = list(hold)
                         self.log('hold_at_readback', hold=hold)

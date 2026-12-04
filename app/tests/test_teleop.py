@@ -185,6 +185,57 @@ class ControllerTest(unittest.TestCase):
             self.c.goto('a',[90,110,5,5,95,None])
         self.assertTrue(all(q[5]==133 for q in self.arm.commands[1:]),self.arm.commands)
 
+    def grip_block_at(self, jaw):
+        """A block stops the jaw at `jaw` (real readbacks 2026-12-03: 128-129 square, 124 at 20 deg, 112 at 45 deg)."""
+        write = self.arm.write6
+
+        def blocked(pose, ms):
+            write(pose, ms)
+            self.arm.pose[5] = min(self.arm.pose[5], jaw)
+        self.arm.write6 = blocked
+        with patch('core.time.sleep'):
+            self.c.gripper('a', 'grip')
+        self.assertTrue(self.c.status()['grip']['holding'])
+
+    def test_a_grip_that_reads_back_low_keeps_its_command(self):
+        # Z1.1 (docs/current/52): 133 - 128 = 5 deg is over the readback tolerance, and before 2026-12-04 that
+        # made every later move send J6 = readback, i.e. no squeeze on the block and no slip check
+        for jaw in (128, 124, 112):
+            with self.subTest(jaw=jaw):
+                self.setUp()
+                self.grip_block_at(jaw)
+                sent = len(self.arm.commands)
+                with patch('core.time.sleep'):
+                    self.c.goto('a', [90, 110, 5, 5, 95, None])
+                    self.c.jog('a', 1, 2, self.c.revision)
+                later = self.arm.commands[sent:]
+                self.assertTrue(later and all(q[5] == 133 for q in later), later)
+                self.assertEqual(self.arm.pose[5], jaw)
+
+    def test_a_stop_while_holding_keeps_the_grip(self):
+        self.grip_block_at(128)
+        write = self.arm.write6
+
+        def j2_stuck(pose, ms):
+            write(pose, ms)
+            self.arm.pose[1] = 105                    # J2 blocked: never leaves 105
+        self.arm.write6 = j2_stuck
+        with patch('core.time.sleep'), self.assertRaises(ValueError):
+            self.c.goto('a', [90, 125, 5, 5, 95, None])
+        self.assertEqual(self.arm.commands[-1][5], 133, self.arm.commands[-1])   # the hold-at-readback pose
+
+    def test_opening_after_a_grip_is_still_checked_and_ends_the_hold(self):
+        self.grip_block_at(128)
+        with patch('core.time.sleep'):
+            self.c.gripper('a', 'open')
+        self.assertEqual(self.arm.pose[5], 30)
+        self.assertFalse(self.c.status()['grip']['holding'])
+        self.arm.pose[5] = 40; self.c.refresh()      # jaw now somewhere else: J6 follows its readback again
+        sent = len(self.arm.commands)
+        with patch('core.time.sleep'):
+            self.c.goto('a', [90, 110, 5, 5, 95, None])
+        self.assertTrue(all(q[5] == 40 for q in self.arm.commands[sent:]), self.arm.commands[sent:])
+
     def test_drive_moves_while_updates_come_and_stops_without_them(self):
         with patch('core.time.sleep'):
             self.c.drive('a','joint',[1,0,0,0])
