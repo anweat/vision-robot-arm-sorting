@@ -253,7 +253,8 @@ def _scene_after_place(ctx: Context) -> None:
 # ---------------------------------------------------------------------------------------------- steps
 
 def scan(ctx: Context, bins: str | None = None, source: str | None = None, refine=False, min_views: int = 0,
-         min_score: float = 0.0, refine_max: int = 0, observe: str = "field", **_) -> Outcome:
+         min_score: float = 0.0, refine_max: int = 0, speed: float = 0,
+         observe: str = "field", **_) -> Outcome:
     """S1: scan poses -> views -> back to the observe pose -> located.json -> collision map, in
     <session>/scan_<n>/. `source`: use this located.json instead of scanning (no arm motion; for replaying a
     recorded scene)."""
@@ -272,7 +273,7 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
         near = ctx.block["centre_m"] if refine == "block" and ctx.block else None
         ST.scan(sub, console=ctx.console, bins_design=bins, really=True, confirm=lambda _q: "yes",
                 refine=refine if isinstance(refine, dict) else refine is True, refine_near=near, observe=observe,
-                refine_max=int(refine_max or 0))
+                refine_max=int(refine_max or 0), speed=(float(speed) if speed else None))
         back = home(ctx)                 # plans start at the observe pose; the scan ends at its last view
         if back.result != "done":
             raise RuntimeError(f"扫描后回观察位失败：{back.summary}")

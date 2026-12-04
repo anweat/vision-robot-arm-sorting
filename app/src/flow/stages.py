@@ -78,7 +78,7 @@ def _confirm_onsite(url: str, confirm: Callable[[str], str] | None, what: str) -
 def scan(sess: FlowSession, console: str | None = None, bins_design: str | None = None, really: bool = False,
          confirm: Callable[[str], str] | None = None, refine: bool = False,
          refine_near: Sequence[float] | None = None, observe: str | dict = "field",
-         refine_max: int = 0) -> dict:
+         refine_max: int = 0, speed: float | None = None) -> dict:
     """Visit the poses of the observation script `observe` (config/observe/<name>.yaml, src/pipeline/observe.py;
     default the field scan) and save the views to <session>/scan/.
     Moves the arm: needs really=True, and an on-site confirmation unless the console is the simulator.
@@ -102,7 +102,7 @@ def scan(sess: FlowSession, console: str | None = None, bins_design: str | None 
         sim = ROOT / "data" / "sim"
         G.RUNS, G.PLAN, FS.RUNS = sim, sim / "plan.json", sim / "pipeline"
     run = sess.file("scan")
-    FS.scan(run, script=observe)
+    FS.scan(run, script=observe, speed=speed)
     if bins_design and FS.has_bin_views(bins_design):
         FS.scan_bins(run, None, bins_design)
     refined = 0

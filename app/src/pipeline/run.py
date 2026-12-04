@@ -383,12 +383,16 @@ def refine(run: Path, scene: dict, session) -> dict:
     for c in weak:
         bx, by = G.map_to_base(c["map_cm"][0] / 100, c["map_cm"][1] / 100)
         try:
+            t0 = time.time()
             look = G.look_pose(bx, by, G.status()["pose"])
             G.move_to(session, look, G.ROLL_ZERO)
+            t1 = time.time()
         except G.ConsoleError as e:        # no view of it that keeps the fingers off a bin: it is judged from the scan alone
             G.log("refine_skipped", cube=c["map_cm"], reason=str(e))
             continue
         jpeg, s = SC.frame_at_rest()
+        t2 = time.time()
+        G.log("refine_timing", cube=c["map_cm"], move_s=round(t1 - t0, 1), shot_s=round(t2 - t1, 1))
         name = f"view_{len(views):02d}.jpg"
         (run / name).write_bytes(jpeg)
         board = s["localization"].get("board") or {}
