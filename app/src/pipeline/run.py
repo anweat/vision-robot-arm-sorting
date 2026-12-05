@@ -51,6 +51,11 @@ except Exception:                           # noqa: BLE001
 COLOURS = ("red", "green", "blue", "yellow")
 DET_MERGE_CM = 2.5       # detections of one block from different views land within this on the mid plane
 DET_MIN_CONF = 0.4
+# 2026-12-04：类别改为按视角投票。领先类至少占这么多视角、且有这么多视角看过，才算定论；
+# 达不到就判“类别不确定”（不再兜底成 other），避免 0.22 的弱判直接进桶。
+CLASS_VOTE_SHARE = 0.6
+CLASS_VOTE_MIN_VIEWS = 2
+CLASS_MIN_CONF = 0.35
 DET_STRONG_SHARE = 0.6   # the leading category's share of the summed confidences
 DET_STRONG_SUM = 0.8
 DET_CUT_MERGE_CM = 3.5   # a box cut by the image border casts its centre off the block's
@@ -76,7 +81,21 @@ def top_colour(top: np.ndarray, cube: dict) -> tuple[str | None, float]:
     saturated = inside[(inside[:, 1] > 90) & (inside[:, 2] > 35)]
     share = len(saturated) / max(1, len(inside))
     if share < 0.4:
-        return None, round(share, 2)
+        # 2026-12-04 实机：贴纸贴在顶面中心时，中心 60% 全是贴纸（share 0.0–0.2），块自己的颜色在
+        # 贴纸外围那一圈。这里回退到 0.62–0.95 的环形区域再判一次。
+        ring = (C.square_kernel(cube["yaw_deg"], C.SIDE_PX * 0.95)
+                - C.square_kernel(cube["yaw_deg"], C.SIDE_PX * 0.62))
+        if ring.shape == k.shape:
+            rm = np.zeros(top.shape[:2], np.uint8)
+            rm[r0:r0 + ring.shape[0], c0:c0 + ring.shape[1]] = (ring > 0).astype(np.uint8)
+            ring_px = hsv[rm > 0]
+            ring_sat = ring_px[(ring_px[:, 1] > 90) & (ring_px[:, 2] > 35)]
+            ring_share = len(ring_sat) / max(1, len(ring_px))
+            if ring_share >= 0.4:
+                inside, share = ring_px, ring_share
+                saturated = ring_sat
+        if share < 0.4:
+            return None, round(share, 2)
     hues = saturated[:, 0].astype(float)
     if np.mean((hues < 12) | (hues > 165)) > 0.5:
         hues = np.where(hues < 90, hues + 180, hues)
@@ -172,25 +191,60 @@ def detector_clusters(scan: S.Scan) -> list[dict]:
         k["xy"] = [round(v, 2) for v in k["xy"]]
         k["approx"] = bool(k.get("approx"))
         # the whole boxes, for the ROI silhouette fit (cross_check); a box cut by the border has no outline
-        k["boxes"] = [dict(view=m["view"], bbox=m["bbox"]) for m in k["members"] if not m.get("cut")]
+        k["boxes"] = [dict(view=m["view"], bbox=m["bbox"], category=m.get("category"), conf=m.get("conf"))
+                      for m in k["members"] if not m.get("cut")]
         del k["members"]
     return clusters
 
 
+def view_votes(cube: dict) -> dict[str, int]:
+    """One vote per view: that view's most confident detection decides how the view votes (2026-12-04)."""
+    per_view: dict[object, tuple[str | None, float]] = {}
+    for b in (cube.get("detector") or {}).get("boxes") or []:
+        view, cat, conf = b.get("view"), b.get("category"), float(b.get("conf") or 0.0)
+        if view is None or not cat:
+            continue
+        if view not in per_view or conf > per_view[view][1]:
+            per_view[view] = (cat, conf)
+    votes: dict[str, int] = {}
+    for cat, _ in per_view.values():
+        votes[cat] = votes.get(cat, 0) + 1
+    return dict(sorted(votes.items(), key=lambda t: -t[1]))
+
+
 def categorize(cube: dict) -> tuple[str | None, str]:
-    """A coloured top decides (it is the block's own colour); otherwise the detector's views vote; the
-    official 3-class model only when neither says anything."""
+    """The class and where it came from (2026-12-04: view voting plus a confidence gate).
+
+    A coloured top decides (it is the block's own colour); otherwise the detector's views vote, one vote
+    per view, and the winner needs CLASS_VOTE_SHARE of the views and at least CLASS_VOTE_MIN_VIEWS views.
+    The official 3-class sticker model is the next fallback. When none of these is convincing the class is
+    left None and the cube carries class_uncertain: routing such a block to a bin by a 0.22 guess is how a
+    blue block reached the kitchen bin on 2026-12-04 (real data: kitchen 0.222, colour unread).
+    """
+    cube.pop("class_uncertain", None)
     by_colour = SB.SORTING["colour_category"].get(cube["colour"]) if cube.get("colour") else None
-    votes = (cube.get("detector") or {}).get("votes") or {}
-    lead = max(votes, key=votes.get) if votes else None
-    strong = bool(lead) and votes[lead] >= DET_STRONG_SUM and votes[lead] / sum(votes.values()) >= DET_STRONG_SHARE
+    votes = view_votes(cube)
+    conf_sum = (cube.get("detector") or {}).get("votes") or {}
+    lead = next(iter(votes), None)
+    n_views = sum(votes.values())
+    share = (votes[lead] / n_views) if lead else 0.0
+    lead_conf = float(conf_sum.get(lead) or 0.0)
+    cube["class_votes"] = votes
     if by_colour:
-        if strong and lead != by_colour:
-            return by_colour, f"colour; detector disagreed ({votes})"
-        return by_colour, "colour" + (", detector agrees" if strong else "")
-    if strong:
-        return lead, f"detector {votes} over {cube['detector']['views']} views"
-    return SB.resolve(None, cube.get("sticker"))
+        cube["class_conf"] = 1.0
+        return by_colour, "colour" + (f"; detector voted {votes}" if votes and lead != by_colour else "")
+    if (lead and n_views >= CLASS_VOTE_MIN_VIEWS and share >= CLASS_VOTE_SHARE
+            and lead_conf >= CLASS_MIN_CONF):
+        cube["class_conf"] = round(share, 2)
+        return lead, f"detector vote {votes} ({n_views} views, share {share:.2f})"
+    sticker_class, sticker_why = SB.resolve(None, cube.get("sticker"))
+    if sticker_class:
+        cube["class_conf"] = float((cube.get("sticker") or {}).get("conf") or 0.0) or None
+        return sticker_class, sticker_why
+    cube["class_conf"] = round(share, 2) if lead else 0.0
+    cube["class_uncertain"] = True
+    return None, (f"uncertain: {votes or 'no detector votes'} over {n_views} views"
+                  f"{', conf sum %.2f' % lead_conf if lead else ''}")
 
 
 def dedupe(cubes: list[dict]) -> list[dict]:
@@ -383,12 +437,16 @@ def refine(run: Path, scene: dict, session) -> dict:
     for c in weak:
         bx, by = G.map_to_base(c["map_cm"][0] / 100, c["map_cm"][1] / 100)
         try:
+            t0 = time.time()
             look = G.look_pose(bx, by, G.status()["pose"])
             G.move_to(session, look, G.ROLL_ZERO)
+            t1 = time.time()
         except G.ConsoleError as e:        # no view of it that keeps the fingers off a bin: it is judged from the scan alone
             G.log("refine_skipped", cube=c["map_cm"], reason=str(e))
             continue
         jpeg, s = SC.frame_at_rest()
+        t2 = time.time()
+        G.log("refine_timing", cube=c["map_cm"], move_s=round(t1 - t0, 1), shot_s=round(t2 - t1, 1))
         name = f"view_{len(views):02d}.jpg"
         (run / name).write_bytes(jpeg)
         board = s["localization"].get("board") or {}

@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-04",
+  "card": "扫描提速：四条想法逐条实测",
+  "device": "Atlas 200I DK A2 + Dofbot；build = integration/1203 + refine_max + scan speed 改动",
+  "tested": {
+    "speed": {
+      "what": "扫描期间临时设置控制台速度（新增 scan 的 speed 参数，结束时恢复）",
+      "runs": [
+        {
+          "speed": 20,
+          "note": "默认（控制台本来就 20°/s，step 8°/400 ms）",
+          "seconds": 193,
+          "blocks": 4
+        },
+        {
+          "speed": 20,
+          "note": "显式传 20，验证参数生效",
+          "seconds": 201,
+          "blocks": 3
+        },
+        {
+          "speed": 30,
+          "seconds": 138,
+          "blocks": 3
+        },
+        {
+          "speed": 35,
+          "seconds": 134,
+          "blocks": 4
+        },
+        {
+          "speed": 35,
+          "note": "修好恢复后的复跑",
+          "seconds": 133,
+          "blocks": 3
+        }
+      ],
+      "accuracy_vs_20": {
+        "speed30": {
+          "matched": 3,
+          "median_mm": 2.1,
+          "max_mm": 2.3,
+          "yaw_max_deg": 3.0,
+          "registration_yaw_deg": 0.16,
+          "origin_mm": 2.4
+        },
+        "speed35": {
+          "matched": 4,
+          "median_mm": 2.1,
+          "max_mm": 2.5,
+          "yaw_max_deg": 6.0,
+          "registration_yaw_deg": 0.25,
+          "origin_mm": 0.1
+        }
+      },
+      "conclusion": "20→35°/s 省约 60 s（193→134 s）。位置差 2.1–2.5 mm 在门槛附近，朝向差最大 6°（比位置更敏感）；块数在 3/4 之间波动，属检测波动。建议先用 30°/s（朝向差 ≤3°），再多采几轮确认 35 是否稳。"
+    },
+    "views_ablation": {
+      "what": "同一组 13 张照片，逐个去掉一个视角重跑 locate（离线，不动臂）",
+      "method": "过滤 min_views 3 / min_score 0.3 后按块数变化与同名块位置差判定",
+      "redundant": [
+        {
+          "view": "view00 high_j1_100",
+          "max_diff_mm": 1.5,
+          "saves_s": 6.5
+        },
+        {
+          "view": "view05 near_j1_62",
+          "max_diff_mm": 0.0,
+          "saves_s": 6.5
+        }
+      ],
+      "kept_reason": "其余视角去掉后：位置差 2.8–4.7 mm，或块身份变化（207 mm 级），或直接少一块",
+      "conclusion": "只有 2 个视角可拿掉，合计约 13 s；收益有限，暂不改 field.yaml（单一场景证据不足）"
+    },
+    "refine_breakdown": {
+      "what": "给 run.refine 加分段计时，量 35 s/近看 花在哪",
+      "measured": [
+        {
+          "cube_cm": [
+            15.0,
+            10.1
+          ],
+          "move_s": 30.9,
+          "shot_and_board_s": 1.7
+        },
+        {
+          "cube_cm": [
+            -11.6,
+            22.6
+          ],
+          "move_s": 30.2,
+          "shot_and_board_s": 0.8
+        }
+      ],
+      "conclusion": "近看耗时几乎全在移动（30 s），取帧+等板端定位只要 0.8–1.7 s。所以“近看不等板端定位”（原想法 #6）收益可忽略；真正该动的是移动分段。控制台按 8°/段走，长距离转动要 25 段 ×(400+200 ms)≈15 s，再加分段读回。"
+    },
+    "speed_restore_bug": {
+      "what": "第一版恢复失败：status 里的 speed 是字典 {value,min,max,...}，float(dict) 抛错",
+      "fix": "取 speed['value']；复跑确认日志出现 scan_speed_restored",
+      "note": "恢复的是“扫描开始前的值”，若上一次没恢复成功，会把它当基准"
+    }
+  },
+  "combined_outlook": {
+    "pc_compute": "200→89 s（已实现）",
+    "refine_max": "324–339→200 s（已实现）",
+    "speed_35": "193→134 s（本次实现，待多轮验证）",
+    "views": "-13 s（收益小，暂不做）",
+    "estimate": "PC + refine_max + speed 30–35 叠加后预计 60–70 s 一轮扫描"
+  },
+  "next": [
+    "把 speed 接进 stack/sort 预设（先 30），用一整轮分拣验证不牺牲成功率",
+    "若要再压时间：查 move_to 的分段策略（长距离转动能否用更大段长），这比等定位有价值",
+    "多采 3–5 轮 speed 35 的位置/朝向差，确认能否稳定在 2 mm/2° 内"
+  ]
+}

@@ -1,0 +1,13 @@
+# 临时：电脑端扫描计时用（跑完删掉）
+name: pc_scan_probe
+title: 电脑端扫描计时
+steps:
+  - step: scan
+    with:
+      bins: bins_acrylic_v2_pair
+      refine: true
+      refine_max: 2
+      min_views: 3
+      min_score: 0.3
+    on_result:
+      empty: [{stop: 桌上没有找到物块}]

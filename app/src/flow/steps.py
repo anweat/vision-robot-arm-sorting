@@ -253,7 +253,8 @@ def _scene_after_place(ctx: Context) -> None:
 # ---------------------------------------------------------------------------------------------- steps
 
 def scan(ctx: Context, bins: str | None = None, source: str | None = None, refine=False, min_views: int = 0,
-         min_score: float = 0.0, observe: str = "field", **_) -> Outcome:
+         min_score: float = 0.0, refine_max: int = 0, speed: float = 0,
+         observe: str = "field", **_) -> Outcome:
     """S1: scan poses -> views -> back to the observe pose -> located.json -> collision map, in
     <session>/scan_<n>/. `source`: use this located.json instead of scanning (no arm motion; for replaying a
     recorded scene)."""
@@ -271,7 +272,8 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
         # refine: true -- a close view of the weakly seen blocks; "block" -- of the current block (a retry)
         near = ctx.block["centre_m"] if refine == "block" and ctx.block else None
         ST.scan(sub, console=ctx.console, bins_design=bins, really=True, confirm=lambda _q: "yes",
-                refine=refine if isinstance(refine, dict) else refine is True, refine_near=near, observe=observe)
+                refine=refine if isinstance(refine, dict) else refine is True, refine_near=near, observe=observe,
+                refine_max=int(refine_max or 0), speed=(float(speed) if speed else None))
         back = home(ctx)                 # plans start at the observe pose; the scan ends at its last view
         if back.result != "done":
             raise RuntimeError(f"扫描后回观察位失败：{back.summary}")
@@ -339,6 +341,10 @@ def plan(ctx: Context, to="by_class", table_m=None, start=None, tuning=None, on=
     if to == "by_class":
         from pipeline.bin_routing import scene_bin, capacity
         cls = ctx.block.get("class")
+        if current.get("class_uncertain") or not cls:
+            # 2026-12-04 实机：蓝色块被弱判成 kitchen 0.222 直接进了厨余桶。类别不确定就不硬分。
+            return Outcome("class_uncertain",
+                           f"{ctx.block['name']} 类别不确定（{current.get('class_votes') or '无投票'}），不做按类分桶")
         target = scene_bin(ctx.scene.get("objects", []), cls)
         if target is None:
             return Outcome("no_destination", f"{ctx.block['name']}（{cls or '类别未知'}）没有对应的桶")
