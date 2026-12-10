@@ -160,6 +160,9 @@ class Arm:
         self.attempts = cfg["motion"]["read_attempts"]
         time.sleep(0.1)
 
+    READ_GAP_S = 0.02           # 2026-12-10, on the board: a read within 5 ms of the previous one returns 0 (every
+                                # other read), with 10 ms or more between them none did
+
     def read(self) -> list[Optional[int]]:
         values: list[Optional[int]] = []
         for joint in JOINTS:
@@ -167,14 +170,29 @@ class Arm:
             for _ in range(self.attempts):
                 with contextlib.redirect_stdout(io.StringIO()):
                     value = self.dev.Arm_serial_servo_read(joint)
+                if value is None:
+                    value = self.read_past_range(joint)
                 if value is not None:
                     break
                 time.sleep(0.05)
             if value is None:
                 value = self.read_unclamped(joint)
             values.append(value)
-            time.sleep(0.02)
+            time.sleep(self.READ_GAP_S)
         return values
+
+    def read_past_range(self, joint: int) -> Optional[int]:
+        """The reading of a joint that sits past what Arm_Lib reports (it returns None below 0 and above 180/270),
+        taken only when two reads in a row agree; None if the joint is inside the range, so the None before was an
+        I2C failure and is retried. Until 2026-12-10 such a joint went through all ten retries first: 0.55 s per
+        joint and readback (1.24 s instead of 0.15 s with J3 and J4 a few degrees below zero)."""
+        time.sleep(self.READ_GAP_S)
+        first = self.read_unclamped(joint)
+        time.sleep(self.READ_GAP_S)
+        second = self.read_unclamped(joint)
+        if first is None or second is None or abs(first - second) > 2:
+            return None
+        return second if not 0 <= second <= (270 if joint == 5 else 180) else None
 
     def read_unclamped(self, joint: int) -> Optional[int]:
         """Same conversion as Arm_Lib but without its 0-180 (0-270) cut-off, which returns None

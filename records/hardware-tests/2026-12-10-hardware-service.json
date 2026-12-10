@@ -1,0 +1,397 @@
+{
+ "date": "2026-12-10",
+ "title": "硬件接口服务（app/src/hardware）首次上板",
+ "branch": "dual/host-board",
+ "device": "Atlas 200I DK A2，venv-vision（Python 3.10、OpenCV 4.10.0、numpy 1.24.2）；Mac 经网线 SSH 转发 18766→8766",
+ "condition": "用户在机械臂旁；手臂保持折叠 [93,183,-5,-2,91,78]，只动 J6（78→70）和 J1（不超过 ±10°）",
+ "latency_ms": {
+  "note": "Mac 端，各 20 次",
+  "state": {
+   "median": 6,
+   "max": 9
+  },
+  "frame": {
+   "median": 2,
+   "max": 9
+  },
+  "blocks4": {
+   "median": 40,
+   "max": 43,
+   "infer": 21
+  },
+  "official": {
+   "median": 281,
+   "max": 287,
+   "infer": 262
+  }
+ },
+ "service": {
+  "idle_cpu_percent_of_one_core": 6.6,
+  "rss_mb": 405,
+  "camera_fps": 16.7,
+  "model_load_s": {
+   "first_after_boot": 54.5,
+   "restart": 1.4
+  }
+ },
+ "mic": {
+  "device": "plughw:0,0（腕部 USB 相机的 USB Audio 接口）",
+  "gain": "14/15（50 dB）",
+  "conclusion": "接口能录，但只录到电路底噪，收不到声音；推测相机没有装收音头（未拆机确认）",
+  "test_16k": "4 s 录音中蜂鸣 2 次各 0.6 s，重复 3 次：平均 −68.6…−68.8 dB，每 100 ms 电平无变化",
+  "test_48k_rms": {
+   "quiet": 11.97,
+   "control": 12.01,
+   "beep_3x900ms": 11.98,
+   "gripper_12deg": 11.95
+  },
+  "spectrum": "相对安静段最大升高 2.4–2.5 dB，对照段同样是 2.5 dB，即无信号",
+  "caveat": "蜂鸣器是否真的响未经人耳确认；夹爪动作确实发生（J6 68→56→68）"
+ },
+ "readback": {
+  "finding": "J2–J4 读数超出 0–180° 时 Arm_Lib 返回 None，旧代码重试 10 次后才读原始值；扩展板两次读取间隔小于约 10 ms 时返回 0",
+  "history": "板上 12 月会话日志（按段，部分会话被重复计数，只看中位数）：0 个超范围 0.145 s，1 个 0.69 s，2 个 1.235 s",
+  "one_segment_move_s": {
+   "before": 3.84,
+   "after": 1.38
+  },
+  "readback_s": {
+   "before": 1.23,
+   "after": 0.25
+  },
+  "note": "修复前后同一动作、同一姿态；before 取自修复前各次"
+ },
+ "before_fix": [
+  {
+   "test": "gripper j6 78->70",
+   "state": "done",
+   "reached": [
+    [
+     93,
+     180,
+     -5,
+     -2,
+     91,
+     69
+    ]
+   ],
+   "settle": [],
+   "grip": null,
+   "error": null,
+   "timing": {
+    "send_s": 0.004,
+    "wait_s": 1.051,
+    "readback_s": 2.512,
+    "segments": 2,
+    "total_s": 6.066,
+    "client_s": 6.079
+   }
+  },
+  {
+   "test": "j1 +4",
+   "state": "done",
+   "reached": [
+    [
+     96,
+     180,
+     -5,
+     -2,
+     91,
+     69
+    ]
+   ],
+   "settle": [],
+   "grip": null,
+   "error": null,
+   "timing": {
+    "send_s": 0.002,
+    "wait_s": 0.651,
+    "readback_s": 1.229,
+    "segments": 1,
+    "total_s": 4.519,
+    "client_s": 4.536
+   }
+  },
+  {
+   "test": "trajectory j1 +8,+4,0 settle",
+   "state": "done",
+   "reached": [
+    [
+     100,
+     180,
+     -5,
+     -2,
+     91,
+     69
+    ],
+    [
+     97,
+     180,
+     -5,
+     -2,
+     91,
+     69
+    ],
+    [
+     93,
+     180,
+     -5,
+     -2,
+     91,
+     69
+    ]
+   ],
+   "settle": [],
+   "grip": null,
+   "error": null,
+   "timing": {
+    "send_s": 0.005,
+    "wait_s": 1.452,
+    "readback_s": 3.689,
+    "segments": 3,
+    "total_s": 8.123,
+    "client_s": 8.135
+   }
+  },
+  {
+   "test": "once",
+   "state": "done",
+   "reached": [
+    [
+     95,
+     180,
+     -5,
+     -2,
+     91,
+     70
+    ]
+   ],
+   "settle": [],
+   "grip": null,
+   "error": null,
+   "timing": {
+    "send_s": 0.002,
+    "wait_s": 0.651,
+    "readback_s": 1.229,
+    "segments": 1,
+    "total_s": 3.293,
+    "client_s": 3.306
+   }
+  },
+  {
+   "test": "same request again",
+   "state": "done",
+   "reached": [
+    [
+     95,
+     180,
+     -5,
+     -2,
+     91,
+     70
+    ]
+   ],
+   "settle": [],
+   "grip": null,
+   "error": null,
+   "timing": {
+    "send_s": 0.002,
+    "wait_s": 0.651,
+    "readback_s": 1.229,
+    "segments": 1,
+    "total_s": 3.293,
+    "client_s": 0.003
+   }
+  },
+  {
+   "test": "wrong start refused",
+   "state": "refused",
+   "reached": null,
+   "settle": null,
+   "grip": null,
+   "error": {
+    "code": "start_mismatch",
+    "message": "当前姿态和起点差 32°（容差 3°）"
+   },
+   "timing": {
+    "client_s": 0.014
+   }
+  },
+  {
+   "test": "beyond limit refused",
+   "state": "failed",
+   "reached": [
+    [
+     95,
+     180,
+     -5,
+     -2,
+     91,
+     69
+    ]
+   ],
+   "settle": [],
+   "grip": null,
+   "error": {
+    "code": "limit",
+    "message": "计划被拒绝，未发送任何指令：servo 1: target 184 outside course limit [0, 180]",
+    "detail": {}
+   },
+   "timing": {
+    "send_s": 0.0,
+    "wait_s": 0.0,
+    "readback_s": 0.0,
+    "segments": 0,
+    "total_s": 4.501,
+    "client_s": 4.514
+   }
+  },
+  {
+   "test": "back",
+   "state": "done",
+   "reached": [
+    [
+     93,
+     180,
+     -5,
+     -2,
+     91,
+     70
+    ]
+   ],
+   "settle": [],
+   "grip": null,
+   "error": null,
+   "timing": {
+    "send_s": 0.002,
+    "wait_s": 0.651,
+    "readback_s": 1.229,
+    "segments": 1,
+    "total_s": 3.295,
+    "client_s": 3.308
+   }
+  }
+ ],
+ "after_fix": [
+  {
+   "test": "j1 +4",
+   "id": "m-0001",
+   "request_id": "90cedafe6d634a3a867c697769013b91",
+   "state": "done",
+   "reached_deg": [
+    [
+     96,
+     180,
+     -5,
+     -2,
+     91,
+     69
+    ]
+   ],
+   "settle": [],
+   "grip": null,
+   "error": null,
+   "timing": {
+    "send_s": 0.002,
+    "wait_s": 0.651,
+    "readback_s": 0.248,
+    "segments": 1,
+    "total_s": 1.38
+   }
+  },
+  {
+   "test": "j1 +0",
+   "id": "m-0002",
+   "request_id": "c4ba42ff906c4cadab6cf74eef7b0151",
+   "state": "done",
+   "reached_deg": [
+    [
+     93,
+     180,
+     -5,
+     -2,
+     91,
+     69
+    ]
+   ],
+   "settle": [],
+   "grip": null,
+   "error": null,
+   "timing": {
+    "send_s": 0.002,
+    "wait_s": 0.651,
+    "readback_s": 0.251,
+    "segments": 1,
+    "total_s": 1.333
+   }
+  },
+  {
+   "test": "stop",
+   "id": "m-0003",
+   "request_id": "stop-1796888514",
+   "state": "stopped",
+   "reached_deg": [
+    [
+     95,
+     180,
+     -5,
+     -2,
+     91,
+     69
+    ]
+   ],
+   "settle": [],
+   "grip": null,
+   "error": {
+    "code": "lease_lost",
+    "message": "已停止或操作权超时",
+    "detail": {}
+   },
+   "timing": {
+    "send_s": 0.0,
+    "wait_s": 0.0,
+    "readback_s": 0.0,
+    "segments": 0,
+    "total_s": 2.267
+   }
+  },
+  {
+   "test": "lost client",
+   "after_s": 3.0,
+   "id": "m-0005",
+   "request_id": "lost-1796888518",
+   "state": "failed",
+   "reached_deg": [
+    [
+     97,
+     180,
+     -5,
+     -2,
+     91,
+     69
+    ]
+   ],
+   "settle": [],
+   "grip": null,
+   "error": {
+    "code": "lease_lost",
+    "message": "已停止或操作权超时",
+    "detail": {}
+   },
+   "timing": {
+    "send_s": 0.0,
+    "wait_s": 0.0,
+    "readback_s": 0.0,
+    "segments": 0,
+    "total_s": 3.601
+   }
+  }
+ ],
+ "not_tested": [
+  "展开到观察位、对着桌面的检测",
+  "夹住物块",
+  "settle 真机补发（本次没有关节差到阈值）",
+  "与旧控制台交替启动",
+  "对着相机说话或拍手"
+ ]
+}

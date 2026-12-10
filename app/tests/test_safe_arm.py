@@ -1,4 +1,5 @@
 import sys
+import time
 import unittest
 from pathlib import Path
 
@@ -237,6 +238,70 @@ class SafeArmTest(unittest.TestCase):
         arm, _ = self.make(execute=False)
         with self.assertRaises(safe_arm.MotionError):
             arm.move([90] * 7)
+
+
+class ReadPastRange(unittest.TestCase):
+    """Arm.read with a joint past Arm_Lib's range (2026-12-10: ten retries per such joint, 1.24 s per readback)."""
+
+    class Bus:
+        def __init__(self, degrees):
+            self.degrees, self.reads, self.noise, self.last = degrees, 0, {}, 0.0
+
+        def write_byte_data(self, addr, reg, value):
+            self.joint = reg - 0x30
+
+        def read_word_data(self, addr, reg):
+            self.reads += 1
+            soon, self.last = time.monotonic() - self.last < 0.01, time.monotonic()
+            if soon:
+                return 0                                      # the expansion board, 2026-12-10
+            j, v = self.joint, self.degrees[self.joint - 1]
+            v = self.noise.pop(self.reads, v)
+            v = 180 - v if j in (2, 3, 4) else v
+            raw = round(380 + v * 3320 / 270) if j == 5 else round(900 + v * 2200 / 180)
+            return (raw >> 8 & 0xFF) | (raw << 8 & 0xFF00)
+
+    def arm(self, degrees):
+        arm = safe_arm.Arm.__new__(safe_arm.Arm)
+        arm.attempts = 10
+        bus = self.Bus(degrees)
+
+        class Dev:
+            addr = 0x15
+            calls = 0
+
+            def Arm_serial_servo_read(dev, joint):           # as Arm_Lib 0.0.5: None outside the range
+                dev.calls += 1
+                bus.last = time.monotonic()
+                v = degrees[joint - 1]
+                return v if 0 <= v <= (270 if joint == 5 else 180) else None
+        arm.dev = Dev()
+        arm.dev.bus = bus
+        return arm
+
+    def test_reads_at_once_without_retries(self):
+        arm = self.arm([93, 183, -5, -2, 91, 78])
+        for got, want in zip(arm.read(), [93, 183, -5, -2, 91, 78]):
+            self.assertAlmostEqual(got, want, delta=1)
+        self.assertEqual(arm.dev.calls, 6)
+
+    def test_a_single_odd_reading_is_not_believed(self):
+        arm = self.arm([90, 105, -3, 5, 92, 30])
+        arm.dev.bus.noise = {1: -14}
+        self.assertAlmostEqual(arm.read()[2], -3, delta=1)
+        self.assertEqual(arm.dev.calls, 7)
+
+    def test_a_failed_read_inside_the_range_is_retried(self):
+        arm = self.arm([90, 105, 5, 5, 92, 30])
+        real, left = arm.dev.Arm_serial_servo_read, [2]
+
+        def flaky(joint):
+            if joint == 3 and left[0]:
+                left[0] -= 1
+                return None
+            return real(joint)
+        arm.dev.Arm_serial_servo_read = flaky
+        self.assertEqual(arm.read(), [90, 105, 5, 5, 92, 30])
 
 
 if __name__ == "__main__":

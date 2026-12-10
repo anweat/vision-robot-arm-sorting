@@ -30,6 +30,18 @@ class PlanRejected(safe_arm.MotionError):
     """A plan failed its checks before any command was sent; the operator keeps control."""
 
 
+class Resisted(ValueError):
+    """A joint lagged its command beyond the tolerance; the arm now holds at its readback."""
+
+
+class LeaseLost(ValueError):
+    """Stopped, or the owner's heartbeats ended: the remaining segments were not sent."""
+
+
+class StaleCamera(ValueError):
+    """No fresh camera frame; the real arm does not move blind."""
+
+
 class RevisionConflict(ValueError):
     """客户端带的 revision 与控制台当前 revision 不一致：说明有人（或另一页面）在此
     期间动过臂。调用方（网关/前端）应重读 revision 再重试，而不是把它当普通错误。"""
@@ -282,6 +294,9 @@ class Controller:
         gripper holds a block. Before 2026-12-04 the six joints were judged together, so a grip that read back
         <= 128 (5 deg under 133) made every later move send J6 = readback: no squeeze left, and the slip check
         (the jaw closing further after the lift) could no longer see anything."""
+        # A joint can read past what the servo call accepts (folded, J2 reads 180-183) and would then be refused even
+        # when it is another joint that moves: start from the edge of that range (2026-12-10).
+        current = [min(c, top) for c, top in zip(current, safe_arm.WRITE_MAX)]
         if self.command is None:
             return list(current), False
         tol = self.cfg['motion']['readback_tolerance_deg']
@@ -600,7 +615,7 @@ class Controller:
             self._claim(owner)
             if self.hardware and not self.camera.fresh():
                 self.deadline = 0
-                raise ValueError('画面过期，已锁定控制')
+                raise StaleCamera('画面过期，已锁定控制')
             self.busy = True
             self.revision += 1
         precise = getattr(self.arm, 'read_precise', None)
@@ -656,7 +671,7 @@ class Controller:
                         break
                     with self.gate:
                         if self.owner != owner or time.monotonic() >= self.deadline:
-                            raise ValueError('已停止或操作权超时')
+                            raise LeaseLost('已停止或操作权超时')
                         self.target = goal
                         self.arm.write6(goal, int(seg_ms / self.time_scale))
                         self.command = list(goal)
@@ -739,10 +754,10 @@ class Controller:
             if claim:
                 self._claim(owner)
             elif self.owner != owner or time.monotonic() >= self.deadline:
-                raise ValueError('已停止或操作权超时')
+                raise LeaseLost('已停止或操作权超时')
             if self.hardware and not self.camera.fresh():
                 self.deadline = 0
-                raise ValueError('画面过期，已锁定控制')
+                raise StaleCamera('画面过期，已锁定控制')
             self.busy = True
             self.revision += 1
         try:
@@ -801,9 +816,9 @@ class Controller:
                         settle_ms = 0
                     with self.gate:
                         if self.owner != owner or time.monotonic() >= self.deadline:
-                            raise ValueError('已停止或操作权超时')
+                            raise LeaseLost('已停止或操作权超时')
                         if self.hardware and not self.camera.fresh():
-                            raise ValueError('画面过期')
+                            raise StaleCamera('画面过期')
                         self.target = goal
                         self.log('command', current=current, target=goal, margin_cm=margin*100, kind=kind)
                         sent_at = time.perf_counter()
@@ -847,7 +862,7 @@ class Controller:
                         self.arm.write6(hold, int(motion['segment_ms'] / self.time_scale))
                         self.command = list(hold)
                         self.log('hold_at_readback', hold=hold)
-                        raise ValueError('遇到阻力或偏差，已停在当前读回位置：'+'; '.join(problems))
+                        raise Resisted('遇到阻力或偏差，已停在当前读回位置：'+'; '.join(problems))
                     current = list(observed)
                     if self.on_step:
                         self.on_step(kind, goal, observed)
