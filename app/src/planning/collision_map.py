@@ -29,7 +29,9 @@ own table (tuning trims.table_z_m). Grid quantisation is +-cell/2. The platform 
 modelled separately; cells over the platform are dropped on load (tuning map.clear_platform).
 
 Queries are vectorized (numpy): `clearance(points, margin)` is the vertical distance of each point above
-the map grown by a ball of radius `margin` (< 0 = inside), with the grown maps cached per margin.
+the map grown sideways by `margin` (< 0 = inside), with the grown maps cached per margin. Only the footprint
+is grown: what is within `margin` of a cell keeps its own height, so a wall never makes the floor beside it
+look as tall as the wall.
 """
 
 from __future__ import annotations
@@ -44,6 +46,10 @@ import numpy as np
 from .scene import Box
 
 FORMAT = "dofbot-collision-map/1"
+
+# A cell no taller than this is the table, not an obstacle (see grown): the table and arm height errors are
+# 2 + 3 mm, so a 2 mm bin base plate is not distinguishable from the table surface.
+FLAT_M = 0.005
 
 
 class CollisionMap:
@@ -244,10 +250,11 @@ class CollisionMap:
         return f"cell label {label}"
 
     # ------------------------------------------------------------------------------------- queries
-    def _base_heights(self, exclude: frozenset, unknown_top: float | None) -> np.ndarray:
-        return self._base(exclude, unknown_top)[0]
+    def _base_heights(self, exclude: frozenset, unknown_top: float | None, flat: float = 0.0) -> np.ndarray:
+        return self._base(exclude, unknown_top, flat)[0]
 
-    def _base(self, exclude: frozenset, unknown_top: float | None) -> tuple[np.ndarray, np.ndarray]:
+    def _base(self, exclude: frozenset, unknown_top: float | None,
+              flat: float = 0.0) -> tuple[np.ndarray, np.ndarray]:
         h, lab = self.height.copy(), self.labels.copy()
         if exclude:
             ex = list(exclude)
@@ -258,17 +265,30 @@ class CollisionMap:
             h[keep], lab[keep] = self.under[keep], self.under_labels[keep]
         unk = np.isnan(h)
         h[unk] = -np.inf if unknown_top is None else unknown_top
-        h[h <= 0.0] = -np.inf               # free cells: the table is checked on its own
-        return h, lab
+        h[h <= flat] = -np.inf               # free, or flat enough to be the table (see flat_m): the table
+        return h, lab                        # is checked on its own
 
     def grown(self, margin: float, dz: float = 0.0, exclude: Iterable[int] = (),
               unknown_top: float | None = None) -> tuple[np.ndarray, np.ndarray]:
-        """(heights above the table of the map grown by a ball of radius `margin` and raised by `dz`, label
-        of the cell that sets each), cached. Cell-to-cell distances are centre to centre."""
+        """(top above the table of whatever `margin` reaches sideways of each cell, and the label that sets it),
+        cached.
+
+        The map is grown sideways only: a cell is reached by everything whose centre is within `margin` of it
+        (the standoff a passing gripper keeps from a wall), and the top it gets is that object's own height.
+        The height is not grown along the ball, so a cell beside the 4.2 cm bin wall reads 4.2 cm, not
+        4.2 + sqrt(margin^2 - d^2) -- until 2026-12-10 both were grown, and a 2 mm bin floor next to the wall
+        read 5.6 cm, refusing fingers that were 0.7 cm above the rim. `dz` (the arm's height error) is added
+        on top. Cell-to-cell distances are centre to centre; `out` is -inf where nothing is in reach.
+
+        Cells no taller than `FLAT_M` count as table, not as obstacles: a bin's 2 mm base plate cannot be told
+        from the table with a 2 mm table and 3 mm arm height error, and a grasp pose is allowed to reach the
+        table (route.table_allowance), so the held block's corners sitting at table level must not be refused
+        by the plate they rest next to (2026-12-10: kept b2 from being picked, 5 mm from bin3's plate). What
+        such cells still do is hold a block up: bin_spot and top_under read the raw heights, not this."""
         key = (round(margin, 4), round(dz, 4), frozenset(exclude), unknown_top)
         if key in self._grown:
             return self._grown[key]
-        h, lab = self._base(key[2], unknown_top)
+        h, lab = self._base(key[2], unknown_top, FLAT_M)
         out = np.full(h.shape, -np.inf)
         out_lab = np.zeros(h.shape, dtype=np.int32)
         k = int(math.floor(margin / self.cell))
@@ -278,9 +298,8 @@ class CollisionMap:
                 d = math.hypot(di, dj) * self.cell
                 if d > margin + 1e-12:
                     continue
-                cap = math.sqrt(max(margin * margin - d * d, 0.0))
-                # out[i, j] <- h[i - di, j - dj] + cap
-                src = h[max(0, -di):ny - max(0, di), max(0, -dj):nx - max(0, dj)] + cap
+                # out[i, j] <- h[i - di, j - dj] (the neighbour's own height: no ball cap)
+                src = h[max(0, -di):ny - max(0, di), max(0, -dj):nx - max(0, dj)]
                 srcl = lab[max(0, -di):ny - max(0, di), max(0, -dj):nx - max(0, dj)]
                 sl = (slice(max(0, di), ny - max(0, -di)), slice(max(0, dj), nx - max(0, -dj)))
                 better = src > out[sl]
