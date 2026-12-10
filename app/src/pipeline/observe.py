@@ -138,7 +138,7 @@ def command(view: dict) -> list[int]:
 # ------------------------------------------------------------------------------------------------- run
 
 def run(script, run_dir: Path, session=None, views_file: str = "views.json", image: str = "view_{i:02d}.jpg",
-        append: bool = False, rel_to: Path = ROOT) -> list[dict]:
+        append: bool = False, rel_to: Path = ROOT, speed: float | None = None) -> list[dict]:
     """Visit the views and take a picture at each; <run_dir>/<views_file> is written after every picture (a scan
     stopped halfway keeps what it took). `image` names the files ({i}: the running index in views_file, {name}:
     the view's name, and any key of the view). append: add to an existing views_file. Moves the arm."""
@@ -150,7 +150,18 @@ def run(script, run_dir: Path, session=None, views_file: str = "views.json", ima
     views = json.loads(path.read_text(encoding="utf-8")) if append and path.exists() else []
     rel = str(run_dir.relative_to(rel_to)) if run_dir.is_relative_to(rel_to) else str(run_dir)
     extra_keys = lambda v: {k: x for k, x in v.items() if k not in VIEW_KEYS}   # noqa: E731
+    speed_before = None
     with G.lease(session) as sess:
+        if speed is not None:
+            # 2026-12-04：扫描时临时提高控制台速度（默认 5°/800 ms ≈ 6°/s 太慢），扫完恢复。
+            try:
+                _sp = (G.status() or {}).get("speed")
+                # status 里的 speed 是字典（value/min/max/...），旧版直接 float() 会失败、导致恢复不了
+                speed_before = _sp.get("value") if isinstance(_sp, dict) else _sp
+                sess._post("/api/speed", {"speed": float(speed), "revision": sess.revision})
+                G.log("scan_speed", speed=float(speed), before=speed_before)
+            except Exception as exc:                 # 控制台不支持就按原速跑，不中断扫描
+                G.log("scan_speed_failed", speed=float(speed), reason=str(exc))
         for n, v in enumerate(sc["views"]):
             cmd = command(v)
             try:
@@ -175,6 +186,12 @@ def run(script, run_dir: Path, session=None, views_file: str = "views.json", ima
             b = shot.board or {}
             G.log(sc["event"], run=rel, view=i, pose=shot.pose, name=v["name"], markers=b.get("markers"),
                   official=[(d.get("label"), d.get("conf")) for d in b.get("official", [])], **extra_keys(v))
+        if speed_before is not None:
+            try:
+                sess._post("/api/speed", {"speed": float(speed_before), "revision": sess.revision})
+                G.log("scan_speed_restored", speed=float(speed_before))
+            except Exception as exc:
+                G.log("scan_speed_restore_failed", reason=str(exc))
         end = sc.get("end")
         if end is not None:
             G.move_to(sess, list(G.OBSERVE) if end == "observe" else [int(round(x)) for x in end])

@@ -18,6 +18,8 @@ Ranked: aligned, flat, residual, widest open, most room, nearest the preferred p
 
 from __future__ import annotations
 
+import os
+
 import math
 from dataclasses import dataclass, field
 
@@ -201,6 +203,12 @@ def _one(w: K.World, target: Target, base, pitch, roll, opening, c_delta, note) 
         floor = t.table_z if target.support is None else target.support.top   # what the fingertips stand over
         if (GR.lowest(g5, c_delta) < floor + tip_margin
                 or GR.lowest(g5, GR.CLOSED) < floor + closed_margin):
+            if os.environ.get("GRASP_DEBUG"):
+                print(f"[dbg] pitch {pitch} J5 {j5} lift {lift*1000:.0f}mm: "
+                      f"open_low {(GR.lowest(g5, c_delta) - floor)*1000:.1f}mm "
+                      f"(need >{tip_margin*1000:.1f}), closed_low "
+                      f"{(GR.lowest(g5, GR.CLOSED) - floor)*1000:.1f}mm "
+                      f"(need >{closed_margin*1000:.1f})", flush=True)
             note.append(f"pads +{lift * 1000:.0f} mm: fingertips too near the table")
             q = None
             continue

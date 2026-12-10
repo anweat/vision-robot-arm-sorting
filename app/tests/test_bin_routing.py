@@ -79,4 +79,24 @@ class BinRoutingTest(unittest.TestCase):
             plan.assert_not_called()
 
 
+    def test_strict_mode_leaves_a_block_without_its_own_bin_unrouted(self):
+        """2026-12-04：两桶方案的 category_to_bin 把可回收→厨余桶，蓝色块因此进了厨余桶。
+        打开 bins.strict_categories 后，没有同类桶的块应判无目标（流程跳过），不再塞进别的桶。"""
+        import json
+        from pipeline import bin_routing as BR
+        original = json.loads(BR.CONFIG.read_text(encoding='utf-8'))
+        try:
+            for strict, expected in ((False, 'bin2'), (True, None)):
+                cfg = json.loads(json.dumps(original))
+                cfg['bins']['strict_categories'] = strict
+                BR.CONFIG.write_text(json.dumps(cfg, ensure_ascii=False, indent=1), encoding='utf-8')
+                sc = self.scene()
+                got = BR.scene_bin(sc['objects'], 'recyclable')
+                self.assertEqual(got['name'] if got else None, expected, f'strict={strict}')
+                # 同类桶仍然正常
+                self.assertEqual(BR.scene_bin(sc['objects'], 'kitchen')['name'], 'bin2')
+        finally:
+            BR.CONFIG.write_text(json.dumps(original, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
 if __name__=='__main__':unittest.main()

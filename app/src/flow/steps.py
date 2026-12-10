@@ -68,6 +68,7 @@ class Context:
     scans: int = 0
     motion: str = "steps"               # how grasp / place send their steps (flow/moves.py); a script's top-level `motion`
     tower: list = field(default_factory=list)   # plan to: stack, on: top -- scene names, base first
+    skipped: list = field(default_factory=list)  # 被跳过/夹空块的位置（verify 不再把它们的移动算失败）
 
     # ---- helpers ------------------------------------------------------------------------------------
     def emit(self, event: str, **fields) -> None:
@@ -106,6 +107,22 @@ class Context:
                         if (d.parent / 'plan.json').exists():
                             named = dict(named, to=load_json(d.parent / 'plan.json').get('task', {}).get('to', {}))
                         self.sorted.append(named)
+
+
+def archive_stale_blocks(ctx: Context) -> None:
+    """Rename <session>/blocks to blocks.<n>/ so a stale plan.json cannot be read as the current block's.
+
+    Scan names (b1, b2 …) are reassigned every scan while the single-step mode kept writing to blocks/<name>:
+    a later `place` could read the previous scan's plan (2026-12-03 实机, teammate's bug list).
+    """
+    src = ctx.sess.path / "blocks"
+    if not src.is_dir() or not any(src.iterdir()):
+        return
+    n = 1
+    while (ctx.sess.path / f"blocks.{n}").exists():
+        n += 1
+    src.rename(ctx.sess.path / f"blocks.{n}")
+    ctx.emit("blocks_archived", to=f"blocks.{n}")
 
 
 def in_bin(o: dict, scene: dict) -> str | None:
@@ -253,7 +270,8 @@ def _scene_after_place(ctx: Context) -> None:
 # ---------------------------------------------------------------------------------------------- steps
 
 def scan(ctx: Context, bins: str | None = None, source: str | None = None, refine=False, min_views: int = 0,
-         min_score: float = 0.0, observe: str = "field", **_) -> Outcome:
+         min_score: float = 0.0, refine_max: int = 0, speed: float = 0,
+         observe: str = "field", **_) -> Outcome:
     """S1: scan poses -> views -> back to the observe pose -> located.json -> collision map, in
     <session>/scan_<n>/. `source`: use this located.json instead of scanning (no arm motion; for replaying a
     recorded scene)."""
@@ -270,12 +288,22 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
             raise RuntimeError("scan moves the arm: run with --really (or give `source:` a located.json)")
         # refine: true -- a close view of the weakly seen blocks; "block" -- of the current block (a retry)
         near = ctx.block["centre_m"] if refine == "block" and ctx.block else None
-        ST.scan(sub, console=ctx.console, bins_design=bins, really=True, confirm=lambda _q: "yes",
-                refine=refine if isinstance(refine, dict) else refine is True, refine_near=near, observe=observe)
+        try:
+            ST.scan(sub, console=ctx.console, bins_design=bins, really=True, confirm=lambda _q: "yes",
+                    refine=refine if isinstance(refine, dict) else refine is True, refine_near=near, observe=observe,
+                    refine_max=int(refine_max or 0), speed=(float(speed) if speed else None))
+        except Exception:
+            # 扫描中途失败时臂停在最后一个近看位姿，下一步 grasp 会因起点不符被拒（2026-12-03 实机）
+            try:
+                home(ctx)
+            except Exception:
+                pass
+            raise
         back = home(ctx)                 # plans start at the observe pose; the scan ends at its last view
         if back.result != "done":
             raise RuntimeError(f"扫描后回观察位失败：{back.summary}")
         ST.locate(sub, bins_design=bins)
+    archive_stale_blocks(ctx)        # 名字每次扫描都会重新分配，旧的 blocks/<名字>/ 不能当当前块用
     noise = []
     if min_views or min_score:
         located = sub.load("located.json")
@@ -339,6 +367,10 @@ def plan(ctx: Context, to="by_class", table_m=None, start=None, tuning=None, on=
     if to == "by_class":
         from pipeline.bin_routing import scene_bin, capacity
         cls = ctx.block.get("class")
+        if current.get("class_uncertain") or not cls:
+            # 2026-12-04 实机：蓝色块被弱判成 kitchen 0.222 直接进了厨余桶。类别不确定就不硬分。
+            return Outcome("class_uncertain",
+                           f"{ctx.block['name']} 类别不确定（{current.get('class_votes') or '无投票'}），不做按类分桶")
         target = scene_bin(ctx.scene.get("objects", []), cls)
         if target is None:
             return Outcome("no_destination", f"{ctx.block['name']}（{cls or '类别未知'}）没有对应的桶")
@@ -511,12 +543,20 @@ def verify(ctx: Context, scope: str = "round", tolerance_m: float = 0.015, **_) 
         return Outcome("ok" if out["ok"] else "mismatch", "；".join(c["check"] for c in out["checks"] if not c["ok"]) or "通过", out)
     before, after = blocks(ctx.first_scene), blocks(ctx.scene)
     placed = {b["name"] for b in ctx.sorted}
+    skipped = list(ctx.skipped)
     left = [b["name"] for b in before if b["name"] in placed and _find(ctx.scene, b)]
-    moved = [b["name"] for b in before if b["name"] not in placed and not _find(ctx.scene, b)]
-    ok = not left and not moved and len(after) == len(before) - len(placed)
+    # 跳过/夹空的块可能被碰动或被手指推走，它们的位置变化不是流程失败（2026-12-04 一轮的误报）
+    moved = [b["name"] for b in before if b["name"] not in placed and not _find(ctx.scene, b)
+             and not any(math.dist(b["centre_m"], s["centre_m"]) < 0.05 for s in skipped if "centre_m" in s)]
+    expected = len(before) - len(placed)
+    ok = not left and not moved
+    note = f"桌上 {len(before)} → {len(after)} 块（放走 {len(placed)}，跳过 {len(skipped)}，预期 {expected}）"
+    if ok and len(after) != expected:
+        note += "；数量不符但无可归因的丢失，按提示处理"
     summary = "通过" if ok else "；".join(filter(None, [
-        f"仍在桌上：{','.join(left)}" if left else "", f"被碰动或不见：{','.join(moved)}" if moved else "",
-        f"桌上 {len(before)} → {len(after)} 块（放走 {len(placed)}）"]))
+        f"仍在桌上：{','.join(left)}" if left else "", f"被碰动或不见：{','.join(moved)}" if moved else "", note]))
+    if ok:
+        summary = note
     return Outcome("ok" if ok else "mismatch", summary, dict(left=left, moved=moved, before=len(before), after=len(after)))
 
 

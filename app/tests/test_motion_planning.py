@@ -263,7 +263,9 @@ class ObstacleTest(unittest.TestCase):
         self.addCleanup(C.G.__setitem__, "tiers", old)
 
     def test_the_error_budget_decides_a_tight_spot(self):
-        # 5.5 cm apart: refused with the configured scene errors, a narrower opening without them
+        # 5.5 cm apart: refused with the configured scene errors, planned exactly without them
+        # (2026-12-10: with the margins grown sideways only, the neighbours' tops are no longer lifted, so the
+        # exact plan may keep the jaw open where it used to have to narrow it -- the full budget still refuses)
         self.tiers("full")
         boxes = [S.block(0.055, 0.20, name="n1"), S.block(-0.055, 0.20, name="n2")]
         w, tgt = world(boxes, (0.0, 0.20, 0.0))
@@ -273,7 +275,7 @@ class ObstacleTest(unittest.TestCase):
         w0, tgt0 = world(boxes, (0.0, 0.20, 0.0), NO_ERRORS)
         exact = P.plan_pick(w0, OBSERVE, tgt0)
         self.assertTrue(exact.ok, exact.reasons)
-        self.assertIn(exact.summary["opening"], ("narrow", "tight"))
+        self.assertIn(exact.summary["opening"], ("open", "narrow", "tight"))
 
     def test_with_the_full_tier_only_neighbours_too_close_are_named(self):
         self.tiers("full")

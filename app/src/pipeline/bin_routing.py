@@ -14,8 +14,22 @@ def routes(design):
     return mapping
 
 
+def strict() -> bool:
+    """bins.strict_categories: only a bin whose own category matches takes the block (2026-12-04).
+
+    With the two-bin design `category_to_bin` sends recyclable/other into the kitchen/hazardous bins (the
+    2026-11-29 decision). Turning this on makes a block with no bin of its own class a `no_destination`
+    instead of dropping it into a bin of another category, which is what a demo of correct sorting wants.
+    """
+    config = json.loads(CONFIG.read_text(encoding='utf-8'))
+    return bool(config.get('bins', {}).get('strict_categories', False))
+
+
 def scene_bin(objects, category):
     bins = [o for o in objects if o.get('kind') == 'bin']
+    if strict():
+        exact = next((b for b in bins if category and b.get('class') == category), None)
+        return exact
     for design in dict.fromkeys(b.get('design') for b in bins):
         mapping = routes(design)
         if mapping is not None:
