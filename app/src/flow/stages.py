@@ -7,7 +7,6 @@ src/spatial/dofbot_kinematics.py). Map coordinates (map_cm) are only kept alongs
 from __future__ import annotations
 
 import json
-import copy
 import math
 import urllib.request
 import sys
@@ -22,13 +21,9 @@ for sub in ("", "pipeline", "tasks", "tools", "spatial", "vision"):
         sys.path.insert(0, p)
 
 import planning                                   # noqa: E402
-from planning import config as PC                 # noqa: E402
-from planning import planner as PP                # noqa: E402
-from planning import release as RL                # noqa: E402
-from planning import scene as PS                  # noqa: E402
+import solve                                      # noqa: E402
+from perception import blocks as PB               # noqa: E402
 from planning.collision_map import CollisionMap   # noqa: E402
-from planning.grasp import Target                 # noqa: E402
-from planning.release import Destination          # noqa: E402
 
 from . import moves as MV                          # noqa: E402
 from .session import FlowSession, load_json       # noqa: E402
@@ -150,10 +145,8 @@ def locate(sess: FlowSession, scan_dir: str | Path | None = None, bins_design: s
            apply_registration_yaw: bool = False, tuning=None) -> dict:
     """Views -> located.json: blocks (and bins) in the base frame with a position sigma.
 
-    Blocks: src/pipeline/run.py build_scene (orthophoto + detector + stickers) in map coordinates, placed
-    in the base frame by this scan's own marker registration (x, y; the map moves between sessions,
-    2026-11-15 camera check). Its yaw is applied only when asked (the pipeline never applies it).
-    Bins: src/pipeline/bins.py from the bin views, else their planned places."""
+    Blocks: src/perception/blocks.py (orthophoto + detector + stickers). Bins: src/perception/bins.py from the bin
+    views, else their planned places."""
     import run as R
     t = tuning or planning.tuning.default()
     run_dir = Path(scan_dir) if scan_dir else sess.file("scan")
@@ -164,53 +157,12 @@ def locate(sess: FlowSession, scan_dir: str | Path | None = None, bins_design: s
             cube.update(position_source='scan', confirmation='uncertain' if weak(cube) else 'confirmed')
             if cube['confirmation'] == 'confirmed':
                 cube['last_seen_at'] = time.time()
-    reg = scene.get("registration") or {}
-    if reg.get("views"):
-        ox, oy = reg["map_origin_base_cm"][0] / 100, reg["map_origin_base_cm"][1] / 100
-        spread = max(reg.get("spread_cm", [0, 0])[:2]) / 100
-        placed_by = "scan registration"
-    else:
-        ox, oy = PC.map_placement()
-        spread = 0.0
-        placed_by = f"map placement ({PC.MAP_NAME}, touch calibration)"
-    yaw = math.radians(reg.get("yaw_deg", 0.0)) if apply_registration_yaw and reg.get("views") else 0.0
-    c, s = math.cos(yaw), math.sin(yaw)
-    sigma = math.hypot(float(t.errors["target_xy_m"]), spread)
-    objects = []
-    for i, cube in enumerate(scene.get("cubes", []), start=1):
-        mx, my = cube["map_cm"][0] / 100, cube["map_cm"][1] / 100
-        objects.append(dict(
-            id=i, name=f"b{i}", kind="block", **{"class": cube.get("category")},
-            centre_m=[round(ox + c * mx - s * my, 5), round(oy + s * mx + c * my, 5)],
-            yaw_deg=round(cube.get("yaw_deg", 0.0) + math.degrees(yaw), 2), size_m=[PC.BLOCK] * 3,
-            sigma_xy_m=round(sigma, 4), sigma_yaw_deg=float(t.errors["target_yaw_deg"]),
-            score=cube.get("score"), colour=cube.get("colour"), sticker=cube.get("sticker"),
-            views=(cube.get("detector") or {}).get("views"),
-            class_conf=cube.get("class_conf"), class_votes=cube.get("class_votes"),
-            class_source=cube.get("source"), class_uncertain=cube.get("class_uncertain", False),
-            map_cm=cube["map_cm"], source=cube.get("found_by") or cube.get("source")))
-        if 'confirmation' in cube:
-            objects[-1].update(confirmation=cube['confirmation'], position_source=cube['position_source'])
-            if 'last_seen_at' in cube:
-                objects[-1]['last_seen_at'] = cube['last_seen_at']
-    if bins_design:
-        found = R.locate_bins(run_dir, bins_design)
-        g = found.design["geometry_mm"]
-        for b in found.bins.values():
-            objects.append(dict(
-                id=len(objects) + 1, name=f"bin{b.number}", kind="bin", **{"class": b.category}, design=bins_design,
-                centre_m=[round(float(b.xy[0]), 5), round(float(b.xy[1]), 5)], yaw_deg=round(float(b.yaw_deg), 2),
-                size_m=[g["outer"] / 1000, g["outer"] / 1000, g["rim_top_above_table"] / 1000],
-                # 计划位置的桶：误差用 tuning 的 planned_bin_xy_m（默认 5 mm）。原来硬编码 1 cm，
-                # 使离桶 5 cm 的块被判“张开手指撞桶”而拒绝（2026-12-10 实机）。
-                sigma_xy_m=round(float(t.errors["obstacle_xy_m"]) if b.source == "markers"
-                                 else float(t.errors.get("planned_bin_xy_m", 0.005)), 4),
-                source=b.source))
-    out = dict(scan_dir=str(run_dir), registration=reg, placed_by=placed_by,
-               registration_yaw_applied=bool(yaw), table_z_m=t.table_z, objects=objects, t=time.time())
+    found = R.locate_bins(run_dir, bins_design) if bins_design else None
+    out = dict(scan_dir=str(run_dir), **PB.located(scene, t, found, apply_registration_yaw))
+    objects = out["objects"]
     sess.save("located.json", out)
     sess.log("locate", scan_dir=str(run_dir), blocks=sum(o["kind"] == "block" for o in objects),
-             bins=sum(o["kind"] == "bin" for o in objects), placed_by=placed_by)
+             bins=sum(o["kind"] == "bin" for o in objects), placed_by=out["placed_by"])
     return out
 
 
@@ -221,31 +173,8 @@ def build_map(sess: FlowSession, located=None, extra_boxes: Sequence[dict] = (),
               tuning=None) -> CollisionMap:
     """located.json (+ extra boxes {name, centre_m, size_m, yaw_deg}) -> collision_map.json.
     Blocks are upright boxes; bins are their four walls and floor plate under one label."""
-    t = tuning or planning.tuning.default()
     loc = load_json(located) if located is not None else sess.load("located.json")
-    m = CollisionMap.empty(cell_m=cell_m or float(t.map.get("cell_m", 0.0025)), table_z_m=t.table_z)
-    # bins first, then blocks from the bottom up: what stands on something keeps it as the cell's "under"
-    order = sorted(loc["objects"], key=lambda o: (o["kind"] != "bin", float(o.get("bottom_m", 0.0))))
-    for o in order:
-        if o.get("noise"):                 # a scan-noise detection (steps.scan min_views): not an obstacle either
-            continue
-        meta = {k: v for k, v in o.items() if k in ("id", "name", "kind", "class", "centre_m", "size_m", "yaw_deg",
-                                                    "sigma_xy_m", "sigma_yaw_deg", "design", "bottom_m")}
-        cx, cy = o["centre_m"]
-        if o["kind"] == "bin":
-            boxes = PS.bin_boxes((cx, cy), o.get("yaw_deg", 0.0), o["name"], o.get("design", PC.BINS_NAME))
-        else:
-            sx, sy, sz = o["size_m"]
-            z0 = t.table_z + float(o.get("bottom_m", 0.0))     # bottom_m: on a block (0.03), in a bin (0.002)
-            boxes = [PS.Box(o["kind"], o["name"], (cx, cy, z0 + sz / 2), (sx / 2, sy / 2, sz / 2),
-                            o.get("yaw_deg", 0.0))]
-        m.add_object(boxes, meta)
-    for i, e in enumerate(extra_boxes):
-        sx, sy, sz = e["size_m"]
-        b = PS.Box(e.get("kind", "obstacle"), e.get("name", f"extra{i + 1}"),
-                   (e["centre_m"][0], e["centre_m"][1], t.table_z + sz / 2), (sx / 2, sy / 2, sz / 2), e.get("yaw_deg", 0.0))
-        m.add_object([b], dict(name=b.name, kind=b.kind, centre_m=list(e["centre_m"]), size_m=list(e["size_m"]),
-                               yaw_deg=e.get("yaw_deg", 0.0)))
+    m = solve.collision_map(loc, extra_boxes, cell_m, tuning)
     m.source = dict(made_by="flow.build_map", located=str(sess.file("located.json")) if located is None else "given",
                     t=time.time())
     m.save(sess.file("collision_map.json"))
@@ -257,129 +186,21 @@ def build_map(sess: FlowSession, located=None, extra_boxes: Sequence[dict] = (),
 
 @stage("plan")
 def plan(sess: FlowSession, task, cmap=None) -> dict:
-    """Normal search, then an explicitly enabled finer pitch search on failure; checks stay identical."""
-    requested = copy.deepcopy(load_json(task))
-    first = _plan_once(sess, requested, cmap)
-    fine = first["tuning"]["values"].get("search", {}).get("fine_retry", {})
-    if first["ok"] or not fine.get("enabled", False):
-        return first
-    sess.save("plan.normal.json", first)
-    refined = copy.deepcopy(requested)
-    from planning.tuning import _merge
-    search = dict(pitch_step_deg=fine["pitch_step_deg"], pitch_max_tried=fine["pitch_max_tried"],
-                  grasp_candidate_limit=fine["grasp_candidate_limit"], fine_retry=dict(enabled=False))
-    refined["tuning"] = _merge(refined.get("tuning", {}), dict(search=search))
-    out = _plan_once(sess, refined, cmap)
-    sess.save("plan.fine.json", out)
-    out["requested_task"] = requested
-    out["planning_attempts"] = [dict(search="normal", ok=first["ok"], reasons=first["reasons"], timing=first["timing"]),
-                                dict(search="fine_pitch", ok=out["ok"], reasons=list(out["reasons"]), timing=dict(out["timing"]))]
-    out["timing"] = {key: first["timing"].get(key, 0) + out["timing"].get(key, 0)
-                     for key in set(first["timing"]) | set(out["timing"])}
+    """Collision map + task (solve/pick_place.py) -> plan.json (pick, place, return MotionPlans)."""
+    task, attempts = load_json(task), []
+    src = cmap if cmap is not None else sess.file("collision_map.json")
+    out = solve.plan(CollisionMap.load(src), task, attempts)
+    for one in (*attempts, out):
+        one["map"]["file"] = str(src) if isinstance(src, (str, Path)) else str(sess.file("collision_map.json"))
+    if len(attempts) > 1:
+        sess.save("plan.normal.json", attempts[0])
+        sess.save("plan.fine.json", attempts[1])
+    sess.save("task.json", attempts[-1]["task"])
     sess.save("plan.json", out)
+    for one in attempts:
+        sess.log("plan", ok=one["ok"], steps=len(one["steps"]), pick=one["task"]["pick"], to=one["task"]["to"],
+                 reasons=one["reasons"][:3])
     return out
-
-
-def _plan_once(sess: FlowSession, task, cmap=None) -> dict:
-    """Collision map + task -> plan.json (pick, place, return MotionPlans).
-
-    task: {"pick": <object id or name>,
-           "to": {"bin": <object>, "mode": "set" | "drop"}     set (default): lowered inside the walls as far as
-                                                                 the gripper fits; drop: let go above the rim
-                 | {"stack_on": <block>}                         set down on that block, faces aligned with it
-                 | {"table_m": [x, y], "yaw_deg": null},
-           "start": [J1..J5] (default the observe pose), "start_j6": 30, "return_to": [J1..J5] | null,
-           "tuning": {overrides of config/planning_tuning.json}}"""
-    task = load_json(task)
-    m = CollisionMap.load(cmap if cmap is not None else sess.file("collision_map.json"))
-    w = planning.world(m, overrides=task.get("tuning"))
-    t = w.tuning
-    start = list(task.get("start") or OBSERVE)
-    target = Target.from_map(m, task["pick"], t.table_z)
-    dest = destination(m, t, task["to"], target)
-    timing = {}
-    pick, place = PP.plan_pick_and_place(w, start, target, dest, float(task.get("start_j6", 30)),
-                                         avoid_j5=[float(v) for v in task.get("avoid_j5", ())], timing=timing)
-    out = dict(task=task, ok=False, tuning=t.to_dict(), map=dict(objects=len(m.objects), shape=list(m.shape),
-                                                                 source=m.source,
-                                                                 file=str(cmap) if isinstance(cmap, (str, Path))
-                                                                 else str(sess.file("collision_map.json"))),
-               plans=[pick.to_dict()], timing=timing)
-    if pick.ok:
-        wp = w.without(target.label)
-        out["plans"].append(place.to_dict())
-        if place.ok:
-            ret = task.get("return_to", start)
-            if ret:
-                # the way back keeps the clearances the release was planned with (planner.plan_place tiers),
-                # and the block just set down is between the open fingers at the back-off pose: it gets the
-                # touch margin there, as plan_place's own back-off step gives it
-                after = PP.touching(wp) if place.summary.get("place_tier") == "touching" else wp
-                after = RL.world_for(after, dest)
-                if dest.mode == "set":
-                    rel = place.summary["release"]
-                    c = rel["block_centre_cm"]
-                    after = after.with_extra(PS.Box("block", "placed", (c[0] / 100, c[1] / 100, c[2] / 100),
-                                                    (target.size / 2,) * 3, rel["block_yaw_deg"]), t.target_touch())
-                back = PP.plan_transit(after, place.end, ret, place.steps[-1].j6)
-                out["plans"].append(back.to_dict())
-                out["ok"] = back.ok
-            else:
-                out["ok"] = True
-    out["steps"] = [dict(plan=p["kind"], index=i, **s) for p in out["plans"] for i, s in enumerate(p["steps"])]
-    out["reasons"] = [r for p in out["plans"] if not p["ok"] for r in p["reasons"]]
-    sess.save("task.json", task)
-    sess.save("plan.json", out)
-    sess.log("plan", ok=out["ok"], steps=len(out["steps"]), pick=task["pick"], to=task["to"],
-             reasons=out["reasons"][:3])
-    return out
-
-
-def destination(m: CollisionMap, t, to: dict, target: Target | None = None) -> Destination:
-    """A task's "to" -> release.Destination (base frame, heights from the map)."""
-    side = target.size if target is not None else PS.C.BLOCK
-    if "bin" in to:
-        b = m.object(to["bin"])
-        mode = to.get("mode", "set")
-        rim = t.table_z + b["size_m"][2]
-        if mode == "drop":
-            return Destination(b["centre_m"][0], b["centre_m"][1], None, rim, b.get("name", "bin"), mode="drop")
-        x, y, top = bin_spot(m, b, side)
-        return Destination(x, y, None, rim, b.get("name", "bin"), support_z=t.table_z + top, mode="set")
-    if "stack_on" in to:
-        o = m.object(to["stack_on"])
-        if o.get("kind", "block") != "block":
-            raise ValueError(f"stack_on: {o.get('name')} is a {o.get('kind')}, not a block")
-        box = m.object_box(o["id"], t.table_z)
-        return Destination(o["centre_m"][0], o["centre_m"][1], float(o.get("yaw_deg") or 0.0), None,
-                           f"on {o.get('name', o['id'])}", support_z=box.top, mode="set", support=box,
-                           support_label=o["id"])
-    return Destination(to["table_m"][0], to["table_m"][1], to.get("yaw_deg"), None, "table")
-
-
-BIN_SPOT_STEP_M = 0.01
-BIN_WALL_M = 0.002          # acrylic bins: 2 mm walls (bins_acrylic_v2_pair.json geometry_mm.thickness)
-
-
-def bin_spot(m: CollisionMap, b: dict, side: float) -> tuple[float, float, float]:
-    """Where in a bin to set a block down: the spot inside the walls (a block's half side plus 5 mm off
-    them) whose floor is lowest -- the bare plate before anything already in the bin, the middle first.
-    Returns (x, y, surface height above the table)."""
-    inner = min(b["size_m"][:2]) - 2 * BIN_WALL_M
-    reach = max(0.0, inner / 2 - side / 2 - 0.005)
-    yaw = math.radians(float(b.get("yaw_deg", 0.0)))
-    best = None
-    n = int(reach / BIN_SPOT_STEP_M)
-    for i in range(-n, n + 1):
-        for j in range(-n, n + 1):
-            lx, ly = i * BIN_SPOT_STEP_M, j * BIN_SPOT_STEP_M
-            x = b["centre_m"][0] + math.cos(yaw) * lx - math.sin(yaw) * ly
-            y = b["centre_m"][1] + math.sin(yaw) * lx + math.cos(yaw) * ly
-            top = m.top_under(x, y, side / 2, math.degrees(yaw))
-            key = (round(top, 3), math.hypot(lx, ly))
-            if best is None or key < best[0]:
-                best = (key, x, y, top)
-    return best[1], best[2], best[3]
 
 
 # --------------------------------------------------------------------------------------------- execute
@@ -776,58 +597,28 @@ def _run_continuous(backend, p: dict, group: Sequence[int], st: dict | None, cor
 
 
 def _correct_held(backend, p: dict, cmd, rb, grip_rb=None) -> tuple[list, dict]:
-    """At a set-down pose: nudge until the held block is where the plan puts it by the readback
-    (planning/correct.py), each move checked against the map first. Returns (readback, record).
-
-    Where the block is in the fingers comes from the grip's readback (`grip_rb`) when there is one: the pads
-    closed where the servos really stood, not where the plan put them, and the block sits that much higher or
-    lower between them. The planned set-down pose meant the planned model's block centre; the target is that
-    point, reached with the block as it is really held."""
+    """At a set-down pose: nudge until the held block is where the plan puts it by the readback (solve/correct.py),
+    each move checked against the map first. Returns (readback, record)."""
     from planning import correct as CR
-    pick = next((q for q in p["plans"] if q["kind"] == "pick"), None)
-    place = next((q for q in p["plans"] if q["kind"] == "place"), None)
-    held_d = ((pick or {}).get("summary") or {}).get("held_block")
-    if held_d is None:
-        return rb, dict(applied=False, reason="the plan has no held block model")
-    planned = CR.held_from_summary(held_d)
-    held, model = planned, "planned grasp"
-    tg = pick["summary"].get("target") or {}
-    if grip_rb is not None and "x_cm" in tg:
-        table_z = pick["summary"].get("table_z_cm", 0.0) / 100
-        side = tg.get("size_mm", 30.0) / 1000
-        centre = [tg["x_cm"] / 100, tg["y_cm"] / 100, table_z + tg.get("bottom_cm", 0.0) / 100 + side / 2]
-        held, model = CR.GR.held_from_grasp(list(grip_rb[:5]), side, centre), "grip readback"
-    target_centre = CR.centre(cmd, planned)
+    record = dict(first=None, nudges=[], applied=False, reason=None, held_model=None)
+    tight = dict(settle_settings(), settle_deg=CR.SETTLE_DEG, tries=CR.SETTLE_TRIES)
     try:
-        w = planning.world(p["map"]["file"], overrides=p["task"].get("tuning"))
+        cmap = CollisionMap.load(p["map"]["file"])
     except (KeyError, OSError, ValueError) as e:
         return rb, dict(applied=False, reason=f"no map to check a nudge against ({e})")
-    label = pick["summary"].get("target_label")
-    w = w.without(label) if label else w
-    dest = (place or {}).get("summary", {}).get("destination", {})
-    if dest.get("on"):
-        o = w.cmap.object(dest["on"])
-        w = w.without(o["id"]).with_extra(w.cmap.object_box(o["id"], w.tuning.table_z), w.tuning.target_touch())
-    record = dict(first=None, nudges=[], applied=False, reason=None, held_model=model)
-    tight = dict(settle_settings(), settle_deg=CR.SETTLE_DEG, tries=CR.SETTLE_TRIES)
-    for _ in range(CR.TRIES):
-        r = CR.reach(target_centre, rb, held)
-        record["first"] = record["first"] or r["error_mm"]
-        if not r["applied"]:
+    for n in range(CR.TRIES + 1):
+        r = solve.correct(p, cmap, cmd, rb, grip_rb, extra_deg=tight["extra_deg"])
+        if r["error_mm"] is None:
+            return rb, dict(applied=False, reason=r["reason"])
+        record.update(first=record["first"] or r["error_mm"], held_model=r["held_model"], last_error_mm=r["error_mm"])
+        if n == CR.TRIES:                       # only to see where the last nudge left it
+            break
+        if r["goal"] is None:
             record["reason"] = r["reason"]
             break
-        # where the joints must stand for the block to be on target, reached as the settle reaches a command:
-        # re-sent past it by the remaining error (servos that stop short do not move for a fraction of a degree)
-        goal = [b + m for b, m in zip(rb[:4], r["moved_deg"])] + [float(rb[4])]
-        over = [g + max(-tight["extra_deg"], min(tight["extra_deg"], g - b)) for g, b in zip(goal[:4], rb[:4])] + [goal[4]]
-        bad = next((c for c in (CR.lower_ok(w, rb, goal, held), CR.lower_ok(w, rb, over, held)) if not c.ok), None)
-        if bad is not None:
-            record["reason"] = f"nudge refused: {bad.failed()}"
-            break
-        rb, fx = _settle(backend, goal, rb, tight)
-        record["nudges"].append(dict(goal=[round(v, 2) for v in goal], moved_deg=r["moved_deg"], settle=fx, readback=rb))
+        rb, fx = _settle(backend, r["goal"], rb, tight)
+        record["nudges"].append(dict(goal=[round(v, 2) for v in r["goal"]], moved_deg=r["moved_deg"], settle=fx, readback=rb))
         record["applied"] = True
-    record["last_error_mm"] = CR.reach(target_centre, rb, held)["error_mm"]
     e0, e1 = record["first"], record["last_error_mm"]
     record["note"] = (f"held block {math.hypot(e0[0], e0[1]):.1f} mm / {e0[2]:+.1f} mm off at the readback -> "
                       f"{math.hypot(e1[0], e1[1]):.1f} mm / {e1[2]:+.1f} mm after {len(record['nudges'])} nudge(s)")

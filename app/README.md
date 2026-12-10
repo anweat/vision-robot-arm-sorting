@@ -14,7 +14,7 @@
 | 网页前端 | `src/web/index.html`、`src/web/js/` | 由网关托管 | 作业/控制/任务/历史/定时页，无构建的 ES Module |
 | 分拣流水线（默认） | `src/pipeline/run.py`、`src/pipeline/task.py`、`src/tasks/console_grasp.py` | 板上，由网关拉起 | 扫描→场景→抓放，实机跑通（最好一轮 4/4） |
 | 分步流程（试验） | `src/flow/`（编排器、S1–S7 步骤）、`config/flows/*.yaml` | 板上，网关 `--task flow` 或单步 | 扫描→定位→建图→规划→执行→核对；规划器对实机场景太保守，优化前不当默认（[34](../docs/current/34-仓库结构与应用版本.md) §4.2、§6） |
-| 规划与几何 | `src/planning/`、`src/spatial/`、`src/vision/`、`src/pipeline/` | 板上 | 碰撞地图、A\*、四连杆夹爪、整臂网格碰撞、正逆解、地图定位、检测 |
+| 计算（入口 `src/solve/`） | `src/perception/`、`src/planning/`、`src/spatial/`、`src/vision/` | 板上 | 碰撞地图、A\*、四连杆夹爪、整臂网格碰撞、正逆解、地图定位、检测 |
 | 操作员任务 | `src/tasks/`：`console_grasp`、`sort_blocks`、`scramble`、`bin_checkout`、`touch_survey`、`gripper_probe` | 板上，经控制台 | 抓放、分拣、打乱、桶核对、触地标定、夹爪慢合探测 |
 | 语音/手势指令 | `src/interact/intents.py` | 仿真已接；实机未接 | 识别结果→指令的判定（[25](../docs/current/25-语音手势接口.md)） |
 | 手机 App | `mobile/android/` | 安卓手机 | 跳板（Tailscale 转发网关与 SSH）+ 双摇杆控制 + 任务页（[说明](mobile/android/README.md)） |

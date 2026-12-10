@@ -1,0 +1,453 @@
+{
+ "date": "2026-12-10",
+ "what": "solve/perception refactor: every computation on recorded scans before (commit fd94ea6) and after",
+ "tool": "dev/tools/solve_replay.py",
+ "machine": "MacBook (macOS, arm64), Python 3.12, numpy<2, opencv 4.10, onnxruntime CPU; nothing on the board yet, no motion",
+ "difference": {
+  "xy_mm": 0.0,
+  "yaw_deg": 0.0,
+  "joint_deg": 0.0,
+  "note": "same blocks, classes, plan outcomes, look poses, height views in all 18 scans"
+ },
+ "v4": {
+  "scans": [
+   "board_1210",
+   "hw_scan1",
+   "hw_scan2",
+   "hw_scan3"
+  ],
+  "before_s": {
+   "locate": 6.13,
+   "map": 0.04,
+   "plan": 9.89,
+   "look_pose": 3.76,
+   "stack_measure": 13.99,
+   "stack_plan_views": 133.57
+  },
+  "after_s": {
+   "locate": 5.49,
+   "map": 0.04,
+   "plan": 9.55,
+   "look_pose": 0.12,
+   "stack_measure": 6.95,
+   "stack_plan_views": 8.08
+  },
+  "per_scan": {
+   "board_1210": {
+    "before": {
+     "locate": 1.646,
+     "map": 0.012,
+     "plan": 4.832,
+     "look_pose": 0.824,
+     "stack_measure": 3.555,
+     "stack_plan_views": 40.024
+    },
+    "after": {
+     "locate": 1.502,
+     "map": 0.012,
+     "plan": 4.735,
+     "look_pose": 0.028,
+     "stack_measure": 1.774,
+     "stack_plan_views": 2.369
+    }
+   },
+   "hw_scan1": {
+    "before": {
+     "locate": 0.895,
+     "map": 0.012,
+     "plan": 1.276,
+     "look_pose": 0.912,
+     "stack_measure": 1.43,
+     "stack_plan_views": 22.452
+    },
+    "after": {
+     "locate": 0.871,
+     "map": 0.011,
+     "plan": 1.149,
+     "look_pose": 0.027,
+     "stack_measure": 0.708,
+     "stack_plan_views": 0.915
+    }
+   },
+   "hw_scan2": {
+    "before": {
+     "locate": 1.865,
+     "map": 0.011,
+     "plan": 1.557,
+     "look_pose": 1.162,
+     "stack_measure": 3.739,
+     "stack_plan_views": 39.568
+    },
+    "after": {
+     "locate": 1.603,
+     "map": 0.011,
+     "plan": 1.46,
+     "look_pose": 0.027,
+     "stack_measure": 1.9,
+     "stack_plan_views": 2.501
+    }
+   },
+   "hw_scan3": {
+    "before": {
+     "locate": 1.724,
+     "map": 0.011,
+     "plan": 2.218,
+     "look_pose": 0.868,
+     "stack_measure": 5.262,
+     "stack_plan_views": 31.534
+    },
+    "after": {
+     "locate": 1.523,
+     "map": 0.011,
+     "plan": 2.198,
+     "look_pose": 0.028,
+     "stack_measure": 2.574,
+     "stack_plan_views": 2.287
+    }
+   }
+  },
+  "note": "map_a4_v4, scans of 2026-12-10, bins_acrylic_v2_pair"
+ },
+ "v2": {
+  "scans": [
+   "20260925_182310",
+   "20260925_183714",
+   "20260925_184132",
+   "20260925_184600",
+   "20260925_191437",
+   "20260925_192807",
+   "20260925_193508",
+   "20260926_213846",
+   "20260926_214234",
+   "20260927_001504",
+   "20261009_144025",
+   "20261106_154245",
+   "20261106_155229",
+   "20261106_160241"
+  ],
+  "before_s": {
+   "locate": 30.43,
+   "map": 0.16,
+   "plan": 29.58,
+   "look_pose": 16.74,
+   "stack_measure": 44.18,
+   "stack_plan_views": 576.11
+  },
+  "after_s": {
+   "locate": 20.17,
+   "map": 0.14,
+   "plan": 23.05,
+   "look_pose": 0.42,
+   "stack_measure": 15.0,
+   "stack_plan_views": 24.16
+  },
+  "per_scan": {
+   "20260925_182310": {
+    "before": {
+     "locate": 0.928,
+     "map": 0.009,
+     "plan": 1.124,
+     "look_pose": 0.853,
+     "stack_measure": 0.728,
+     "stack_plan_views": 29.354
+    },
+    "after": {
+     "locate": 0.916,
+     "map": 0.009,
+     "plan": 1.11,
+     "look_pose": 0.029,
+     "stack_measure": 0.402,
+     "stack_plan_views": 1.295
+    }
+   },
+   "20260925_183714": {
+    "before": {
+     "locate": 1.2,
+     "map": 0.01,
+     "plan": 1.2,
+     "look_pose": 0.916,
+     "stack_measure": 1.477,
+     "stack_plan_views": 39.685
+    },
+    "after": {
+     "locate": 1.09,
+     "map": 0.01,
+     "plan": 1.222,
+     "look_pose": 0.028,
+     "stack_measure": 0.813,
+     "stack_plan_views": 1.254
+    }
+   },
+   "20260925_184132": {
+    "before": {
+     "locate": 1.475,
+     "map": 0.012,
+     "plan": 2.607,
+     "look_pose": 1.379,
+     "stack_measure": 2.001,
+     "stack_plan_views": 38.754
+    },
+    "after": {
+     "locate": 1.047,
+     "map": 0.009,
+     "plan": 1.931,
+     "look_pose": 0.027,
+     "stack_measure": 0.437,
+     "stack_plan_views": 1.14
+    }
+   },
+   "20260925_184600": {
+    "before": {
+     "locate": 1.191,
+     "map": 0.011,
+     "plan": 0.946,
+     "look_pose": 1.177,
+     "stack_measure": 2.478,
+     "stack_plan_views": 38.665
+    },
+    "after": {
+     "locate": 0.921,
+     "map": 0.01,
+     "plan": 0.859,
+     "look_pose": 0.028,
+     "stack_measure": 0.885,
+     "stack_plan_views": 1.311
+    }
+   },
+   "20260925_191437": {
+    "before": {
+     "locate": 1.535,
+     "map": 0.012,
+     "plan": 0.969,
+     "look_pose": 1.14,
+     "stack_measure": 1.923,
+     "stack_plan_views": 32.405
+    },
+    "after": {
+     "locate": 1.211,
+     "map": 0.009,
+     "plan": 0.829,
+     "look_pose": 0.028,
+     "stack_measure": 0.768,
+     "stack_plan_views": 1.402
+    }
+   },
+   "20260925_192807": {
+    "before": {
+     "locate": 1.85,
+     "map": 0.01,
+     "plan": 0.91,
+     "look_pose": 0.945,
+     "stack_measure": 3.642,
+     "stack_plan_views": 29.738
+    },
+    "after": {
+     "locate": 1.383,
+     "map": 0.009,
+     "plan": 0.886,
+     "look_pose": 0.027,
+     "stack_measure": 1.526,
+     "stack_plan_views": 1.706
+    }
+   },
+   "20260925_193508": {
+    "before": {
+     "locate": 1.575,
+     "map": 0.01,
+     "plan": 0.725,
+     "look_pose": 0.911,
+     "stack_measure": 2.49,
+     "stack_plan_views": 29.249
+    },
+    "after": {
+     "locate": 1.144,
+     "map": 0.01,
+     "plan": 0.705,
+     "look_pose": 0.027,
+     "stack_measure": 0.995,
+     "stack_plan_views": 1.387
+    }
+   },
+   "20260926_213846": {
+    "before": {
+     "locate": 1.69,
+     "map": 0.009,
+     "plan": 1.335,
+     "look_pose": 0.933,
+     "stack_measure": 2.71,
+     "stack_plan_views": 29.307
+    },
+    "after": {
+     "locate": 1.668,
+     "map": 0.009,
+     "plan": 1.339,
+     "look_pose": 0.028,
+     "stack_measure": 1.142,
+     "stack_plan_views": 1.456
+    }
+   },
+   "20260926_214234": {
+    "before": {
+     "locate": 2.073,
+     "map": 0.009,
+     "plan": 1.136,
+     "look_pose": 0.888,
+     "stack_measure": 3.423,
+     "stack_plan_views": 35.263
+    },
+    "after": {
+     "locate": 1.855,
+     "map": 0.009,
+     "plan": 1.13,
+     "look_pose": 0.03,
+     "stack_measure": 1.731,
+     "stack_plan_views": 1.736
+    }
+   },
+   "20260927_001504": {
+    "before": {
+     "locate": 2.94,
+     "map": 0.013,
+     "plan": 0.881,
+     "look_pose": 1.478,
+     "stack_measure": 2.212,
+     "stack_plan_views": 48.934
+    },
+    "after": {
+     "locate": 1.728,
+     "map": 0.009,
+     "plan": 0.575,
+     "look_pose": 0.031,
+     "stack_measure": 0.697,
+     "stack_plan_views": 1.833
+    }
+   },
+   "20261009_144025": {
+    "before": {
+     "locate": 3.319,
+     "map": 0.014,
+     "plan": 1.43,
+     "look_pose": 1.661,
+     "stack_measure": 3.565,
+     "stack_plan_views": 40.081
+    },
+    "after": {
+     "locate": 1.398,
+     "map": 0.009,
+     "plan": 0.883,
+     "look_pose": 0.029,
+     "stack_measure": 1.524,
+     "stack_plan_views": 1.763
+    }
+   },
+   "20261106_154245": {
+    "before": {
+     "locate": 1.927,
+     "map": 0.013,
+     "plan": 2.745,
+     "look_pose": 1.402,
+     "stack_measure": 2.782,
+     "stack_plan_views": 68.94
+    },
+    "after": {
+     "locate": 1.308,
+     "map": 0.01,
+     "plan": 2.15,
+     "look_pose": 0.027,
+     "stack_measure": 0.992,
+     "stack_plan_views": 2.534
+    }
+   },
+   "20261106_155229": {
+    "before": {
+     "locate": 4.415,
+     "map": 0.017,
+     "plan": 7.109,
+     "look_pose": 1.558,
+     "stack_measure": 9.285,
+     "stack_plan_views": 38.947
+    },
+    "after": {
+     "locate": 2.277,
+     "map": 0.011,
+     "plan": 4.734,
+     "look_pose": 0.028,
+     "stack_measure": 1.167,
+     "stack_plan_views": 1.708
+    }
+   },
+   "20261106_160241": {
+    "before": {
+     "locate": 4.323,
+     "map": 0.015,
+     "plan": 6.447,
+     "look_pose": 1.494,
+     "stack_measure": 5.477,
+     "stack_plan_views": 76.807
+    },
+    "after": {
+     "locate": 2.209,
+     "map": 0.011,
+     "plan": 4.705,
+     "look_pose": 0.028,
+     "stack_measure": 1.919,
+     "stack_plan_views": 3.638
+    }
+   }
+  },
+  "note": "map_a4_v2, every other scan of data/runs/pipeline"
+ },
+ "same_scan_again_s": {
+  "board_1210": [
+   2.25,
+   0.012
+  ],
+  "hw_scan1": [
+   0.854,
+   0.008
+  ],
+  "hw_scan2": [
+   1.417,
+   0.014
+  ],
+  "hw_scan3": [
+   1.57,
+   0.014
+  ]
+ },
+ "random_checks": {
+  "path_checks": 1500,
+  "differences": 0,
+  "path_ms": [
+   14.46,
+   0.81
+  ],
+  "look_poses": 60,
+  "look_differences": 0,
+  "bundle_solves": 7,
+  "bundle_bitwise_equal": true,
+  "correct_cases": 24,
+  "correct_identical": true
+ },
+ "grip_shift": {
+  "scan": "hw_scan2 -> hw_scan3",
+  "block_moved_cm": {
+   "along_jaw": 1.02,
+   "across": -0.01
+  },
+  "j1_command": 102.04,
+  "j1_readback": 101,
+  "gripper_centre_minus_block_along_jaw_cm": {
+   "median_origin": -0.62,
+   "bundle_origin": 0.09,
+   "touch_calibration": 0.29
+  },
+  "across_cm": {
+   "median_origin": -0.27,
+   "bundle_origin": -1.23,
+   "touch_calibration": 0.15
+  },
+  "samples": 1,
+  "readback_step_cm": 0.47
+ }
+}

@@ -31,13 +31,15 @@ from contextlib import nullcontext
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-for sub in ("spatial", "tools", "vision"):
+for sub in ("", "spatial", "tools", "vision"):
     sys.path.insert(0, str(ROOT / "src" / sub))
 
 import dofbot_kinematics as kin  # noqa: E402
 import workspace  # noqa: E402
 from console_step import BASE, ConsoleError, Session, status  # noqa: E402
 from map_registration import DEFAULT_MAP  # noqa: E402
+from perception import look  # noqa: E402
+from perception.paths import HIGH_LEG, Guard  # noqa: E402,F401
 
 CONFIG = json.loads((ROOT / "config" / "arm_limits.json").read_text())
 MAP = json.loads(DEFAULT_MAP.read_text())      # map_a4_v2 unless ARM_MAP names another sheet (map_registration.py)
@@ -223,73 +225,26 @@ def plan_approach(bx: float, by: float, yaw_deg: float | None, prefer: int = 150
 # Things on the table the gripper must not run into: (oriented box in the base frame: 2x2 rotation, centre xyz, half
 # size xyz). run.use_bins fills it with the acrylic bins; empty means nothing is checked (the old marker-code layout).
 OBSTACLES: list[tuple[list, list, list]] = []
-HIGH_LEG = [90, 125, 0, 0]       # raised and leaning forward (the first field-scan view): the way over the bins
-OBSTACLE_MARGIN = 0.01          # the fingers keep this far from a bin wall; a bin standing 1-2 mm off its seat is nothing next to it
-FINGER_POINTS = 0.05            # the fingers start this far past the servo-5 axis (a gripper-servo housing is higher still)
 
 
 def set_obstacles(boxes) -> None:
     OBSTACLES[:] = list(boxes)
 
 
-def obstacle_depth(q) -> float:
-    """How far into an obstacle (grown by OBSTACLE_MARGIN) the deepest point of the open fingers is, in metres;
-    <= 0 when clear. The fingers are points along the last link, +-1.5 cm across it (both ways: J5 is not known here)."""
-    if not OBSTACLES:
-        return 0.0
-    pose = kin.servo5_pose(list(q)[:4] + [90])
-    o, x, y, z = (kin_col(pose, i) for i in (3, 0, 1, 2))
-    deepest = 0.0
-    for a in range(9):
-        along = FINGER_POINTS + (kin.GRIPPER - FINGER_POINTS) * a / 8
-        for u in (-0.015, 0.0, 0.015):
-            for axis in (x, y):
-                point = [o[i] + along * z[i] + u * axis[i] for i in range(3)]
-                for rot, centre, half in OBSTACLES:
-                    dx, dy = point[0] - centre[0], point[1] - centre[1]
-                    local = (rot[0][0] * dx + rot[1][0] * dy, rot[0][1] * dx + rot[1][1] * dy, point[2] - centre[2])
-                    inside = min(half[i] + OBSTACLE_MARGIN - abs(local[i]) for i in range(3))
-                    deepest = max(deepest, inside)
-    return deepest
-
-
-def kin_col(pose, i):
-    return [pose[0][i], pose[1][i], pose[2][i]]
-
-
-def obstacle_on_path(a, b, samples: int = 20) -> float:
-    return max(obstacle_depth([x + (y - x) * i / samples for x, y in zip(a[:4], b[:4])]) for i in range(samples + 1))
+def guard() -> Guard:
+    """What a move keeps clear of right now, for perception/paths.py and look.py."""
+    return Guard(TABLE_Z, KEEP_OUT, list(OBSTACLES))
 
 
 def clear_of_platform(pose) -> bool:
     return workspace.platform_clearance(pose, KEEP_OUT) >= 0
 
 
-def platform_on_path(a, b, samples: int = 30) -> float:
-    return min(workspace.platform_clearance([x + (y - x) * i / samples for x, y in zip(a[:4], b[:4])], KEEP_OUT)
-               for i in range(samples + 1))
-
-
-def lowest_on_path(a, b, samples: int = 40) -> float:
-    return min(tip([x + (y - x) * i / samples for x, y in zip(a[:4], b[:4])])[2] for i in range(samples + 1))
-
-
 def check_path(a, b) -> None:
-    """The tip may not dip below both ends by more than 5 mm, nor come within 1 cm of the table; the
-    gripper may not enter the platform box (a start already inside may only move out)."""
-    plat = platform_on_path(a, b)
-    if plat < 0 and plat < workspace.platform_clearance(a[:4], KEEP_OUT) - 1e-9:
-        raise ConsoleError(f"path enters the platform keep-out by {-plat*100:.1f} cm; refused")
-    if OBSTACLES:
-        hit, was = obstacle_on_path(a, b), obstacle_depth(a)
-        if hit > 0 and hit > was + 1e-9:        # a start already inside may only move out, as with the platform
-            raise PathBlocked(f"path puts the fingers {hit*100:.1f} cm into a bin's keep-out; refused")
-    low = lowest_on_path(a, b)
-    ends = min(tip(a)[2], tip(b)[2])
-    # a path may start or end low (a grip pose is 1-2 cm above the table); it may not dip in between
-    # the destination may not be at or below the table; the start may (after a sag or a power cycle)
-    if tip(b)[2] < TABLE_Z + 0.005 or low < ends - 0.005 or (low < TABLE_Z + 0.01 and low < ends - 0.001):
-        raise ConsoleError(f"path dips to tip z {low*100:.1f} cm; refused (ends {tip(a)[2]*100:.1f} / {tip(b)[2]*100:.1f})")
+    """perception/paths.py Guard.refusal, as an error."""
+    why = guard().refusal(a, b)
+    if why is not None:
+        raise (PathBlocked if why.kind == "obstacle" else ConsoleError)(why.reason)
 
 
 def solve(tx: float, ty: float, z: float, pitches, floor: int = 0) -> tuple[int, list[int]] | None:
@@ -548,68 +503,12 @@ def quality(board_obj: dict | None, phone_obj: dict | None) -> list[str]:
     return problems
 
 
-LOOK_MARGIN_PX = 20          # the whole cube (all 8 corners) inside the frame by this much
-LOOK_SIZE_PX = (110, 420)    # its projected box diagonal: big enough for the outline (the frame rule keeps it whole)
-LOOK_TIP_ABOVE_M = 0.04      # the closed-finger tip stays this high over the table at a look pose (block top + 1 cm)
-LOOK_CAM_ABOVE_M = 0.10      # and the camera this high
-LOOK_LOWEST_DEG = -10        # J3/J4 as low as the console's limits (arm_limits.json, doc 32 §1.1); a block ~13 cm
-                             # from the base is only seen whole with J4 at -5 to -10, so below 0 costs 8 px a degree
-
-
 def look_pose(bx: float, by: float, current: list[int]) -> list[int]:
-    """J1-J4 that show the whole block near the middle of the wrist camera image, for the ROI silhouette fit.
-
-    Before 2026-11-20 only J1 and J2 (95-125, J3 = J4 = 5 as in observe_v1) were searched with the block's top
-    centre kept 80 px off the border: a block near the base then stayed cut by the bottom of the frame (the
-    camera sits 5.7 cm off the tool axis), and the ROI fit, which needs the whole outline, had nothing (doc 39
-    §7). Now J2-J4 are searched too; every cube corner must be in frame, the cube a usable size, the fingers and
-    the camera well above the table, J3/J4 below 0 only when nothing else shows it, and the move clear of the console's keep-out (check_path)."""
-    import numpy as np
-    import dofbot_kinematics as kin
-    from camera_model import ArmCamera
-    from map_registration import load_intrinsics
-    cam, (k, _) = ArmCamera(), load_intrinsics()
-    soft = CONFIG["soft_limits_deg"]          # J1 inside the soft limits
-    bearing = 90 + math.degrees(math.atan2(-bx, by))
-    h = BLOCK / 2
-    cube = np.array([[bx + sx * h, by + sy * h, TABLE_Z + sz, 1.0] for sx in (-1, 1) for sy in (-1, 1)
-                     for sz in (0.0, BLOCK)])
-    top = np.array([bx, by, TABLE_Z + BLOCK, 1.0])
-    found = []
-    for j1 in range(round(bearing) - 12, round(bearing) + 13, 3):
-        for j2 in range(70, 131, 5):
-            for j3 in range(LOOK_LOWEST_DEG, 61, 5):
-                for j4 in range(LOOK_LOWEST_DEG, 61, 5):
-                    q = [j1, j2, j3, j4]
-                    if not soft["1"][0] <= j1 <= soft["1"][1]:
-                        continue
-                    t = np.linalg.inv(cam.base_T_cam(q + [90]))
-                    p = cube @ t.T
-                    if (p[:, 2] <= 0.05).any():
-                        continue
-                    u = k[0, 0] * p[:, 0] / p[:, 2] + k[0, 2]
-                    v = k[1, 1] * p[:, 1] / p[:, 2] + k[1, 2]
-                    if u.min() < LOOK_MARGIN_PX or v.min() < LOOK_MARGIN_PX or u.max() > 640 - LOOK_MARGIN_PX \
-                            or v.max() > 480 - LOOK_MARGIN_PX:
-                        continue
-                    diag = math.hypot(u.max() - u.min(), v.max() - v.min())
-                    if not LOOK_SIZE_PX[0] <= diag <= LOOK_SIZE_PX[1]:
-                        continue
-                    if kin.forward(q + [90])["tip"][2] < TABLE_Z + LOOK_TIP_ABOVE_M \
-                            or cam.base_T_cam(q + [90])[2, 3] < TABLE_Z + LOOK_CAM_ABOVE_M:
-                        continue
-                    c = top @ t.T
-                    cu, cv = k[0, 0] * c[0] / c[2] + k[0, 2], k[1, 1] * c[1] / c[2] + k[1, 2]
-                    below = sum(max(0, -a) for a in q[1:])          # under 0: allowed by the console, used only when needed
-                    found.append((math.hypot(cu - 320, cv - 240) + 0.2 * sum(abs(a - b) for a, b in zip(q, current[:4]))
-                                  + 8 * below, q))
-    for _, q in sorted(found):
-        try:
-            check_path(current, q)
-        except ConsoleError:
-            continue
-        return q
-    raise ConsoleError(f"no look pose shows base ({bx*100:.1f}, {by*100:.1f}) cm whole")
+    """J1-J4 that show the whole block near the middle of the wrist camera image (perception/look.py)."""
+    q = look.look_pose(bx, by, current, guard(), CONFIG["soft_limits_deg"]["1"])
+    if q is None:
+        raise ConsoleError(f"no look pose shows base ({bx*100:.1f}, {by*100:.1f}) cm whole")
+    return q
 
 
 def save_images(run: Path, name: str) -> None:

@@ -120,6 +120,7 @@ def solve(base_T_cams: Sequence[np.ndarray], markers: Sequence[dict], table: Tab
     x = np.concatenate([p0, np.zeros(6), np.zeros(6 * n)])
     place_w = np.array([1 / SIGMA_PLACEMENT_M] * 2 + [1 / math.radians(SIGMA_PLACEMENT_DEG)])
     weights = [None] * n
+    first = np.cumsum([0] + [2 * len(det) for _, _, det in obs])            # where each view's rows start
 
     def residuals(xv: np.ndarray) -> np.ndarray:
         place, bias, ds = unpack(xv)
@@ -144,10 +145,18 @@ def solve(base_T_cams: Sequence[np.ndarray], markers: Sequence[dict], table: Tab
         # numeric Jacobian: placement columns touch everything, a view's columns only its own rows
         jac = np.zeros((r0.size, x.size))
         h = np.full(x.size, 1e-5)
-        for j in range(x.size):
+        for j in range(9):
             xp = x.copy()
             xp[j] += h[j]
             jac[:, j] = (residuals(xp) - r0) / h[j]
+        for i in range(n):
+            rows = slice(first[i], first[i + 1])
+            for j in range(6):
+                d = ds[i].copy()
+                d[j] += h[9 + 6 * i + j]
+                jac[rows, 9 + 6 * i + j] = (view_residual(i, place, compose(bias, d), weights[i]) - r0[rows]) / h[9 + 6 * i + j]
+                row = first[n] + 6 * i + j
+                jac[row, 9 + 6 * i + j] = (d[j] * prior_w[j] - r0[row]) / h[9 + 6 * i + j]
         g = jac.T @ r0
         a = jac.T @ jac
         improved = False
