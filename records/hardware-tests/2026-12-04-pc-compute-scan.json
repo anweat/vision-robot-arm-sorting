@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-04",
+  "card": "SP6 第一步：算力搬到电脑（扫描）",
+  "why": "扫描过长（板上全量近看 324–339 s）；板上 locate 40–53 s，电脑同一批照片只需 8.8–14 s",
+  "gate": {
+    "doc": "49 §2.3：同一组照片两边各跑 locate，位置差 ≤ 2 mm、朝向差 ≤ 2°",
+    "result": "通过。OpenCV 对齐到 4.10.0 后逐块对比：配准原点差 0.0 mm、yaw 相同；9 块中 7 块完全一致，另 2 块只是分数接近（0.338/0.302）导致命名顺序互换，位置与朝向相同",
+    "before_alignment": "电脑 cv2 5.0.0 时：配准原点差 25 mm、码数 24 vs 34，未过门槛"
+  },
+  "setup": {
+    "pc_env": "D:\\zuoye\\pcvenv-410（python 3.12 + opencv-python 4.10.0.84 + numpy 1.26.4 + onnxruntime 1.32）",
+    "why_env": "板上 cv2 4.10.0 / numpy 1.24.2；aruco 检出随版本变，必须对齐",
+    "console_access": "板上控制台只监听 127.0.0.1，且校验 Host；电脑用 SSH 本地转发且本地端口也要 8765：ssh -N -L 8765:127.0.0.1:8765 root@192.168.137.100（换成 18765 会被拒：“仅允许本机或 SSH 本地转发访问”）",
+    "detector": "电脑端用 app/assets/models/blocks4/v3/best.onnx（ONNX）；板上是 .om（NPU）"
+  },
+  "measured": {
+    "pc_locate_s": 14.1,
+    "board_locate_s": 48,
+    "pc_full_scan_s": 89,
+    "board_full_scan_s": 200,
+    "board_full_refine_baseline_s": [324, 339],
+    "speedup": "同配置 200 → 89 s（2.2×）；对全量近看基线 3.6×",
+    "pc_scan_session": "tmp/xcheck/pc_scan3/scan_01",
+    "pc_scan_result": "找到 4 块真块、4 处噪声按 min_views/min_score 去掉"
+  },
+  "how_to_repeat": [
+    "电脑装 Python 3.12 虚拟环境，pip install opencv-python==4.10.0.84 numpy==1.26.4 onnxruntime",
+    "ssh -N -L 8765:127.0.0.1:8765 root@192.168.137.100（本地端口必须也是 8765）",
+    "在电脑上：python src/flow/orchestrator.py --script config/flows/pc_scan_probe.yaml --session <本地目录> --really --console http://127.0.0.1:8765",
+    "ARM_MAP 要用同一张图（map_a4_v4）"
+  ],
+  "caveats": [
+    "“板上推理”是硬要求（49 §2.3）：本实验用电脑 ONNX 推理，只作为提速验证；正式交付要么仍让检测走板上，要么先确认课程允许",
+    "电脑流程写会话在本地，要同步回板上才有页面/日志；本次只验证到 located.json",
+    "控制台的 Host 校验要求隧道端口一致，这点容易踩坑"
+  ],
+  "next": [
+    "把“电脑跑流程”做成一条正式命令（含隧道、环境、会话同步），写进 36 启动方式",
+    "决定检测放哪边：若必须板上推理，则只把 locate 的几何部分搬到电脑（板端出码与检测，电脑算 bundle/正射/ROI）",
+    "同法量一次整轮（scan+多块抓放），确认端到端收益"
+  ]
+}

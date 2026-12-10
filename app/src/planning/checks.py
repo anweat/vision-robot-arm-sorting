@@ -7,6 +7,8 @@ All clearances come from the World's Tuning (scene errors included); vectorized 
 
 from __future__ import annotations
 
+import os
+
 import math
 from dataclasses import dataclass, field
 from typing import Sequence
@@ -111,6 +113,20 @@ def pose_check(w: World, q5: Sequence[float], delta: float, held=None, *, target
     m = t.map
     obstacles, name = w.cmap.clearance(pts, t.table_z, t.neighbour() + pad, t.obstacle_dz(), w.exclude,
                                        m.get("unknown_top_m"), m.get("out_of_map_free", True))
+    if os.environ.get("COLL_DEBUG") and name and obstacles < 0:
+        try:
+            g, lab = w.cmap.grown(t.neighbour() + pad, t.obstacle_dz(), w.exclude,
+                                  t.map.get("unknown_top_m"))
+            i, j, inside = w.cmap.cells_of(pts)
+            top = np.where(inside, g[i, j], -np.inf)
+            c = pts[:, 2] - (t.table_z + top)
+            k = int(np.argmin(c))
+            print(f"[coll] {name}: worst {c[k]*1000:.1f} mm at xyz "
+                  f"({pts[k,0]*100:.1f}, {pts[k,1]*100:.1f}, {pts[k,2]*100:.1f}) cm; "
+                  f"cell top {top[k]*100:.1f} cm above table; "
+                  f"bin stored tallest {w.cmap.tallest(t.table_z, w.exclude)*100:.1f} cm", flush=True)
+        except Exception as exc:            # noqa: BLE001
+            print("[coll] debug failed:", exc, flush=True)
     if target_margin is not None and w.target is not None:
         d = box_clearance(w.target, pts, target_margin + pad)
         if d < obstacles:

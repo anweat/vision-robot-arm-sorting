@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-04",
+  "card": "整轮实测：近看限量 + 扫描 30°/s 接入 sort 预设",
+  "device": "Atlas 200I DK A2 + Dofbot，map_a4_v4 + bins_acrylic_v2_pair",
+  "change": "sort/stack/carry 的整场扫描 with 加 refine_max: 2 与 speed: 30（速度扫描结束恢复为 20）",
+  "session": "/root/arm-app/data/flow/round_speed",
+  "result": {
+    "total_s": 687,
+    "sorted": 3,
+    "missed": 0,
+    "skipped": 1,
+    "exit": 0,
+    "speed_after_round": 20.0
+  },
+  "timeline": [
+    {"step": "scan", "at_s": 182.6, "note": "4 块（refine_max 2 + 30°/s；基线同配置 20°/s 为 199–200 s，全量近看 324–339 s）"},
+    {"step": "plan1", "at_s": 192.9, "seconds": 10.3, "note": "25 步 -> bin2"},
+    {"step": "grasp1", "at_s": 211.5, "seconds": 18.6},
+    {"step": "place1", "at_s": 258.1, "seconds": 46.6},
+    {"step": "plan2-rejected", "at_s": 264.8},
+    {"step": "plan2", "at_s": 281.0, "seconds": 16.2, "note": "16 步 -> bin3（pipeline 档）"},
+    {"step": "grasp2", "at_s": 301.8, "seconds": 20.3},
+    {"step": "place2", "at_s": 343.2, "seconds": 41.4},
+    {"step": "grasp3", "at_s": 383.1, "seconds": 20.1, "note": "check=empty（空爪 132）"},
+    {"step": "back_off", "at_s": 394.4, "seconds": 11.3},
+    {"step": "retry-scan", "at_s": 543.2, "seconds": 148.8, "note": "refine: block"},
+    {"step": "relocate", "at_s": 543.2, "note": "b4 偏移 1.6 cm"},
+    {"step": "plan3", "at_s": 551.3, "seconds": 8.1, "note": "24 步 -> bin2（爪面未对正 35.9°，靠合爪扳正）"},
+    {"step": "grasp3b", "at_s": 574.5, "seconds": 23.2},
+    {"step": "place3", "at_s": 622.6, "seconds": 48.1},
+    {"step": "verify-scan", "at_s": 682.2, "seconds": 59.6},
+    {"step": "verify", "at_s": 682.2, "result": "mismatch", "note": "桌上 4 → 2 块（放走 3）；有一块在跳过/移动后仍在桌上"}
+  ],
+  "time_split_s": {
+    "scans": 391.4,
+    "plans": 45.4,
+    "grasps": 82.2,
+    "places": 136.1,
+    "back_off": 11.3
+  },
+  "conclusion": [
+    "整轮 11.5 分钟、3 块进桶 0 夹空；其中扫描仍占 57%（391 s）",
+    "开局扫描 182.6 s：比同配置 20°/s 的 199–200 s 略快，但没到 138 s —— 本次桌上 4 块、近看 2 个外加更长移动",
+    "空爪重试的重扫 148.8 s 是第二大项；收尾核对扫描 59.6 s",
+    "速度恢复在真实轮次里生效（轮末 speed 回到 20.0）",
+    "verify 报 mismatch（桌上 4→2、放走 3）：被跳过的那块位置变了，属预期外的一条，需要在 S7 口径上确认"
+  ],
+  "next": [
+    "若再压时间：重试重扫（refine: block）也可加 refine_max/速度；收尾核对可只扫需要的视角",
+    "verify 的 mismatch 口径：把“被跳过的块”从核对基准里排除，避免误报",
+    "多跑 2–3 轮确认 30°/s 下夹空率不上升（本轮 1 次空爪，随后重试成功）"
+  ]
+}

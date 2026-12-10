@@ -46,10 +46,11 @@ def frame_at_rest(settle: float = 0.8, timeout: float = 10.0, board: bool = True
     return s.jpeg, s.status
 
 
-def scan(run: Path | None = None, session: Session | None = None, script=SCAN_SCRIPT) -> Path:
+def scan(run: Path | None = None, session: Session | None = None, script=SCAN_SCRIPT,
+         speed: float | None = None) -> Path:
     """The observation script `script` (default config/observe/field.yaml) into <run>/views.json."""
     run = run or RUNS / time.strftime("%Y%m%d_%H%M%S")
-    OB.run(script, run, session)
+    OB.run(script, run, session, speed=speed)
     if not (run / "views.json").exists():          # every view skipped: an empty scan, not a missing file
         (run / "views.json").write_text("[]")
     return run
