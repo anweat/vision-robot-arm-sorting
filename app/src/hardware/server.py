@@ -10,7 +10,7 @@ comes through `ssh -N -L 18766:127.0.0.1:8766 root@<board>`.
     GET  /api/v1/motion/state            POST /api/v1/motion/{lease,run,stop,signal}
     GET  /api/v1/motion/run/<id>?wait_s=10
     GET  /api/v1/camera/frame?after=T                      image/jpeg, X-Frame-Time, X-Frame-Seq
-    GET  /api/v1/models                                    which models are ready
+    GET  /api/v1/models                                    which models are ready (blocks4, official, gesture)
     GET  /api/v1/models/<name>/detect?after=T&conf=0.25    JSON: results + the picture they were found in
     GET  /api/v1/models/<name>/image?after=T               image/jpeg with the boxes drawn (opens in a browser)
     POST /api/v1/models/<name>/detect                      the same on the picture in the request body

@@ -393,24 +393,25 @@ class Controller:
         with self.gate:
             if self.busy or time.time()-self.observed_at > 2:
                 raise ValueError('需要静止且新鲜的回读')
-            start = list(self.pose)
-            base = self._start_base(start)[0]
-            poses = self._resolve([int(round(v)) for v in base], waypoints)
-            goals, ends, stop_at = self._chain(start, poses, stops)
-            previous, margins = list(start), []
-            for n, goal in enumerate(goals):
-                try:
-                    safe_arm.validate_target(previous, goal, self.cfg)
-                    margins.append(safe_arm.check_keep_out(previous, goal, self.cfg, recover=True))
-                except safe_arm.MotionError as exc:
-                    raise ValueError(f'路径第 {n+1}/{len(goals)} 段（到路点 {self._waypoint_of(ends, n)+1}）不可行：{exc}') from exc
-                previous = goal
-            m = self.cfg['motion']
-            passing = len(goals) - len(stop_at)
-            seconds = (len(goals)*m['segment_ms'] + len(stop_at)*m['settle_ms'] + passing*m.get('pass_settle_ms', 0))/1000
-            return dict(start=start, poses=poses, stops=sorted(stops), segments=len(goals), stop_segments=len(stop_at),
-                        seconds=round(seconds, 1), margin_cm=round(min(margins)*100, 2) if margins else None,
-                        revision=self.revision)
+            start, revision = list(self.pose), self.revision
+        # worked out without the gate: holding it kept heartbeats out until the lease lapsed (2026-12-10)
+        base = self._start_base(start)[0]
+        poses = self._resolve([int(round(v)) for v in base], waypoints)
+        goals, ends, stop_at = self._chain(start, poses, stops)
+        previous, margins = list(start), []
+        for n, goal in enumerate(goals):
+            try:
+                safe_arm.validate_target(previous, goal, self.cfg)
+                margins.append(safe_arm.check_keep_out(previous, goal, self.cfg, recover=True))
+            except safe_arm.MotionError as exc:
+                raise ValueError(f'路径第 {n+1}/{len(goals)} 段（到路点 {self._waypoint_of(ends, n)+1}）不可行：{exc}') from exc
+            previous = goal
+        m = self.cfg['motion']
+        passing = len(goals) - len(stop_at)
+        seconds = (len(goals)*m['segment_ms'] + len(stop_at)*m['settle_ms'] + passing*m.get('pass_settle_ms', 0))/1000
+        return dict(start=start, poses=poses, stops=sorted(stops), segments=len(goals), stop_segments=len(stop_at),
+                    seconds=round(seconds, 1), margin_cm=round(min(margins)*100, 2) if margins else None,
+                    revision=revision)
 
     @staticmethod
     def _waypoint_of(ends, n):

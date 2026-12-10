@@ -1,10 +1,12 @@
-"""The detection models on the NPU, each behind the same small interface and each in its own thread.
+"""The vision models on the NPU, each behind the same small interface and each in its own thread.
 
 An InferSession only works in the thread that created it (docs/current/05, 2026-10-16: sharing one across threads
 crashes, one session per thread runs three models at once), so every model gets one worker thread that loads it
 and runs every request for it.
 
-Both models return the same fields: label, category, conf, bbox [x0, y0, x1, y1] in pixels of the returned image.
+All return the same fields: label, category, conf, bbox [x0, y0, x1, y1] in pixels of the returned image.
+`gesture` classifies the whole view, so it returns one row: bbox is the part it looked at, category is None, and
+`probs` holds all four. It always names one of the four, hand or no hand.
 """
 from __future__ import annotations
 
@@ -37,7 +39,30 @@ def _official():
         dict(about="课程官方垃圾模型（YOLOv5s，三类）", labels=list(O.LABELS), backend="om")
 
 
-MODELS = dict(blocks4=_blocks4, official=_official)
+# 2026-10-16, about 100 frames of each gesture in one session: 92 % right on the central 80 % of the wrist picture,
+# 71 % on all of it (the background misleads it), and below 70 % the thumb of "like" is cut off.
+GESTURE_VIEW = 0.8
+
+
+def gesture_view(width: int, height: int) -> list[int]:
+    dx, dy = round(width * (1 - GESTURE_VIEW) / 2), round(height * (1 - GESTURE_VIEW) / 2)
+    return [dx, dy, width - dx, height - dy]
+
+
+def _gesture():
+    import gesture as G
+    net = G.Gesture()
+
+    def run(image, conf):
+        x0, y0, x1, y1 = box = gesture_view(image.shape[1], image.shape[0])
+        r = net.classify(image[y0:y1, x0:x1])
+        row = dict(label=r["label"], category=None, conf=r["confidence"], bbox=box, probs=r["probs"])
+        return [row] if row["conf"] >= conf else []
+    from official_garbage import draw
+    return run, draw, dict(about="课程手势模型（HRNet，整图四分类）", labels=list(net.labels), backend="om")
+
+
+MODELS = dict(blocks4=_blocks4, official=_official, gesture=_gesture)
 CONF = 0.25
 
 

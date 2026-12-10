@@ -89,6 +89,7 @@ class HardwareTest(unittest.TestCase):
         self.assertEqual([m["name"] for m in i["models"]], ["blocks4", "official", "bad"])
         self.assertFalse(i["mic"]["available"])
         self.assertEqual(i["camera"]["size"], [640, 480])
+        self.assertEqual(i["motion"]["limits_deg"]["5"], [90, 175])
 
     def test_frame_after_a_time_is_newer(self):
         t = time.time()
@@ -110,6 +111,28 @@ class HardwareTest(unittest.TestCase):
             self.assertEqual(image.shape, (480, 640, 3))
             self.assertAlmostEqual(float(image.mean()), 40, delta=3)
             self.assertIsNotNone(r["stamp"])
+
+    def test_gesture_has_the_same_fields_and_says_what_it_looked_at(self):
+        import gesture as G
+        seen = []
+
+        class Net:
+            labels = G.DEFAULT_LABELS
+
+            def classify(self, image):
+                seen.append(image.shape)
+                return dict(label="palm", confidence=0.9, probs=dict(fist=0, like=0, ok=0.1, palm=0.9))
+        real, G.Gesture = G.Gesture, Net
+        try:
+            run, draw, about = M.MODELS["gesture"]()
+        finally:
+            G.Gesture = real
+        image = np.zeros((480, 640, 3), np.uint8)
+        row, = run(image, 0.6)
+        self.assertEqual(seen, [(384, 512, 3)])
+        self.assertEqual((row["label"], row["category"], row["conf"], row["bbox"]), ("palm", None, 0.9, [64, 48, 576, 432]))
+        self.assertEqual(run(image, 0.95), [])
+        self.assertEqual(draw(image, [row]).shape, image.shape)
 
     def test_picture_with_boxes_opens_directly(self):
         with urllib.request.urlopen(f"{self.url}/api/v1/models/blocks4/image") as r:
@@ -176,6 +199,7 @@ class HardwareTest(unittest.TestCase):
         with self.hw.control("t") as arm:
             self.fails("start_mismatch", arm.move, [[90, 100, 5, 5, 95, None]], start_deg=[60] + REST[1:])
             self.fails("limit", arm.move, [[90, 105, 5, 5, 300, None]])
+            self.fails("limit", arm.move, [[None, None, None, None, 182, None]])     # it stalls at 174 (2026-12-03)
             self.fails("bad_request", arm.run, waypoints_deg=[REST], gripper="open")
             self.fails("bad_request", arm.run, gripper="open", speeed=3)
         body = dict(request_id="x", owner="nobody", waypoints_deg=[[80, None, None, None, None, None]])

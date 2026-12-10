@@ -35,6 +35,11 @@ import math
 from pathlib import Path
 from typing import Sequence
 
+try:
+    import numpy as np
+except ImportError:                      # the pure-math callers work without it, as in platform_model
+    np = None
+
 import dofbot_kinematics as kin
 import platform_model
 
@@ -120,5 +125,30 @@ def clearance(servos: Sequence[float], cfg: dict) -> float:
 
 
 def path_clearance(start: Sequence[float], goal: Sequence[float], cfg: dict, samples: int = 30) -> float:
-    return min(clearance([a + (b - a) * i / samples for a, b in zip(start[:4], goal[:4])], cfg)
-               for i in range(samples + 1))
+    """min of `clearance` along the joint-space line. The same arithmetic on arrays: one 5 deg segment took 82 ms on
+    the board point by point (2026-12-10), and a move checks all its segments before the first one is sent."""
+    poses = [[a + (b - a) * i / samples for a, b in zip(start[:4], goal[:4])] for i in range(samples + 1)]
+    if np is None:
+        return min(clearance(q, cfg) for q in poses)
+    fks = [kin.forward(q) for q in poses]
+    pitch = np.array([math.radians(fk["tip_pitch_deg"][0]) for fk in fks])[:, None, None]
+    r5 = np.array([math.hypot(*fk["servo5"][:2]) for fk in fks])[:, None, None]
+    z5 = np.array([fk["servo5"][2] for fk in fks])[:, None, None]
+    side = np.array([-1.0, 0.0, 1.0])
+    sin, cos = np.sin(pitch), np.cos(pitch)
+
+    back = cfg["servo_back_m"]                                                  # platform_hull
+    a = (-back + (kin.GRIPPER + back) * np.arange(41) / 40)[:, None]
+    b = np.where(a <= cfg["servo_length_m"], cfg["servo_half_width_m"], cfg["finger_half_width_m"]) * side
+    r, z = r5 + a * sin + b * cos, z5 + a * cos - b * sin
+    dr, dz = r - cfg["platform_radius_m"], z - cfg["platform_min_z_m"]          # platform_clearance
+    worst = float(np.where((dr > 0) & (dz > 0), np.hypot(dr, dz), np.maximum(dr, dz)).min())
+    square = cfg.get("platform_square") if cfg["platform_shape"] == "rounded_square" else None
+    if square is not None:
+        yaw = np.radians(np.array([q[0] for q in poses]) - 90.0)[:, None, None]
+        square = dict(square, top_z_m=cfg["platform_min_z_m"])
+        worst = min(worst, float((-platform_model.depth(-r * np.sin(yaw), r * np.cos(yaw), z, square)).min()))
+
+    a = (kin.GRIPPER * np.arange(13) / 12)[:, None]                             # gripper_hull, the table
+    low = float((z5 + a * cos - cfg["hull_half_width_m"] * side * sin).min())
+    return min(worst - cfg["platform_margin_m"], low - cfg["table_z_m"] - cfg["table_margin_m"])

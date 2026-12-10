@@ -39,6 +39,11 @@ def _as_error(exc: Exception) -> HardwareError:
     return HardwareError(code, text)
 
 
+# What this arm reaches, where that is less than arm_limits.json allows. J5 sent to 182 stalls at 174
+# (records/hardware-tests/2026-12-03-J5-range.json); the old console does not refuse it.
+REACH = {5: (90, 175)}
+
+
 class Job:
     def __init__(self, ident: str, body: dict):
         self.id, self.body = ident, body
@@ -57,6 +62,10 @@ class Job:
 class Motion:
     def __init__(self, control: "core.Controller"):
         self.control = control
+        for key in ("soft_limits_deg", "course_limits_deg"):
+            for j, (lo, hi) in REACH.items():
+                was = control.cfg[key][j]
+                control.cfg[key][j] = (max(lo, was[0]), min(hi, was[1]))
         self.lock = threading.Lock()
         self.jobs: OrderedDict[str, Job] = OrderedDict()
         self.by_request: dict[str, Job] = {}
