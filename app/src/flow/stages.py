@@ -201,7 +201,10 @@ def locate(sess: FlowSession, scan_dir: str | Path | None = None, bins_design: s
                 id=len(objects) + 1, name=f"bin{b.number}", kind="bin", **{"class": b.category}, design=bins_design,
                 centre_m=[round(float(b.xy[0]), 5), round(float(b.xy[1]), 5)], yaw_deg=round(float(b.yaw_deg), 2),
                 size_m=[g["outer"] / 1000, g["outer"] / 1000, g["rim_top_above_table"] / 1000],
-                sigma_xy_m=round(float(t.errors["obstacle_xy_m"]) if b.source == "markers" else 0.01, 4),
+                # 计划位置的桶：误差用 tuning 的 planned_bin_xy_m（默认 5 mm）。原来硬编码 1 cm，
+                # 使离桶 5 cm 的块被判“张开手指撞桶”而拒绝（2026-12-10 实机）。
+                sigma_xy_m=round(float(t.errors["obstacle_xy_m"]) if b.source == "markers"
+                                 else float(t.errors.get("planned_bin_xy_m", 0.005)), 4),
                 source=b.source))
     out = dict(scan_dir=str(run_dir), registration=reg, placed_by=placed_by,
                registration_yaw_applied=bool(yaw), table_z_m=t.table_z, objects=objects, t=time.time())

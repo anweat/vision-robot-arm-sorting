@@ -95,7 +95,15 @@ def top_colour(top: np.ndarray, cube: dict) -> tuple[str | None, float]:
                 inside, share = ring_px, ring_share
                 saturated = ring_sat
         if share < 0.4:
-            return None, round(share, 2)
+            # 贴纸几乎盖满整个顶面时（2026-12-04 蓝色块：share 0.0–0.2），仍可读“少而一致”的块体颜色：
+            # 饱和像素占比 ≥12% 且色相集中（IQR ≤ 20°）就采信，否则放弃。
+            if share >= 0.12 and len(saturated) >= 8:
+                h = np.sort(saturated[:, 0].astype(float))
+                q1, q3 = h[int(0.25 * (len(h) - 1))], h[int(0.75 * (len(h) - 1))]
+                if q3 - q1 > 20:
+                    return None, round(share, 2)
+            else:
+                return None, round(share, 2)
     hues = saturated[:, 0].astype(float)
     if np.mean((hues < 12) | (hues > 165)) > 0.5:
         hues = np.where(hues < 90, hues + 180, hues)
@@ -103,11 +111,68 @@ def top_colour(top: np.ndarray, cube: dict) -> tuple[str | None, float]:
     return (label if label in COLOURS else None), round(share, 2)
 
 
+def side_colour(scan: S.Scan, cube: dict) -> tuple[str | None, float]:
+    """The block body colour from the detection boxes' side bands, voted over the views.
+
+    A block whose top is covered by its sticker shows no colour on the top face at all, but the body is
+    visible around the sticker. Sampling the whole border ring pulls in the table and neighbouring blocks
+    (2026-12-04: hue IQR 85 deg), so only the four side bands are used -- no corners -- and the colour is the
+    dominant saturated hue cluster: it must hold at least half of the saturated pixels and 40 pixels.
+    """
+    votes: dict[str, float] = {}
+    for b in (cube.get("detector") or {}).get("boxes") or []:
+        vi = b.get("view")
+        if not isinstance(vi, int) or vi >= len(scan.images):
+            continue
+        img = scan.images[vi]
+        if img is None:
+            continue
+        x0, y0, x1, y1 = (int(round(v)) for v in b["bbox"])
+        crop = img[max(0, y0):y1, max(0, x0):x1]
+        h, w = crop.shape[:2]
+        if crop.size == 0 or min(h, w) < 12:
+            continue
+        # 中环：离框中心 0.30–0.50（归一化）的一圈。中心是贴纸、四边是背景与邻块，
+        # 只有这一圈稳定落在块体上（2026-12-04 蓝色块：边带串到绿块，中环是蓝的）。
+        yy, xx = np.mgrid[0:h, 0:w]
+        nx = (xx - (w - 1) / 2) / max(1.0, w / 2)
+        ny = (yy - (h - 1) / 2) / max(1.0, h / 2)
+        rad = np.sqrt(nx * nx + ny * ny)
+        mask = ((rad >= 0.30) & (rad <= 0.50)).astype(np.uint8)
+        if mask.sum() < 30:
+            continue
+        hsv = cv2.cvtColor(crop, cv2.COLOR_BGR2HSV)
+        px = hsv[mask > 0]
+        sat = px[(px[:, 1] > 90) & (px[:, 2] > 35)]
+        if len(sat) < 60:
+            continue
+        hues = sat[:, 0].astype(float)
+        hist, edges = np.histogram(hues, bins=36, range=(0, 180))
+        best = int(np.argmax(hist))
+        if hist[best] < 40 or hist[best] / max(1, len(hues)) < 0.5:
+            continue
+        centre = (edges[best] + edges[best + 1]) / 2
+        label = hue_label(float(centre))
+        if label in COLOURS:
+            votes[label] = votes.get(label, 0.0) + hist[best]
+    if not votes:
+        return None, 0.0
+    label = max(votes, key=votes.get)
+    return label, round(votes[label] / sum(votes.values()), 2)
+
+
 def official_on_cubes(scan: S.Scan, cubes: list[dict]) -> None:
-    """Attach to each cube the best official detection whose box centre, cast onto the top plane, lands
-    within 2.5 cm of the cube centre (background detections land nowhere near a cube)."""
+    """Attach the official 3-class sticker, voted over the views (2026-12-04: one view often misses it).
+
+    A detection counts for the cube whose centre its box centre lands within 2.5 cm of (projected onto the
+    top plane; background detections land nowhere near a cube). The label seen from most views wins, ties go
+    to the higher summed confidence: the same block shows its sticker in only some views, and a single view
+    used to decide the class of the whole block.
+    """
     for c in cubes:
         c["sticker"] = None
+        c["sticker_votes"] = {}
+    per_cube: dict[int, list[dict]] = {id(c): [] for c in cubes}
     for view, pose in zip(scan.views, scan.poses):
         for d in view.get("official") or []:
             if "bbox" not in d or d.get("conf", 0) < SB.SORTING["model_min_conf"]:
@@ -120,8 +185,21 @@ def official_on_cubes(scan: S.Scan, cubes: list[dict]) -> None:
             near = min(cubes, key=lambda c: math.dist(c["map_cm"], (p[0] * 100, p[1] * 100)), default=None)
             if near is None or math.dist(near["map_cm"], (p[0] * 100, p[1] * 100)) > 2.5:
                 continue
-            if near["sticker"] is None or d["conf"] > near["sticker"]["conf"]:
-                near["sticker"] = dict(label=d["label"], category=d["category"], conf=d["conf"], view=view["image"])
+            per_cube[id(near)].append(dict(label=d["label"], category=d["category"], conf=float(d["conf"]),
+                                           view=view["image"]))
+    for c in cubes:
+        seen = per_cube[id(c)]
+        if not seen:
+            continue
+        by_label: dict[str, list[dict]] = {}
+        for d in seen:
+            by_label.setdefault(d["label"], []).append(d)
+        # most views first, then summed confidence
+        label, hits = max(by_label.items(), key=lambda kv: (len(kv[1]), sum(h["conf"] for h in kv[1])))
+        best = max(hits, key=lambda h: h["conf"])
+        c["sticker"] = dict(label=label, category=best["category"], conf=round(best["conf"], 3),
+                            view=best["view"], views=len(hits))
+        c["sticker_votes"] = {k: len(v) for k, v in sorted(by_label.items(), key=lambda kv: -len(kv[1]))}
 
 
 def detector_clusters(scan: S.Scan) -> list[dict]:
@@ -223,20 +301,33 @@ def categorize(cube: dict) -> tuple[str | None, str]:
     """
     cube.pop("class_uncertain", None)
     by_colour = SB.SORTING["colour_category"].get(cube["colour"]) if cube.get("colour") else None
-    votes = view_votes(cube)
+    votes = view_votes(cube)                       # one vote per view, when the boxes carry a view
     conf_sum = (cube.get("detector") or {}).get("votes") or {}
-    lead = next(iter(votes), None)
-    n_views = sum(votes.values())
-    share = (votes[lead] / n_views) if lead else 0.0
-    lead_conf = float(conf_sum.get(lead) or 0.0)
-    cube["class_votes"] = votes
+    if votes:
+        lead = next(iter(votes), None)
+        n_views = sum(votes.values())
+        share = votes[lead] / n_views if lead else 0.0
+        lead_conf = float(conf_sum.get(lead) or 0.0)
+        strong = bool(lead) and n_views >= CLASS_VOTE_MIN_VIEWS and share >= CLASS_VOTE_SHARE \
+            and lead_conf >= CLASS_MIN_CONF
+        legacy = False
+    else:                                          # no per-view boxes (older scene files, unit tests): summed votes
+        lead = max(conf_sum, key=conf_sum.get) if conf_sum else None
+        share = (conf_sum[lead] / sum(conf_sum.values())) if lead and sum(conf_sum.values()) else 0.0
+        lead_conf = float(conf_sum.get(lead) or 0.0)
+        strong = bool(lead) and lead_conf >= DET_STRONG_SUM and share >= DET_STRONG_SHARE
+        n_views = int((cube.get("detector") or {}).get("views") or 0)
+        legacy = True
+    cube["class_votes"] = votes or {lead: n_views} if lead else {}
     if by_colour:
         cube["class_conf"] = 1.0
-        return by_colour, "colour" + (f"; detector voted {votes}" if votes and lead != by_colour else "")
-    if (lead and n_views >= CLASS_VOTE_MIN_VIEWS and share >= CLASS_VOTE_SHARE
-            and lead_conf >= CLASS_MIN_CONF):
+        if lead and lead != by_colour:
+            return by_colour, f"colour; detector disagreed ({votes or conf_sum})"
+        return by_colour, "colour" + (", detector agrees" if strong else "")
+    if strong:
         cube["class_conf"] = round(share, 2)
-        return lead, f"detector vote {votes} ({n_views} views, share {share:.2f})"
+        return lead, (f"detector {conf_sum} over {n_views} views" if legacy
+                      else f"detector vote {votes} ({n_views} views, share {share:.2f})")
     sticker_class, sticker_why = SB.resolve(None, cube.get("sticker"))
     if sticker_class:
         cube["class_conf"] = float((cube.get("sticker") or {}).get("conf") or 0.0) or None
@@ -287,10 +378,12 @@ def build_scene(run: Path) -> dict:
         x, y = S.Scan.to_map(c["col"], c["row"])
         yaw_map = (-(c["yaw_deg"]) + 45) % 90 - 45        # image rows run towards -y: the angle flips sign
         colour, share = top_colour(top, c)
+        colour_source = "top" if colour else None
         # coverage at the cube: a cube at the edge of what the views saw is only partly measured
         r0, r1, c0, c1 = max(0, c["row"] - 18), c["row"] + 18, max(0, c["col"] - 18), c["col"] + 18
         coverage = _coverage(weight, r0, r1, c0, c1)
         cubes.append(dict(map_cm=[round(x * 100, 2), round(y * 100, 2)], yaw_deg=round(yaw_map, 1), score=c["score"],
+                          colour_source=colour_source,
                           fill=c["fill"], colour=colour, colour_share=share, coverage=round(coverage, 2),
                           px=[c["col"], c["row"]], img_yaw=c["yaw_deg"]))
     # the detector: its evidence for the blocks found above, and the blocks the orthophoto missed (a white
@@ -333,7 +426,13 @@ def build_scene(run: Path) -> dict:
     cubes = dedupe(cubes)
     found = [f for f in found if any(c["px"] == [f["col"], f["row"]] for c in cubes)]
     official_on_cubes(scan, cubes)
+    side_fallback = bool(SB.SORTING.get("colour", {}).get("side_fallback", False))
     for c in cubes:
+        if side_fallback and c.get("colour") is None and c.get("detector"):
+            # 默认关闭：中环/边带会串到邻块（2026-12-04 蓝色块读成 green），只作实验开关
+            side, side_share = side_colour(scan, c)
+            if side:
+                c["colour"], c["colour_share"], c["colour_source"] = side, side_share, "side"
         c["category"], c["source"] = categorize(c)
     cross_check(scan, cubes)
     vis = C.draw(top, found)
