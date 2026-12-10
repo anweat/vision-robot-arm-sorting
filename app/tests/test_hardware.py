@@ -247,7 +247,7 @@ class HardwareTest(unittest.TestCase):
 
     def _long_move(self, then):
         """Start a move of many slow segments, do `then`, return the finished record."""
-        self.control.time_scale = 2
+        self.control.time_scale = 1        # the lease runs on real time: faster, the arm is nearly there when it ends
         arm = self.hw.control("t")
         arm.__enter__()
         r = self.hw.json("motion/run", dict(request_id="long", owner=arm.owner, speed_deg_s=10,

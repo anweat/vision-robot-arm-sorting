@@ -36,6 +36,9 @@ BLOCK = 0.03
 # from every code corner, the servo pose as a prior (spatial/view_bundle.py); "pnp" -- the median of per-view
 # placements, then each view from its own codes when >= 2, else forward kinematics (before 2026-11-20).
 POSES = "bundle"
+FALSE_CODE_PX = 150     # a code this far from where the servos say it should show, next to one that is in its place, is
+                        # a pattern on a block read as a code. Real codes were within 70 px in 28 scans; a false 37 on a
+                        # block's sticker was 260-290 px off and moved its view by 12 cm (simulator, 2026-12-10)
 FK_VIEW_WEIGHT = 0.25   # blending weight of a view placed by forward kinematics alone (~4 mm off) next to one
                         # placed by its codes (~0.4-1.3 mm): it still fills what no other view sees
 
@@ -153,7 +156,7 @@ class Scan:
         placement forward kinematics agrees with on average, which is what a grasp computed through forward
         kinematics needs; the bundle's own placement and shared bias are recorded for the record only."""
         import view_bundle
-        res = view_bundle.solve([self.cam.base_T_cam(v["readback"]) for v in self.views], self.markers, self.table,
+        res = view_bundle.solve([self.cam.base_T_cam(v["readback"]) for v in self.views], self._true_codes(start), self.table,
                                 self.k, self.dist, start)
         self._bundle = res
         self.base_T_map = start
@@ -168,6 +171,21 @@ class Scan:
             per_view=[dict(image=v["image"], markers=u, reproj_px=None if math.isnan(r) else round(r, 2), correction=c)
                       for v, u, r, c in zip(self.views, res.used, res.reprojection_px, res.corrections)])
         return self.registration
+
+    def _true_codes(self, base_T_map: np.ndarray) -> list[dict]:
+        """The codes of each view without the false ones (FALSE_CODE_PX). A view with every code out of place has a
+        wrong readback, not false codes (2026-11-06, one view in each of 4 scans): its codes stay."""
+        out = []
+        for v, m in zip(self.views, self.markers):
+            cam_T_map = np.linalg.inv(self.cam.base_T_cam(v["readback"])) @ base_T_map
+            off = {}
+            for i, seen in m.items():
+                at = cam_T_map @ np.append(self.table.layout[i].mean(axis=0), [0.0, 1.0])
+                uv = cv2.projectPoints(at[:3].reshape(1, 1, 3), np.zeros(3), np.zeros(3), self.k, self.dist)[0].ravel()
+                off[i] = math.inf if at[2] <= 0 else float(np.linalg.norm(uv - seen.mean(axis=0)))
+            true = {i: c for i, c in m.items() if off[i] <= FALSE_CODE_PX}
+            out.append(true or m)
+        return out
 
     def camera_poses(self) -> list[CameraPose]:
         """map -> camera for each view: from the bundle (POSES "bundle"), else its own markers when >= 2, else

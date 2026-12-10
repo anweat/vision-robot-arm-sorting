@@ -21,6 +21,7 @@ from camera_model import ArmCamera  # noqa: E402
 from map_registration import TableMap, load_intrinsics  # noqa: E402
 from perception import bins, blocks  # noqa: E402
 from perception.paths import Guard  # noqa: E402
+from perception.scan import Scan  # noqa: E402
 from planning import tuning  # noqa: E402
 
 PACKAGES = ("solve", "perception", "planning", "spatial", "vision")
@@ -163,6 +164,22 @@ class SceneTest(unittest.TestCase):
         moved = [dict(v, readback=[v["readback"][0] + 1, *v["readback"][1:]]) for v in self.views]
         with patch.object(blocks, "_build", side_effect=RuntimeError("worked out")), self.assertRaises(RuntimeError):
             solve.scene(moved)
+
+    def test_a_sticker_read_as_a_code_moves_nothing(self):
+        clean = Scan(views=self.views)
+        clean.register()
+        seen = set(clean.markers[0])
+        false = next(i for i in self.table.layout if i not in set().union(*clean.markers))
+        img = self.views[0]["image"].copy()
+        codes = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50)
+        img[10:100, 10:100] = 235
+        img[20:90, 20:90] = cv2.aruco.generateImageMarker(codes, int(false), 70)[..., None]
+        fooled = Scan(views=[dict(self.views[0], image=img), *self.views[1:]])
+        fooled.register()
+        self.assertIn(false, fooled.markers[0])
+        self.assertTrue(seen - {false} and false not in fooled._bundle.used[0])
+        for a, b in zip(clean.camera_poses(), fooled.camera_poses()):
+            self.assertLess(np.linalg.norm(a.centre - b.centre), 0.004)
 
     def test_height_views(self):
         views = [dict(v, detections=self.boxes(v["readback"])) for v in self.views]

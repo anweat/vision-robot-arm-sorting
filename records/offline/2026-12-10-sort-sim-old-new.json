@@ -1,0 +1,4509 @@
+{
+ "date": "2026-12-10",
+ "device": "Mac，仿真 dev/sim（端口 8770）",
+ "map": "map_a4_v4",
+ "script": "app/config/flows/sort.yaml",
+ "note": "三次整轮：新代码两次、fd94ea6 一次；六组扫描用两份代码重算，差值为 0",
+ "runs": {
+  "sortrun": {
+   "code": "新",
+   "result": "放好 2，夹空 0，跳过 2",
+   "steps": [
+    [
+     "scan",
+     "done",
+     "找到 4 块、2 个桶"
+    ],
+    [
+     "plan",
+     "ok",
+     "10 步，去 bin2（抓取贴边；放置贴边）"
+    ],
+    [
+     "check",
+     "holding",
+     "夹住（读回 129°）"
+    ],
+    [
+     "place",
+     "done",
+     "已放到 bin2"
+    ],
+    [
+     "plan",
+     "ok",
+     "11 步，去 bin3（抓取贴边；放置贴边）"
+    ],
+    [
+     "check",
+     "holding",
+     "夹住（读回 129°）"
+    ],
+    [
+     "place",
+     "done",
+     "已放到 bin3"
+    ],
+    [
+     "scan",
+     "done",
+     "找到 2 块、2 个桶；2 处只被不到 3 个视角看到、无贴纸，按扫描噪声去掉（b3,b4）"
+    ],
+    [
+     "verify",
+     "ok",
+     "桌上 4 → 2 块（放走 2，跳过 0，预期 2）"
+    ]
+   ],
+   "skips": [
+    {
+     "cube": [
+      -4.0,
+      10.4
+     ],
+     "category": "other",
+     "reason": "解算不通过：[full] pitches 155-170 reach it inside the joint limits；[full] pitch 155 J5 97.0 open: pads +0 mm: fingertips too near the table; pads +2 mm: closing: gripper hits bin3; pads +4 mm: closing: gripper hits bin3; pads +6 mm: closing: gripper hits bin3"
+    },
+    {
+     "cube": [
+      7.5,
+      11.5
+     ],
+     "category": "recyclable",
+     "reason": "解算不通过：[full] pitches 149-164 reach it inside the joint limits；[full] pitch 150 J5 270.0 open: pads +0 mm: fingertips too near the table; pads +2 mm: closing: gripper hits bin2; pads +4 mm: closing: gripper hits bin2; pads +6 mm: closing: gripper hits bin2"
+    }
+   ]
+  },
+  "sort_old": {
+   "code": "fd94ea6",
+   "result": "放好 3，夹空 0，跳过 1",
+   "steps": [
+    [
+     "scan",
+     "done",
+     "找到 4 块、2 个桶"
+    ],
+    [
+     "plan",
+     "ok",
+     "10 步，去 bin2"
+    ],
+    [
+     "check",
+     "holding",
+     "夹住（读回 129°）"
+    ],
+    [
+     "place",
+     "done",
+     "已放到 bin2"
+    ],
+    [
+     "plan",
+     "ok",
+     "12 步，去 bin3（抓取贴边；放置贴边）"
+    ],
+    [
+     "check",
+     "holding",
+     "夹住（读回 129°）"
+    ],
+    [
+     "place",
+     "done",
+     "已放到 bin3"
+    ],
+    [
+     "plan",
+     "ok",
+     "11 步，去 bin3"
+    ],
+    [
+     "check",
+     "holding",
+     "夹住（读回 129°）"
+    ],
+    [
+     "place",
+     "done",
+     "已放到 bin3"
+    ],
+    [
+     "scan",
+     "done",
+     "找到 1 块、2 个桶；2 处只被不到 3 个视角看到、无贴纸，按扫描噪声去掉（b2,b3）"
+    ],
+    [
+     "verify",
+     "ok",
+     "桌上 4 → 1 块（放走 3，跳过 0，预期 1）"
+    ]
+   ],
+   "skips": [
+    {
+     "cube": [
+      7.8,
+      11.5
+     ],
+     "category": "recyclable",
+     "reason": "解算不通过：[full] pitches 148-163 reach it inside the joint limits；[full] pitch 150 J5 92.0 open: pads +0 mm: open fingers: gripper hits bin2; pads +2 mm: open fingers: gripper hits bin2; pads +4 mm: open fingers: gripper hits bin2; pads +6 mm: open fingers: gripper hits bin2"
+    }
+   ]
+  },
+  "sort_new": {
+   "code": "新",
+   "result": "放好 3，夹空 0，跳过 0",
+   "steps": [
+    [
+     "scan",
+     "done",
+     "找到 3 块、2 个桶"
+    ],
+    [
+     "plan",
+     "ok",
+     "10 步，去 bin2（放置贴边）"
+    ],
+    [
+     "check",
+     "holding",
+     "夹住（读回 129°）"
+    ],
+    [
+     "place",
+     "done",
+     "已放到 bin2"
+    ],
+    [
+     "plan",
+     "ok",
+     "12 步，去 bin3（抓取贴边；放置贴边）"
+    ],
+    [
+     "check",
+     "holding",
+     "夹住（读回 129°）"
+    ],
+    [
+     "place",
+     "done",
+     "已放到 bin3"
+    ],
+    [
+     "plan",
+     "ok",
+     "11 步，去 bin3"
+    ],
+    [
+     "check",
+     "holding",
+     "夹住（读回 129°）"
+    ],
+    [
+     "place",
+     "done",
+     "已放到 bin3"
+    ],
+    [
+     "scan",
+     "done",
+     "找到 1 块、2 个桶；2 处只被不到 3 个视角看到、无贴纸，按扫描噪声去掉（b2,b3）"
+    ],
+    [
+     "verify",
+     "ok",
+     "桌上 3 → 1 块（放走 3，跳过 0，预期 0）；数量不符但无可归因的丢失，按提示处理"
+    ]
+   ],
+   "skips": []
+  }
+ },
+ "same_pictures": {
+  "old": {
+   "node": "anweats-MacBook-Air.local",
+   "map": "map_a4_v4",
+   "bins": "bins_acrylic_v2_pair",
+   "scans": {
+    "sort_new_01": {
+     "views": 8,
+     "objects": [
+      {
+       "name": "b1",
+       "kind": "block",
+       "class": "other",
+       "centre_m": [
+        0.0356,
+        0.2423
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.608,
+       "views": 6,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b2",
+       "kind": "block",
+       "class": "recyclable",
+       "centre_m": [
+        0.0761,
+        0.1816
+       ],
+       "yaw_deg": 15.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.548,
+       "views": 4,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b3",
+       "kind": "block",
+       "class": "hazardous",
+       "centre_m": [
+        -0.069,
+        0.207
+       ],
+       "yaw_deg": -9.8,
+       "sigma_xy_m": 0.005,
+       "score": 0.491,
+       "views": 4,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b4",
+       "kind": "block",
+       "class": "kitchen",
+       "centre_m": [
+        0.0007,
+        0.1967
+       ],
+       "yaw_deg": 5.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.441,
+       "views": 5,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "bin2",
+       "kind": "bin",
+       "class": "kitchen",
+       "centre_m": [
+        0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      },
+      {
+       "name": "bin3",
+       "kind": "bin",
+       "class": "hazardous",
+       "centre_m": [
+        -0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      }
+     ],
+     "map_sha": "06f46de7019d41f0",
+     "plans": [
+      {
+       "pick": "b1",
+       "ok": true,
+       "reasons": [],
+       "steps": [
+        [
+         "pick",
+         "to hover",
+         [
+          82.0,
+          36.0,
+          69.0,
+          19.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "open",
+         [
+          82.0,
+          36.0,
+          69.0,
+          19.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "descend",
+         [
+          82.0,
+          38.0,
+          50.0,
+          35.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "grip",
+         [
+          82.0,
+          38.0,
+          50.0,
+          35.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "pick",
+         "lift",
+         [
+          82.0,
+          36.0,
+          69.0,
+          19.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry 1/2",
+         [
+          63.0,
+          81.0,
+          37.0,
+          1.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry 2/2",
+         [
+          56.0,
+          84.0,
+          29.0,
+          5.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "lower",
+         [
+          56.0,
+          88.0,
+          2.0,
+          28.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "release",
+         [
+          56.0,
+          88.0,
+          2.0,
+          28.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "place",
+         "back off",
+         [
+          56.0,
+          84.0,
+          29.0,
+          5.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "transit",
+         "transit",
+         [
+          90.0,
+          105.0,
+          5.0,
+          5.0,
+          92.0,
+          30.0
+         ]
+        ]
+       ]
+      },
+      {
+       "pick": "b2",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 149-164 reach it inside the joint limits",
+        "[full] pitch 150 J5 92.0 open: pads +0 mm: closing: gripper hits bin2; pads +2 mm: closing: gripper hits bin2; pads +4 mm: closing: gripper hits bin2; pads +6 mm: closing: gripper hits bin2"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b3",
+       "ok": true,
+       "reasons": [],
+       "steps": [
+        [
+         "pick",
+         "to hover",
+         [
+          108.0,
+          46.0,
+          64.0,
+          8.0,
+          240.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "open",
+         [
+          108.0,
+          46.0,
+          64.0,
+          8.0,
+          240.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "descend",
+         [
+          108.0,
+          51.0,
+          35.0,
+          32.0,
+          240.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "grip",
+         [
+          108.0,
+          51.0,
+          35.0,
+          32.0,
+          240.0,
+          133.0
+         ]
+        ],
+        [
+         "pick",
+         "lift",
+         [
+          108.0,
+          46.0,
+          64.0,
+          8.0,
+          240.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry",
+         [
+          55.0,
+          83.0,
+          34.0,
+          2.0,
+          240.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "lower",
+         [
+          55.0,
+          88.0,
+          4.0,
+          25.0,
+          240.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "release",
+         [
+          55.0,
+          88.0,
+          4.0,
+          25.0,
+          240.0,
+          30.0
+         ]
+        ],
+        [
+         "place",
+         "back off",
+         [
+          55.0,
+          83.0,
+          34.0,
+          2.0,
+          240.0,
+          30.0
+         ]
+        ],
+        [
+         "transit",
+         "transit",
+         [
+          90.0,
+          105.0,
+          5.0,
+          5.0,
+          92.0,
+          30.0
+         ]
+        ]
+       ]
+      },
+      {
+       "pick": "b4",
+       "ok": true,
+       "reasons": [],
+       "steps": [
+        [
+         "pick",
+         "to hover",
+         [
+          90.0,
+          72.0,
+          28.0,
+          20.0,
+          98.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "open",
+         [
+          90.0,
+          72.0,
+          28.0,
+          20.0,
+          98.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "descend",
+         [
+          90.0,
+          70.0,
+          3.0,
+          47.0,
+          98.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "grip",
+         [
+          90.0,
+          70.0,
+          3.0,
+          47.0,
+          98.0,
+          133.0
+         ]
+        ],
+        [
+         "pick",
+         "lift",
+         [
+          90.0,
+          72.0,
+          28.0,
+          20.0,
+          98.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry",
+         [
+          56.0,
+          79.0,
+          38.0,
+          0.0,
+          98.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "lower",
+         [
+          56.0,
+          85.0,
+          4.0,
+          27.0,
+          98.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "release",
+         [
+          56.0,
+          85.0,
+          4.0,
+          27.0,
+          98.0,
+          30.0
+         ]
+        ],
+        [
+         "place",
+         "back off",
+         [
+          56.0,
+          79.0,
+          38.0,
+          0.0,
+          98.0,
+          30.0
+         ]
+        ],
+        [
+         "transit",
+         "transit",
+         [
+          90.0,
+          105.0,
+          5.0,
+          5.0,
+          92.0,
+          30.0
+         ]
+        ]
+       ]
+      }
+     ],
+     "looks": [
+      [
+       82,
+       110,
+       5,
+       10
+      ]
+     ],
+     "stack": [
+      {
+       "level": 0,
+       "map_cm": [
+        7.67,
+        11.39
+       ],
+       "yaw_deg": 15.2,
+       "category": "recyclable",
+       "score": 2.869
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        0.03,
+        12.91
+       ],
+       "yaw_deg": 4.8,
+       "category": "kitchen",
+       "score": 3.416
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        -6.96,
+        13.93
+       ],
+       "yaw_deg": -9.5,
+       "category": "hazardous",
+       "score": 2.714
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        3.49,
+        17.35
+       ],
+       "yaw_deg": 0.0,
+       "category": "other",
+       "score": 3.432
+      }
+     ],
+     "height_views": [
+      [
+       89,
+       115,
+       20,
+       -10
+      ],
+      [
+       89,
+       115,
+       25,
+       -10
+      ],
+      [
+       98,
+       145,
+       0,
+       -10
+      ],
+      [
+       98,
+       150,
+       -5,
+       -10
+      ],
+      [
+       74,
+       135,
+       0,
+       -10
+      ],
+      [
+       74,
+       145,
+       -5,
+       -10
+      ]
+     ],
+     "took_s": {
+      "locate": 1.45,
+      "map": 0.011,
+      "plan": 1.915,
+      "look_pose": 0.408,
+      "stack_measure": 3.806,
+      "stack_plan_views": 29.703
+     }
+    },
+    "sort_new_02": {
+     "views": 6,
+     "objects": [
+      {
+       "name": "b1",
+       "kind": "block",
+       "class": "recyclable",
+       "centre_m": [
+        0.0758,
+        0.1821
+       ],
+       "yaw_deg": 15.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.582,
+       "views": 3,
+       "class_source": "colour"
+      },
+      {
+       "name": "b2",
+       "kind": "block",
+       "class": "other",
+       "centre_m": [
+        -0.1133,
+        0.1646
+       ],
+       "yaw_deg": 24.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.226,
+       "views": 2,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b3",
+       "kind": "block",
+       "class": "kitchen",
+       "centre_m": [
+        0.1007,
+        0.1516
+       ],
+       "yaw_deg": -36.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.154,
+       "views": 1,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "bin2",
+       "kind": "bin",
+       "class": "kitchen",
+       "centre_m": [
+        0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      },
+      {
+       "name": "bin3",
+       "kind": "bin",
+       "class": "hazardous",
+       "centre_m": [
+        -0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      }
+     ],
+     "map_sha": "18b195d2059799c5",
+     "plans": [
+      {
+       "pick": "b1",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 149-164 reach it inside the joint limits",
+        "[full] pitch 150 J5 92.0 open: pads +0 mm: open fingers: gripper hits b3; pads +2 mm: open fingers: gripper hits b3; pads +4 mm: closing: gripper hits bin2; pads +6 mm: closing: gripper hits bin2"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b2",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 148-163 reach it inside the joint limits",
+        "[full] pitch 150 J5 260.0 open: pads +0 mm: fingertips too near the table; pads +2 mm: open fingers: gripper hits bin3; pads +4 mm: open fingers: gripper hits bin3; pads +6 mm: open fingers: gripper hits bin3"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b3",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 153-168 reach it inside the joint limits",
+        "[full] pitch 153 J5 269.5 open: pads +0 mm: fingertips too near the table; pads +2 mm: open fingers: gripper hits bin2; pads +4 mm: open fingers: gripper hits bin2; pads +6 mm: open fingers: gripper hits bin2"
+       ],
+       "steps": []
+      }
+     ],
+     "looks": [
+      [
+       67,
+       95,
+       10,
+       5
+      ]
+     ],
+     "stack": [
+      {
+       "level": 0,
+       "map_cm": [
+        9.3,
+        7.22
+       ],
+       "yaw_deg": -22.5,
+       "category": "kitchen",
+       "score": 0.849
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        7.53,
+        11.47
+       ],
+       "yaw_deg": 22.5,
+       "category": "recyclable",
+       "score": 1.907
+      }
+     ],
+     "height_views": [],
+     "took_s": {
+      "locate": 1.053,
+      "map": 0.012,
+      "plan": 1.714,
+      "look_pose": 0.416,
+      "stack_measure": 1.118,
+      "stack_plan_views": 31.141
+     }
+    },
+    "sort_old_01": {
+     "views": 8,
+     "objects": [
+      {
+       "name": "b1",
+       "kind": "block",
+       "class": "other",
+       "centre_m": [
+        0.0358,
+        0.2422
+       ],
+       "yaw_deg": -1.0,
+       "sigma_xy_m": 0.0051,
+       "score": 0.606,
+       "views": 6,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b2",
+       "kind": "block",
+       "class": "recyclable",
+       "centre_m": [
+        0.0787,
+        0.1825
+       ],
+       "yaw_deg": 15.2,
+       "sigma_xy_m": 0.0051,
+       "score": 0.557,
+       "views": 4,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b3",
+       "kind": "block",
+       "class": "hazardous",
+       "centre_m": [
+        -0.0693,
+        0.2073
+       ],
+       "yaw_deg": -9.5,
+       "sigma_xy_m": 0.0051,
+       "score": 0.504,
+       "views": 4,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b4",
+       "kind": "block",
+       "class": "kitchen",
+       "centre_m": [
+        0.0007,
+        0.197
+       ],
+       "yaw_deg": 5.5,
+       "sigma_xy_m": 0.0051,
+       "score": 0.449,
+       "views": 5,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "bin2",
+       "kind": "bin",
+       "class": "kitchen",
+       "centre_m": [
+        0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      },
+      {
+       "name": "bin3",
+       "kind": "bin",
+       "class": "hazardous",
+       "centre_m": [
+        -0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      }
+     ],
+     "map_sha": "c97aabbdefb21a33",
+     "plans": [
+      {
+       "pick": "b1",
+       "ok": true,
+       "reasons": [],
+       "steps": [
+        [
+         "pick",
+         "to hover",
+         [
+          82.0,
+          36.0,
+          69.0,
+          19.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "open",
+         [
+          82.0,
+          36.0,
+          69.0,
+          19.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "descend",
+         [
+          82.0,
+          38.0,
+          49.0,
+          35.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "grip",
+         [
+          82.0,
+          38.0,
+          49.0,
+          35.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "pick",
+         "lift",
+         [
+          82.0,
+          36.0,
+          69.0,
+          19.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry 1/2",
+         [
+          63.0,
+          81.0,
+          37.0,
+          1.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry 2/2",
+         [
+          56.0,
+          84.0,
+          29.0,
+          5.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "lower",
+         [
+          56.0,
+          88.0,
+          2.0,
+          28.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "release",
+         [
+          56.0,
+          88.0,
+          2.0,
+          28.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "place",
+         "back off",
+         [
+          56.0,
+          84.0,
+          29.0,
+          5.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "transit",
+         "transit",
+         [
+          90.0,
+          105.0,
+          5.0,
+          5.0,
+          92.0,
+          30.0
+         ]
+        ]
+       ]
+      },
+      {
+       "pick": "b2",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 148-163 reach it inside the joint limits",
+        "[full] pitch 150 J5 92.0 open: pads +0 mm: open fingers: gripper hits bin2; pads +2 mm: open fingers: gripper hits bin2; pads +4 mm: open fingers: gripper hits bin2; pads +6 mm: open fingers: gripper hits bin2"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b3",
+       "ok": true,
+       "reasons": [],
+       "steps": [
+        [
+         "pick",
+         "to hover",
+         [
+          108.0,
+          46.0,
+          65.0,
+          7.0,
+          241.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "open",
+         [
+          108.0,
+          46.0,
+          65.0,
+          7.0,
+          241.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "descend",
+         [
+          108.0,
+          51.0,
+          36.0,
+          32.0,
+          241.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "grip",
+         [
+          108.0,
+          51.0,
+          36.0,
+          32.0,
+          241.0,
+          133.0
+         ]
+        ],
+        [
+         "pick",
+         "lift",
+         [
+          108.0,
+          46.0,
+          65.0,
+          7.0,
+          241.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry",
+         [
+          55.0,
+          83.0,
+          33.0,
+          2.0,
+          241.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "lower",
+         [
+          55.0,
+          88.0,
+          4.0,
+          25.0,
+          241.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "release",
+         [
+          55.0,
+          88.0,
+          4.0,
+          25.0,
+          241.0,
+          30.0
+         ]
+        ],
+        [
+         "place",
+         "back off",
+         [
+          55.0,
+          83.0,
+          33.0,
+          2.0,
+          241.0,
+          30.0
+         ]
+        ],
+        [
+         "transit",
+         "transit",
+         [
+          90.0,
+          105.0,
+          5.0,
+          5.0,
+          92.0,
+          30.0
+         ]
+        ]
+       ]
+      },
+      {
+       "pick": "b4",
+       "ok": true,
+       "reasons": [],
+       "steps": [
+        [
+         "pick",
+         "to hover",
+         [
+          90.0,
+          72.0,
+          29.0,
+          20.0,
+          98.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "open",
+         [
+          90.0,
+          72.0,
+          29.0,
+          20.0,
+          98.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "descend",
+         [
+          90.0,
+          70.0,
+          3.0,
+          47.0,
+          98.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "grip",
+         [
+          90.0,
+          70.0,
+          3.0,
+          47.0,
+          98.0,
+          133.0
+         ]
+        ],
+        [
+         "pick",
+         "lift",
+         [
+          90.0,
+          72.0,
+          29.0,
+          20.0,
+          98.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry",
+         [
+          56.0,
+          79.0,
+          38.0,
+          0.0,
+          98.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "lower",
+         [
+          56.0,
+          85.0,
+          4.0,
+          27.0,
+          98.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "release",
+         [
+          56.0,
+          85.0,
+          4.0,
+          27.0,
+          98.0,
+          90.0
+         ]
+        ],
+        [
+         "place",
+         "back off",
+         [
+          56.0,
+          79.0,
+          38.0,
+          0.0,
+          98.0,
+          90.0
+         ]
+        ],
+        [
+         "transit",
+         "transit",
+         [
+          90.0,
+          105.0,
+          5.0,
+          5.0,
+          92.0,
+          90.0
+         ]
+        ]
+       ]
+      }
+     ],
+     "looks": [
+      [
+       82,
+       110,
+       5,
+       10
+      ]
+     ],
+     "stack": [
+      {
+       "level": 0,
+       "map_cm": [
+        7.54,
+        11.42
+       ],
+       "yaw_deg": 15.5,
+       "category": "recyclable",
+       "score": 2.825
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        0.01,
+        12.95
+       ],
+       "yaw_deg": 5.0,
+       "category": "kitchen",
+       "score": 3.539
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        -6.97,
+        13.93
+       ],
+       "yaw_deg": -9.8,
+       "category": "hazardous",
+       "score": 2.756
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        3.53,
+        17.4
+       ],
+       "yaw_deg": 0.0,
+       "category": "other",
+       "score": 3.573
+      }
+     ],
+     "height_views": [
+      [
+       89,
+       125,
+       15,
+       -10
+      ],
+      [
+       89,
+       130,
+       10,
+       -10
+      ],
+      [
+       98,
+       130,
+       10,
+       -10
+      ],
+      [
+       98,
+       145,
+       0,
+       -10
+      ],
+      [
+       83,
+       135,
+       0,
+       -10
+      ],
+      [
+       74,
+       125,
+       10,
+       -10
+      ]
+     ],
+     "took_s": {
+      "locate": 1.552,
+      "map": 0.012,
+      "plan": 1.957,
+      "look_pose": 0.441,
+      "stack_measure": 3.676,
+      "stack_plan_views": 32.809
+     }
+    },
+    "sort_old_02": {
+     "views": 6,
+     "objects": [
+      {
+       "name": "b1",
+       "kind": "block",
+       "class": "recyclable",
+       "centre_m": [
+        0.0758,
+        0.1821
+       ],
+       "yaw_deg": 15.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.583,
+       "views": 3,
+       "class_source": "colour"
+      },
+      {
+       "name": "b2",
+       "kind": "block",
+       "class": "other",
+       "centre_m": [
+        -0.1163,
+        0.1726
+       ],
+       "yaw_deg": 36.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.224,
+       "views": 1,
+       "class_source": "detector {'other': 0.91} over 1 views"
+      },
+      {
+       "name": "b3",
+       "kind": "block",
+       "class": "kitchen",
+       "centre_m": [
+        0.1007,
+        0.1516
+       ],
+       "yaw_deg": -36.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.144,
+       "views": 1,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "bin2",
+       "kind": "bin",
+       "class": "kitchen",
+       "centre_m": [
+        0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      },
+      {
+       "name": "bin3",
+       "kind": "bin",
+       "class": "hazardous",
+       "centre_m": [
+        -0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      }
+     ],
+     "map_sha": "9ac8b5533889cec8",
+     "plans": [
+      {
+       "pick": "b1",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 149-164 reach it inside the joint limits",
+        "[full] pitch 150 J5 92.0 open: pads +0 mm: open fingers: gripper hits b3; pads +2 mm: open fingers: gripper hits b3; pads +4 mm: closing: gripper hits bin2; pads +6 mm: closing: gripper hits bin2"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b2",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 145-161 reach it inside the joint limits",
+        "[full] pitch 150 J5 94.5 open: pads +0 mm: fingertips too near the table; pads +2 mm: open fingers: gripper hits bin3; pads +4 mm: open fingers: gripper hits bin3; pads +6 mm: open fingers: gripper hits bin3"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b3",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 153-168 reach it inside the joint limits",
+        "[full] pitch 153 J5 269.5 open: pads +0 mm: fingertips too near the table; pads +2 mm: open fingers: gripper hits bin2; pads +4 mm: open fingers: gripper hits bin2; pads +6 mm: open fingers: gripper hits bin2"
+       ],
+       "steps": []
+      }
+     ],
+     "looks": [
+      [
+       67,
+       95,
+       10,
+       5
+      ]
+     ],
+     "stack": [
+      {
+       "level": 0,
+       "map_cm": [
+        9.33,
+        7.23
+       ],
+       "yaw_deg": -22.5,
+       "category": "kitchen",
+       "score": 0.856
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        7.48,
+        11.46
+       ],
+       "yaw_deg": 14.5,
+       "category": "recyclable",
+       "score": 1.91
+      }
+     ],
+     "height_views": [],
+     "took_s": {
+      "locate": 1.098,
+      "map": 0.013,
+      "plan": 1.721,
+      "look_pose": 0.469,
+      "stack_measure": 0.868,
+      "stack_plan_views": 27.433
+     }
+    },
+    "sortrun_01": {
+     "views": 8,
+     "objects": [
+      {
+       "name": "b1",
+       "kind": "block",
+       "class": "recyclable",
+       "centre_m": [
+        0.0758,
+        0.1823
+       ],
+       "yaw_deg": 19.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.547,
+       "views": 4,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b2",
+       "kind": "block",
+       "class": "other",
+       "centre_m": [
+        -0.0396,
+        0.1715
+       ],
+       "yaw_deg": 17.5,
+       "sigma_xy_m": 0.005,
+       "score": 0.506,
+       "views": 5,
+       "class_source": "colour"
+      },
+      {
+       "name": "b3",
+       "kind": "block",
+       "class": "hazardous",
+       "centre_m": [
+        -0.0681,
+        0.2077
+       ],
+       "yaw_deg": -4.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.491,
+       "views": 4,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b4",
+       "kind": "block",
+       "class": "kitchen",
+       "centre_m": [
+        0.0007,
+        0.1967
+       ],
+       "yaw_deg": 5.3,
+       "sigma_xy_m": 0.005,
+       "score": 0.43,
+       "views": 5,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "bin2",
+       "kind": "bin",
+       "class": "kitchen",
+       "centre_m": [
+        0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      },
+      {
+       "name": "bin3",
+       "kind": "bin",
+       "class": "hazardous",
+       "centre_m": [
+        -0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      }
+     ],
+     "map_sha": "cbe1bde2a3d6e42a",
+     "plans": [
+      {
+       "pick": "b1",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 149-164 reach it inside the joint limits",
+        "[full] pitch 150 J5 270.0 open: pads +0 mm: fingertips too near the table; pads +2 mm: closing: gripper hits bin2; pads +4 mm: closing: gripper hits bin2; pads +6 mm: closing: gripper hits bin2"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b2",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 155-170 reach it inside the joint limits",
+        "[full] pitch 155 J5 97.0 open: pads +0 mm: fingertips too near the table; pads +2 mm: closing: gripper hits bin3; pads +4 mm: closing: gripper hits bin3; pads +6 mm: closing: gripper hits bin3"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b3",
+       "ok": true,
+       "reasons": [],
+       "steps": [
+        [
+         "pick",
+         "to hover",
+         [
+          108.0,
+          51.0,
+          61.0,
+          9.0,
+          247.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "open",
+         [
+          108.0,
+          51.0,
+          61.0,
+          9.0,
+          247.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "descend",
+         [
+          108.0,
+          54.0,
+          26.0,
+          39.0,
+          247.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "grip",
+         [
+          108.0,
+          54.0,
+          26.0,
+          39.0,
+          247.0,
+          133.0
+         ]
+        ],
+        [
+         "pick",
+         "lift",
+         [
+          108.0,
+          51.0,
+          61.0,
+          9.0,
+          247.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry",
+         [
+          55.0,
+          77.0,
+          41.0,
+          -2.0,
+          247.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "lower",
+         [
+          55.0,
+          84.0,
+          6.0,
+          26.0,
+          247.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "release",
+         [
+          55.0,
+          84.0,
+          6.0,
+          26.0,
+          247.0,
+          70.0
+         ]
+        ],
+        [
+         "place",
+         "back off",
+         [
+          55.0,
+          77.0,
+          41.0,
+          -2.0,
+          247.0,
+          70.0
+         ]
+        ],
+        [
+         "transit",
+         "transit",
+         [
+          90.0,
+          105.0,
+          5.0,
+          5.0,
+          92.0,
+          70.0
+         ]
+        ]
+       ]
+      },
+      {
+       "pick": "b4",
+       "ok": true,
+       "reasons": [],
+       "steps": [
+        [
+         "pick",
+         "to hover",
+         [
+          90.0,
+          60.0,
+          52.0,
+          4.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "open",
+         [
+          90.0,
+          60.0,
+          52.0,
+          4.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "descend",
+         [
+          90.0,
+          64.0,
+          18.0,
+          34.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "grip",
+         [
+          90.0,
+          64.0,
+          18.0,
+          34.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "pick",
+         "lift",
+         [
+          90.0,
+          60.0,
+          52.0,
+          4.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry",
+         [
+          56.0,
+          78.0,
+          41.0,
+          -2.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "lower",
+         [
+          56.0,
+          85.0,
+          6.0,
+          25.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "release",
+         [
+          56.0,
+          85.0,
+          6.0,
+          25.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "place",
+         "back off",
+         [
+          56.0,
+          78.0,
+          41.0,
+          -2.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "transit",
+         "transit",
+         [
+          90.0,
+          105.0,
+          5.0,
+          5.0,
+          92.0,
+          30.0
+         ]
+        ]
+       ]
+      }
+     ],
+     "looks": [
+      [
+       67,
+       95,
+       10,
+       5
+      ]
+     ],
+     "stack": [
+      {
+       "level": 0,
+       "map_cm": [
+        -3.92,
+        10.26
+       ],
+       "yaw_deg": 13.5,
+       "category": "other",
+       "score": 2.614
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        7.65,
+        11.43
+       ],
+       "yaw_deg": 15.2,
+       "category": "recyclable",
+       "score": 2.845
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        0.0,
+        12.85
+       ],
+       "yaw_deg": 5.2,
+       "category": "kitchen",
+       "score": 3.484
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        -6.92,
+        13.73
+       ],
+       "yaw_deg": -7.5,
+       "category": "hazardous",
+       "score": 2.683
+      }
+     ],
+     "height_views": [
+      [
+       98,
+       145,
+       0,
+       -10
+      ],
+      [
+       98,
+       150,
+       -5,
+       -10
+      ],
+      [
+       107,
+       115,
+       10,
+       -10
+      ],
+      [
+       107,
+       125,
+       5,
+       -10
+      ],
+      [
+       71,
+       155,
+       -10,
+       -10
+      ],
+      [
+       71,
+       135,
+       0,
+       -10
+      ]
+     ],
+     "took_s": {
+      "locate": 1.414,
+      "map": 0.013,
+      "plan": 2.23,
+      "look_pose": 0.472,
+      "stack_measure": 3.514,
+      "stack_plan_views": 35.035
+     }
+    },
+    "sortrun_02": {
+     "views": 6,
+     "objects": [
+      {
+       "name": "b1",
+       "kind": "block",
+       "class": "other",
+       "centre_m": [
+        -0.0406,
+        0.1715
+       ],
+       "yaw_deg": 17.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.601,
+       "views": 4,
+       "class_source": "colour"
+      },
+      {
+       "name": "b2",
+       "kind": "block",
+       "class": "recyclable",
+       "centre_m": [
+        0.0757,
+        0.1822
+       ],
+       "yaw_deg": 15.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.579,
+       "views": 3,
+       "class_source": "colour"
+      },
+      {
+       "name": "b3",
+       "kind": "block",
+       "class": "kitchen",
+       "centre_m": [
+        0.1006,
+        0.1527
+       ],
+       "yaw_deg": -27.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.158,
+       "views": 1,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b4",
+       "kind": "block",
+       "class": "hazardous",
+       "centre_m": [
+        -0.1134,
+        0.1667
+       ],
+       "yaw_deg": 27.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.168,
+       "views": 2,
+       "class_source": "detector {'hazardous': 1.64} over 2 views"
+      },
+      {
+       "name": "bin2",
+       "kind": "bin",
+       "class": "kitchen",
+       "centre_m": [
+        0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      },
+      {
+       "name": "bin3",
+       "kind": "bin",
+       "class": "hazardous",
+       "centre_m": [
+        -0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      }
+     ],
+     "map_sha": "427279333a13debc",
+     "plans": [
+      {
+       "pick": "b1",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 155-169 reach it inside the joint limits",
+        "[full] pitch 155 J5 96.0 open: pads +0 mm: fingertips too near the table; pads +2 mm: closing: gripper hits bin3; pads +4 mm: closing: gripper hits bin3; pads +6 mm: closing: gripper hits bin3"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b2",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 149-164 reach it inside the joint limits",
+        "[full] pitch 150 J5 92.0 open: pads +0 mm: open fingers: gripper hits b3; pads +2 mm: open fingers: gripper hits b3; pads +4 mm: closing: gripper hits bin2; pads +6 mm: closing: gripper hits bin2"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b3",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 153-168 reach it inside the joint limits",
+        "[full] pitch 153 J5 99.0 open: pads +0 mm: fingertips too near the table; pads +2 mm: open fingers: gripper hits bin2; pads +4 mm: open fingers: gripper hits bin2; pads +6 mm: open fingers: gripper hits bin2"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b4",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 147-163 reach it inside the joint limits",
+        "[full] pitch 150 J5 263.5 open: pads +0 mm: open fingers: gripper hits bin3; pads +2 mm: open fingers: gripper hits bin3; pads +4 mm: open fingers: gripper hits bin3; pads +6 mm: open fingers: gripper hits bin3"
+       ],
+       "steps": []
+      }
+     ],
+     "looks": [
+      [
+       103,
+       105,
+       5,
+       0
+      ]
+     ],
+     "stack": [
+      {
+       "level": 0,
+       "map_cm": [
+        -9.46,
+        7.37
+       ],
+       "yaw_deg": 15.0,
+       "category": "hazardous",
+       "score": 0.797
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        -4.07,
+        10.35
+       ],
+       "yaw_deg": 13.0,
+       "category": "other",
+       "score": 2.215
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        7.49,
+        11.47
+       ],
+       "yaw_deg": 14.5,
+       "category": "recyclable",
+       "score": 1.904
+      }
+     ],
+     "height_views": [
+      [
+       74,
+       120,
+       10,
+       -10
+      ],
+      [
+       74,
+       125,
+       5,
+       -10
+      ],
+      [
+       98,
+       115,
+       10,
+       -10
+      ],
+      [
+       101,
+       115,
+       10,
+       -10
+      ],
+      [
+       101,
+       125,
+       5,
+       -10
+      ]
+     ],
+     "took_s": {
+      "locate": 1.409,
+      "map": 0.015,
+      "plan": 2.764,
+      "look_pose": 0.478,
+      "stack_measure": 1.239,
+      "stack_plan_views": 42.505
+     }
+    }
+   }
+  },
+  "new": {
+   "node": "anweats-MacBook-Air.local",
+   "map": "map_a4_v4",
+   "bins": "bins_acrylic_v2_pair",
+   "scans": {
+    "sort_new_01": {
+     "views": 8,
+     "objects": [
+      {
+       "name": "b1",
+       "kind": "block",
+       "class": "other",
+       "centre_m": [
+        0.0356,
+        0.2423
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.608,
+       "views": 6,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b2",
+       "kind": "block",
+       "class": "recyclable",
+       "centre_m": [
+        0.0761,
+        0.1816
+       ],
+       "yaw_deg": 15.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.548,
+       "views": 4,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b3",
+       "kind": "block",
+       "class": "hazardous",
+       "centre_m": [
+        -0.069,
+        0.207
+       ],
+       "yaw_deg": -9.8,
+       "sigma_xy_m": 0.005,
+       "score": 0.491,
+       "views": 4,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b4",
+       "kind": "block",
+       "class": "kitchen",
+       "centre_m": [
+        0.0007,
+        0.1967
+       ],
+       "yaw_deg": 5.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.441,
+       "views": 5,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "bin2",
+       "kind": "bin",
+       "class": "kitchen",
+       "centre_m": [
+        0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      },
+      {
+       "name": "bin3",
+       "kind": "bin",
+       "class": "hazardous",
+       "centre_m": [
+        -0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      }
+     ],
+     "map_sha": "06f46de7019d41f0",
+     "plans": [
+      {
+       "pick": "b1",
+       "ok": true,
+       "reasons": [],
+       "steps": [
+        [
+         "pick",
+         "to hover",
+         [
+          82.0,
+          36.0,
+          69.0,
+          19.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "open",
+         [
+          82.0,
+          36.0,
+          69.0,
+          19.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "descend",
+         [
+          82.0,
+          38.0,
+          50.0,
+          35.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "grip",
+         [
+          82.0,
+          38.0,
+          50.0,
+          35.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "pick",
+         "lift",
+         [
+          82.0,
+          36.0,
+          69.0,
+          19.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry 1/2",
+         [
+          63.0,
+          81.0,
+          37.0,
+          1.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry 2/2",
+         [
+          56.0,
+          84.0,
+          29.0,
+          5.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "lower",
+         [
+          56.0,
+          88.0,
+          2.0,
+          28.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "release",
+         [
+          56.0,
+          88.0,
+          2.0,
+          28.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "place",
+         "back off",
+         [
+          56.0,
+          84.0,
+          29.0,
+          5.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "transit",
+         "transit",
+         [
+          90.0,
+          105.0,
+          5.0,
+          5.0,
+          92.0,
+          30.0
+         ]
+        ]
+       ]
+      },
+      {
+       "pick": "b2",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 149-164 reach it inside the joint limits",
+        "[full] pitch 150 J5 92.0 open: pads +0 mm: closing: gripper hits bin2; pads +2 mm: closing: gripper hits bin2; pads +4 mm: closing: gripper hits bin2; pads +6 mm: closing: gripper hits bin2"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b3",
+       "ok": true,
+       "reasons": [],
+       "steps": [
+        [
+         "pick",
+         "to hover",
+         [
+          108.0,
+          46.0,
+          64.0,
+          8.0,
+          240.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "open",
+         [
+          108.0,
+          46.0,
+          64.0,
+          8.0,
+          240.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "descend",
+         [
+          108.0,
+          51.0,
+          35.0,
+          32.0,
+          240.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "grip",
+         [
+          108.0,
+          51.0,
+          35.0,
+          32.0,
+          240.0,
+          133.0
+         ]
+        ],
+        [
+         "pick",
+         "lift",
+         [
+          108.0,
+          46.0,
+          64.0,
+          8.0,
+          240.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry",
+         [
+          55.0,
+          83.0,
+          34.0,
+          2.0,
+          240.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "lower",
+         [
+          55.0,
+          88.0,
+          4.0,
+          25.0,
+          240.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "release",
+         [
+          55.0,
+          88.0,
+          4.0,
+          25.0,
+          240.0,
+          30.0
+         ]
+        ],
+        [
+         "place",
+         "back off",
+         [
+          55.0,
+          83.0,
+          34.0,
+          2.0,
+          240.0,
+          30.0
+         ]
+        ],
+        [
+         "transit",
+         "transit",
+         [
+          90.0,
+          105.0,
+          5.0,
+          5.0,
+          92.0,
+          30.0
+         ]
+        ]
+       ]
+      },
+      {
+       "pick": "b4",
+       "ok": true,
+       "reasons": [],
+       "steps": [
+        [
+         "pick",
+         "to hover",
+         [
+          90.0,
+          72.0,
+          28.0,
+          20.0,
+          98.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "open",
+         [
+          90.0,
+          72.0,
+          28.0,
+          20.0,
+          98.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "descend",
+         [
+          90.0,
+          70.0,
+          3.0,
+          47.0,
+          98.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "grip",
+         [
+          90.0,
+          70.0,
+          3.0,
+          47.0,
+          98.0,
+          133.0
+         ]
+        ],
+        [
+         "pick",
+         "lift",
+         [
+          90.0,
+          72.0,
+          28.0,
+          20.0,
+          98.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry",
+         [
+          56.0,
+          79.0,
+          38.0,
+          0.0,
+          98.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "lower",
+         [
+          56.0,
+          85.0,
+          4.0,
+          27.0,
+          98.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "release",
+         [
+          56.0,
+          85.0,
+          4.0,
+          27.0,
+          98.0,
+          30.0
+         ]
+        ],
+        [
+         "place",
+         "back off",
+         [
+          56.0,
+          79.0,
+          38.0,
+          0.0,
+          98.0,
+          30.0
+         ]
+        ],
+        [
+         "transit",
+         "transit",
+         [
+          90.0,
+          105.0,
+          5.0,
+          5.0,
+          92.0,
+          30.0
+         ]
+        ]
+       ]
+      }
+     ],
+     "looks": [
+      [
+       82,
+       110,
+       5,
+       10
+      ]
+     ],
+     "stack": [
+      {
+       "level": 0,
+       "map_cm": [
+        7.67,
+        11.39
+       ],
+       "yaw_deg": 15.2,
+       "category": "recyclable",
+       "score": 2.869
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        0.03,
+        12.91
+       ],
+       "yaw_deg": 4.8,
+       "category": "kitchen",
+       "score": 3.416
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        -6.96,
+        13.93
+       ],
+       "yaw_deg": -9.5,
+       "category": "hazardous",
+       "score": 2.714
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        3.49,
+        17.35
+       ],
+       "yaw_deg": 0.0,
+       "category": "other",
+       "score": 3.432
+      }
+     ],
+     "height_views": [
+      [
+       89,
+       115,
+       20,
+       -10
+      ],
+      [
+       89,
+       115,
+       25,
+       -10
+      ],
+      [
+       98,
+       145,
+       0,
+       -10
+      ],
+      [
+       98,
+       150,
+       -5,
+       -10
+      ],
+      [
+       74,
+       135,
+       0,
+       -10
+      ],
+      [
+       74,
+       145,
+       -5,
+       -10
+      ]
+     ],
+     "took_s": {
+      "locate": 4.253,
+      "map": 0.019,
+      "plan": 3.048,
+      "look_pose": 0.025,
+      "stack_measure": 3.099,
+      "stack_plan_views": 4.11
+     }
+    },
+    "sort_new_02": {
+     "views": 6,
+     "objects": [
+      {
+       "name": "b1",
+       "kind": "block",
+       "class": "recyclable",
+       "centre_m": [
+        0.0758,
+        0.1821
+       ],
+       "yaw_deg": 15.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.582,
+       "views": 3,
+       "class_source": "colour"
+      },
+      {
+       "name": "b2",
+       "kind": "block",
+       "class": "other",
+       "centre_m": [
+        -0.1133,
+        0.1646
+       ],
+       "yaw_deg": 24.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.226,
+       "views": 2,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b3",
+       "kind": "block",
+       "class": "kitchen",
+       "centre_m": [
+        0.1007,
+        0.1516
+       ],
+       "yaw_deg": -36.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.154,
+       "views": 1,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "bin2",
+       "kind": "bin",
+       "class": "kitchen",
+       "centre_m": [
+        0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      },
+      {
+       "name": "bin3",
+       "kind": "bin",
+       "class": "hazardous",
+       "centre_m": [
+        -0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      }
+     ],
+     "map_sha": "18b195d2059799c5",
+     "plans": [
+      {
+       "pick": "b1",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 149-164 reach it inside the joint limits",
+        "[full] pitch 150 J5 92.0 open: pads +0 mm: open fingers: gripper hits b3; pads +2 mm: open fingers: gripper hits b3; pads +4 mm: closing: gripper hits bin2; pads +6 mm: closing: gripper hits bin2"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b2",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 148-163 reach it inside the joint limits",
+        "[full] pitch 150 J5 260.0 open: pads +0 mm: fingertips too near the table; pads +2 mm: open fingers: gripper hits bin3; pads +4 mm: open fingers: gripper hits bin3; pads +6 mm: open fingers: gripper hits bin3"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b3",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 153-168 reach it inside the joint limits",
+        "[full] pitch 153 J5 269.5 open: pads +0 mm: fingertips too near the table; pads +2 mm: open fingers: gripper hits bin2; pads +4 mm: open fingers: gripper hits bin2; pads +6 mm: open fingers: gripper hits bin2"
+       ],
+       "steps": []
+      }
+     ],
+     "looks": [
+      [
+       67,
+       95,
+       10,
+       5
+      ]
+     ],
+     "stack": [
+      {
+       "level": 0,
+       "map_cm": [
+        9.3,
+        7.22
+       ],
+       "yaw_deg": -22.5,
+       "category": "kitchen",
+       "score": 0.849
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        7.53,
+        11.47
+       ],
+       "yaw_deg": 22.5,
+       "category": "recyclable",
+       "score": 1.907
+      }
+     ],
+     "height_views": [],
+     "took_s": {
+      "locate": 1.856,
+      "map": 0.013,
+      "plan": 2.021,
+      "look_pose": 0.015,
+      "stack_measure": 0.526,
+      "stack_plan_views": 1.035
+     }
+    },
+    "sort_old_01": {
+     "views": 8,
+     "objects": [
+      {
+       "name": "b1",
+       "kind": "block",
+       "class": "other",
+       "centre_m": [
+        0.0358,
+        0.2422
+       ],
+       "yaw_deg": -1.0,
+       "sigma_xy_m": 0.0051,
+       "score": 0.606,
+       "views": 6,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b2",
+       "kind": "block",
+       "class": "recyclable",
+       "centre_m": [
+        0.0787,
+        0.1825
+       ],
+       "yaw_deg": 15.2,
+       "sigma_xy_m": 0.0051,
+       "score": 0.557,
+       "views": 4,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b3",
+       "kind": "block",
+       "class": "hazardous",
+       "centre_m": [
+        -0.0693,
+        0.2073
+       ],
+       "yaw_deg": -9.5,
+       "sigma_xy_m": 0.0051,
+       "score": 0.504,
+       "views": 4,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b4",
+       "kind": "block",
+       "class": "kitchen",
+       "centre_m": [
+        0.0007,
+        0.197
+       ],
+       "yaw_deg": 5.5,
+       "sigma_xy_m": 0.0051,
+       "score": 0.449,
+       "views": 5,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "bin2",
+       "kind": "bin",
+       "class": "kitchen",
+       "centre_m": [
+        0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      },
+      {
+       "name": "bin3",
+       "kind": "bin",
+       "class": "hazardous",
+       "centre_m": [
+        -0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      }
+     ],
+     "map_sha": "c97aabbdefb21a33",
+     "plans": [
+      {
+       "pick": "b1",
+       "ok": true,
+       "reasons": [],
+       "steps": [
+        [
+         "pick",
+         "to hover",
+         [
+          82.0,
+          36.0,
+          69.0,
+          19.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "open",
+         [
+          82.0,
+          36.0,
+          69.0,
+          19.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "descend",
+         [
+          82.0,
+          38.0,
+          49.0,
+          35.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "grip",
+         [
+          82.0,
+          38.0,
+          49.0,
+          35.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "pick",
+         "lift",
+         [
+          82.0,
+          36.0,
+          69.0,
+          19.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry 1/2",
+         [
+          63.0,
+          81.0,
+          37.0,
+          1.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry 2/2",
+         [
+          56.0,
+          84.0,
+          29.0,
+          5.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "lower",
+         [
+          56.0,
+          88.0,
+          2.0,
+          28.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "release",
+         [
+          56.0,
+          88.0,
+          2.0,
+          28.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "place",
+         "back off",
+         [
+          56.0,
+          84.0,
+          29.0,
+          5.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "transit",
+         "transit",
+         [
+          90.0,
+          105.0,
+          5.0,
+          5.0,
+          92.0,
+          30.0
+         ]
+        ]
+       ]
+      },
+      {
+       "pick": "b2",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 148-163 reach it inside the joint limits",
+        "[full] pitch 150 J5 92.0 open: pads +0 mm: open fingers: gripper hits bin2; pads +2 mm: open fingers: gripper hits bin2; pads +4 mm: open fingers: gripper hits bin2; pads +6 mm: open fingers: gripper hits bin2"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b3",
+       "ok": true,
+       "reasons": [],
+       "steps": [
+        [
+         "pick",
+         "to hover",
+         [
+          108.0,
+          46.0,
+          65.0,
+          7.0,
+          241.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "open",
+         [
+          108.0,
+          46.0,
+          65.0,
+          7.0,
+          241.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "descend",
+         [
+          108.0,
+          51.0,
+          36.0,
+          32.0,
+          241.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "grip",
+         [
+          108.0,
+          51.0,
+          36.0,
+          32.0,
+          241.0,
+          133.0
+         ]
+        ],
+        [
+         "pick",
+         "lift",
+         [
+          108.0,
+          46.0,
+          65.0,
+          7.0,
+          241.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry",
+         [
+          55.0,
+          83.0,
+          33.0,
+          2.0,
+          241.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "lower",
+         [
+          55.0,
+          88.0,
+          4.0,
+          25.0,
+          241.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "release",
+         [
+          55.0,
+          88.0,
+          4.0,
+          25.0,
+          241.0,
+          30.0
+         ]
+        ],
+        [
+         "place",
+         "back off",
+         [
+          55.0,
+          83.0,
+          33.0,
+          2.0,
+          241.0,
+          30.0
+         ]
+        ],
+        [
+         "transit",
+         "transit",
+         [
+          90.0,
+          105.0,
+          5.0,
+          5.0,
+          92.0,
+          30.0
+         ]
+        ]
+       ]
+      },
+      {
+       "pick": "b4",
+       "ok": true,
+       "reasons": [],
+       "steps": [
+        [
+         "pick",
+         "to hover",
+         [
+          90.0,
+          72.0,
+          29.0,
+          20.0,
+          98.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "open",
+         [
+          90.0,
+          72.0,
+          29.0,
+          20.0,
+          98.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "descend",
+         [
+          90.0,
+          70.0,
+          3.0,
+          47.0,
+          98.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "grip",
+         [
+          90.0,
+          70.0,
+          3.0,
+          47.0,
+          98.0,
+          133.0
+         ]
+        ],
+        [
+         "pick",
+         "lift",
+         [
+          90.0,
+          72.0,
+          29.0,
+          20.0,
+          98.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry",
+         [
+          56.0,
+          79.0,
+          38.0,
+          0.0,
+          98.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "lower",
+         [
+          56.0,
+          85.0,
+          4.0,
+          27.0,
+          98.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "release",
+         [
+          56.0,
+          85.0,
+          4.0,
+          27.0,
+          98.0,
+          90.0
+         ]
+        ],
+        [
+         "place",
+         "back off",
+         [
+          56.0,
+          79.0,
+          38.0,
+          0.0,
+          98.0,
+          90.0
+         ]
+        ],
+        [
+         "transit",
+         "transit",
+         [
+          90.0,
+          105.0,
+          5.0,
+          5.0,
+          92.0,
+          90.0
+         ]
+        ]
+       ]
+      }
+     ],
+     "looks": [
+      [
+       82,
+       110,
+       5,
+       10
+      ]
+     ],
+     "stack": [
+      {
+       "level": 0,
+       "map_cm": [
+        7.54,
+        11.42
+       ],
+       "yaw_deg": 15.5,
+       "category": "recyclable",
+       "score": 2.825
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        0.01,
+        12.95
+       ],
+       "yaw_deg": 5.0,
+       "category": "kitchen",
+       "score": 3.539
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        -6.97,
+        13.93
+       ],
+       "yaw_deg": -9.8,
+       "category": "hazardous",
+       "score": 2.756
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        3.53,
+        17.4
+       ],
+       "yaw_deg": 0.0,
+       "category": "other",
+       "score": 3.573
+      }
+     ],
+     "height_views": [
+      [
+       89,
+       125,
+       15,
+       -10
+      ],
+      [
+       89,
+       130,
+       10,
+       -10
+      ],
+      [
+       98,
+       130,
+       10,
+       -10
+      ],
+      [
+       98,
+       145,
+       0,
+       -10
+      ],
+      [
+       83,
+       135,
+       0,
+       -10
+      ],
+      [
+       74,
+       125,
+       10,
+       -10
+      ]
+     ],
+     "took_s": {
+      "locate": 1.326,
+      "map": 0.011,
+      "plan": 1.957,
+      "look_pose": 0.014,
+      "stack_measure": 1.721,
+      "stack_plan_views": 1.635
+     }
+    },
+    "sort_old_02": {
+     "views": 6,
+     "objects": [
+      {
+       "name": "b1",
+       "kind": "block",
+       "class": "recyclable",
+       "centre_m": [
+        0.0758,
+        0.1821
+       ],
+       "yaw_deg": 15.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.583,
+       "views": 3,
+       "class_source": "colour"
+      },
+      {
+       "name": "b2",
+       "kind": "block",
+       "class": "other",
+       "centre_m": [
+        -0.1163,
+        0.1726
+       ],
+       "yaw_deg": 36.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.224,
+       "views": 1,
+       "class_source": "detector {'other': 0.91} over 1 views"
+      },
+      {
+       "name": "b3",
+       "kind": "block",
+       "class": "kitchen",
+       "centre_m": [
+        0.1007,
+        0.1516
+       ],
+       "yaw_deg": -36.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.144,
+       "views": 1,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "bin2",
+       "kind": "bin",
+       "class": "kitchen",
+       "centre_m": [
+        0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      },
+      {
+       "name": "bin3",
+       "kind": "bin",
+       "class": "hazardous",
+       "centre_m": [
+        -0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      }
+     ],
+     "map_sha": "9ac8b5533889cec8",
+     "plans": [
+      {
+       "pick": "b1",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 149-164 reach it inside the joint limits",
+        "[full] pitch 150 J5 92.0 open: pads +0 mm: open fingers: gripper hits b3; pads +2 mm: open fingers: gripper hits b3; pads +4 mm: closing: gripper hits bin2; pads +6 mm: closing: gripper hits bin2"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b2",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 145-161 reach it inside the joint limits",
+        "[full] pitch 150 J5 94.5 open: pads +0 mm: fingertips too near the table; pads +2 mm: open fingers: gripper hits bin3; pads +4 mm: open fingers: gripper hits bin3; pads +6 mm: open fingers: gripper hits bin3"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b3",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 153-168 reach it inside the joint limits",
+        "[full] pitch 153 J5 269.5 open: pads +0 mm: fingertips too near the table; pads +2 mm: open fingers: gripper hits bin2; pads +4 mm: open fingers: gripper hits bin2; pads +6 mm: open fingers: gripper hits bin2"
+       ],
+       "steps": []
+      }
+     ],
+     "looks": [
+      [
+       67,
+       95,
+       10,
+       5
+      ]
+     ],
+     "stack": [
+      {
+       "level": 0,
+       "map_cm": [
+        9.33,
+        7.23
+       ],
+       "yaw_deg": -22.5,
+       "category": "kitchen",
+       "score": 0.856
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        7.48,
+        11.46
+       ],
+       "yaw_deg": 14.5,
+       "category": "recyclable",
+       "score": 1.91
+      }
+     ],
+     "height_views": [],
+     "took_s": {
+      "locate": 1.016,
+      "map": 0.011,
+      "plan": 1.569,
+      "look_pose": 0.014,
+      "stack_measure": 0.249,
+      "stack_plan_views": 0.724
+     }
+    },
+    "sortrun_01": {
+     "views": 8,
+     "objects": [
+      {
+       "name": "b1",
+       "kind": "block",
+       "class": "recyclable",
+       "centre_m": [
+        0.0758,
+        0.1823
+       ],
+       "yaw_deg": 19.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.547,
+       "views": 4,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b2",
+       "kind": "block",
+       "class": "other",
+       "centre_m": [
+        -0.0396,
+        0.1715
+       ],
+       "yaw_deg": 17.5,
+       "sigma_xy_m": 0.005,
+       "score": 0.506,
+       "views": 5,
+       "class_source": "colour"
+      },
+      {
+       "name": "b3",
+       "kind": "block",
+       "class": "hazardous",
+       "centre_m": [
+        -0.0681,
+        0.2077
+       ],
+       "yaw_deg": -4.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.491,
+       "views": 4,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b4",
+       "kind": "block",
+       "class": "kitchen",
+       "centre_m": [
+        0.0007,
+        0.1967
+       ],
+       "yaw_deg": 5.3,
+       "sigma_xy_m": 0.005,
+       "score": 0.43,
+       "views": 5,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "bin2",
+       "kind": "bin",
+       "class": "kitchen",
+       "centre_m": [
+        0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      },
+      {
+       "name": "bin3",
+       "kind": "bin",
+       "class": "hazardous",
+       "centre_m": [
+        -0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      }
+     ],
+     "map_sha": "cbe1bde2a3d6e42a",
+     "plans": [
+      {
+       "pick": "b1",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 149-164 reach it inside the joint limits",
+        "[full] pitch 150 J5 270.0 open: pads +0 mm: fingertips too near the table; pads +2 mm: closing: gripper hits bin2; pads +4 mm: closing: gripper hits bin2; pads +6 mm: closing: gripper hits bin2"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b2",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 155-170 reach it inside the joint limits",
+        "[full] pitch 155 J5 97.0 open: pads +0 mm: fingertips too near the table; pads +2 mm: closing: gripper hits bin3; pads +4 mm: closing: gripper hits bin3; pads +6 mm: closing: gripper hits bin3"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b3",
+       "ok": true,
+       "reasons": [],
+       "steps": [
+        [
+         "pick",
+         "to hover",
+         [
+          108.0,
+          51.0,
+          61.0,
+          9.0,
+          247.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "open",
+         [
+          108.0,
+          51.0,
+          61.0,
+          9.0,
+          247.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "descend",
+         [
+          108.0,
+          54.0,
+          26.0,
+          39.0,
+          247.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "grip",
+         [
+          108.0,
+          54.0,
+          26.0,
+          39.0,
+          247.0,
+          133.0
+         ]
+        ],
+        [
+         "pick",
+         "lift",
+         [
+          108.0,
+          51.0,
+          61.0,
+          9.0,
+          247.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry",
+         [
+          55.0,
+          77.0,
+          41.0,
+          -2.0,
+          247.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "lower",
+         [
+          55.0,
+          84.0,
+          6.0,
+          26.0,
+          247.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "release",
+         [
+          55.0,
+          84.0,
+          6.0,
+          26.0,
+          247.0,
+          70.0
+         ]
+        ],
+        [
+         "place",
+         "back off",
+         [
+          55.0,
+          77.0,
+          41.0,
+          -2.0,
+          247.0,
+          70.0
+         ]
+        ],
+        [
+         "transit",
+         "transit",
+         [
+          90.0,
+          105.0,
+          5.0,
+          5.0,
+          92.0,
+          70.0
+         ]
+        ]
+       ]
+      },
+      {
+       "pick": "b4",
+       "ok": true,
+       "reasons": [],
+       "steps": [
+        [
+         "pick",
+         "to hover",
+         [
+          90.0,
+          60.0,
+          52.0,
+          4.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "open",
+         [
+          90.0,
+          60.0,
+          52.0,
+          4.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "descend",
+         [
+          90.0,
+          64.0,
+          18.0,
+          34.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "pick",
+         "grip",
+         [
+          90.0,
+          64.0,
+          18.0,
+          34.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "pick",
+         "lift",
+         [
+          90.0,
+          60.0,
+          52.0,
+          4.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "carry",
+         [
+          56.0,
+          78.0,
+          41.0,
+          -2.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "lower",
+         [
+          56.0,
+          85.0,
+          6.0,
+          25.0,
+          92.0,
+          133.0
+         ]
+        ],
+        [
+         "place",
+         "release",
+         [
+          56.0,
+          85.0,
+          6.0,
+          25.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "place",
+         "back off",
+         [
+          56.0,
+          78.0,
+          41.0,
+          -2.0,
+          92.0,
+          30.0
+         ]
+        ],
+        [
+         "transit",
+         "transit",
+         [
+          90.0,
+          105.0,
+          5.0,
+          5.0,
+          92.0,
+          30.0
+         ]
+        ]
+       ]
+      }
+     ],
+     "looks": [
+      [
+       67,
+       95,
+       10,
+       5
+      ]
+     ],
+     "stack": [
+      {
+       "level": 0,
+       "map_cm": [
+        -3.92,
+        10.26
+       ],
+       "yaw_deg": 13.5,
+       "category": "other",
+       "score": 2.614
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        7.65,
+        11.43
+       ],
+       "yaw_deg": 15.2,
+       "category": "recyclable",
+       "score": 2.845
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        0.0,
+        12.85
+       ],
+       "yaw_deg": 5.2,
+       "category": "kitchen",
+       "score": 3.484
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        -6.92,
+        13.73
+       ],
+       "yaw_deg": -7.5,
+       "category": "hazardous",
+       "score": 2.683
+      }
+     ],
+     "height_views": [
+      [
+       98,
+       145,
+       0,
+       -10
+      ],
+      [
+       98,
+       150,
+       -5,
+       -10
+      ],
+      [
+       107,
+       115,
+       10,
+       -10
+      ],
+      [
+       107,
+       125,
+       5,
+       -10
+      ],
+      [
+       71,
+       155,
+       -10,
+       -10
+      ],
+      [
+       71,
+       135,
+       0,
+       -10
+      ]
+     ],
+     "took_s": {
+      "locate": 1.189,
+      "map": 0.011,
+      "plan": 2.07,
+      "look_pose": 0.014,
+      "stack_measure": 1.446,
+      "stack_plan_views": 1.754
+     }
+    },
+    "sortrun_02": {
+     "views": 6,
+     "objects": [
+      {
+       "name": "b1",
+       "kind": "block",
+       "class": "other",
+       "centre_m": [
+        -0.0406,
+        0.1715
+       ],
+       "yaw_deg": 17.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.601,
+       "views": 4,
+       "class_source": "colour"
+      },
+      {
+       "name": "b2",
+       "kind": "block",
+       "class": "recyclable",
+       "centre_m": [
+        0.0757,
+        0.1822
+       ],
+       "yaw_deg": 15.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.579,
+       "views": 3,
+       "class_source": "colour"
+      },
+      {
+       "name": "b3",
+       "kind": "block",
+       "class": "kitchen",
+       "centre_m": [
+        0.1006,
+        0.1527
+       ],
+       "yaw_deg": -27.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.158,
+       "views": 1,
+       "class_source": "colour, detector agrees"
+      },
+      {
+       "name": "b4",
+       "kind": "block",
+       "class": "hazardous",
+       "centre_m": [
+        -0.1134,
+        0.1667
+       ],
+       "yaw_deg": 27.0,
+       "sigma_xy_m": 0.005,
+       "score": 0.168,
+       "views": 2,
+       "class_source": "detector {'hazardous': 1.64} over 2 views"
+      },
+      {
+       "name": "bin2",
+       "kind": "bin",
+       "class": "kitchen",
+       "centre_m": [
+        0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      },
+      {
+       "name": "bin3",
+       "kind": "bin",
+       "class": "hazardous",
+       "centre_m": [
+        -0.095,
+        0.14
+       ],
+       "yaw_deg": 0.0,
+       "sigma_xy_m": 0.005,
+       "score": null,
+       "views": null,
+       "class_source": null
+      }
+     ],
+     "map_sha": "427279333a13debc",
+     "plans": [
+      {
+       "pick": "b1",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 155-169 reach it inside the joint limits",
+        "[full] pitch 155 J5 96.0 open: pads +0 mm: fingertips too near the table; pads +2 mm: closing: gripper hits bin3; pads +4 mm: closing: gripper hits bin3; pads +6 mm: closing: gripper hits bin3"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b2",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 149-164 reach it inside the joint limits",
+        "[full] pitch 150 J5 92.0 open: pads +0 mm: open fingers: gripper hits b3; pads +2 mm: open fingers: gripper hits b3; pads +4 mm: closing: gripper hits bin2; pads +6 mm: closing: gripper hits bin2"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b3",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 153-168 reach it inside the joint limits",
+        "[full] pitch 153 J5 99.0 open: pads +0 mm: fingertips too near the table; pads +2 mm: open fingers: gripper hits bin2; pads +4 mm: open fingers: gripper hits bin2; pads +6 mm: open fingers: gripper hits bin2"
+       ],
+       "steps": []
+      },
+      {
+       "pick": "b4",
+       "ok": false,
+       "reasons": [
+        "[full] pitches 147-163 reach it inside the joint limits",
+        "[full] pitch 150 J5 263.5 open: pads +0 mm: open fingers: gripper hits bin3; pads +2 mm: open fingers: gripper hits bin3; pads +4 mm: open fingers: gripper hits bin3; pads +6 mm: open fingers: gripper hits bin3"
+       ],
+       "steps": []
+      }
+     ],
+     "looks": [
+      [
+       103,
+       105,
+       5,
+       0
+      ]
+     ],
+     "stack": [
+      {
+       "level": 0,
+       "map_cm": [
+        -9.46,
+        7.37
+       ],
+       "yaw_deg": 15.0,
+       "category": "hazardous",
+       "score": 0.797
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        -4.07,
+        10.35
+       ],
+       "yaw_deg": 13.0,
+       "category": "other",
+       "score": 2.215
+      },
+      {
+       "level": 0,
+       "map_cm": [
+        7.49,
+        11.47
+       ],
+       "yaw_deg": 14.5,
+       "category": "recyclable",
+       "score": 1.904
+      }
+     ],
+     "height_views": [
+      [
+       74,
+       120,
+       10,
+       -10
+      ],
+      [
+       74,
+       125,
+       5,
+       -10
+      ],
+      [
+       98,
+       115,
+       10,
+       -10
+      ],
+      [
+       101,
+       115,
+       10,
+       -10
+      ],
+      [
+       101,
+       125,
+       5,
+       -10
+      ]
+     ],
+     "took_s": {
+      "locate": 0.993,
+      "map": 0.011,
+      "plan": 2.585,
+      "look_pose": 0.014,
+      "stack_measure": 0.358,
+      "stack_plan_views": 1.526
+     }
+    }
+   }
+  }
+ }
+}
