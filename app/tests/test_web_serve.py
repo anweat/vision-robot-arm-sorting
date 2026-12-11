@@ -516,10 +516,10 @@ class StartTaskChoiceTest(unittest.TestCase):
         def poll(self):
             return None
 
-    def started(self, task, pipeline_args=()):
+    def started(self, task, pipeline_args=(), hardware='http://127.0.0.1:8771'):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        state = S.State(Path(tmp.name) / 'log.jsonl', console=self._Console())
+        state = S.State(Path(tmp.name) / 'log.jsonl', console=self._Console(), hardware=hardware)
         state.task, state.pipeline_args = task, list(pipeline_args)
         state.flow_out = None
         seen = {}
@@ -550,3 +550,15 @@ class StartTaskChoiceTest(unittest.TestCase):
         self.assertEqual(reply['task'], 'flow')
         self.assertEqual(Path(cmd[1]), ROOT / 'src' / 'flow' / 'orchestrator.py')
         self.assertIn('--really', cmd)
+        # 流9：新流程走 /api/v1，不再把旧控制台的地址交给编排器
+        self.assertEqual(cmd[cmd.index('--hardware') + 1], 'http://127.0.0.1:8771')
+        self.assertNotIn('--console', cmd)
+
+    def test_the_step_flow_is_refused_without_a_hardware_service(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        state = S.State(Path(tmp.name) / 'log.jsonl', console=self._Console())
+        reply = state._spawn_flow(['--script', 'config/flows/sort.yaml'], 'web', 'start')
+        self.assertFalse(reply['ok'])
+        self.assertIn('硬件服务', reply['error'])
+        self.assertIsNone(state.flow)

@@ -426,13 +426,14 @@ class State:
     def __init__(self, log_path: Path, token: str | None = None,
                  scene_json: Path | None = None, scene_image: Path | None = None,
                  console: Console | None = None, timers: Timers | None = None,
-                 archive: Path | None = None):
+                 archive: Path | None = None, hardware: str | None = None):
         self.log_path = log_path
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
         self.token = token
         self.scene_json = scene_json
         self.scene_image = scene_image
         self.console = console
+        self.hardware = hardware                 # 新流程的执行侧（/api/v1 硬件服务），与旧控制台是两回事（文档 54）
         self.timers = timers
         self.archive = archive
         self.mode = "manual"
@@ -583,27 +584,34 @@ class State:
         )
 
     def _spawn_flow(self, args: list[str], source: str, command: str, script: str = "flow", log: bool = True) -> dict:
-        """Run the task executor against the console as a child process: src/flow/orchestrator.py
-        (文档 32 §3), or with script="pipeline" src/pipeline/task.py（已验证的旧流水线，文档 34 §4.2）。
+        """Run the task executor as a child process (文档 32 §3): src/flow/orchestrator.py on the hardware service
+        (`/api/v1`, `--hardware`), or with script="pipeline" the verified old pipeline src/pipeline/task.py on the
+        old console（文 34 §4.2）. The two take different endpoints: the flow never learns the console's address
+        (doc 55 流4), and the gateway no longer hands it over (doc 55 流9).
 
         同一时刻只跑一个流程；页面持有的操作权先放掉（流程用自己的 owner 取得），
         事件按日志契约写进本服务的活日志，页面经 SSE 直接看到 step / alarm / pipeline_* 。"""
-        console = self.console
-        if console is None:
-            return dict(ok=False, error="未接控制台，没有可启动的任务执行侧")
+        console, hardware = self.console, self.hardware
+        if script == "pipeline":
+            if console is None:
+                return dict(ok=False, error="未接控制台，没有可启动的旧流水线")
+        elif not hardware:
+            return dict(ok=False, error="未接硬件服务：用 --hardware http://127.0.0.1:8770 或 ARM_HARDWARE 指定，"
+                                        "流程没有执行侧")
         if self.flow and self.flow.poll() is None:
             return dict(ok=False, error="已有流程在运行；先停止")
-        try:
-            console.stop()
-        except ValueError:
-            pass
-        self.arm_off()
+        if console is not None:
+            try:
+                console.stop()
+            except ValueError:
+                pass
+            self.arm_off()
         if script == "pipeline":
             cmd = [*self.flow_python, str(ROOT / "src" / "pipeline" / "task.py"),
                    "--console", console.base, "--log", str(self.log_path), *args]
         else:
             cmd = [*self.flow_python, str(ROOT / "src" / "flow" / "orchestrator.py"), *args,
-                   "--console", console.base, "--really", "--log", str(self.log_path)]
+                   "--hardware", hardware, "--really", "--log", str(self.log_path)]
         self.flow_out = ROOT / "data" / "flow" / "gateway_last.out"
         self.flow_out.parent.mkdir(parents=True, exist_ok=True)
         env = dict(os.environ, ARM_GATEWAY=self.base_url, ARM_GATEWAY_TOKEN=self.token or "")
@@ -1434,7 +1442,10 @@ def main(argv=None) -> int:
     parser.add_argument("--loop", action="store_true", help="回放结束后循环")
     parser.add_argument("--scene-json", help="最近一次扫描的 scene.json")
     parser.add_argument("--scene-image", help="最近一次扫描的重建图")
-    parser.add_argument("--console", help="控制台地址：仿真 http://127.0.0.1:8770，或实机控制台；不接则运动类指令按 501 返回")
+    parser.add_argument("--console", help="旧控制台地址：仿真 http://127.0.0.1:8770，或实机控制台；只给 --task pipeline 用")
+    parser.add_argument("--hardware", default=os.environ.get("ARM_HARDWARE"),
+                        help="硬件服务地址（/api/v1，文档 54）：实机 http://<板卡>:8080，仿真 http://127.0.0.1:8770；"
+                             "新流程（--task flow、脚本、单步）用它作执行侧，也可以用 ARM_HARDWARE 给")
     parser.add_argument("--timers", help="启用 W4 定时启动并把任务存在这个文件里；不传则整个功能关闭（默认关闭）")
     parser.add_argument("--archive", default="data/archive",
                         help="E6 未知物体图片的存档目录（H1-6 往这里写，页面从这里读）")
@@ -1463,6 +1474,7 @@ def main(argv=None) -> int:
                   archive=ROOT / args.archive if args.archive else None,
                   scene_json=ROOT / args.scene_json if args.scene_json else None,
                   scene_image=ROOT / args.scene_image if args.scene_image else None,
+                  hardware=args.hardware,
 )
     state.base_url = f"http://127.0.0.1:{args.port}"
     if args.flow_python:
