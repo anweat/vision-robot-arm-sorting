@@ -78,12 +78,14 @@ class RenderCamera(C.Camera):
 
 
 def build(folder: Path, blocks: int = 4, seed: int = 0, map_name: str | None = W.DEFAULT_MAP.stem,
-          bins: str | None = None, speed: float = 1.0, models=None):
+          bins: str | None = None, speed: float = 1.0, models=None, faults: dict | None = None):
     """(hardware, camera, control, closed): ready to serve; the caller closes camera and control."""
     world = W.World(seed, map_name)
     if bins:
         world.load_bins(bins)
     world.reset(blocks)
+    if faults:                             # doc 55 仿3: the faults with their measured values
+        world.set_faults(**faults)
     camera = RenderCamera(world, seed)
     control = Controller(folder, arm=W.WorldArm(world), hardware=False, camera=camera)
     control.time_scale = speed             # the simulated servos arrive at once; only the waiting is shortened
@@ -101,10 +103,13 @@ def main(argv=None) -> int:
     p.add_argument("--speed", type=float, default=1.0, help="divide the per-segment waiting time (1 = as the real arm)")
     p.add_argument("--map", default=W.DEFAULT_MAP.stem, help="app/config/map_*.json name, or 'none' for a bare table")
     p.add_argument("--bins", help="app/config/bins_*.json name: stand its bins at their planned places")
+    p.add_argument("--faults", choices=tuple(W.FAULT_PRESETS),
+                   help="inject a fault with its measured values (doc 55 仿3): measured or base")
     p.add_argument("--output", type=Path)
     a = p.parse_args(argv)
     folder = a.output or ROOT / "data" / "sim" / ("device_" + time.strftime("%Y%m%d_%H%M%S"))
-    hw, camera, control, closed = build(folder, a.blocks, a.seed, a.map, a.bins, a.speed)
+    faults = W.FAULT_PRESETS[a.faults] if a.faults else None
+    hw, camera, control, closed = build(folder, a.blocks, a.seed, a.map, a.bins, a.speed, None, faults)
     server = S.Server(("127.0.0.1", a.port), S.make_handler(hw))
     print(f"device simulation: http://127.0.0.1:{a.port}/api/v1/info   session: {folder}", flush=True)
     try:
