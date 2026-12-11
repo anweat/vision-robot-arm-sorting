@@ -2,6 +2,12 @@
 
 Frames: everything a stage writes is in the arm base frame, metres (the forward-kinematics frame of
 src/spatial/dofbot_kinematics.py). Map coordinates (map_cm) are only kept alongside for reference.
+
+Kept for going back (doc 55 流4): `scan` and `execute` (with `Console`, `DryRun`, `_settle`, `_run_continuous`,
+`_correct_held`) are replaced by `flow/observe.py` and `flow/execute.py`, which talk to the hardware service
+instead of the old console. `steps.py`, `actions.py` and `orchestrator.py` no longer call them; `locate`,
+`build_map`, `plan` and `verify` are offline and still come from here. Nothing is deleted until the next
+cleanup, so the old path can still be run by hand (`flow/cli.py`).
 """
 
 from __future__ import annotations

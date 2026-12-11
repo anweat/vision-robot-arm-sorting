@@ -1,10 +1,14 @@
 """The steps of docs/current/32-操作逻辑简化与分步任务.md §2, each callable on its own.
 
 Every step is `fn(ctx, **params) -> Outcome`. `Outcome.result` is a short word the flow script branches on
-(`on_result:` in config/flows/*.yaml); `summary` is the Chinese line a page shows. The steps reuse
-src/flow/stages.py (scan / locate / map / plan / execute / verify) and keep their files in the session
-directory, so any step can also be run alone from the CLI or the gateway, picking up the previous step's
-files (`orchestrator.py --step grasp --session S --block b3`).
+(`on_result:` in config/flows/*.yaml); `summary` is the Chinese line a page shows. The steps keep their files
+in the session directory, so any step can also be run alone from the CLI or the gateway, picking up the
+previous step's files (`orchestrator.py --step grasp --session S --block b3`).
+
+The arm is moved through the hardware service (doc 55 流4): observation by flow/observe.py (scan / bin views /
+close looks / tall-tower views) and execution by flow/execute.py (`motion/run`), both on `hardware/client.py`.
+src/flow/stages.py keeps its console-based copies for going back; `locate` / `build_map` / `plan` / `verify` are
+offline and still come from there.
 
 | step     | moves the arm | results                                   |
 |----------|---------------|-------------------------------------------|
@@ -28,6 +32,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
+from . import execute as EX
+from . import observe as OB
 from . import stages as ST
 from .session import FlowSession, load_json
 
@@ -56,10 +62,12 @@ class Outcome:
 class Context:
     """What the steps share within one run (or one standalone step)."""
     sess: FlowSession
-    console: str | None = None          # console URL; None = console_step's default (the real arm)
+    console: str | None = None          # old console URL; only the stages.py path still reads it
     really: bool = False                # False: nothing moves (execute runs as a dry run, scan refuses)
     backend: Callable | None = None     # () -> execute backend; tests pass a DryRun-like object
     sink: Callable | None = None        # (event, **fields): contract log + session log
+    hw: object | None = None            # hardware.client.Client; None: one at $ARM_HARDWARE (made when needed)
+    speed: float | None = None          # the script's top-level `speed`: °/s of every move execute sends
     scene: dict | None = None           # located.json of the latest scan
     map_path: Path | None = None
     block: dict | None = None           # the block being handled
@@ -107,6 +115,36 @@ class Context:
                         if (d.parent / 'plan.json').exists():
                             named = dict(named, to=load_json(d.parent / 'plan.json').get('task', {}).get('to', {}))
                         self.sorted.append(named)
+
+
+# ---------------------------------------------------------------------------------------- hardware service
+
+def client(ctx: Context):
+    """The hardware service client the steps use: ctx.hw, else the one $ARM_HARDWARE (or the forward) names."""
+    if ctx.hw is None:
+        from hardware.client import Client
+        ctx.hw = Client()
+    return ctx.hw
+
+
+def arm_backend(ctx: Context):
+    """(backend, owned): ctx.backend when the caller gave one, else flow.execute.Hardware on the hardware
+    service (`owned`: close it at the end). (None, False) when nothing may move."""
+    backend = ctx.make_backend()
+    if backend is not None:
+        return backend, False
+    if not ctx.really:
+        return None, False
+    return EX.Hardware(client=client(ctx)), True
+
+
+def is_simulation(ctx: Context) -> bool:
+    """What the hardware service says about itself (`info`: motion.kind == simulation)."""
+    try:
+        info = client(ctx).info()
+    except Exception:                         # no service at all: treat it as the real arm, the stricter side
+        return False
+    return (info.get("motion") or info).get("kind") == "simulation"
 
 
 def archive_stale_blocks(ctx: Context) -> None:
@@ -269,6 +307,43 @@ def _scene_after_place(ctx: Context) -> None:
 
 # ---------------------------------------------------------------------------------------------- steps
 
+def _observe_scan(ctx: Context, run: Path, bins: str | None = None, refine=False, near=None,
+                  observe: str = "field", refine_max: int = 0, speed: float | None = None) -> int:
+    """The moving part of S1, through flow/observe.py: the observation script, the bin views, then the close
+    looks (or the bounded candidate). Returns how many close-look views were added."""
+    from perception import blocks as PB
+    hw = client(ctx)
+    if isinstance(refine, dict):
+        from .refine_options import validate
+        validate(refine)
+        if not is_simulation(ctx):         # 有界补拍只在本机仿真验证过（doc 55 流5/板4）
+            raise RuntimeError('bounded refine candidate is simulation-only; hardware support pending')
+    OB.scan(run, hw=hw, script=observe, speed_deg_s=speed, sink=ctx.sink)
+    if bins and OB.bin_views_path(bins).exists():
+        OB.scan_bins(run, hw=hw, design=bins, speed_deg_s=speed, sink=ctx.sink)
+    before = len(json.loads((run / "views.json").read_text(encoding="utf-8")))
+    if not (refine is True or isinstance(refine, dict) or near is not None):
+        return 0
+    scene = PB.build_run(run)
+    needs = None
+    if near is not None:                       # a retry: look again at the blocks around the empty grip
+        def needs(cube, _near=tuple(near)):
+            return math.dist(OB.map_to_base(cube["map_cm"], scene.get("registration")), _near) < 0.04
+    elif refine_max and not isinstance(refine, dict):
+        # 2026-12-04：近看是扫描耗时的大头（实机 5 个视角 175 s、约 35 s/个）。只补最弱的
+        # 前 N 块（score/coverage 升序），其余块用整场视角的结果；0 = 全补（原行为）。
+        weakest = sorted((c for c in scene["cubes"] if PB.needs_refine(c)),
+                         key=lambda c: (float(c.get("score") or 0.0), float(c.get("coverage") or 0.0)))
+        keep = {id(c) for c in weakest[:int(refine_max)]}
+        needs = lambda cube, _keep=keep: id(cube) in _keep
+    located = OB._bins_in_scan(run, bins)       # look poses keep off the bins; a block in one is done
+    if isinstance(refine, dict):
+        OB.refine_bounded(run, scene, hw=hw, options=refine, sink=ctx.sink)
+    else:
+        OB.refine(run, scene, hw=hw, needs_refine=needs, bins=located, speed_deg_s=speed, sink=ctx.sink)
+    return len(json.loads((run / "views.json").read_text(encoding="utf-8"))) - before
+
+
 def scan(ctx: Context, bins: str | None = None, source: str | None = None, refine=False, min_views: int = 0,
          min_score: float = 0.0, refine_max: int = 0, speed: float = 0,
          observe: str = "field", **_) -> Outcome:
@@ -288,10 +363,11 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
             raise RuntimeError("scan moves the arm: run with --really (or give `source:` a located.json)")
         # refine: true -- a close view of the weakly seen blocks; "block" -- of the current block (a retry)
         near = ctx.block["centre_m"] if refine == "block" and ctx.block else None
+        speed = float(speed) if speed else None
+        run = sub.file("scan")           # the views live in <session>/scan_<n>/scan/, as locate expects
         try:
-            ST.scan(sub, console=ctx.console, bins_design=bins, really=True, confirm=lambda _q: "yes",
-                    refine=refine if isinstance(refine, dict) else refine is True, refine_near=near, observe=observe,
-                    refine_max=int(refine_max or 0), speed=(float(speed) if speed else None))
+            refined = _observe_scan(ctx, run, bins=bins, refine=refine, near=near, observe=observe,
+                                    refine_max=int(refine_max or 0), speed=speed)
         except Exception as exc:
             # Z1.2 (docs/current/52): a scan that fails midway left the arm at its last (close-look) view, and the
             # next grasp was refused for starting 14 deg off the observe pose (2026-12-03 实机 hw1203pm_ht09).
@@ -301,6 +377,10 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
         back = home(ctx)                 # plans start at the observe pose; the scan ends at its last view
         if back.result != "done":
             raise RuntimeError(f"扫描后回观察位失败：{back.summary}")
+        views = json.loads((run / "views.json").read_text(encoding="utf-8"))
+        sub.log("scan", scan_dir=str(run), views=len(views), refine_views=refined,
+                observe=observe if isinstance(observe, str) else observe.get("name"),
+                bin_views=(run / "bin_views.json").exists())
         ST.locate(sub, bins_design=bins)
     archive_stale_blocks(ctx)        # 名字每次扫描都会重新分配，旧的 blocks/<名字>/ 不能当当前块用
     noise = []
@@ -309,9 +389,8 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
         noise = mark_noise(located, int(min_views), float(min_score or 0.0))
         sub.save("located.json", located)
     if isinstance(refine, dict) and ctx.scene is not None and ctx.tower:
-        from pipeline.observation import reconcile_towers
         sub.save('located.before-tower-reconciliation.json', sub.load('located.json'))
-        sub.save('located.json', reconcile_towers(sub.load('located.json'), ctx.scene, ctx.tower))
+        sub.save('located.json', OB.reconcile_towers(sub.load('located.json'), ctx.scene, ctx.tower))
     ST.build_map(sub)
     ctx.scene = sub.load("located.json")
     ctx.map_path = sub.file("collision_map.json")
@@ -449,9 +528,10 @@ def plan(ctx: Context, to="by_class", table_m=None, start=None, tuning=None, on=
 
 def _execute(ctx: Context, phases, grip_must_hold=True, motion: str | None = None,
              correct: bool = True) -> dict:
-    return ST.execute(ctx.block_session(), console=ctx.console, really=ctx.really, confirm=lambda _q: "yes",
+    return EX.execute(ctx.block_session(), really=ctx.really, confirm=lambda _q: "yes",
                       backend=ctx.make_backend(), phases=phases, grip_must_hold=grip_must_hold,
-                      motion=motion or ctx.motion, correct=correct)
+                      motion=motion or ctx.motion, correct=correct, speed_deg_s=ctx.speed,
+                      client=ctx.hw, owner="flow-execute")
 
 
 def grasp(ctx: Context, motion: str | None = None, **_) -> Outcome:
@@ -497,12 +577,9 @@ def back_off(ctx: Context, **_) -> Outcome:
     """Open, rise to the grasp's hover pose, go to the observe pose. Used before a retry and after a jam."""
     p = ctx.block_session().load("plan.json")
     pick = [s for s in p["steps"] if s["plan"] == "pick"]
-    backend = ctx.make_backend()
-    owned = backend is None
-    if owned:
-        if not ctx.really:
-            return Outcome("done", "空跑：未动")
-        backend = ST.Console(ctx.console)
+    backend, owned = arm_backend(ctx)
+    if backend is None:
+        return Outcome("done", "空跑：未动")
     try:
         backend.gripper("open", 30)
         if pick:
@@ -560,18 +637,14 @@ def verify(ctx: Context, scope: str = "round", tolerance_m: float = 0.015, **_) 
 
 
 def look(ctx: Context, at="tower", registration=None, **_) -> Outcome:
-    from .inspection import inspect_tower
-    result = inspect_tower(ctx, at=at, registration=registration)
+    result = OB.inspect_tower(ctx, at=at, registration=registration, speed_deg_s=ctx.speed)
     return Outcome(result['result'], result.get('reason', result['result']), result)
 
 
 def home(ctx: Context, **_) -> Outcome:
-    backend = ctx.make_backend()
-    owned = backend is None
-    if owned:
-        if not ctx.really:
-            return Outcome("done", "空跑：未动")
-        backend = ST.Console(ctx.console)
+    backend, owned = arm_backend(ctx)
+    if backend is None:
+        return Outcome("done", "空跑：未动")
     try:
         backend.move(ST.OBSERVE)
     except Exception as exc:

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "src" / "tools"))
 
-from flow import miniyaml, orchestrator as O, stages as ST, steps as SP  # noqa: E402
+from flow import execute as EX, miniyaml, orchestrator as O, stages as ST, steps as SP  # noqa: E402
 from flow.session import FlowSession  # noqa: E402
 
 LOCATED = dict(objects=[
@@ -23,24 +23,25 @@ LOCATED = dict(objects=[
 ])
 
 
-class Arm(ST.DryRun):
+class Arm(EX.DryRun):
     """Dry run whose grip reads what the test says, and whose J6 can drift during the lift."""
 
     def __init__(self, grips=("holding",), slip=0):
         super().__init__(ST.OBSERVE + [30])
         self.grips, self.slip, self.closed = list(grips), slip, False
 
-    def gripper(self, action, j6):
+    def gripper(self, action, j6, preclose_j6=None, speed_deg_s=None):
         self.closed = j6 > 100
-        return super().gripper(action, j6)
+        return super().gripper(action, j6, preclose_j6=preclose_j6, speed_deg_s=speed_deg_s)
 
     def grip_result(self):
         return self.grips.pop(0) if len(self.grips) > 1 else self.grips[0]
 
-    def move(self, cmd5):
-        super().move(cmd5)
+    def move(self, cmd5, speed_deg_s=None, settle=None):
+        rec = super().move(cmd5, speed_deg_s=speed_deg_s, settle=settle)
         if self.closed and self.slip:
             self.pose[5] += self.slip
+        return rec
 
 
 class Base(unittest.TestCase):
@@ -174,12 +175,12 @@ class FlowRunTest(Base):
         arm = Arm()
         arm.pose[:5] = [90, 85, 25, 0, 90]                 # left at a close-look pose
         ctx = SP.Context(sess=FlowSession(self.dir / "x"), backend=lambda: arm, really=True)
-        real = ST.scan
+        real = SP._observe_scan
 
         def broken(*a, **k):
             raise ValueError("pixel_to_plane: ray above the horizon")
-        ST.scan = broken
-        self.addCleanup(setattr, ST, "scan", real)
+        SP._observe_scan = broken
+        self.addCleanup(setattr, SP, "_observe_scan", real)
         with self.assertRaisesRegex(RuntimeError, "扫描失败.*已回观察位"):
             SP.scan(ctx)
         self.assertEqual(arm.pose[:5], list(ST.OBSERVE))

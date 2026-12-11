@@ -27,7 +27,7 @@ class CandidateTest(unittest.TestCase):
 
     def test_real_script_is_refused_before_earlier_home(self):
         for a in (dict(step='look'),dict(step='scan',**{'with':dict(refine=dict(mode='weak'))})):
-            with tempfile.TemporaryDirectory() as td,patch.object(ST,'_is_sim',return_value=False),patch.dict(O.STEPS,home=unittest.mock.Mock()) as _:
+            with tempfile.TemporaryDirectory() as td,patch.object(SP,'is_simulation',return_value=False),patch.dict(O.STEPS,home=unittest.mock.Mock()) as _:
                 home=O.STEPS['home'];ctx=SP.Context(FlowSession(td),console='http://127.0.0.1:9999',really=True)
                 r=O.Runner(ctx,dict(name='probe',steps=[dict(step='home'),a])).run()
                 self.assertEqual(r['state'],'stopped');home.assert_not_called()
@@ -41,7 +41,7 @@ class CandidateTest(unittest.TestCase):
             with self.assertRaises(RuntimeError):B.inspect_tower(ctx)
 
     def test_missing_look_stops_loop_and_does_not_record_sorted(self):
-        with tempfile.TemporaryDirectory() as td,patch.object(ST,'_is_sim',return_value=True):
+        with tempfile.TemporaryDirectory() as td,patch.object(SP,'is_simulation',return_value=True):
             scene=dict(objects=[dict(name='b',kind='block',centre_m=[0,.2],size_m=[.03]*3)])
             ctx=SP.Context(FlowSession(td),scene=scene,first_scene=scene,really=True,console='http://127.0.0.1:9999')
             with patch.dict(O.STEPS,look=lambda c,**k:SP.Outcome('missing','removed')):
