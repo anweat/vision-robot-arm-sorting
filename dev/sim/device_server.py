@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """The hardware service of doc 54 §3, running against the simulator (doc 55 仿1).
 
-    python dev/sim/device_server.py --port 8772
-    python app/src/hardware/client.py --url http://127.0.0.1:8772 info
+    python dev/sim/device_server.py --port 8770
+    python app/src/hardware/client.py --url http://127.0.0.1:8770 info
 
 It is not a second implementation of the protocol: it builds the same `hardware.server.Hardware` object and
 `hardware.server.make_handler` that the board runs, and only swaps three parts — the arm (`world.WorldArm`), the
@@ -95,7 +95,7 @@ def build(folder: Path, blocks: int = 4, seed: int = 0, map_name: str | None = W
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--port", type=int, default=8772)
+    p.add_argument("--port", type=int, default=8770, help="sim 组合默认地址（doc 54 §2）")
     p.add_argument("--blocks", type=int, default=4, help="blocks placed at random at start")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--speed", type=float, default=1.0, help="divide the per-segment waiting time (1 = as the real arm)")

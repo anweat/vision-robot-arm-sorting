@@ -1,0 +1,20 @@
+{
+  "online": {
+    "motion": "http://127.0.0.1:18766",
+    "camera": "http://127.0.0.1:18766",
+    "mic": "local",
+    "speech": "http://127.0.0.1:18766"
+  },
+  "board": {
+    "motion": "http://127.0.0.1:8766",
+    "camera": "http://127.0.0.1:8766",
+    "mic": "none",
+    "speech": "http://127.0.0.1:8766"
+  },
+  "sim": {
+    "motion": "http://127.0.0.1:8770",
+    "camera": "http://127.0.0.1:8770",
+    "mic": "file",
+    "speech": "text"
+  }
+}
