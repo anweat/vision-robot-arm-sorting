@@ -4,8 +4,9 @@
          -> scan + locate again -> verify, and the truth: localization error per block, where the block
             really ended up, contacts.
 
-Needs the simulator console running (`dev/sim/sim_server.py --port 8770`, launch config `arm-sim`). It
-resets the simulated table. Results only say the geometry and the interfaces agree with each other; the
+Needs the simulator (`python dev/sim/device_server.py --port 8770`; `--device` for another address). It resets
+the simulated table. Execution goes through `flow.execute` / `hardware/client.py` -- the `/api/v1` protocol the
+flow uses, not the old console. Results only say the geometry and the interfaces agree with each other; the
 simulator renders with the same camera model it locates with (2026-11-15 camera check: the real camera
 model is off by ~11 px / 0.3 cm per view), so localization here is optimistic.
 
@@ -26,10 +27,25 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "app" / "src"))
 
+from flow import execute as EX         # noqa: E402
+from flow import observe as OB         # noqa: E402
 from flow import stages as ST          # noqa: E402
 from flow.session import FlowSession   # noqa: E402
+from hardware.client import Client     # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import harness as H                    # noqa: E402
+
+
+def observe(sess: FlowSession, device: str, bins: str | None = None) -> dict:
+    """S1 through flow/observe.py and the hardware service: the observation script, the bin views, locate, map."""
+    run = sess.file("scan")
+    hw = Client(device)
+    OB.scan(run, hw=hw)
+    if bins and OB.bin_views_path(bins).exists():
+        OB.scan_bins(run, hw=hw, design=bins)
+    ST.locate(sess, bins_design=bins)
+    ST.build_map(sess)
+    return sess.load("located.json")
 
 REACHABLE = (("kitchen", [0.0, 13.0], 5.0), ("hazardous", [-7.0, 14.0], -10.0),
              ("recyclable", [7.5, 11.5], 15.0), ("other", [3.5, 17.5], 0.0))
@@ -43,7 +59,7 @@ SPOTS = ([-0.04, 0.17], [0.05, 0.215], [-0.10, 0.17], [0.045, 0.13], [-0.045, 0.
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--console", default=ST.SIM_CONSOLE)
+    ap.add_argument("--device", default=H.SIM_URL, help="仿真设备服务地址（默认 runtime.json 的 sim 组合）")
     ap.add_argument("--layout", choices=("reachable", "random", "edge"), default="reachable")
     ap.add_argument("--truth-locate", action="store_true",
                     help="plan from the simulator's true block poses instead of what the scan located (tests planning "
@@ -53,8 +69,7 @@ def main(argv=None) -> int:
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--session", default=str(ROOT / "data" / "flow" / "sim_check"))
     a = ap.parse_args(argv)
-    sim = H.Sim(a.console)             # refuses a console that is not the simulator
-    cs = sim.cs
+    sim = H.Sim(a.device)              # refuses a service that is not the simulator
     if a.layout == "random":
         sim.reset(a.seed, count=4)
     else:
@@ -67,8 +82,7 @@ def main(argv=None) -> int:
     report: dict = dict(layout=a.layout, truth_before=[dict(id=b["id"], category=b["category"], base_cm=b["base_cm"][:2],
                                                             yaw_deg=b["yaw_deg"]) for b in truth["blocks"]])
     t0 = time.time()
-    ST.scan(s1, a.console, really=True)
-    loc = ST.locate(s1)
+    loc = observe(s1, a.device)
     errs = []
     for o in loc["objects"]:
         xy = [v * 100 for v in o["centre_m"]]
@@ -85,7 +99,7 @@ def main(argv=None) -> int:
         s1.save("located.json", loc)
         report["truth_locate"] = True
     ST.build_map(s1)
-    rb = cs.status()["pose"]
+    rb = sim.pose()
     chosen, refused, plannable = None, [], []
     for o in loc["objects"]:
         ok = None
@@ -115,16 +129,15 @@ def main(argv=None) -> int:
         return 1
     name, spot, p = chosen
     report["planned"] = dict(block=name, spot=spot, steps=[f"{s['plan']}:{s['name']}" for s in p["steps"]])
-    report["execute"] = ST.execute(s1, really=True, console=a.console)
-    truth2 = cs.call("/api/sim/world")
+    report["execute"] = EX.execute(s1, really=True, client=Client(sim.url))
+    truth2 = sim.world()
     want = p["plans"][1]["summary"]["target_base_cm"]
     tb = min(truth2["blocks"], key=lambda b: math.dist(b["base_cm"][:2], want))
     report["truth_after"] = dict(block=tb["id"], base_cm=tb["base_cm"], off_target_cm=round(math.dist(tb["base_cm"][:2], want), 2),
                                  yaw_deg=tb["yaw_deg"], contacts=truth2.get("contacts"),
                                  block_contacts=truth2.get("block_contacts"), platform_contacts=truth2.get("platform_contacts"))
     s2 = FlowSession(root / "after")
-    ST.scan(s2, a.console, really=True)
-    ST.locate(s2)
+    observe(s2, a.device)
     report["verify"] = ST.verify(s1, s2.file("located.json"))
     report["seconds"] = round(time.time() - t0)
     (root / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")

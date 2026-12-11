@@ -6,6 +6,10 @@ the bootstrap, the reset, the block placing and the fault calls; new checks use 
 scenario files (dev/sim/scenarios/*.yaml) through it. Results only say the geometry and the interfaces agree with each
 other (docs/current/16).
 
+The simulator is `dev/sim/device_server.py` (doc 55 仿1): one process serving `/api/v1` (the flow) and the old
+console's `/api/sim/*` (the scene and the truth) over the same world, so a bench run lays the table out and
+executes on it through the new protocol. `SIM_URL` is the `sim` combination of app/config/runtime.json.
+
 Overrides (`--set key=value` in bench.py; `apply_sets` here) -- one prefix per place a parameter lives:
 
   fault.<name>       the simulator's faults (/api/sim/faults): stop_short_deg, grip_miss, pose_jitter_deg, servo_bias_deg
@@ -31,6 +35,7 @@ for sub in ("app/src", "app/src/tools", "app/src/flow"):
 
 from flow import stages as ST          # noqa: E402
 
+SIM_URL = json.loads((ROOT / "app" / "config" / "runtime.json").read_text(encoding="utf-8"))["sim"]["motion"]
 FAULT_KEYS = ("stop_short_deg", "grip_miss", "pose_jitter_deg", "servo_bias_deg")
 NO_FAULTS = dict(stop_short_deg=0.0, grip_miss=0.0, pose_jitter_deg=[0.0] * 5, servo_bias_deg=[0.0] * 5)
 EXECUTE_KEYS = ("motion", "correct", "tolerance_deg", "settle_deg", "extra_deg", "tries")
@@ -41,11 +46,12 @@ class NotSimulator(SystemExit):
 
 
 class Sim:
-    """The simulator console at `url` (default flow.stages.SIM_CONSOLE). Every call that edits the scene needs the
-    console idle; none moves the arm."""
+    """The simulator at `url` (dev/sim/device_server.py; default the `sim` runtime address). Scene edits go through
+    the old console's `/api/sim/*`, which that server answers on the same port and the same world; every call that
+    edits the scene needs the arm idle, none moves it."""
 
     def __init__(self, url: str | None = None):
-        self.url = ST._use_console(url or ST.SIM_CONSOLE)
+        self.url = ST._use_console(url or SIM_URL)
         import console_step as cs
         self.cs = cs
         boot = cs.call("/api/bootstrap")
@@ -65,7 +71,9 @@ class Sim:
         return self.cs.call("/api/sim/world")
 
     def pose(self) -> list:
-        return self.cs.status()["pose"]
+        """J1-J6 now, from the hardware service (`/api/v1/motion/state`): the same service the flow executes on."""
+        from hardware.client import Client
+        return [float(v) for v in Client(self.url).state()["readback_deg"]]
 
     @property
     def speed(self) -> float:

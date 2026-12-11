@@ -1,0 +1,23 @@
+# 实机布局双桶整轮（docs/current/55 仿2）：四个类别各一块摆在桌面前部（实机整轮的位置），配
+# bins_acrylic_v2_pair，依次投进各自的桶（category_to_bin：厨余/可回收 → 2，有害/其他 → 3），
+# 每种情况接着上一种留下的桌面。地图 cm（base = map + (0.1, 6.8) cm）。
+# 不开 table_trim：把仿真与规划器的桌面高度差折算进去以后，有害那块投 bin3 的放下位会被判
+# “fingertips too near the table”（同 2026-12-03 实机 D4 那条），等 PR #13 的碰撞高度修正落地再打开。
+name: pair_round
+title: 实机布局双桶整轮（规划 + 执行，真值定位）
+bins: bins_acrylic_v2_pair
+seed: 7
+locate: truth
+table_trim: false
+faults: {stop_short_deg: 1.5}
+blocks:
+  - {tag: K, category: kitchen, map_cm: [0.0, 15.0], yaw: 5.0}
+  - {tag: H, category: hazardous, map_cm: [-7.0, 16.0], yaw: -10.0}
+  - {tag: R, category: recyclable, map_cm: [4.0, 15.0], yaw: 15.0}
+  - {tag: O, category: other, map_cm: [3.5, 18.0], yaw: 0.0}
+cases:
+  # 投桶用 drop（从桶口上方松手）：贴着桶壁张爪再放下的姿态规划器会拒绝（手指撞桶壁），实机整轮也是投。
+  - {name: kitchen_to_bin2, pick: K, to: {bin: auto, mode: drop}, expect: {inside: true}}
+  - {name: hazardous_to_bin3, pick: H, to: {bin: auto, mode: drop}, expect: {inside: true}}
+  - {name: recyclable_to_bin2, pick: R, to: {bin: auto, mode: drop}, expect: {inside: true}}
+  - {name: other_to_bin3, pick: O, to: {bin: auto, mode: drop}, expect: {inside: true}}

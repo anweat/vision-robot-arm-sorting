@@ -9,15 +9,21 @@ It is not a second implementation of the protocol: it builds the same `hardware.
 camera (rendered from the world, dev/sim/render.py) and the block model (ONNX). Anything the simulator does not
 have (the `official` and `gesture` models, a microphone) answers `unavailable` by the same rule as the board.
 
+The same port also answers the old console simulation's scene editing (`/api/sim/*`, `/api/bootstrap`,
+`/api/sim/options`): a bench script lays the table out and reads the truth there, then executes through
+`/api/v1`. One process, one world — not two simulations that drift apart.
+
 Nothing here speaks for the real arm. The old console simulation (`sim_server.py`) is kept: the web page uses it.
 """
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 import threading
 import time
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import numpy as np
 
@@ -95,6 +101,67 @@ def build(folder: Path, blocks: int = 4, seed: int = 0, map_name: str | None = W
     return hw, camera, control, closed
 
 
+def sim_routes(hw, world: W.World, control):
+    """`hardware.server.make_handler` plus the simulator's scene editing, on the same port and the same world.
+
+    `/api/sim/*` and `/api/bootstrap` are the old console simulation's (`dev/sim/sim_server.py`,
+    app/src/teleop/server.py); here they exist so one process can be both: a bench script lays the table out and
+    reads the truth through them, then executes through `/api/v1` -- the same blocks, not two simulations."""
+    Base = S.make_handler(hw)
+
+    class Handler(Base):
+        def handle_safely(self, route) -> None:
+            path = urlsplit(self.path).path
+            if path == "/api/bootstrap" or path.startswith("/api/sim/"):
+                try:
+                    return self.scene(path)
+                except Exception as exc:                    # noqa: BLE001  a bad request, not a broken server
+                    return self.reply(dict(error=f"{type(exc).__name__}: {exc}"), status=409)
+            return super().handle_safely(route)
+
+        def scene(self, path: str) -> None:
+            if path == "/api/bootstrap":
+                return self.reply(dict(status=dict(mode="simulation", busy=control.busy), token="", node="sim"))
+            if path == "/api/sim/world" and self.command == "GET":
+                return self.reply(world.snapshot())
+            if path == "/api/sim/options" and self.command == "GET":
+                return self.reply(dict(maps=sorted(f.stem for f in W.CONFIG.glob("map_*.json")),
+                                       bins=sorted(f.stem for f in W.CONFIG.glob("bins_*.json")),
+                                       categories=list(W.CATEGORIES), speed=control.time_scale))
+            if self.command != "POST":
+                return self.reply(dict(error="只有 GET /api/sim/world、/api/sim/options"), status=404)
+            n = int(self.headers.get("Content-Length") or 0)
+            body = json.loads(self.rfile.read(n) or b"{}") if n else {}
+            if control.busy:
+                raise RuntimeError("机械臂动作中，不能改动场景")
+            if path == "/api/sim/reset":
+                world.reset(body.get("count", 4), body.get("seed"))
+            elif path == "/api/sim/block":
+                world.place(body.get("category"), body.get("map_cm"), body.get("yaw_deg", 0),
+                            body.get("up", W.TOP), body.get("id"))
+            elif path == "/api/sim/remove":
+                world.remove(body.get("id"))
+            elif path == "/api/sim/faults":
+                world.set_faults(grip_miss=body.get("grip_miss"), servo_bias_deg=body.get("servo_bias_deg"),
+                                 pose_jitter_deg=body.get("pose_jitter_deg"),
+                                 stop_short_deg=body.get("stop_short_deg"))
+            elif path == "/api/sim/map":
+                world.set_map(body.get("name"))
+            elif path == "/api/sim/prop":
+                keys = ("yaw_deg", "name", "category", "colour", "inner_cm", "height_cm", "wall_cm", "size_cm")
+                world.add_prop(body.get("kind"), body.get("map_cm"), **{k: body[k] for k in keys if k in body})
+            elif path == "/api/sim/prop/remove":
+                world.remove_prop(body.get("id"))
+            elif path == "/api/sim/bins":
+                world.load_bins(body.get("name"), **{k: body[k] for k in ("jitter_mm", "jitter_deg", "seed", "offsets",
+                                                                        "only") if k in body})
+            else:
+                raise RuntimeError(f"未知操作 {path}")
+            self.reply(world.snapshot())
+
+    return Handler
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--port", type=int, default=8770, help="sim 组合默认地址（doc 54 §2）")
@@ -110,7 +177,7 @@ def main(argv=None) -> int:
     folder = a.output or ROOT / "data" / "sim" / ("device_" + time.strftime("%Y%m%d_%H%M%S"))
     faults = W.FAULT_PRESETS[a.faults] if a.faults else None
     hw, camera, control, closed = build(folder, a.blocks, a.seed, a.map, a.bins, a.speed, None, faults)
-    server = S.Server(("127.0.0.1", a.port), S.make_handler(hw))
+    server = S.Server(("127.0.0.1", a.port), sim_routes(hw, camera.world, control))
     print(f"device simulation: http://127.0.0.1:{a.port}/api/v1/info   session: {folder}", flush=True)
     try:
         server.serve_forever()

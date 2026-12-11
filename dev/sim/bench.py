@@ -1,13 +1,15 @@
 """Run a simulator scenario: lay out the table, plan each case from where the arm stands, execute it through the
-console, judge it by the simulator's truth -- and the same again with parameters changed, to compare them.
+hardware service, judge it by the simulator's truth -- and the same again with parameters changed, to compare them.
 
     uv run --with 'opencv-python<5' --with numpy --with onnxruntime python dev/sim/bench.py list
+    uv run ... python dev/sim/bench.py all                                          # 全部场景，最后给通过数
     uv run ... python dev/sim/bench.py run vertical                                  # one run
     uv run ... python dev/sim/bench.py run vertical --set fault.stop_short_deg=1.5 --set execute.motion=continuous
     uv run ... python dev/sim/bench.py run vertical --sweep execute.motion=steps,continuous --repeat 3
     uv run ... python dev/sim/bench.py run vertical --sweep "fault.pose_jitter_deg=[0,0,0,0,0];[0.7,0.8,0.8,0.8,0]"
 
-Needs the simulator console (launch config `arm-sim`, port 8770; `--console` for another); it resets its table.
+Needs the simulator (`python dev/sim/device_server.py --port 8770`; `--device` for another). The scene and the
+truth come from `/api/sim/*`, the execution from `flow.execute` through `/api/v1` -- one world, both protocols.
 Scenarios are dev/sim/scenarios/<name>.yaml (format: docs/current/16 §11). The overrides (`--set`, `--sweep`, a
 scenario's own `set:`) are dev/sim/harness.py's: fault.* tuning.* plan.* console.speed execute.*. A sweep takes
 `key=v1,v2,...` (or `;` between values that hold commas); several sweeps run every combination; --repeat runs
@@ -35,8 +37,11 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 
 import harness as H                    # noqa: E402
+from flow import execute as EX         # noqa: E402
+from flow import observe as OB         # noqa: E402
 from flow import stages as ST          # noqa: E402
 from flow.session import FlowSession   # noqa: E402
+from hardware.client import Client     # noqa: E402
 
 SCENARIOS = HERE / "scenarios"
 SCENARIO_KEYS = ("name", "title", "note", "map", "bins", "seed", "faults", "set", "locate", "observe", "table_trim",
@@ -101,7 +106,11 @@ def locate_case(sim: H.Sim, sess: FlowSession, sc: dict, world: dict, block_id: 
     if sc.get("locate", "truth") == "truth":
         sess.save("located.json", sim.located(sc.get("bins"), world))
         return block_id
-    ST.scan(sess, console=sim.url, bins_design=sc.get("bins"), really=True, observe=sc.get("observe", "field"))
+    run = sess.file("scan")             # S1 through flow/observe.py, on the hardware service (docs/current/55 流2)
+    hw = Client(sim.url)
+    OB.scan(run, hw=hw, script=sc.get("observe", "field"))
+    if sc.get("bins") and OB.bin_views_path(sc["bins"]).exists():
+        OB.scan_bins(run, hw=hw, design=sc["bins"])
     loc = ST.locate(sess, bins_design=sc.get("bins"))
     truth = sim.block_truth(block_id, world)
     blocks = [o for o in loc["objects"] if o.get("kind") == "block"]
@@ -160,7 +169,14 @@ def run_once(sim: H.Sim, sc: dict, ov: H.Overrides, seed: int, out: Path) -> dic
                                     open_j6=pl["open_j6"], gap_mm=pl.get("open_gap_mm"), level_deg=pl["block_level_deg"],
                                     fall_cm=pl["release"].get("fall_cm")))
             began = time.time()
-            ex = ST.execute(sess, really=True, console=sim.url, **ov.execute_kwargs())
+            try:
+                ex = EX.execute(sess, really=True, client=Client(sim.url), **ov.execute_kwargs())
+            except Exception as e:      # noqa: BLE001 -- a refused plan or a lost service is one failed case
+                row.update(ok=False, executed=False, stopped=f"{type(e).__name__}: {e}", stops=0, steps=0,
+                           execute_s=round(time.time() - began, 2))
+                report["cases"].append(row)
+                print(json.dumps(row, ensure_ascii=False))
+                continue
             row["execute_s"] = round(time.time() - began, 2)
             corr = [r.get("correction") for r in ex["rows"] if r.get("correction")]
             row.update(executed=ex["ok"], stopped=ex["stopped"], motion=ex.get("motion"),
@@ -223,17 +239,17 @@ def summarize(runs: list[dict]) -> list[dict]:
                     t["fall_mm"].append(tr["landed"]["fall_mm"])
             if c.get("execute_s") is not None:
                 t["exec_s"].append(c["execute_s"])
-                t["stops"].append(c["stops"])
+                t["stops"].append(c.get("stops"))
     mean = lambda xs: round(statistics.fmean(xs), 2) if xs else None      # noqa: E731
     return [dict(case=t["case"], combo=t["combo"], ok=f"{t['ok']}/{t['runs']}", off_target_mm=mean(t["off_mm"]),
                  fall_mm=mean(t["fall_mm"]), execute_s=mean(t["exec_s"]), stops=mean(t["stops"]))
             for t in table.values()]
 
 
-def run(name, sets=None, sweeps=(), repeat: int = 1, seed: int | None = None, console: str | None = None,
+def run(name, sets=None, sweeps=(), repeat: int = 1, seed: int | None = None, device: str | None = None,
         out: Path | None = None) -> dict:
     sc = load(name)
-    sim = H.Sim(console)
+    sim = H.Sim(device)
     base = H.Overrides(sc.get("set") or {}).merged(H.Overrides(sets or {}))
     keys = [sweep_values(s) for s in sweeps]
     combos = [dict(zip([k for k, _ in keys], vals)) for vals in itertools.product(*[v for _, v in keys])] or [{}]
@@ -251,7 +267,7 @@ def run(name, sets=None, sweeps=(), repeat: int = 1, seed: int | None = None, co
             r = run_once(sim, sc, ov, s, where)
             r["combo"] = combo
             runs.append(r)
-    summary = dict(scenario=sc["name"], source=sc["source"], console=sim.url, sim_speed=sim.speed,
+    summary = dict(scenario=sc["name"], source=sc["source"], device=sim.url, sim_speed=sim.speed,
                    overrides=base.describe(), sweeps=[k for k, _ in keys], repeat=repeat,
                    table=summarize(runs), runs=[{k: v for k, v in r.items() if k != "cases"} | dict(
                        cases=[dict(case=c["case"], ok=c.get("ok")) for c in r["cases"]]) for r in runs],
@@ -271,6 +287,39 @@ def print_table(summary: dict) -> None:
               f"{f(t['execute_s']):>7s} {f(t['stops']):>6s}")
 
 
+def run_all(device: str | None = None, out: Path | None = None) -> dict:
+    """Every scenario in dev/sim/scenarios one after another, judged by its own cases (docs 55 仿2).
+
+    One failing scenario must not hide the others: its reason is kept and the run goes on. The pass count is
+    scenarios whose every case was ok -- `python dev/sim/bench.py all`."""
+    rows, t0 = [], time.time()
+    for p in sorted(SCENARIOS.glob("*.yaml")):
+        try:
+            s = run(p.stem, (), (), 1, None, device, None if out is None else Path(out) / p.stem)
+            cases = [c for r in s["runs"] for c in r["cases"]]
+            rows.append(dict(scenario=p.stem, ok=bool(s["ok"]), cases=f"{sum(bool(c['ok']) for c in cases)}/{len(cases)}",
+                             seconds=[r.get("seconds") for r in s["runs"]]))
+        except BaseException as e:                  # noqa: BLE001  one scenario is one row, not the end of the run
+            rows.append(dict(scenario=p.stem, ok=False, cases="-", why=f"{type(e).__name__}: {e}"))
+        print(json.dumps(rows[-1], ensure_ascii=False), flush=True)
+    passed = sum(1 for r in rows if r["ok"])
+    summary = dict(kind="all", device=device or H.SIM_URL, scenarios=rows, passed=passed, total=len(rows),
+                   seconds=round(time.time() - t0))
+    where = Path(out or ROOT / "data" / "sim" / "bench" / "all" / time.strftime("%Y%m%d_%H%M%S"))
+    where.mkdir(parents=True, exist_ok=True)
+    (where / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+    return summary
+
+
+def print_all(summary: dict) -> None:
+    print(f"\n{'scenario':24s} {'ok':>4s} {'cases':>7s}  seconds")
+    for r in summary["scenarios"]:
+        secs = ",".join("-" if v is None else f"{v:g}" for v in (r.get("seconds") or [])) or "-"
+        print(f"{r['scenario']:24s} {'yes' if r['ok'] else 'NO':>4s} {r['cases']:>7s}  {secs}"
+              + (f"  {r['why']}" if r.get("why") else ""))
+    print(f"通过 {summary['passed']}/{summary['total']} 个场景")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -281,15 +330,22 @@ def main(argv=None) -> int:
     r.add_argument("--sweep", action="append", default=[], metavar="KEY=V1,V2")
     r.add_argument("--repeat", type=int, default=1)
     r.add_argument("--seed", type=int)
-    r.add_argument("--console")
+    r.add_argument("--device", default=None, help="仿真设备服务地址（默认 runtime.json 的 sim 组合）")
     r.add_argument("--out", type=Path)
+    b = sub.add_parser("all")
+    b.add_argument("--device", default=None)
+    b.add_argument("--out", type=Path)
     a = ap.parse_args(argv)
     if a.cmd == "list":
         for p in sorted(SCENARIOS.glob("*.yaml")):
             sc = load(p)
             print(f"{p.stem:14s} {len(sc['cases'])} cases  {sc.get('title', '')}")
         return 0
-    s = run(a.scenario, H.parse_sets(a.set), a.sweep, a.repeat, a.seed, a.console, a.out)
+    if a.cmd == "all":
+        s = run_all(a.device, a.out)
+        print_all(s)
+        return 0 if s["passed"] == s["total"] else 1
+    s = run(a.scenario, H.parse_sets(a.set), a.sweep, a.repeat, a.seed, a.device, a.out)
     print_table(s)
     return 0 if s["ok"] else 1
 
