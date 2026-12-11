@@ -77,6 +77,13 @@ BEEP_MS = (20, 1000)
 LEASE_S = 2.0           # control lapses this long after the last command or heartbeat
 DRIVE_TIMEOUT_S = 0.3   # stick driving stops this long after the last stick update
 DRIVE_SETTLE_MS = 60
+SEGMENT_FLOOR_MS = 120   # scale_segments: a short hop still gets this long for the readback to settle (doc 55 流7)
+
+
+def scaled_segment_ms(segment_ms: int, largest_deg: float, speed_deg_s: float) -> int:
+    """A segment's time follows its own angle at the set speed (doc 55 流7), never over the configured segment."""
+    speed = speed_deg_s if speed_deg_s and speed_deg_s > 0 else 1.0
+    return int(min(segment_ms, max(SEGMENT_FLOOR_MS, 1000 * largest_deg / speed)))
 
 
 class Controller:
@@ -114,6 +121,7 @@ class Controller:
         self.drive_reason = ''
         self.last_touch = None  # result of the last touch probe (doc 33)
         self.time_scale = 1.0   # simulation only: segment times and waits are divided by this (sim_server --speed)
+        self.scale_segments = False   # doc 55 流7: a segment's time follows its own angle; off keeps the old timing
         self.led = None         # last light colour set: dict(colour, rgb, at)
         self.last_beep = None   # last beep: dict(ms, at)
         self.refresh()
@@ -812,6 +820,9 @@ class Controller:
                         seg_ms, settle_ms = motion['segment_ms'], motion.get('pass_settle_ms', 0)
                     else:
                         seg_ms, settle_ms = motion['segment_ms'], motion['settle_ms']
+                        if self.scale_segments:      # doc 55 流7: a 1-2 deg hop no longer waits a whole segment
+                            largest = max(abs(a - b) for a, b in zip(goal[:5], current[:5]))
+                            seg_ms = scaled_segment_ms(seg_ms, largest, motion.get('speed_deg_s') or self.speed)
                     unchecked_preclose = preclose and n == 0
                     if unchecked_preclose:
                         settle_ms = 0
