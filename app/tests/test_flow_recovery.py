@@ -2,7 +2,7 @@
 
 Empty gripper before the run starts, a safe release after a failed place, bin counts kept across runs, and the
 `bin_full` event. No arm and no network: a fake hardware service answers `state()`, `DryRun` stands in for the
-arm, and `flow/bins.py`'s file is pointed at a temporary directory.
+arm, and every session lives in a temporary directory, so its counts file does too.
 """
 
 import copy
@@ -10,7 +10,6 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -64,9 +63,6 @@ class RecoveryTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        counts = patch.object(BN, "COUNT_FILE", Path(self.tmp.name) / "bin_counts.json")
-        counts.start()
-        self.addCleanup(counts.stop)
         self.sess = FlowSession(Path(self.tmp.name) / "s")
         self.sess.save("located.json", copy.deepcopy(LOCATED))
         ST.build_map(self.sess)
@@ -127,12 +123,14 @@ class RecoveryTest(unittest.TestCase):
     # ---- 3. bin counts across runs -------------------------------------------------------------------
     def test_a_bin_count_survives_a_new_run(self):
         p = self.plan({"bin": "bin2"})
-        first = self.ctx()
+        arm = EX.DryRun(list(ST.OBSERVE) + [30])                   # 后端空跑，但计划一步一步真的走一遍
+        first = self.ctx(really=True, backend=lambda: arm)
         first.block["to"] = p["task"]["to"]
-        out = SP.place(first)                                      # dry run: the plan's targets, no arm
+        self.assertEqual(SP.grasp(first).result, "done", "抓取空跑失败")
+        out = SP.place(first)                                      # 走一遍放置（后端是空跑，真的“放了”）
         self.assertEqual(out.result, "done", out.summary)
-        self.assertEqual(BN.counts(DESIGN), {"bin2": 1}, "place 没把这一块记进桶计数")
-        BN.add(DESIGN, "bin2", 3)                                  # three more in an earlier run: the bin is full
+        self.assertEqual(BN.counts(DESIGN, root=Path(self.tmp.name)), {"bin2": 1}, "place 没把这一块记进桶计数")
+        BN.add(DESIGN, "bin2", 3, root=Path(self.tmp.name))        # three more in an earlier run: the bin is full
 
         second = FlowSession(Path(self.tmp.name) / "s2")           # a new run: nothing of the first is in memory
         again = SP.plan(self.ctx(sess=second, sink=lambda event, **fields: None))
@@ -141,14 +139,15 @@ class RecoveryTest(unittest.TestCase):
         self.assertEqual(p["task"]["to"]["bin"], "bin2")
 
     def test_emptying_the_bins_starts_the_count_over(self):
-        BN.add(DESIGN, "bin2", 4)
-        self.assertEqual(BN.counts(DESIGN), {"bin2": 4})
-        BN.forget(DESIGN)
-        self.assertIsNone(BN.counts(DESIGN))
+        root = Path(self.tmp.name)
+        BN.add(DESIGN, "bin2", 4, root=root)
+        self.assertEqual(BN.counts(DESIGN, root=root), {"bin2": 4})
+        BN.forget(DESIGN, root=root)
+        self.assertIsNone(BN.counts(DESIGN, root=root))
 
     # ---- 4. the bin_full event -----------------------------------------------------------------------
     def test_a_full_bin_is_announced(self):
-        BN.add(DESIGN, "bin2", 4)                                  # config/sorting.json: capacity is 4
+        BN.add(DESIGN, "bin2", 4, root=Path(self.tmp.name))         # config/sorting.json: capacity is 4
         events = []
         out = SP.plan(self.ctx(sink=lambda event, **fields: events.append(dict(event=event, **fields))))
         self.assertEqual(out.result, "no_destination")

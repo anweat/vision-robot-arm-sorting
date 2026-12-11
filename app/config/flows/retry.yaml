@@ -9,7 +9,7 @@ steps:
       do:
         - step: back_off
         - step: scan
-          with: {bins: bins_acrylic_v2_pair, min_views: 3, min_score: 0.3}
+          with: {bins: bins_acrylic_v2_pair}   # 重扫不近看：不要幻影门槛，否则真块按 1–2 个视角被删
         - step: relocate
           on_result:
             gone: [{stop: 重扫后找不到这一块}]
@@ -19,6 +19,8 @@ steps:
             rejected: [{stop: 重新解算不通过}]
         - step: grasp
         - step: check
+          on_result:
+            jammed: [{alarm: jammed, then: stop}]   # 合爪卡住＝舵机不响应：和 sort/stack/carry 一样整轮停
       else:
         - step: back_off
         - alarm: grip_failed

@@ -28,7 +28,7 @@ steps:
       - step: check        # S4 抓后检查：holding / empty / slipped / jammed
         on_result:
           holding: []
-          jammed: [{step: back_off}, {alarm: jammed, then: skip_block}]
+          jammed: [{step: back_off}, {alarm: jammed, then: stop}]   # 合爪卡住＝舵机不响应：三个脚本都整轮停
           default:         # empty、slipped：S5 空爪重试，仍不行就报警跳过
             - retry:
                 times: 2
@@ -36,7 +36,7 @@ steps:
                 do:
                   - step: back_off       # 张爪、抬起、回观察位
                   - step: scan           # 重扫（物块可能被碰动），并近看这一块
-                    with: {bins: bins_acrylic_v2_pair, refine: block, min_views: 3, min_score: 0.3}
+                    with: {bins: bins_acrylic_v2_pair, refine: block}
                   - step: relocate       # 在新场景里找回这一块，找不到算 gone
                     on_result:
                       gone: [{record: missed}, {next_block: true}]
@@ -46,6 +46,8 @@ steps:
                       rejected: [{record: skipped}, {next_block: true}]
                   - step: grasp
                   - step: check
+                    on_result:
+                      jammed: [{alarm: jammed, then: stop}]   # 重试里卡住也不再算“再试一次”
                 else:
                   - step: back_off
                   - record: missed
@@ -62,7 +64,7 @@ steps:
       - record: sorted
 
   - step: scan             # 整轮结束后再扫一次，S7 核对
-    with: {bins: bins_acrylic_v2_pair, min_views: 3, min_score: 0.3}
+    with: {bins: bins_acrylic_v2_pair}   # 不近看，也就不要幻影门槛（min_views）：真块常常只有 1–2 个视角
     on_result:
       empty: []            # 桌面扫空了正是全部放走的情况，不是异常
   - step: verify

@@ -15,14 +15,6 @@ from flow.session import FlowSession
 
 
 class BinRoutingTest(unittest.TestCase):
-    def setUp(self):
-        # 流5：桶计数会跨次保留，测试要落在临时文件上，别读本机跑过的那份
-        self.tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.tmp.cleanup)
-        counts = patch.object(SP.BN, "COUNT_FILE", Path(self.tmp.name) / "bin_counts.json")
-        counts.start()
-        self.addCleanup(counts.stop)
-
     def test_pair_routes_all_four_to_physical_bins(self):
         pair = BinSet('bins_acrylic_v2_pair')
         for category, number in [('recyclable',2),('kitchen',2),('hazardous',3),('other',3)]:

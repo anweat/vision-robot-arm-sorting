@@ -203,14 +203,37 @@ def archive_stale_blocks(ctx: Context) -> None:
 
 
 def in_bin(o: dict, scene: dict) -> str | None:
-    """Name of the bin whose outer footprint holds this block's centre (a block already put away), else None."""
+    """Name of the bin whose opening holds this block's centre (a block already put away), else None.
+
+    The opening, not the outer footprint: a block resting against the outside of a bin still has its centre
+    inside the outer box, and the flow then took it for sorted and left it on the table without a word
+    (2026-12-10 仿真, three runs: the blue block 4.16 cm from an 8.4 cm bin's centre -- opening 8.0 cm)."""
     for b in bin_objects(scene):
+        half = bin_opening_half_m(b.get("design"))
+        hx = half if half is not None else b["size_m"][0] / 2
+        hy = half if half is not None else b["size_m"][1] / 2
         a = math.radians(-b.get("yaw_deg", 0.0))
         dx, dy = o["centre_m"][0] - b["centre_m"][0], o["centre_m"][1] - b["centre_m"][1]
         x, y = dx * math.cos(a) - dy * math.sin(a), dx * math.sin(a) + dy * math.cos(a)
-        if abs(x) <= b["size_m"][0] / 2 and abs(y) <= b["size_m"][1] / 2:
+        if abs(x) <= hx and abs(y) <= hy:
             return b["name"]
     return None
+
+
+OPENING_HALF_M: dict = {}       # design name -> half of the opening, or None when its config cannot be read
+
+
+def bin_opening_half_m(design: str | None) -> float | None:
+    """Half of a bin design's opening (`config/<design>.json` `geometry_mm.inner`); None without a design."""
+    if not design:
+        return None
+    if design not in OPENING_HALF_M:
+        try:
+            g = json.loads((ROOT / "config" / f"{design}.json").read_text(encoding="utf-8"))["geometry_mm"]
+            OPENING_HALF_M[design] = float(g["inner"]) / 2000
+        except (OSError, ValueError, KeyError, TypeError):
+            OPENING_HALF_M[design] = None
+    return OPENING_HALF_M[design]
 
 
 def blocks(scene: dict) -> list[dict]:
@@ -249,6 +272,25 @@ def mark_noise(scene: dict, min_views: int, min_score: float = 0.0) -> list[str]
             o["noise"] = True
             out.append(o["name"])
     return out
+
+
+def _noise_gate(ctx: Context, sub: FlowSession, located: dict, min_views, min_score) -> list[str]:
+    """The phantom gate (mark_noise), on the first scan of the session only.
+
+    It belongs with the opening scan, which near-looks the weak blocks. A closing scan or a rescan inside a
+    retry looks from the whole field only, where a real block is often seen from 1-2 views (2026-12-10 仿真:
+    the closing scan dropped the real b3 and b4), so `min_views` there would delete blocks, not phantoms.
+    Every scan after the first therefore logs that the gate was skipped and keeps the scene as it is."""
+    if not (min_views or min_score):
+        return []
+    if ctx.scans > 1:
+        sub.log("noise_gate_skipped", scan=ctx.scans, min_views=int(min_views),
+                note="不是这次会话的第一次扫描（不近看），幻影门槛跳过")
+        return []
+    names = mark_noise(located, int(min_views), float(min_score or 0.0))
+    if names:
+        sub.save("located.json", located)
+    return names
 
 
 def bin_objects(scene: dict) -> list[dict]:
@@ -424,11 +466,7 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
                 bin_views=(run / "bin_views.json").exists())
         ST.locate(sub, bins_design=bins)
     archive_stale_blocks(ctx)        # 名字每次扫描都会重新分配，旧的 blocks/<名字>/ 不能当当前块用
-    noise = []
-    if min_views or min_score:
-        located = sub.load("located.json")
-        noise = mark_noise(located, int(min_views), float(min_score or 0.0))
-        sub.save("located.json", located)
+    noise = _noise_gate(ctx, sub, sub.load("located.json"), min_views, min_score)
     if isinstance(refine, dict) and ctx.scene is not None and ctx.tower:
         sub.save('located.before-tower-reconciliation.json', sub.load('located.json'))
         sub.save('located.json', OB.reconcile_towers(sub.load('located.json'), ctx.scene, ctx.tower))
@@ -505,8 +543,10 @@ def plan(ctx: Context, to="by_class", table_m=None, start=None, tuning=None, on=
         seen = sum(o.get('kind') == 'block' and in_bin(o, ctx.scene) == target['name']
                    for o in ctx.scene.get('objects', []))
         # 跨次计数（流5）：上一轮或上一个进程放进去的块，扫描可能只看得到一部分（叠在桶里、桶底贴纸），
-        # 所以记下的计数也算一路，三者取最大（pipeline/run.py saved_counts 的同一条口径）。
-        saved = (BN.counts(target.get('design'), [target['name']]) or {}).get(target['name'], 0)
+        # 所以记下的计数也算一路，三者取最大（pipeline/run.py saved_counts 的同一条口径）。计数文件在本次
+        # 会话的上级目录（data/flow/），换一个进程、下一轮都还看得见。
+        saved = (BN.counts(target.get('design'), [target['name']], root=ctx.sess.path.parent)
+                 or {}).get(target['name'], 0)
         count = max(accepted, seen, saved)
         if count >= capacity():
             ctx.emit("bin_full", bin=target["name"], count=count, category=cls, by="flow")
@@ -674,13 +714,17 @@ def release_safely(ctx: Context, **_) -> Outcome:
 
 
 def _count_into_bin(ctx: Context) -> int | None:
-    """A block went into a bin: keep its count across runs (flow/bins.py). None for a table of a tower."""
+    """A block went into a bin: keep its count across runs (flow/bins.py). None for a table or a tower, and for a
+    dry run -- nothing moved, so nothing was added."""
     dest = ctx.block.get("to") or {}
     if "bin" not in dest:
         return None
     design = next((o.get("design") for o in (ctx.scene or {}).get("objects", [])
                    if o.get("name") == dest["bin"]), None)
-    n = BN.add(design, dest["bin"])
+    if not ctx.really:
+        ctx.sess.log("bin_count_skipped", bin=dest["bin"], design=design, note="空跑：没有真的放进桶，不计数")
+        return None
+    n = BN.add(design, dest["bin"], root=ctx.sess.path.parent)
     ctx.sess.log("bin_count", bin=dest["bin"], design=design, count=n)
     return n
 

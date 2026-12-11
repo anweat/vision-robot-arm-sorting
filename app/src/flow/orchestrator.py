@@ -370,7 +370,7 @@ def main(argv=None) -> int:
         return 0
     if args.empty_bins:
         from flow import bins as BN
-        BN.forget(args.empty_bins)
+        BN.forget(args.empty_bins, root=Path(args.session).resolve().parent if args.session else None)
         print(f"{args.empty_bins} 的桶计数已清零（桶是空的）")
         return 0
     sess = FlowSession(args.session)
@@ -383,7 +383,11 @@ def main(argv=None) -> int:
         script_speed(ctx, script.get("speed"))
         out = Runner(ctx, script).run()
         return 0 if out["state"] == "done" else 1
-    params = json.loads(args.params) or default_params(args.step)
+    given = json.loads(args.params) or {}
+    if not isinstance(given, dict):
+        raise SystemExit('--with 要一个 JSON 对象，例如 --with \'{"min_views": 3}\'')
+    # --with 只覆盖它写到的参数：没写到的仍按脚本里这一步的 with（2026-12-11 前是整份替换，单步跑会丢掉 bins）
+    params = dict(default_params(args.step), **given)
     if args.step == "scan" and args.source:
         params.setdefault("source", args.source)
     if args.block:
