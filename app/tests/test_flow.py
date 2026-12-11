@@ -126,7 +126,7 @@ class FlowTest(unittest.TestCase):
 
     def test_moving_stages_need_really(self):
         with self.assertRaises(RuntimeError):
-            ST.scan(self.sess, ST.SIM_CONSOLE)
+            ST.scan(self.sess)
 
 
 if __name__ == "__main__":

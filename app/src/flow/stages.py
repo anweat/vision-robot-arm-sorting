@@ -3,25 +3,24 @@
 Frames: everything a stage writes is in the arm base frame, metres (the forward-kinematics frame of
 src/spatial/dofbot_kinematics.py). Map coordinates (map_cm) are only kept alongside for reference.
 
-`scan` (the console path) and the offline `locate` / `build_map` / `plan` / `verify` are here. Execution belongs to
-flow/execute.py (doc 55 流3/流4): `DryRun`, `Console`, `_settle`, `execute`, `_run_continuous` and `_correct_held`
-were deleted from this module, and nothing in `flow/` imports it to run a plan any more. `OBSERVE`, `SIM_CONSOLE`
-and `settle_settings` are defined in flow/constants.py and re-exported here for the callers that still read them
-from `flow.stages`.
+`scan` (flow/observe.py on the hardware service, doc 55 流2) and the offline `locate` / `build_map` / `plan` /
+`verify` are here. Execution belongs to flow/execute.py (doc 55 流3/流4): `DryRun`, `Console`, `_settle`,
+`execute`, `_run_continuous` and `_correct_held` were deleted from this module, and nothing in `flow/` imports it
+to run a plan any more. `OBSERVE`, `SIM_CONSOLE` and `settle_settings` are defined in flow/constants.py and
+re-exported here for the callers that still read them from `flow.stages`.
 """
 
 from __future__ import annotations
 
 import json
 import math
-import urllib.request
 import sys
 import time
 from pathlib import Path
 from typing import Callable, Sequence
 
 ROOT = Path(__file__).resolve().parents[2]
-for sub in ("", "pipeline", "tasks", "tools", "spatial", "vision"):
+for sub in ("", "spatial", "vision"):
     p = str(ROOT / "src" / sub) if sub else str(ROOT / "src")
     if p not in sys.path:
         sys.path.insert(0, p)
@@ -36,36 +35,22 @@ from .session import FlowSession, load_json       # noqa: E402
 from .timing import stage                         # noqa: E402
 
 
-def _use_console(url: str | None) -> str:
-    """Point console_step (and the modules that copy its BASE at import) at a console."""
-    import console_step
-    if url:
-        console_step.BASE = url.rstrip("/")
-    return console_step.BASE
+def _is_sim(hw) -> bool:
+    """Whether the hardware service says it is the simulator (`info`: motion.kind), not by its port: a simulator
+    on another port was taken for the real arm (2026-11-20) and its scans written into the real arm's records.
+    A service that does not answer counts as the real arm (on-site confirmation)."""
+    try:
+        info = hw.info()
+    except Exception:                          # no service at all: treat it as the real arm, the stricter side
+        return False
+    return (info.get("motion") or info).get("kind") == "simulation"
 
 
-_SIM: dict = {}
-
-
-def _is_sim(url: str) -> bool:
-    """Whether the console at `url` is the simulator, by what it says it is (/api/bootstrap status.mode), not
-    by its port: a simulator on another port was taken for the real arm (2026-11-20) and its scans written into
-    the real arm's records. A console that does not answer counts as the real arm (on-site confirmation)."""
-    url = url.rstrip("/")
-    if url not in _SIM:
-        try:
-            with urllib.request.urlopen(url + "/api/bootstrap", timeout=5) as r:
-                _SIM[url] = json.loads(r.read()).get("status", {}).get("mode") == "simulation"
-        except (OSError, ValueError):
-            return False
-    return _SIM[url]
-
-
-def _confirm_onsite(url: str, confirm: Callable[[str], str] | None, what: str) -> None:
-    if _is_sim(url):
+def _confirm_onsite(hw, confirm: Callable[[str], str] | None, what: str) -> None:
+    if _is_sim(hw):
         return
     ask = confirm or input
-    answer = ask(f"{what} on the real arm ({url}). Is the area around the arm clear and someone on site? [yes/no] ")
+    answer = ask(f"{what} on the real arm ({hw.url}). Is the area around the arm clear and someone on site? [yes/no] ")
     if str(answer).strip().lower() not in ("yes", "y", "是"):
         raise RuntimeError("not confirmed on site; nothing was sent")
 
@@ -73,68 +58,57 @@ def _confirm_onsite(url: str, confirm: Callable[[str], str] | None, what: str) -
 # ------------------------------------------------------------------------------------------------ scan
 
 @stage("scan")
-def scan(sess: FlowSession, console: str | None = None, bins_design: str | None = None, really: bool = False,
+def scan(sess: FlowSession, bins_design: str | None = None, really: bool = False,
          confirm: Callable[[str], str] | None = None, refine: bool = False,
          refine_near: Sequence[float] | None = None, observe: str | dict = "field",
-         refine_max: int = 0, speed: float | None = None) -> dict:
-    """Visit the poses of the observation script `observe` (config/observe/<name>.yaml, src/pipeline/observe.py;
-    default the field scan) and save the views to <session>/scan/.
-    Moves the arm: needs really=True, and an on-site confirmation unless the console is the simulator.
+         refine_max: int = 0, speed: float | None = None, hw=None) -> dict:
+    """Visit the poses of the observation script `observe` (config/observe/<name>.yaml) and save the views to
+    <session>/scan/. Moves the arm: needs really=True, and an on-site confirmation unless the service says it is
+    the simulator.
 
-    `refine`: then, as the verified pipeline does (run.refine), one close view of every block only partly seen
-    or weakly detected, the bins kept out of the look poses. A position off by ~1.5 cm across the jaw closes
-    the pads on nothing (2026-11-20 simulator rounds, doc 34 §8). `refine_near` (base x, y): a close view of the
-    blocks within 4 cm of it however well they were seen -- the retry after an empty grip."""
-    url = _use_console(console)
+    `refine`: then one close view of every block only partly seen or weakly detected, the bins kept out of the
+    look poses. A position off by ~1.5 cm across the jaw closes the pads on nothing (2026-11-20 simulator rounds,
+    doc 34 §8). `refine_near` (base x, y): a close view of the blocks within 4 cm of it however well they were
+    seen -- the retry after an empty grip. All of it goes through flow/observe.py on the hardware service."""
+    from . import observe as OB
     if not really:
         raise RuntimeError("scan moves the arm: pass really=True (CLI --really)")
+    if hw is None:
+        from hardware.client import Client
+        hw = Client()
     if isinstance(refine, dict):
         from .refine_options import validate
         validate(refine)
-        if not _is_sim(url):
+        if not _is_sim(hw):
             raise RuntimeError('bounded refine candidate is simulation-only; hardware support pending')
-    _confirm_onsite(url, confirm, "scan")
-    import console_grasp as G
-    import field_scan as FS
-    if _is_sim(url):                     # the simulator's own logs, never the real arm's
-        sim = ROOT / "data" / "sim"
-        G.RUNS, G.PLAN, FS.RUNS = sim, sim / "plan.json", sim / "pipeline"
+    _confirm_onsite(hw, confirm, "scan")
     run = sess.file("scan")
-    FS.scan(run, script=observe, speed=speed)
-    if bins_design and FS.has_bin_views(bins_design):
-        FS.scan_bins(run, None, bins_design)
+    OB.scan(run, hw=hw, script=observe, speed_deg_s=speed)
+    if bins_design and OB.bin_views_path(bins_design).exists():
+        OB.scan_bins(run, hw=hw, design=bins_design, speed_deg_s=speed)
     refined = 0
     if refine or refine_near is not None:
-        import run as R
         before = len(json.loads((run / "views.json").read_text(encoding="utf-8")))
-        weak = R.needs_refine
+        scene = PB.build_run(run)
+        needs = None
         if refine_near is not None:
-            def chosen(cube, _near=tuple(refine_near)):
-                return math.dist(G.map_to_base(cube["map_cm"][0] / 100, cube["map_cm"][1] / 100), _near) < 0.04
-            R.needs_refine = chosen
-        try:
-            with G.Session() as lease:
-                if bins_design:
-                    R.use_bins(R.locate_bins(run, bins_design))  # look poses keep off the bins; blocks in them are done
-                scene = R.build_scene(run)
-                R.use_registration(scene["registration"])
-                if refine_max and not isinstance(refine, dict) and refine_near is None:
-                    # 2026-12-04：近看是扫描耗时的大头（实机 5 个视角 175 s、约 35 s/个）。只补最弱的
-                    # 前 N 块（score/coverage 升序），其余块用整场视角的结果；0 = 全补（原行为）。
-                    weak_list = [c for c in scene["cubes"] if R.needs_refine(c)]
-                    weak_list.sort(key=lambda c: (float(c.get("score") or 0.0), float(c.get("coverage") or 0.0)))
-                    keep = {id(c) for c in weak_list[:int(refine_max)]}
-                    R.needs_refine = lambda cube, _keep=keep: id(cube) in _keep
-                if isinstance(refine, dict):
-                    from pipeline.observation import refine_bounded
-                    refine_bounded(run, scene, lease, refine)
-                else:
-                    R.refine(run, scene, lease)
-        finally:
-            R.needs_refine = weak
+            def needs(cube, _near=tuple(refine_near), _reg=scene.get("registration")):
+                return math.dist(OB.map_to_base(cube["map_cm"], _reg), _near) < 0.04
+        elif refine_max and not isinstance(refine, dict):
+            # 2026-12-04：近看是扫描耗时的大头（实机 5 个视角 175 s、约 35 s/个）。只补最弱的
+            # 前 N 块（score/coverage 升序），其余块用整场视角的结果；0 = 全补（原行为）。
+            weak_list = [c for c in scene["cubes"] if PB.needs_refine(c)]
+            weak_list.sort(key=lambda c: (float(c.get("score") or 0.0), float(c.get("coverage") or 0.0)))
+            keep = {id(c) for c in weak_list[:int(refine_max)]}
+            needs = lambda cube, _keep=keep: id(cube) in _keep
+        located = OB._bins_in_scan(run, bins_design)   # look poses keep off the bins; blocks in them are done
+        if isinstance(refine, dict):
+            OB.refine_bounded(run, scene, hw=hw, options=refine)
+        else:
+            OB.refine(run, scene, hw=hw, needs_refine=needs, bins=located, speed_deg_s=speed)
         refined = len(json.loads((run / "views.json").read_text(encoding="utf-8"))) - before
     views = json.loads((run / "views.json").read_text(encoding="utf-8"))
-    out = dict(scan_dir=str(run), console=url, views=len(views), refine_views=refined,
+    out = dict(scan_dir=str(run), hardware=hw.url, views=len(views), refine_views=refined,
                observe=observe if isinstance(observe, str) else observe.get("name"),
                bin_views=(run / "bin_views.json").exists())
     sess.log("scan", **out)
@@ -150,17 +124,16 @@ def locate(sess: FlowSession, scan_dir: str | Path | None = None, bins_design: s
 
     Blocks: src/perception/blocks.py (orthophoto + detector + stickers). Bins: src/perception/bins.py from the bin
     views, else their planned places."""
-    import run as R
+    from . import observe as OB
     t = tuning or planning.tuning.default()
     run_dir = Path(scan_dir) if scan_dir else sess.file("scan")
-    scene = R.build_scene(run_dir)
+    scene = PB.build_run(run_dir)
     if (run_dir/'bounded_observation.json').exists():
-        from pipeline.observation import weak
         for cube in scene.get('cubes', []):
-            cube.update(position_source='scan', confirmation='uncertain' if weak(cube) else 'confirmed')
+            cube.update(position_source='scan', confirmation='uncertain' if OB.weak(cube) else 'confirmed')
             if cube['confirmation'] == 'confirmed':
                 cube['last_seen_at'] = time.time()
-    found = R.locate_bins(run_dir, bins_design) if bins_design else None
+    found = OB._bins_in_scan(run_dir, bins_design) if bins_design else None
     out = dict(scan_dir=str(run_dir), **PB.located(scene, t, found, apply_registration_yaw))
     objects = out["objects"]
     sess.save("located.json", out)

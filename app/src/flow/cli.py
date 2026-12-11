@@ -6,12 +6,13 @@ unless an input is given explicitly.
     python src/flow/cli.py plan    --session data/flow/S --pick b3 --to-bin bin2      (or --to-table X Y [--yaw D])
     python src/flow/cli.py plan    --session data/flow/S --task task.json --map external_map.json
     python src/flow/cli.py execute --session data/flow/S                     (dry run: nothing moves)
-    python src/flow/cli.py execute --session data/flow/S --really [--console http://127.0.0.1:8770]
-    python src/flow/cli.py scan    --session data/flow/S --really [--console URL] [--bins D]
+    python src/flow/cli.py execute --session data/flow/S --really [--hardware http://127.0.0.1:8770]
+    python src/flow/cli.py scan    --session data/flow/S --really [--hardware URL] [--bins D]
     python src/flow/cli.py verify  --session data/flow/S --after data/flow/S2/located.json
 
-scan and execute --really move the arm; on the real console they ask for an on-site confirmation first
-(docs/05 hardware safety boundary). The simulator console is http://127.0.0.1:8770.
+scan and execute --really move the arm; on the real arm they ask for an on-site confirmation first
+(docs/05 hardware safety boundary). Both go through the hardware service (`/api/v1`): --hardware, else
+$ARM_HARDWARE, else the forward on 127.0.0.1:18766.
 """
 
 from __future__ import annotations
@@ -36,7 +37,7 @@ def main(argv=None) -> int:
         sp.add_argument("--session", help="session directory (default: a new data/flow/<stamp>)")
         if name in ("scan", "execute"):
             sp.add_argument("--really", action="store_true", help="move the arm")
-            sp.add_argument("--console", help="console URL (default console_step.BASE, the real arm)")
+            sp.add_argument("--hardware", help="hardware service URL (default ARM_HARDWARE, else the forward)")
         if name in ("scan", "locate"):
             sp.add_argument("--bins", help="bin design, e.g. bins_acrylic_v2_pair")
     sub.choices["locate"].add_argument("--scan", help="scan directory (default <session>/scan)")
@@ -64,7 +65,8 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     sess = FlowSession(a.session)
     if a.stage == "scan":
-        out = ST.scan(sess, a.console, a.bins, a.really)
+        from hardware.client import Client
+        out = ST.scan(sess, a.bins, a.really, hw=Client(a.hardware))
     elif a.stage == "locate":
         out = ST.locate(sess, a.scan, a.bins, a.apply_yaw)
         out = dict(objects=[{k: o[k] for k in ("name", "kind", "class", "centre_m", "yaw_deg", "sigma_xy_m")}
@@ -84,7 +86,7 @@ def main(argv=None) -> int:
         out = dict(ok=out["ok"], steps=[f"{s['plan']}:{s['name']} {s['command']}" for s in out["steps"]],
                    reasons=out["reasons"][:6])
     elif a.stage == "execute":
-        out = EX.execute(sess, a.plan, url=a.console, really=a.really, stop_after=a.stop_after)
+        out = EX.execute(sess, a.plan, url=a.hardware, really=a.really, stop_after=a.stop_after)
     else:
         out = ST.verify(sess, a.after, a.before, a.plan, a.tolerance)
     print(json.dumps(out, ensure_ascii=False, indent=1, default=str))

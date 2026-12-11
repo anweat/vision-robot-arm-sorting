@@ -522,7 +522,7 @@ def plan(ctx: Context, to="by_class", table_m=None, start=None, tuning=None, on=
     if name in ctx.tower and name != ctx.tower[-1]:
         return Outcome('rejected', '不能从已知塔的中间取块')
     if to == "by_class":
-        from pipeline.bin_routing import scene_bin, capacity
+        from perception.bin_routing import scene_bin, capacity
         cls = ctx.block.get("class")
         if current.get("class_uncertain") or not cls:
             # 2026-12-04 实机：蓝色块被弱判成 kitchen 0.222 直接进了厨余桶。类别不确定就不硬分。
