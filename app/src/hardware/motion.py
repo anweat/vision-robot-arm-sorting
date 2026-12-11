@@ -136,6 +136,34 @@ class Motion:
             raise _as_error(exc) from exc
         return out
 
+    # ---- precise readback and the touch probe (doc 55 流6) -----------------------------------------------
+    def precise(self) -> dict:
+        """Read-only: joint angles from the raw servo position, ~0.1° rather than whole degrees. Nothing moves."""
+        try:
+            return self.control.precise()
+        except ValueError as exc:
+            raise _as_error(exc) from exc
+
+    def touch(self, body: dict) -> dict:
+        """Lower the tip straight down until something holds it. **Moves the arm**; the caller must hold the lease."""
+        allowed = {"owner", "max_cm", "step_mm", "stall_mm", "after", "lock_j2"}
+        unknown = set(body) - allowed
+        if unknown:
+            raise HardwareError("bad_request", f"不认识的字段：{', '.join(sorted(unknown))}")
+        for key in ("max_cm", "step_mm", "stall_mm"):
+            if key in body and not _number(body[key]):
+                raise HardwareError("bad_request", f"{key} 必须是数字")
+        if "after" in body and (isinstance(body["after"], bool) or not isinstance(body["after"], int)):
+            raise HardwareError("bad_request", "after 必须是整数")
+        if not isinstance(body.get("lock_j2", False), bool):
+            raise HardwareError("bad_request", "lock_j2 必须是 true/false")
+        self._held(body.get("owner"))
+        try:
+            return self.control.touch(body["owner"], body.get("max_cm", 3.0), body.get("step_mm", 1.0),
+                                      body.get("stall_mm", 3.0), body.get("after", 3), body.get("lock_j2", False))
+        except Exception as exc:                                  # noqa: BLE001  carries the code the caller acts on
+            raise _as_error(exc) from exc
+
     # ---- moves -----------------------------------------------------------------------------------------
     @staticmethod
     def _check(body: dict) -> None:
