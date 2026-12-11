@@ -155,20 +155,17 @@ class FlowRunTest(Base):
         with self.assertRaises(RuntimeError):
             SP.scan(ctx)
 
-    def test_a_flow_process_registers_on_the_planners_map(self):
-        """Z1.6（52）：不设 ARM_MAP 时，流程进程的配准原本退回 v2，规划却用 v4。"""
+    def test_the_default_sheet_is_the_planners_map(self):
+        """参4：缺省地图改成 v4，和 motion_planning.json 的 map 一致（Z1.6 的配准/规划不一致随之消失）。"""
         import os
         import subprocess
-        code = ("import os, runpy, sys; sys.argv = ['orchestrator', '--help']\n"
-                "try: runpy.run_path(sys.argv_path, run_name='__main__')\n"
-                "except SystemExit: pass\n"
-                "import map_registration as M; print(os.environ['ARM_MAP'], M.DEFAULT_MAP.stem)")
-        code = code.replace("sys.argv_path", repr(str(ROOT / "src" / "flow" / "orchestrator.py")))
+        code = ("import sys; sys.path.insert(0, 'src/spatial'); import map_registration as M; "
+                "print(M.DEFAULT_MAP.stem)")
         env = {k: v for k, v in os.environ.items() if k != "ARM_MAP"}
         out = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=120,
                              cwd=str(ROOT))
         planner_map = json.loads((ROOT / "config" / "motion_planning.json").read_text(encoding="utf-8"))["map"]
-        self.assertEqual(out.stdout.split()[-2:], [planner_map, planner_map], out.stderr[-2000:])
+        self.assertEqual(out.stdout.strip(), planner_map, out.stderr[-2000:])
 
     def test_a_scan_that_fails_midway_returns_to_the_observe_pose(self):
         """Z1.2（52）：2026-12-03 实机扫描中途出错，臂停在最后一个近看位，下一步 grasp 因起点偏 14° 被拒。"""

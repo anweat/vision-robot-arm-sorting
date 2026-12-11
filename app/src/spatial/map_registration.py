@@ -1,6 +1,6 @@
 """Camera pose from the printed table map, and pixel <-> table conversions.
 
-The map (config/map_a4_v2.json, made by dev/tools/make_map.py) defines a right-handed
+The map (config/map_a4_v4.json, made by dev/tools/make_map.py) defines a right-handed
 frame on the table: X to the arm's right, Y away from the arm, Z up, origin at the
 centre of the page's near edge. The arm base frame is the same frame shifted by the
 placement offsets in the JSON (measured by hand; verify on site).
@@ -22,9 +22,9 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-# The map the pipeline and the simulation assume is on the table: ARM_MAP=map_a4_v4 (a config/ name) picks another
-# printed sheet, the default is the calibrated A4 v2. Everything that reads DEFAULT_MAP follows it.
-DEFAULT_MAP = ROOT / "config" / f"{os.environ.get('ARM_MAP', 'map_a4_v2')}.json"
+# The sheet on the table is the two-bin A4 layout, v4 (doc 55 参4：与 motion_planning.json 的 map 一致).
+# ARM_MAP=<name> picks another printed sheet; everything that reads DEFAULT_MAP follows it.
+DEFAULT_MAP = ROOT / "config" / f"{os.environ.get('ARM_MAP', 'map_a4_v4')}.json"
 
 
 class TableMap:

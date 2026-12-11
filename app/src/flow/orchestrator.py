@@ -38,13 +38,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "src" / "tools"))
 
-if __name__ == "__main__":
-    # Z1.6 (docs/current/52): a flow process registers the scan against the sheet the planner uses. ARM_MAP unset
-    # made the registration (spatial/map_registration.py) fall back to map_a4_v2 -- the frozen pipeline's sheet --
-    # while planning used map_a4_v4. Only for a flow process: the old pipeline and its tests keep v2.
-    import os
-    os.environ.setdefault("ARM_MAP", json.loads((ROOT / "config" / "motion_planning.json")
-                                                .read_text(encoding="utf-8"))["map"])
+# 配准用的地图就是规划用的那张：缺省已是 map_a4_v4（doc 55 参4），不再在这里改 ARM_MAP。
 
 from flow import actions as A                   # noqa: E402
 from flow import miniyaml                       # noqa: E402

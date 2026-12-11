@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 from core import Controller, ROOT, safe_arm, RevisionConflict
 from camera import Camera
 from calibration import fit, project
+from map_registration import DEFAULT_MAP
 
 WEB = Path(__file__).parent / 'web'
 
@@ -45,7 +46,7 @@ class App:
         return dict(hand_eye=json.loads((ROOT/'config/calibration/hand_eye.json').read_text()),
                     intrinsics=json.loads((ROOT/'config/calibration/camera_intrinsics.json').read_text()),
                     keep_out=safe_arm.workspace.load_keep_out(cfg),
-                    map=json.loads((ROOT/'config/map_a4_v2.json').read_text()))
+                    map=json.loads(DEFAULT_MAP.read_text()))
 
     def record_step(self, kind, goal, observed):
         """Called by the controller after each verified step; saves frames taken after the step."""
