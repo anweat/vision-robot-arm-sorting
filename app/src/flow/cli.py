@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from flow import execute as EX         # noqa: E402
 from flow import stages as ST          # noqa: E402
 from flow.session import FlowSession   # noqa: E402
 
@@ -83,7 +84,7 @@ def main(argv=None) -> int:
         out = dict(ok=out["ok"], steps=[f"{s['plan']}:{s['name']} {s['command']}" for s in out["steps"]],
                    reasons=out["reasons"][:6])
     elif a.stage == "execute":
-        out = ST.execute(sess, a.plan, a.console, a.really, stop_after=a.stop_after)
+        out = EX.execute(sess, a.plan, url=a.console, really=a.really, stop_after=a.stop_after)
     else:
         out = ST.verify(sess, a.after, a.before, a.plan, a.tolerance)
     print(json.dumps(out, ensure_ascii=False, indent=1, default=str))

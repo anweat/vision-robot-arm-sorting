@@ -10,7 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from flow import stages as ST  # noqa: E402
+from flow import execute as EX  # noqa: E402
+from flow import stages as ST   # noqa: E402
 from flow.session import FlowSession  # noqa: E402
 
 LOCATED = dict(objects=[
@@ -38,7 +39,7 @@ class FlowTest(unittest.TestCase):
         self.assertTrue(p["ok"], p["reasons"])
         self.assertEqual([q["kind"] for q in p["plans"]], ["pick", "place", "transit"])
         self.assertEqual(p["steps"][-1]["joints"][:5], ST.OBSERVE)
-        r = ST.execute(self.sess)                                  # dry run: nothing moves
+        r = EX.execute(self.sess)                                  # dry run: nothing moves
         self.assertTrue(r["ok"])
         self.assertEqual(r["backend"], "dry-run")
         rows = [json.loads(line) for line in self.sess.file("execution.jsonl").read_text().splitlines()]
@@ -59,36 +60,36 @@ class FlowTest(unittest.TestCase):
     def test_execute_refuses_a_failed_plan_or_a_moved_arm(self):
         ST.plan(self.sess, dict(pick="b1", to={"table_m": [0.0, 0.05]}))        # inside the platform
         with self.assertRaises(RuntimeError):
-            ST.execute(self.sess)
+            EX.execute(self.sess)
         ST.plan(self.sess, dict(pick="b1", to={"table_m": [-0.05, 0.20]}))
         with self.assertRaises(RuntimeError):
-            ST.execute(self.sess, backend=ST.DryRun([60, 90, 30, 30, 92, 30]))
+            EX.execute(self.sess, backend=EX.DryRun([60, 90, 30, 30, 92, 30]))
 
     def test_a_dry_run_can_stop_part_way(self):
         ST.plan(self.sess, dict(pick="b1", to={"table_m": [-0.05, 0.20]}))
-        r = ST.execute(self.sess, stop_after=3)
+        r = EX.execute(self.sess, stop_after=3)
         self.assertFalse(r["ok"])
         self.assertEqual(r["done"], 3)
 
     def test_a_grip_the_servo_ignored_is_sent_once_more(self):
         """2026-12-03 实机两次：合爪指令发下去了，J6 停在张开值不动（伺服偶发不响应）。execute 要重发一次。"""
 
-        class Forgetful(ST.DryRun):
+        class Forgetful(EX.DryRun):
             def __init__(self, start6, ignore=1):
                 super().__init__(start6)
                 self.ignore, self.grips = ignore, 0
 
-            def gripper(self, action, j6, preclose_j6=None):
+            def gripper(self, action, j6, preclose_j6=None, speed_deg_s=None):
                 if action == "grip":
                     self.grips += 1
                     if self.grips <= self.ignore:
                         return "ignored"            # 伺服吞了这条命令：pose 不变
-                return super().gripper(action, j6, preclose_j6=preclose_j6)
+                return super().gripper(action, j6, preclose_j6=preclose_j6, speed_deg_s=speed_deg_s)
 
         p = ST.plan(self.sess, dict(pick="b1", to={"table_m": [-0.05, 0.20]}))
         self.assertTrue(p["ok"], p["reasons"])
         arm = Forgetful(list(ST.OBSERVE) + [30])
-        r = ST.execute(self.sess, backend=arm)
+        r = EX.execute(self.sess, backend=arm)
         self.assertTrue(r["ok"], r.get("stopped"))
         self.assertEqual(arm.grips, 2)              # 第一次被吞，重发一次
         rows = [json.loads(line) for line in self.sess.file("execution.jsonl").read_text().splitlines()]
@@ -109,14 +110,14 @@ class FlowTest(unittest.TestCase):
                 out[1] = max(prev[1], cmd[1] - 2.0)
             return out
 
-        r = ST.execute(self.sess, backend=ST.DryRun(list(ST.OBSERVE) + [30], tracking=short))
+        r = EX.execute(self.sess, backend=EX.DryRun(list(ST.OBSERVE) + [30], tracking=short))
         self.assertTrue(r["ok"], r)
         rows = [json.loads(line) for line in self.sess.file("execution.jsonl").read_text().splitlines()]
         moves = [row for row in rows if row["event"] == "step" and row["kind"] == "move"]
         self.assertTrue(any(row.get("settle") for row in moves))
         for row in moves:
             self.assertLess(max(abs(a - b) for a, b in zip(row["readback"][:5], row["command"][:5])), 1.5, row)
-        r = ST.execute(self.sess, backend=ST.DryRun(list(ST.OBSERVE) + [30], tracking=short), settle=False)
+        r = EX.execute(self.sess, backend=EX.DryRun(list(ST.OBSERVE) + [30], tracking=short), settle=False)
         rows = [json.loads(line) for line in self.sess.file("execution.jsonl").read_text().splitlines()]
         last = [row for row in rows if row["event"] == "step" and row["kind"] == "move"][-len(moves):]
         self.assertTrue(any(max(abs(a - b) for a, b in zip(row["readback"][:5], row["command"][:5])) >= 2 - 1e-9

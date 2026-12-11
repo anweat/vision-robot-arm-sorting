@@ -7,8 +7,7 @@ previous step's files (`orchestrator.py --step grasp --session S --block b3`).
 
 The arm is moved through the hardware service (doc 55 流4): observation by flow/observe.py (scan / bin views /
 close looks / tall-tower views) and execution by flow/execute.py (`motion/run`), both on `hardware/client.py`.
-src/flow/stages.py keeps its console-based copies for going back; `locate` / `build_map` / `plan` / `verify` are
-offline and still come from there.
+`locate` / `build_map` / `plan` / `verify` are offline and still come from flow/stages.py.
 
 | step     | moves the arm | results                                   |
 |----------|---------------|-------------------------------------------|

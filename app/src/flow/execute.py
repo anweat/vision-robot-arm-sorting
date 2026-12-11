@@ -11,7 +11,8 @@ correction. What the move changed:
   * a lost connection is not the flow's business: `Arm.run` asks again with the same `request_id`, which the
     board never runs twice. This module never retries a move on its own.
 
-`stages.py` keeps its own copy until 流4 rewires steps.py and orchestrator.py to this module.
+`stages.py` no longer keeps a copy (流4): `DryRun`, `Console`, `_settle`, its `execute`, `_run_continuous` and
+`_correct_held` are gone, and `OBSERVE` / `settle_settings` now come from `flow/constants.py`.
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ from typing import Callable, Sequence
 
 from . import moves as MV
 from .session import FlowSession, load_json
-from .stages import OBSERVE, settle_settings
+from .constants import OBSERVE, settle_settings
 from .timing import stage
 
 import solve                                        # noqa: E402  (also puts app/src on sys.path)

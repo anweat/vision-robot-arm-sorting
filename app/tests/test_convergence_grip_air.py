@@ -3,13 +3,13 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch, Mock
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 sys.path.insert(0, str(ROOT / 'src/teleop'))
 from core import Controller, SimArm, PlanRejected
-from flow import stages as ST, moves as MV
+from flow import execute as EX, moves as MV
 from flow.session import FlowSession
 from planning import gripper as G
 from test_motion_runs import steps
@@ -70,19 +70,29 @@ class PrecloseTest(unittest.TestCase):
             self.assertIsNone(c.grip)
             self.assertIn('servo 2',c.error)
 
-    def test_unsupported_console_preflight_sends_no_plan_motion(self):
-        backend=ST.Console.__new__(ST.Console)
-        backend.cs=Mock();backend.cs.status.return_value={'motion_options':{}}
-        backend.session=Mock();backend.original_speed=None
-        backend.session.__exit__=Mock()
-        backend.motion_timings=[]
-        ss=steps();ss[3]['preclose_j6']=125
-        plan=dict(ok=True,task=dict(start=ss[0]['command'][:5]),steps=ss)
-        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(RuntimeError,'no plan motion'):
-            ST.execute(FlowSession(tmp),plan,backend=backend,correct=False)
-        backend.session.pose.assert_not_called()
-        backend.session.grip.assert_not_called()
-        backend.session.__exit__.assert_called_once()
+    def test_a_preclose_the_plan_cannot_have_sends_no_plan_motion(self):
+        """流4：控制台那层“不支持预合”的预检没有了（motion/run 的 gripper/preclose_deg 本来就有），预合改成计划层
+        校验：写错步骤或高于合爪角的 preclose_j6，在发出任何动作之前就报错。"""
+        calls = []
+
+        class Backend(EX.DryRun):
+            def move(self, *a, **k):
+                calls.append(a)
+                return super().move(*a, **k)
+
+            def gripper(self, *a, **k):
+                calls.append(a)
+                return super().gripper(*a, **k)
+
+            def trajectory(self, *a, **k):
+                calls.append(a)
+                return super().trajectory(*a, **k)
+
+        ss = steps(); ss[3]['preclose_j6'] = 140           # above the grip's own J6 command (133)
+        plan = dict(ok=True, task=dict(start=ss[0]['command'][:5]), steps=ss)
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaisesRegex(ValueError, 'preclose_j6'):
+            EX.execute(FlowSession(tmp), plan, backend=Backend(ss[0]['command']), correct=False)
+        self.assertEqual(calls, [])
 
 
 class OpeningTest(unittest.TestCase):
@@ -132,30 +142,19 @@ class AirTest(unittest.TestCase):
         self.assertFalse(MV.is_air(ss[2],prefixes));self.assertFalse(MV.is_air(ss[7],prefixes))
 
     def test_air_does_not_resend_and_descend_keeps_normal_correction(self):
-        class Backend(ST.DryRun):
+        class Backend(EX.DryRun):
             def execution_policy(self,policy):pass
         ss=steps()
         plan=dict(ok=True,task=dict(start=ss[0]['command'][:5]),steps=ss,
                   tuning=dict(values=dict(execute=dict(air=dict(enabled=True,speed='max',step_prefixes=['carry','back off','transit'])))))
         def lag(previous,cmd):return [v-1.6 if i==1 else v for i,v in enumerate(cmd)]
         with tempfile.TemporaryDirectory() as tmp:
-            out=ST.execute(FlowSession(tmp),plan,backend=Backend(ss[0]['command'],tracking=lag),correct=False)
+            out=EX.execute(FlowSession(tmp),plan,backend=Backend(ss[0]['command'],tracking=lag),correct=False)
         self.assertTrue(out['ok'])
         air=[r for r in out['rows'] if r['execution_policy']=='air']
         self.assertTrue(air)
         self.assertTrue(all(not r.get('settle') for r in air))
         self.assertTrue(any(r.get('settle') for r in out['rows'] if r['name']=='descend'))
-
-    def test_speed_is_restored_on_close_but_manual_changes_are_preserved(self):
-        for current,expected in [(40,True),(6,False)]:
-            with self.subTest(current=current):
-                c=ST.Console.__new__(ST.Console)
-                c.original_speed=20;c.applied_speed=40;c.cs=Mock();c.session=Mock()
-                c.cs.status.return_value={'speed':{'value':current}}
-                c.session.__exit__=Mock()
-                c.close()
-                self.assertEqual(c.session._post.called,expected)
-                c.session.__exit__.assert_called_once()
 
 
 if __name__=='__main__':unittest.main()

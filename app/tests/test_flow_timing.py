@@ -1,4 +1,4 @@
-"""SP1 clocks reconcile at the controller, backend, and continuous-run boundary."""
+"""SP1 clocks: the controller's own segments, and the timing the flow logs (the board's, doc 55 流4)."""
 import json
 import sys
 import tempfile
@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT / 'src'))
 sys.path.insert(0, str(ROOT / 'src/teleop'))
 from core import Controller, SimArm
 from server import App
-from flow import stages as ST
+from flow import execute as EX
 from flow.session import FlowSession
 from test_motion_runs import steps
 
@@ -56,25 +56,40 @@ class TimingTest(unittest.TestCase):
             self.assertEqual(segments[0]['speed_deg_s'], 20.)
             self.assertEqual(segments[1]['speed_deg_s'], 30.)
 
-    def test_steps_and_continuous_reconcile_without_fake_controller_samples(self):
+    def test_steps_and_continuous_log_the_boards_timing_and_no_fake_samples(self):
+        class Timed(EX.DryRun):
+            """motion/run answers with its own timing (hardware/motion.py `Job.timing`); the flow copies that
+            instead of timing the RPCs itself."""
+
+            def move(self, cmd5, speed_deg_s=None, settle=None):
+                return dict(super().move(cmd5, speed_deg_s=speed_deg_s, settle=settle),
+                            timing=dict(total_s=0.25, segment_count=1))
+
+            def trajectory(self, waypoints, stops=(), speed_deg_s=None, settle=None):
+                return dict(super().trajectory(waypoints, stops, speed_deg_s=speed_deg_s, settle=settle),
+                            timing=dict(total_s=0.75, segment_count=len(waypoints)))
+
         for mode in ('steps', 'continuous'):
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
                 ss = steps()
                 plan = dict(ok=True, task=dict(start=ss[0]['command'][:5]), steps=ss)
-                out = ST.execute(FlowSession(tmp), plan, backend=ST.DryRun(ss[0]['command']),
+                out = EX.execute(FlowSession(tmp), plan, backend=Timed(ss[0]['command']),
                                  motion=mode, correct=False)
                 self.assertTrue(out['ok'])
                 metered = [r for r in out['rows'] if 'timing' in r]
+                self.assertTrue(metered)
                 for row in metered:
-                    t = row['timing']
-                    parts = sum(t[k] for k in ('command_rpc_s', 'readback_rpc_s', 'other_s'))
-                    self.assertAlmostEqual(parts, t['total_s'], delta=2e-6)
-                    self.assertIsNone(t['controller'])
-                    self.assertIsNone(t['speed_deg_s'])
-                    self.assertEqual(row['seconds'], t['total_s'])
+                    self.assertGreater(row['timing']['total_s'], 0)
+                    self.assertNotIn('controller', row['timing'])                # no fake controller samples
+                    if mode == 'steps':
+                        self.assertEqual(row['seconds'], row['timing']['total_s'])   # the board's seconds, not a local clock
                 if mode == 'continuous':
-                    self.assertLess(len(metered), len(ss))
-                    self.assertTrue(all('timing_run' in r for r in out['rows'] if 'timing' not in r))
+                    self.assertLess(len(metered), len(ss))                       # one submission, one timing
+                    runs = [r for r in out['rows'] if 'run' in r]
+                    self.assertTrue(runs)
+                    self.assertTrue(all('timing_run' in r for r in runs))
+                else:
+                    self.assertEqual(len(metered), sum(1 for s in ss if s['kind'] == 'move'))
                 events = [json.loads(s) for s in Path(tmp, 'flow.jsonl').read_text(encoding='utf-8').splitlines()]
                 self.assertEqual(events[-1]['phase'], 'execute')
                 self.assertTrue(events[-1]['ok'])
@@ -82,7 +97,7 @@ class TimingTest(unittest.TestCase):
     def test_failed_stage_is_timed_and_does_not_become_success(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(RuntimeError):
-                ST.execute(FlowSession(tmp), dict(ok=False, reasons=['rejected']))
+                EX.execute(FlowSession(tmp), dict(ok=False, reasons=['rejected']))
             event = json.loads(Path(tmp, 'flow.jsonl').read_text(encoding='utf-8'))
             self.assertFalse(event['ok'])
             self.assertGreaterEqual(event['seconds'], 0)
@@ -94,10 +109,11 @@ class TimingTest(unittest.TestCase):
             ss = steps()
             plan = dict(ok=True, task=dict(start=ss[0]['command'][:5]), steps=ss)
             with self.assertRaisesRegex(RuntimeError, 'transport failure'):
-                ST.execute(FlowSession(tmp), plan, backend=ST.DryRun(ss[0]['command'], tracking=fail))
+                EX.execute(FlowSession(tmp), plan, backend=EX.DryRun(ss[0]['command'], tracking=fail))
             rows = [json.loads(s) for s in Path(tmp, 'execution.jsonl').read_text(encoding='utf-8').splitlines()]
             self.assertEqual(rows[-2]['event'], 'execution_fault')
-            self.assertGreaterEqual(rows[-2]['timing']['command_rpc_s'], 0)
+            self.assertIn('transport failure', rows[-2]['reason'])
+            self.assertFalse(rows[-2]['ok'])
             self.assertFalse(rows[-1]['ok'])
 
 
