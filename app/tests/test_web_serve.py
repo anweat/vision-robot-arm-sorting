@@ -420,7 +420,8 @@ class PerceptionEndpointTest(unittest.TestCase):
         finally:
             self._post('/api/interact/arm', {'armed': False})
         self.assertEqual((status, reply['status']), (200, 'rejected'))
-        self.assertIn('控制台', reply['reason'])
+        # 归3 之后「开始」只走硬件服务：没有硬件服务就拒绝（旧控制台不再是执行侧）
+        self.assertIn('硬件服务', reply['reason'])
 
     def test_bad_input_is_409(self):
         self.assertEqual(self._post('/api/interact/gesture', {'label': 'wave', 'confidence': 0.9})[0], 409)
@@ -502,7 +503,7 @@ class FlowEndpointTest(unittest.TestCase):
 
 
 class StartTaskChoiceTest(unittest.TestCase):
-    """「开始」默认跑已验证的旧流水线；--task flow 才跑分步编排器（文档 34 §4.2）。"""
+    """「开始」只跑分步编排器：旧流水线已归档（doc 55 归3），--task pipeline 不再存在。"""
 
     class _Console:
         base = 'http://127.0.0.1:8770'
@@ -516,11 +517,10 @@ class StartTaskChoiceTest(unittest.TestCase):
         def poll(self):
             return None
 
-    def started(self, task, pipeline_args=(), hardware='http://127.0.0.1:8771'):
+    def started(self, hardware='http://127.0.0.1:8771'):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         state = S.State(Path(tmp.name) / 'log.jsonl', console=self._Console(), hardware=hardware)
-        state.task, state.pipeline_args = task, list(pipeline_args)
         state.flow_out = None
         seen = {}
 
@@ -536,20 +536,13 @@ class StartTaskChoiceTest(unittest.TestCase):
             S.subprocess.Popen = real
         return reply, seen['cmd']
 
-    def test_the_default_start_runs_the_verified_pipeline_with_its_options(self):
-        reply, cmd = self.started('pipeline', ['--bins', 'bins_acrylic_v2_pair'])
+    def test_the_start_runs_the_step_flow(self):
+        reply, cmd = self.started()
         self.assertTrue(reply['ok'])
-        self.assertEqual(reply['task'], 'pipeline')
-        self.assertEqual(Path(cmd[1]), ROOT / 'src' / 'pipeline' / 'task.py')
-        self.assertEqual(cmd[2:4], ['--console', 'http://127.0.0.1:8770'])
-        self.assertEqual(cmd[-2:], ['--bins', 'bins_acrylic_v2_pair'])
-        self.assertNotIn('--really', cmd)
-
-    def test_the_step_flow_is_still_there_when_asked_for(self):
-        reply, cmd = self.started('flow')
         self.assertEqual(reply['task'], 'flow')
         self.assertEqual(Path(cmd[1]), ROOT / 'src' / 'flow' / 'orchestrator.py')
         self.assertIn('--really', cmd)
+        self.assertEqual(cmd[cmd.index('--script') + 1], 'config/flows/sort.yaml')
         # 流9：新流程走 /api/v1，不再把旧控制台的地址交给编排器
         self.assertEqual(cmd[cmd.index('--hardware') + 1], 'http://127.0.0.1:8771')
         self.assertNotIn('--console', cmd)
