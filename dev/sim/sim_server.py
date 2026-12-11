@@ -25,6 +25,7 @@ and every call listed and runnable. The old console page is still served at / as
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import secrets
 import sys
@@ -40,6 +41,7 @@ ROOT = Path(__file__).resolve().parents[2]
 for sub in ("vision", "sim", "teleop", "tools", "interact"):
     sys.path.insert(0, str(ROOT / "dev" / sub))
     sys.path.insert(0, str(ROOT / "app" / "src" / sub))
+sys.path.insert(0, str(ROOT / "app" / "src"))
 
 import server as console  # noqa: E402  (app/src/teleop/server.py)
 from camera import Camera  # noqa: E402
@@ -50,6 +52,12 @@ import intents as I  # noqa: E402  (app/src/interact)
 import log_contract as L  # noqa: E402
 import render as R  # noqa: E402
 import world as W  # noqa: E402
+
+# hardware service v1 protocol —— 仿1 让仿真能走新协议
+import hardware.motion as HM_motion  # noqa: E402
+import hardware.models as HM_models  # noqa: E402
+import hardware.server as HM_server  # noqa: E402
+from hardware import HardwareError  # noqa: E402
 
 
 # the arm's thinned course meshes (dev/sim/web_meshes.py): a copy regenerated on this machine (data/sim, from the STLs
@@ -169,6 +177,35 @@ class SimApp(console.App):
         self.interaction = I.Interaction(self.run_command)
         self.locator = SimLocator(controller, camera, controller.directory, self.detect)
         threading.Thread(target=self.locator.run, daemon=True).start()
+
+        # ---- 仿1：把仿真组件包装成 hardware service v1 ----
+        # Motion：直接用 hardware.motion.Motion 包装 Controller（租约/作业队列/request_id 去重全有）
+        self._motion = HM_motion.Motion(controller)
+
+        # Models：只接 blocks4（仿真里用的就是它），official/gesture 标 unavailable
+        def _sim_blocks4():
+            run, draw, about = HM_models._blocks4()        # 复用 hardware 包的 blocks4 loader
+            # 但 sim_server.py 自己也有 detector，让两边统一用 sim_server 的
+            # —— 实际仿真时 Hardware.detect 会调 camera.frame() + model.detect()，
+            #    直接复用硬件包的 loader 就好，它会 import blocks_detector，和 sim_server 的是同一个
+            return run, draw, about
+        self._models = HM_models.Models(loaders={"blocks4": _sim_blocks4})
+
+        # Mic：仿真里没有声卡，返回空白 wav + 模拟电平
+        class _SimMic:
+            def info(self):
+                return dict(device="simulation", card=None)
+            def record(self, seconds):
+                import wave, struct, io
+                buf = io.BytesIO()
+                with wave.open(buf, "wb") as w:
+                    w.setnchannels(1); w.setsampwidth(2); w.setframerate(16000)
+                    w.writeframes(b"\x00" * int(seconds * 16000 * 2))
+                return buf.getvalue(), dict(mean_db=-90.0, peak_db=-84.0)
+        self._mic = _SimMic()
+
+        # 组装 Hardware 对象 —— 供 /api/v1/ 路由使用
+        self._hw = HM_server.Hardware(self._motion, self.camera, self._models, self._mic, node="sim")
 
     def detect(self, image, conf=0.25):
         with self.detector_lock:
@@ -385,6 +422,8 @@ def handler(app: SimApp):
             url = urlsplit(self.path)
             path, query = url.path, parse_qs(url.query)
             try:
+                if path.startswith("/api/v1/"):
+                    return self._handle_v1("GET", path[len("/api/v1/"):].split("/"), query)
                 if path in SHELL:
                     name, mime = SHELL[path]
                     self.send((WEB / name).read_bytes(), mime)
@@ -452,6 +491,88 @@ def handler(app: SimApp):
                     super().do_GET()
             except ValueError as exc:
                 self.send({"error": str(exc)}, status=409 if path.startswith("/api/sim/") else 400)
+
+        # ---- POST -----------------------------------------------------------------------------------------
+        def do_POST(self):
+            url = urlsplit(self.path)
+            path, query = url.path, parse_qs(url.query)
+            try:
+                if path.startswith("/api/v1/"):
+                    return self._handle_v1("POST", path[len("/api/v1/"):].split("/"), query)
+                # 其他 POST（旧 /api/* 控制台、/api/sim/*、/api/interact/*、/api/scene/*）走父类
+                return super().do_POST()
+            except ValueError as exc:
+                self.send({"error": str(exc)}, status=409 if path.startswith("/api/sim/") else 400)
+            except HardwareError as exc:
+                self.send({"error": exc.to_dict()}, status=exc.status)
+
+        # ---- /api/v1/ 路由（仿1） ---------------------------------------------------------------------------
+        def _handle_v1(self, method: str, path: list, query: dict):
+            """硬件服务 v1 协议的路由分发；完全复刻 hardware/server.py 的路由表，
+            但输出用 sim_server 的 send() 方法（自带 CORS/JSON 处理）。"""
+            hw = app._hw
+            q = {k: v[-1] for k, v in query.items()}
+            try:
+                if method == "GET":
+                    if path == ["info"]:
+                        return self.send(hw.info())
+                    if path == ["motion", "state"]:
+                        return self.send(hw.motion.state())
+                    if path[:2] == ["motion", "run"] and len(path) == 3:
+                        wait_s = float(q.get("wait_s", "0"))
+                        return self.send(hw.motion.query(path[2], wait_s))
+                    if path == ["camera", "frame"]:
+                        after = float(q["after"]) if "after" in q else None
+                        f = hw.camera.frame(after)
+                        return self.send(f.jpeg, "image/jpeg", extra=(
+                            ("X-Frame-Time", f"{f.stamp:.6f}"), ("X-Frame-Seq", str(f.seq))))
+                    if path == ["models"]:
+                        return self.send(dict(models=hw.models.info()))
+                    if path[0] == "models" and len(path) == 3 and path[2] in ("detect", "image"):
+                        after = float(q["after"]) if "after" in q else None
+                        conf = float(q.get("conf", str(HM_models.CONF)))
+                        r, jpeg = hw.detect(path[1], after, conf)
+                        if path[2] == "image":
+                            drawn = hw.models.get(path[1]).draw(
+                                HM_models.decode(jpeg), r["results"])
+                            ok, buf = cv2.imencode(".jpg", drawn)
+                            return self.send(buf.tobytes(), "image/jpeg", extra=(
+                                ("X-Frame-Time", f"{r['stamp'] or 0:.6f}"), ("X-Frame-Seq", str(r["seq"] or 0))))
+                        return self.send(dict(r, image_jpeg_b64=base64.b64encode(jpeg).decode()))
+                    return self.send({"error": f"没有接口 GET {'/'.join(path)}"}, status=404)
+
+                # POST
+                # 先读请求体（JSON 或图片）
+                try:
+                    n = int(self.headers.get("Content-Length", 0))
+                except ValueError:
+                    n = 0
+                raw = self.rfile.read(n) if n > 0 else b""
+
+                if path[0] == "models" and len(path) == 3 and path[2] == "detect":
+                    conf = float(q.get("conf", str(HM_models.CONF)))
+                    r, jpeg = hw.detect(path[1], conf=conf, jpeg=raw or None)
+                    return self.send(dict(r, image_jpeg_b64=base64.b64encode(jpeg).decode()))
+                try:
+                    body = json.loads(raw or b"{}")
+                except ValueError as exc:
+                    raise HardwareError("bad_request", f"不是合法 JSON：{exc}") from exc
+                if path == ["motion", "lease"]:
+                    return self.send(hw.motion.lease(body.get("owner"), body.get("action")))
+                if path == ["motion", "run"]:
+                    return self.send(hw.motion.submit(body))
+                if path == ["motion", "stop"]:
+                    return self.send(hw.motion.stop())
+                if path == ["motion", "signal"]:
+                    return self.send(hw.motion.signal(body.get("led"), body.get("beep_ms")))
+                if path == ["mic", "record"]:
+                    seconds = float(body.get("seconds", 3))
+                    wav, level = hw.mic.record(seconds)
+                    return self.send(wav, "audio/wav", extra=(
+                        ("X-Mean-Db", str(level["mean_db"])), ("X-Peak-Db", str(level["peak_db"]))))
+                return self.send({"error": f"没有接口 POST {'/'.join(path)}"}, status=404)
+            except HardwareError as exc:
+                return self.send({"error": exc.to_dict()}, status=exc.status)
 
         def log_stream(self, after: int):
             """Server-sent events: one message per log line, id = seq, so a reconnecting EventSource
