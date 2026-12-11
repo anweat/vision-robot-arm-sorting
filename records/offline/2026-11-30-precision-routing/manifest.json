@@ -1223,7 +1223,7 @@
     },
     {
       "file": "source/dev/tools/release_retreat_check.py",
-      "source": "dev/tools/release_retreat_check.py",
+      "source": "archive/tools/release_retreat_check.py",
       "sha256": "23f89ceef2cb3e8ebc721d44ea6ca3ccd909430c69ac6ba02a3fd2d58a35925b",
       "bytes": 4098
     },

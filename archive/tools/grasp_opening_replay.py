@@ -1,6 +1,6 @@
 """GR3: compare legacy/dense openings on a tower reconstructed from preserved PR8 evidence.
 
-python dev/tools/grasp_opening_replay.py --sources <PR8 stacking-logs/sources> --json report.json
+python archive/tools/grasp_opening_replay.py --sources <PR8 stacking-logs/sources> --json report.json
 Read-only geometry replay. The known two-layer state replaces the flattened yellow detection;
 layer heights are the 3 cm block model, not measured heights. No controller is contacted.
 """

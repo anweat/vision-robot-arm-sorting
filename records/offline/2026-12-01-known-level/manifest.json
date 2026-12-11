@@ -482,7 +482,7 @@
     },
     {
       "file": "source/dev/tools/known_level_check.py",
-      "source": "dev/tools/known_level_check.py",
+      "source": "archive/tools/known_level_check.py",
       "sha256": "3a379e8a587c476b978868f7c73b13508a8309c6323993516d3acbd44b1ac398",
       "bytes": 5300
     },
