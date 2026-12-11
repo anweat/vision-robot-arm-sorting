@@ -30,19 +30,23 @@ import time
 from contextlib import nullcontext
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-for sub in ("", "spatial", "tools", "vision"):
+ROOT = Path(__file__).resolve().parents[3] / "app"
+ARCHIVE = Path(__file__).resolve().parents[1]
+for sub in ("tools",):
+    sys.path.insert(0, str(ARCHIVE / sub))
+for sub in ("", "spatial", "vision"):
     sys.path.insert(0, str(ROOT / "src" / sub))
 
 import dofbot_kinematics as kin  # noqa: E402
 import workspace  # noqa: E402
 from console_step import BASE, ConsoleError, Session, status  # noqa: E402
-from map_registration import DEFAULT_MAP  # noqa: E402
 from perception import look  # noqa: E402
 from perception.paths import HIGH_LEG, Guard  # noqa: E402,F401
 
 CONFIG = json.loads((ROOT / "config" / "arm_limits.json").read_text())
-MAP = json.loads(DEFAULT_MAP.read_text())      # map_a4_v2 unless ARM_MAP names another sheet (map_registration.py)
+# 归档的旧流水线按 v2 纸的码位（归3 后 map_registration 的缺省已是 v4）；ARM_MAP 可以点名别的纸。
+MAP_NAME = os.environ.get("ARM_MAP", "map_a4_v2")
+MAP = json.loads((ROOT / "config" / f"{MAP_NAME}.json").read_text())
 TABLE_Z = CONFIG["keep_out"]["table_surface_z_m"]
 KEEP_OUT = workspace.load_keep_out(CONFIG)   # the platform box (docs/05, refitted 2026-09-25)
 RADIAL_OFFSET = CONFIG["gripper"].get("open_grasp_radial_offset_cm", 1.0) / 100

@@ -56,11 +56,6 @@ def map_to_base(mx: float, my: float) -> tuple[float, float]:
     return mx + dx, my + dy
 
 
-def block_on_map(mx_cm: float, my_cm: float, yaw_deg: float = 0.0, name: str = "block") -> Box:
-    bx, by = map_to_base(mx_cm / 100, my_cm / 100)
-    return block(bx, by, yaw_deg, name)
-
-
 def bin_boxes(centre_xy, yaw_deg: float = 0.0, name: str = "bin", design: str = C.BINS_NAME) -> list[Box]:
     """An open acrylic bin: four walls and its floor plate, so a block can be let go inside it."""
     g = json.loads((C.CONFIG_DIR / f"{design}.json").read_text(encoding="utf-8"))["geometry_mm"]

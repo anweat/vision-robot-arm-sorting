@@ -1,4 +1,4 @@
-"""Stack-aware scan (src/pipeline/stack_scan.py, doc 41) on synthetic views: detector boxes made by projecting known
+"""Stack-aware scan (src/perception/stack.py, doc 41) on synthetic views: detector boxes made by projecting known
 cubes from field-scan and height-view camera poses, no images. Checks the level a block is given, that a table block
 stays on the table when the views cannot tell, the support inferred under a raised block, the in-bin floor and the
 located.json fields the planner reads."""
@@ -7,12 +7,14 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-for sub in ("", "pipeline", "tasks", "tools", "spatial", "vision"):
+for sub in ("", "spatial", "vision"):
     sys.path.insert(0, str(ROOT / "src" / sub) if sub else str(ROOT / "src"))
 
 import numpy as np  # noqa: E402
 
-import stack_scan as SS  # noqa: E402
+from perception import stack as SS  # noqa: E402
+from perception.paths import Guard  # noqa: E402
+from planning import tuning as PT  # noqa: E402
 from camera_model import ArmCamera  # noqa: E402
 from map_registration import TableMap, load_intrinsics  # noqa: E402
 
@@ -106,7 +108,7 @@ class SupportTest(unittest.TestCase):
                  support=None, inferred=True, covered=True, approx=False, in_bin=None, views=0),
             dict(name="s2", level=1, bottom_cm=3.0, map_cm=[0.0, 15.0], yaw_deg=5.0, category="kitchen", score=3.0,
                  support="s1", inferred=False, covered=False, approx=False, in_bin=None, views=4)])
-        loc = SS.located(scene, Path("."))
+        loc = SS.located(scene, PT.default())
         b1, b2 = loc["objects"]
         self.assertEqual((b1["bottom_m"], b2["bottom_m"]), (0.0, 0.03))
         self.assertEqual(b2["support"], "b1")
@@ -123,11 +125,12 @@ class PlanTest(unittest.TestCase):
         base_T_map = np.eye(4)
         base_T_map[:3, 3] = table.offset
         cols = [dict(levels={0: np.array([0.0, 0.17]), 1: np.array([0.0, 0.15]), 2: np.array([0.0, 0.13])}, ids=set())]
-        plan = SS.plan_views(cols, base_T_map, [90, 105, 5, 5, 92, 30], max_views=2)
+        guard = Guard.from_limits()
+        plan = SS.plan_views(cols, base_T_map, [90, 105, 5, 5, 92, 30], guard, max_views=2)
         self.assertTrue(plan)
         self.assertGreaterEqual(max(p["gain"][0] for p in plan), 0.2)
         for p in plan:
-            self.assertTrue(SS.path_ok([90, 105, 5, 5], p["pose"]))
+            self.assertTrue(guard.passable([90, 105, 5, 5], p["pose"]))
 
 
 if __name__ == "__main__":

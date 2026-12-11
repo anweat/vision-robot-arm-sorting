@@ -25,6 +25,8 @@ ROOT = Path(__file__).resolve().parents[2]
 for sub in ("tools", "tasks", "pipeline", "spatial", "vision", "adapters"):
     sys.path.insert(0, str(ROOT / "app" / "src" / sub))
 sys.path.insert(0, str(ROOT / "app" / "src"))
+for sub in ("pipeline", "tasks", "tools", "adapters"):
+    sys.path.insert(0, str(ROOT / "archive" / "legacy_pipeline" / sub))
 
 import console_step as CS  # noqa: E402
 

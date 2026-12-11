@@ -2,7 +2,12 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src' / 'tasks'))
+ARCHIVE = Path(__file__).resolve().parents[1]
+for _sub in ('pipeline', 'tasks', 'tools', 'adapters'):
+    sys.path.insert(0, str(ARCHIVE / _sub))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'app' / 'src' / 'spatial'))
+import os
+os.environ.setdefault('ARM_MAP', 'map_a4_v2')   # 归档的旧管线按 v2 纸的码位（归3 后缺省是 v4）
 import console_grasp as G  # noqa: E402
 
 
@@ -304,7 +309,7 @@ class CallSignatureTest(unittest.TestCase):
     def test_every_grip_roll_call_passes_a_pitch(self):
         import ast
         from pathlib import Path
-        root = Path(__file__).resolve().parents[1] / 'src'
+        root = Path(__file__).resolve().parents[1]
         for path in root.rglob('*.py'):
             tree = ast.parse(path.read_text())
             for node in ast.walk(tree):

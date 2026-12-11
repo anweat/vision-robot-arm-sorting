@@ -18,8 +18,12 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2]
-for sub in ("", "pipeline", "tasks", "tools", "spatial", "vision"):
+ROOT = Path(__file__).resolve().parents[3] / "app"
+ARCHIVE = Path(__file__).resolve().parents[1]
+for _old in ("pipeline", "tasks", "tools", "adapters"):
+    if str(ARCHIVE / _old) not in sys.path:
+        sys.path.insert(0, str(ARCHIVE / _old))
+for sub in ("", "spatial", "vision"):
     p = str(ROOT / "src" / sub) if sub else str(ROOT / "src")
     if p not in sys.path:
         sys.path.insert(0, p)

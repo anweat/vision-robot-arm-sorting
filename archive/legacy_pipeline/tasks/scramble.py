@@ -24,8 +24,11 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-for sub in ("pipeline", "tasks", "tools", "spatial", "vision"):
+ROOT = Path(__file__).resolve().parents[3] / "app"
+ARCHIVE = Path(__file__).resolve().parents[1]
+for sub in ("pipeline", "tasks", "tools", "adapters"):
+    sys.path.insert(0, str(ARCHIVE / sub))
+for sub in ("spatial", "vision"):
     sys.path.insert(0, str(ROOT / "src" / sub))
 
 import console_grasp as G  # noqa: E402

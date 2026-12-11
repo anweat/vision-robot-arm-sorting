@@ -33,7 +33,10 @@ from planning import grasp as GP, planner as PL  # noqa: E402
 from planning.collision_map import CollisionMap  # noqa: E402
 import planning  # noqa: E402
 from flow_check import SPOTS  # noqa: E402
-sys.path.insert(0, str(ROOT / "app" / "src" / "tasks"))
+sys.path.insert(0, str(ROOT / "archive" / "legacy_pipeline" / "tasks"))
+sys.path.insert(0, str(ROOT / "archive" / "legacy_pipeline" / "tools"))
+sys.path.insert(0, str(ROOT / "archive" / "legacy_pipeline" / "pipeline"))
+sys.path.insert(0, str(ROOT / "archive" / "legacy_pipeline" / "adapters"))
 import console_grasp as G  # noqa: E402
 
 SORTING = json.loads((ROOT / "app" / "config" / "sorting.json").read_text())

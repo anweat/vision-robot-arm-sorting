@@ -81,7 +81,7 @@ def resolve_to(to: dict, sim: H.Sim, ids: dict, block: dict, world: dict, bins_d
     if "stack_on" in to:
         to["stack_on"] = ids[to["stack_on"]]
     if to.get("bin") == "auto":
-        from pipeline.bin_routing import scene_bin
+        from perception.bin_routing import scene_bin
         target = scene_bin(sim.located(bins_design, world)['objects'], block['category'])
         to["bin"] = target['name'] if target else None
         if to["bin"] is None:

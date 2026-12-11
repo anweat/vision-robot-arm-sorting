@@ -190,11 +190,12 @@ class TimersTest(unittest.TestCase):
         self.assertAlmostEqual(reloaded.next()['at'], at, places=2)
 
     # ---- 启动路径：定时器与网页走同一条 -------------------------------------
-    def test_starting_without_a_console_says_so_instead_of_pretending(self):
+    def test_starting_without_a_hardware_service_says_so_instead_of_pretending(self):
+        """归3：执行侧只有硬件服务；没有它时定时启动要明确拒绝。"""
         state = S.State(Path(self.tmp.name) / 'log.jsonl')
         reply = state.start_task(source='timer')
         self.assertFalse(reply['ok'])
-        self.assertIn('控制台', reply['error'])
+        self.assertIn('硬件服务', reply['error'])
 
     # ---- 后台线程能启能停 --------------------------------------------------
     def test_the_background_thread_runs_and_can_be_stopped(self):

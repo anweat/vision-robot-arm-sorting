@@ -4,9 +4,14 @@ import sys
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-for sub in ('pipeline', 'tasks', 'tools', 'spatial', 'vision'):
+ROOT = Path(__file__).resolve().parents[3] / "app"
+ARCHIVE = Path(__file__).resolve().parents[1]
+for sub in ('pipeline', 'tasks', 'tools', 'adapters'):
+    sys.path.insert(0, str(ARCHIVE / sub))
+for sub in ('spatial', 'vision'):
     sys.path.insert(0, str(ROOT / 'src' / sub))
+import os
+os.environ.setdefault('ARM_MAP', 'map_a4_v2')   # 归档的旧管线按 v2 纸的码位（归3 后缺省是 v4）
 import console_grasp as G  # noqa: E402
 import scramble as S  # noqa: E402
 

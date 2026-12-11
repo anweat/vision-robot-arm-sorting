@@ -199,9 +199,11 @@ class WorldTest(unittest.TestCase):
 
     def test_the_map_can_be_changed_or_taken_away(self):
         self.assertTrue(self.world.matches_default_map())
-        self.world.set_map('map_a4_v3')
-        self.assertTrue(self.world.matches_default_map())      # v3 is v2 with the codes under the bins left out
+        self.world.set_map('map_a4_v4')                        # 缺省纸（归3/参4 后是 v4）
+        self.assertTrue(self.world.matches_default_map())
+        self.world.set_map('map_a4_v3')                        # v3 是 v2 去掉桶下码位，不是 v4
         self.assertNotIn(40, self.world.table.layout)
+        self.assertFalse(self.world.matches_default_map())
         self.world.set_map('none')
         self.assertIsNone(self.world.snapshot()['map']['name'])
         self.assertFalse(self.world.matches_default_map())

@@ -19,9 +19,10 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-for sub in ("tools", "tasks", "adapters"):
-    sys.path.insert(0, str(ROOT / "src" / sub))
+ROOT = Path(__file__).resolve().parents[3] / "app"
+ARCHIVE = Path(__file__).resolve().parents[1]
+for sub in ("pipeline", "tasks", "tools", "adapters"):
+    sys.path.insert(0, str(ARCHIVE / sub))
 
 import capture as CAP  # noqa: E402
 import console_grasp as G  # noqa: E402

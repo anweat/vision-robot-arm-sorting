@@ -27,9 +27,10 @@ import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT / "src" / "tools") not in sys.path:
-    sys.path.insert(0, str(ROOT / "src" / "tools"))
+ROOT = Path(__file__).resolve().parents[3] / "app"
+ARCHIVE = Path(__file__).resolve().parents[1]
+if str(ARCHIVE / "tools") not in sys.path:
+    sys.path.insert(0, str(ARCHIVE / "tools"))
 
 import console_step  # noqa: E402
 

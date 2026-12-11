@@ -4,8 +4,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src/pipeline'))
-import stack_scan as S
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
+from perception import stack as S
 from test_stack_scan import make_views
 
 POSES=[[89,105,35,-10],[89,125,15,-5]]

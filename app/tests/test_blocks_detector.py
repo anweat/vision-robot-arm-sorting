@@ -7,10 +7,11 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-for sub in ('pipeline', 'tasks', 'tools', 'spatial', 'vision'):
-    sys.path.insert(0, str(ROOT / 'src' / sub))
+for sub in ('', 'spatial', 'vision'):
+    p = str(ROOT / 'src' / sub) if sub else str(ROOT / 'src')
+    sys.path.insert(0, p)
 import blocks_detector as B  # noqa: E402
-import run as R  # noqa: E402
+from perception import blocks as R  # noqa: E402
 
 
 class DecodeTest(unittest.TestCase):

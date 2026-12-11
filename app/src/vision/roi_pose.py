@@ -16,7 +16,7 @@ whose projection is a homography, so the search costs a few milliseconds per eva
 
 The top face centre is directly above the cube centre, so the pose gives it without fitting the top face:
     centre = (x, y) on the Z = 30 mm plane, yaw folded to [-45, 45) counter-clockwise positive
--- the same convention as `localization.locate_board` and `scene` cubes.
+-- the same convention as `localization.locate_board` and `perception.cubes` cubes.
 
 Failure is explicit (`ok=False` with a reason): a box at the frame edge, a fit that runs away from the
 detector box, a silhouette that matches the box badly, or too few outline samples with edge support.
@@ -36,8 +36,10 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-for sub in ("pipeline", "spatial", "vision"):
-    sys.path.insert(0, str(ROOT / "src" / sub))
+for sub in ("", "spatial", "vision"):
+    p = str(ROOT / "src" / sub) if sub else str(ROOT / "src")
+    if p not in sys.path:
+        sys.path.insert(0, p)
 
 BLOCK = 0.03                 # cube edge, metres
 HALF = BLOCK / 2
@@ -303,7 +305,7 @@ def main(argv=None) -> int:
     parser.add_argument("--out", type=Path, help="write an annotated copy here")
     args = parser.parse_args(argv)
     if args.run:
-        import scene as S
+        from perception.scan import Scan as S
         scan = S.Scan(args.run)
         scan.register()
         poses = scan.camera_poses()

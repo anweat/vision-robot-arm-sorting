@@ -32,6 +32,10 @@ ROOT = Path(__file__).resolve().parents[2]
 for sub in ("app/src", "app/src/tools", "app/src/flow"):
     if str(ROOT / sub) not in sys.path:
         sys.path.insert(0, str(ROOT / sub))
+for sub in ("pipeline", "tasks", "tools", "adapters"):
+    p = str(ROOT / "archive" / "legacy_pipeline" / sub)
+    if p not in sys.path:
+        sys.path.insert(0, p)
 
 from flow import stages as ST          # noqa: E402
 

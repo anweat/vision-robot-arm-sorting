@@ -12,9 +12,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "src" / "tools"))
-sys.path.insert(0, str(ROOT / "src" / "pipeline"))
+sys.path.insert(0, str(ROOT / "src"))
 
-import run as R  # noqa: E402
+from perception import blocks as R  # noqa: E402
 
 
 def cube(boxes, colour=None, sticker=None):

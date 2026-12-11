@@ -32,7 +32,9 @@ import time
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3] / "app"
+os.environ.setdefault("ARM_MAP", "map_a4_v2")   # 归档的旧管线按 v2 纸的码位（归3 后缺省是 v4）
+ARCHIVE = Path(__file__).resolve().parents[1]
 CONSOLE = os.environ.get("ARM_CONSOLE", "http://127.0.0.1:8765").rstrip("/")
 PY = ROOT / "venv-vision" / "bin" / "python"
 LOG = ROOT / "data" / "runs" / "web" / "log.jsonl"
@@ -54,7 +56,7 @@ def preflight() -> bool:
         if st.get("error"):
             say("warn", f"控制台报错：{st['error']}，尝试使能清错…")
             try:
-                sys.path.insert(0, str(ROOT / "src" / "tools"))
+                sys.path.insert(0, str(ARCHIVE / "tools"))
                 from console_step import Session
                 with Session():
                     pass
@@ -84,7 +86,7 @@ def preflight() -> bool:
 
 def go_observe() -> None:
     """先回观察位：扫描从当前姿态出发，停在悬停位会第一步就被挡。"""
-    sys.path.insert(0, str(ROOT / "src" / "tools"))
+    sys.path.insert(0, str(ARCHIVE / "tools"))
     try:
         from console_step import Session, status
         print(f"  当前姿态 {status().get('pose')} -> 回观察位", flush=True)
@@ -190,7 +192,7 @@ def main() -> int:
         say("warn", f"注意：第 {args.force_miss} 次合爪会被强制夹空（自检模式）")
     else:
         say("warn", "真实夹空模式：请在第二块开始下降/合爪时把块拨开 2-3 cm，制造一次真实夹空")
-    proc = subprocess.Popen([str(PY), str(ROOT / "src" / "pipeline" / "run.py"), "--bins", args.design],
+    proc = subprocess.Popen([str(PY), str(ARCHIVE / "pipeline" / "run.py"), "--bins", args.design],
                             cwd=ROOT, env=env)
     state = dict(sorted=0, skipped=0, missed=0, retry=0)
     started = time.time()

@@ -21,10 +21,15 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-for sub in ("pipeline", "tasks", "tools", "spatial", "vision"):
-    sys.path.insert(0, str(ROOT / "dev" / sub))
+import os
+os.environ.setdefault("ARM_MAP", "map_a4_v2")   # 归档的旧管线按 v2 纸的码位（归3 后缺省是 v4）
+ROOT = Path(__file__).resolve().parents[3]
+ARCHIVE = Path(__file__).resolve().parents[1]
+for sub in ("pipeline", "tasks", "tools", "adapters"):
+    sys.path.insert(0, str(ARCHIVE / sub))
+for sub in ("spatial", "vision"):
     sys.path.insert(0, str(ROOT / "app" / "src" / sub))
+sys.path.insert(0, str(ROOT / "dev"))
 SIM = ROOT / "data" / "sim"
 CATEGORIES = ("recyclable", "kitchen", "hazardous", "other")
 # Where a round's blocks are put: the band the real rounds use (map rows 8-18 cm). Nearer than about

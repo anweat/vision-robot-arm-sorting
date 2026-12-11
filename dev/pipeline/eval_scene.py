@@ -24,6 +24,8 @@ ROOT = Path(__file__).resolve().parents[2]
 for sub in ("pipeline", "tasks", "tools", "spatial", "vision"):
     sys.path.insert(0, str(ROOT / "dev" / sub))
     sys.path.insert(0, str(ROOT / "app" / "src" / sub))
+for sub in ("pipeline", "tasks", "tools", "adapters"):
+    sys.path.insert(0, str(ROOT / "archive" / "legacy_pipeline" / sub))
 
 MATCH_CM = 2.0          # a scene block this near the truth is that block
 GRASP_CM = 1.0          # the fingers are 3 cm apart on a 3 cm block: more than ~1 cm off misses

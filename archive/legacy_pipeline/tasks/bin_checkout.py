@@ -23,8 +23,13 @@ import sys
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-for sub in ("pipeline", "tasks", "tools", "spatial", "vision"):
+import os
+os.environ.setdefault("ARM_MAP", "map_a4_v2")   # 归档的旧管线按 v2 纸的码位（归3 后缺省是 v4）
+ROOT = Path(__file__).resolve().parents[3] / "app"
+ARCHIVE = Path(__file__).resolve().parents[1]
+for sub in ("pipeline", "tasks", "tools", "adapters"):
+    sys.path.insert(0, str(ARCHIVE / sub))
+for sub in ("spatial", "vision"):
     sys.path.insert(0, str(ROOT / "src" / sub))
 
 import bins as B  # noqa: E402
