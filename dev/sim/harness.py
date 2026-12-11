@@ -37,8 +37,6 @@ for sub in ("pipeline", "tasks", "tools", "adapters"):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-from flow import stages as ST          # noqa: E402
-
 SIM_URL = json.loads((ROOT / "app" / "config" / "runtime.json").read_text(encoding="utf-8"))["sim"]["motion"]
 FAULT_KEYS = ("stop_short_deg", "grip_miss", "pose_jitter_deg", "servo_bias_deg")
 NO_FAULTS = dict(stop_short_deg=0.0, grip_miss=0.0, pose_jitter_deg=[0.0] * 5, servo_bias_deg=[0.0] * 5)
@@ -55,8 +53,9 @@ class Sim:
     edits the scene needs the arm idle, none moves it."""
 
     def __init__(self, url: str | None = None):
-        self.url = ST._use_console(url or SIM_URL)
         import console_step as cs
+        self.url = (url or SIM_URL).rstrip("/")
+        cs.BASE = self.url                        # 旧控制台的 /api/sim/*：设备服务在同一端口也答（仿1）
         self.cs = cs
         boot = cs.call("/api/bootstrap")
         if boot.get("status", {}).get("mode") != "simulation":
