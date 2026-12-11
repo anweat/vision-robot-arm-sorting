@@ -4,6 +4,7 @@
     python src/flow/orchestrator.py --script config/flows/sort.yaml --source data/flow/x/located.json   # dry run
     python src/flow/orchestrator.py --step plan  --session data/flow/S --block b3
     python src/flow/orchestrator.py --step grasp --session data/flow/S --block b3 --really --hardware URL
+    python src/flow/orchestrator.py --empty-bins bins_acrylic_v2_pair   # the bins were emptied: counts to 0
 
 Without --really nothing moves: scan needs `source:` (or --source), execute runs as a dry run. With --log the
 contract events (`step`, `alarm`, `pipeline_*`, `stopped`) also go to that log, which the gateway and the
@@ -349,6 +350,9 @@ def main(argv=None) -> int:
     what = ap.add_mutually_exclusive_group(required=True)
     what.add_argument("--script", help="flow script, e.g. config/flows/sort.yaml")
     what.add_argument("--step", choices=sorted(STEPS) + ["retry"], help="run one step on its own")
+    what.add_argument("--empty-bins", metavar="DESIGN",
+                      help="the bins of this design are empty: set their counts to 0 and stop (do this before the "
+                           "first run, and after taking blocks out); counts are kept in data/flow/bin_counts.json")
     ap.add_argument("--session", help="session directory (default: a new data/flow/<stamp>)")
     ap.add_argument("--block", help="--step: the block (name in the session's latest scan)")
     ap.add_argument("--with", dest="params", default="{}", help="--step: JSON parameters")
@@ -363,6 +367,11 @@ def main(argv=None) -> int:
     if args.script and args.check:
         load_script(args.script)
         print("ok")
+        return 0
+    if args.empty_bins:
+        from flow import bins as BN
+        BN.forget(args.empty_bins)
+        print(f"{args.empty_bins} 的桶计数已清零（桶是空的）")
         return 0
     sess = FlowSession(args.session)
     ctx = SP.Context(sess=sess, console=args.console, really=args.really, hw=_hardware(args.hardware),

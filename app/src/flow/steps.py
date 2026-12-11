@@ -9,17 +9,18 @@ The arm is moved through the hardware service (doc 55 流4): observation by flow
 close looks / tall-tower views) and execution by flow/execute.py (`motion/run`), both on `hardware/client.py`.
 `locate` / `build_map` / `plan` / `verify` are offline and still come from flow/stages.py.
 
-| step     | moves the arm | results                                   |
-|----------|---------------|-------------------------------------------|
-| scan     | yes           | done, empty                               |
-| relocate | no            | found, gone                               |
-| plan     | no            | ok, rejected, no_destination, gone, base  |
-| grasp    | yes           | done, failed                              |
-| check    | no            | holding, empty, slipped, jammed           |
-| back_off | yes           | done, failed                              |
-| place    | yes           | done, failed                              |
-| verify   | no            | ok, mismatch                              |
-| home     | yes           | done, failed                              |
+| step           | moves the arm | results                                   |
+|----------------|---------------|-------------------------------------------|
+| scan           | yes           | done, empty                               |
+| relocate       | no            | found, gone                               |
+| plan           | no            | ok, rejected, no_destination, gone, base  |
+| grasp          | yes           | done, failed                              |
+| check          | no            | holding, empty, slipped, jammed           |
+| back_off       | yes           | done, failed                              |
+| place          | yes           | done, failed                              |
+| release_safely | yes           | done, failed                              |
+| verify         | no            | ok, mismatch                              |
+| home           | yes           | done, failed                              |
 """
 from __future__ import annotations
 
@@ -33,9 +34,12 @@ from typing import Callable
 
 from . import execute as EX
 from . import observe as OB
+from . import bins as BN
 from . import stages as ST
 from .session import FlowSession, load_json
 
+ROOT = Path(__file__).resolve().parents[2]
+OPEN_J6 = 30            # arm_limits.json gripper.open_deg: the fingers fully open
 SLIP_DEG = 3            # J6 closing this much further across the lift: the block left the fingers (console_grasp)
 FIND_RADIUS_M = 0.03    # a block found again after a rescan must be this close to where it was
 # to: table with no table_m -- a free spot on the page (docs/current/35 §10.1, carry.yaml)
@@ -144,6 +148,42 @@ def is_simulation(ctx: Context) -> bool:
     except Exception:                         # no service at all: treat it as the real arm, the stricter side
         return False
     return (info.get("motion") or info).get("kind") == "simulation"
+
+
+# ---------------------------------------------------------------------------------------- gripper readback
+
+def gripper_limits() -> tuple[float, float]:
+    """arm_limits.json `gripper`: J6 reads as holding on a block in this range (angles grow as the gripper
+    closes; 2026-09-25 held blocks read 128-129, a grip that never moved read 29)."""
+    g = json.loads((ROOT / "config" / "arm_limits.json").read_text(encoding="utf-8"))["gripper"]
+    return float(g["holding_if_readback_above_deg"]), float(g["holding_if_readback_below_deg"])
+
+
+def readback(ctx: Context) -> list:
+    """J1-J6 now: the caller's backend (tests), else the hardware service."""
+    backend = ctx.make_backend()
+    if backend is not None and hasattr(backend, "readback"):
+        return list(backend.readback())
+    return [float(v) for v in client(ctx).state()["readback_deg"]]
+
+
+def require_empty_gripper(ctx: Context) -> float | None:
+    """Refuse to start while a block is in the fingers; returns the J6 readback (None: nothing to ask, a dry run).
+
+    A scan taken holding a block is missing that block, and the first move of the run opens the gripper and drops
+    it wherever the arm then stands (2026-09-27: a run scanned all eight views carrying one and reported three
+    blocks on the table). Checked here, before anything moves, rather than by the first grasp."""
+    if not ctx.really and ctx.backend is None:
+        return None
+    rb = readback(ctx)
+    j6 = rb[5] if len(rb) > 5 else None
+    if j6 is None:
+        return None
+    lo, hi = gripper_limits()
+    if lo <= float(j6) < hi:
+        raise RuntimeError(f"夹爪里还夹着东西（J6 读回 {float(j6):.0f}°，夹住区间 {lo:.0f}–{hi:.0f}°）："
+                           f"先张爪再运行，否则这次扫描看不到那块，开头张开夹爪会把它丢在半路")
+    return float(j6)
 
 
 def archive_stale_blocks(ctx: Context) -> None:
@@ -349,6 +389,10 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
     """S1: scan poses -> views -> back to the observe pose -> located.json -> collision map, in
     <session>/scan_<n>/. `source`: use this located.json instead of scanning (no arm motion; for replaying a
     recorded scene)."""
+    if not source:                       # before a session directory or a pose: a held block stops the run here
+        if not ctx.really:
+            raise RuntimeError("scan moves the arm: run with --really (or give `source:` a located.json)")
+        require_empty_gripper(ctx)
     ctx.scans += 1
     # `--step scan` starts a fresh Context each call (scans = 0): without this the second scan of a session wrote
     # into scan_01 and overwrote the first one's views (2026-12-03 实机 hw1203pm_ht09).
@@ -358,8 +402,6 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
     if source:
         sub.save("located.json", load_json(source))
     else:
-        if not ctx.really:
-            raise RuntimeError("scan moves the arm: run with --really (or give `source:` a located.json)")
         # refine: true -- a close view of the weakly seen blocks; "block" -- of the current block (a retry)
         near = ctx.block["centre_m"] if refine == "block" and ctx.block else None
         speed = float(speed) if speed else None
@@ -462,8 +504,12 @@ def plan(ctx: Context, to="by_class", table_m=None, start=None, tuning=None, on=
                 accepted += 1
         seen = sum(o.get('kind') == 'block' and in_bin(o, ctx.scene) == target['name']
                    for o in ctx.scene.get('objects', []))
-        count = max(accepted, seen)
+        # 跨次计数（流5）：上一轮或上一个进程放进去的块，扫描可能只看得到一部分（叠在桶里、桶底贴纸），
+        # 所以记下的计数也算一路，三者取最大（pipeline/run.py saved_counts 的同一条口径）。
+        saved = (BN.counts(target.get('design'), [target['name']]) or {}).get(target['name'], 0)
+        count = max(accepted, seen, saved)
         if count >= capacity():
+            ctx.emit("bin_full", bin=target["name"], count=count, category=cls, by="flow")
             return Outcome('no_destination', f"{target['name']} 已满（{count} 块），先清桶")
         dests = [{"bin": target["name"], "mode": bin_mode}]
     elif to == "table":
@@ -592,6 +638,53 @@ def back_off(ctx: Context, **_) -> Outcome:
     return Outcome("done", "已张爪退回观察位")
 
 
+def release_safely(ctx: Context, **_) -> Outcome:
+    """S6b: get a still-held block down without carrying it anywhere new, and say where it landed (流5).
+
+    The old `tasks/console_grasp.py` `release_safely`. Two cases. The tip is already down among the blocks
+    (≤ table + 1.5 block sides): open right there, which drops the block a centimetre or two onto the table and
+    beats dragging it across the other blocks. Otherwise go back to this grasp's hover pose (the plan's first
+    pick step) and open there: the block lands near where it was picked, then the arm returns to the start pose.
+    Nothing new is planned -- the pose it stopped at is a point on the path it already checked."""
+    backend, owned = arm_backend(ctx)
+    if backend is None:
+        return Outcome("done", "空跑：未动")
+    try:
+        from planning.config import BLOCK, TABLE_Z
+        from planning.route import tip
+        rb = backend.readback()
+        if float(tip(rb)[2]) <= TABLE_Z + 1.5 * BLOCK:
+            backend.gripper("open", OPEN_J6)
+            where = "在原地松手"
+        else:
+            p = ctx.block_session().load("plan.json")
+            pick = [s for s in p["steps"] if s["plan"] == "pick"]
+            start = list(p["task"].get("start") or ST.OBSERVE)
+            backend.move(pick[0]["command"][:5] if pick else start)
+            backend.gripper("open", OPEN_J6)
+            backend.move(start)
+            where = "放回抓取位置"
+    except Exception as exc:
+        return Outcome("failed", f"安全放下失败：{exc}")
+    finally:
+        if owned:
+            backend.close()
+    ctx.sess.log("released_safely", where=where, readback=rb)
+    return Outcome("done", where)
+
+
+def _count_into_bin(ctx: Context) -> int | None:
+    """A block went into a bin: keep its count across runs (flow/bins.py). None for a table of a tower."""
+    dest = ctx.block.get("to") or {}
+    if "bin" not in dest:
+        return None
+    design = next((o.get("design") for o in (ctx.scene or {}).get("objects", [])
+                   if o.get("name") == dest["bin"]), None)
+    n = BN.add(design, dest["bin"])
+    ctx.sess.log("bin_count", bin=dest["bin"], design=design, count=n)
+    return n
+
+
 def place(ctx: Context, motion: str | None = None, correct: bool = True, **_) -> Outcome:
     """S6: carry, release, return (the plan's `place` and `transit` steps).
 
@@ -601,6 +694,7 @@ def place(ctx: Context, motion: str | None = None, correct: bool = True, **_) ->
     r = _execute(ctx, ("place", "transit"), motion=motion, correct=bool(correct))
     if not r["ok"]:
         return Outcome("failed", f"放置中途停止：{r['stopped']}", dict(stopped=r["stopped"]))
+    count = _count_into_bin(ctx)
     ctx.sorted.append(ctx.block)
     _scene_after_place(ctx)
     if ctx.block.get('_stack_buffer'):
@@ -655,7 +749,8 @@ def home(ctx: Context, **_) -> Outcome:
 
 
 STEPS: dict[str, Callable[..., Outcome]] = dict(scan=scan, relocate=relocate, plan=plan, grasp=grasp, check=check,
-                                                back_off=back_off, place=place, verify=verify, look=look, home=home)
+                                                back_off=back_off, place=place, release_safely=release_safely,
+                                                verify=verify, look=look, home=home)
 
 
 def order_blocks(scene: dict, order: str = "reach") -> list[dict]:

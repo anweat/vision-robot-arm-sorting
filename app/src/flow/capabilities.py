@@ -123,6 +123,10 @@ CAPABILITIES: dict[str, dict] = {
                                 help="steps：每一步停下、读回核对再走下一步；continuous：合爪、放下前修正之间的各步连成一条轨迹一次发出，"
                                      "只在张爪处和末尾停（docs/current/42 §4，未上实机）。不填按脚本顶层 motion")),
         results=["done", "failed"], success=["done"]),
+    "release_safely": dict(
+        group="grasp", label="安全放下", moves=True, block=True, status="ready",
+        help="放置失败后把还夹着的块放下：指尖已经贴近桌面就原地松手，否则回这次抓取的悬停位松手，再回起点；不重新规划",
+        params={}, results=["done", "failed"], success=["done"]),
     # ---- motion ----------------------------------------------------------------------------------------
     "home": dict(
         group="motion", label="回观察位", moves=True, block=False, status="ready",

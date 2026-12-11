@@ -55,7 +55,10 @@ steps:
                     then: skip_block
       - step: place        # S6 放置：投桶，松手，回观察位
         on_result:
-          failed: [{alarm: place_failed, then: stop}]
+          failed:           # 块可能还在夹爪里：先安全放下（流5），再报警整轮停
+            - step: release_safely
+            - alarm: place_failed
+              then: stop
       - record: sorted
 
   - step: scan             # 整轮结束后再扫一次，S7 核对
