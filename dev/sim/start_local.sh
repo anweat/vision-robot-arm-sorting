@@ -3,7 +3,9 @@
 # background, logs and pids under data/web/. Simulation only: not a statement about the real arm.
 #
 #   sh dev/sim/start_local.sh            start (A4 map with two bins: sim :8771, page :8093)
-#   sh dev/sim/start_local.sh stop       stop the two started here
+#   DEVICE=1 sh dev/sim/start_local.sh   also start the /api/v1/ hardware service on the simulator (:8772,
+#                                         doc 55 仿1): `python app/src/hardware/client.py --url :8772 info`
+#   sh dev/sim/start_local.sh stop       stop the ones started here
 #   sh dev/sim/start_local.sh status     python3 dev/tools/check_links.py --only local
 #   SIM_PORT=8770 WEB_PORT=8090 BINS= sh dev/sim/start_local.sh     the layout the phone App README uses
 #                                         (adb reverse tcp:18090 tcp:8090, see dev/tools/phone.sh sim)
@@ -13,6 +15,7 @@ set -u
 cd "$(dirname "$0")/../.." || exit 1
 SIM_PORT="${SIM_PORT:-8771}"
 WEB_PORT="${WEB_PORT:-8093}"
+DEVICE_PORT="${DEVICE_PORT:-8772}"
 BINS="${BINS-bins_acrylic_v2_pair}"
 export ARM_MAP="${ARM_MAP:-map_a4_v4}"
 RUN="data/web"
@@ -24,7 +27,7 @@ listening() { nc -z 127.0.0.1 "$1" 2>/dev/null; }
 
 case "${1:-start}" in
 stop)
-  for n in local_gw local_sim; do
+  for n in local_gw local_sim local_dev; do
     if alive "$n"; then kill "$(cat "$RUN/$n.pid")" && echo "stopped $n"; fi
     rm -f "$RUN/$n.pid"
   done
@@ -75,5 +78,30 @@ else
   done
 fi
 
+# 3. the /api/v1/ hardware service on the simulator (doc 55 仿1); opt in with DEVICE=1
+if [ "${DEVICE:-0}" = "1" ]; then
+  if alive local_dev; then
+    echo "device: already running (pid $(cat "$RUN/local_dev.pid"))"
+  elif listening "$DEVICE_PORT"; then
+    echo "device: :$DEVICE_PORT is taken by another program; set DEVICE_PORT"; exit 1
+  else
+    # shellcheck disable=SC2086
+    nohup uv run $WITH dev/sim/device_server.py --port "$DEVICE_PORT" --speed 4 --map "$ARM_MAP" \
+      ${BINS:+--bins "$BINS"} > "$RUN/local_dev.log" 2>&1 < /dev/null &
+    echo $! > "$RUN/local_dev.pid"
+    printf 'device: waiting for :%s ' "$DEVICE_PORT"
+    i=0
+    until curl -s -m 1 -o /dev/null "http://127.0.0.1:$DEVICE_PORT/api/v1/info"; do
+      i=$((i + 1))
+      if [ "$i" -gt 300 ] || ! alive local_dev; then echo; echo "device did not come up: $RUN/local_dev.log"; tail -5 "$RUN/local_dev.log"; exit 1; fi
+      printf .; sleep 1
+    done
+    echo " up"
+  fi
+fi
+
+PORTS="$WEB_PORT,$SIM_PORT"
+[ "${DEVICE:-0}" = "1" ] && PORTS="$PORTS,$DEVICE_PORT"
 echo "page http://127.0.0.1:$WEB_PORT/   simulator http://127.0.0.1:$SIM_PORT/sim/   logs $RUN/local_*.log"
-python3 dev/tools/check_links.py --only local --local-ports "$WEB_PORT,$SIM_PORT"
+[ "${DEVICE:-0}" = "1" ] && echo "device  http://127.0.0.1:$DEVICE_PORT/api/v1/info   (python app/src/hardware/client.py --url http://127.0.0.1:$DEVICE_PORT info)"
+python3 dev/tools/check_links.py --only local --local-ports "$PORTS"
