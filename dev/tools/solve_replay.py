@@ -141,6 +141,26 @@ def compare(a: dict, b: dict) -> bool:
     return not wrong and all(worst[k] <= LIMITS[k] for k in LIMITS)
 
 
+def freeze(scan: Path, out_root: Path) -> Path:
+    """Copy one scan and write the detector's boxes into each view's `detections`, so both sides read the same
+    boxes instead of their own model (doc 55 board task 1)."""
+    sys.path[:0] = [str(APP / "src")] if str(APP / "src") not in sys.path else []
+    from perception import blocks as PB
+    from perception.scan import Scan
+    dst = out_root / scan.name
+    dst.mkdir(parents=True, exist_ok=True)
+    for f in scan.iterdir():
+        if f.suffix in (".jpg", ".json"):
+            shutil.copy(f, dst / f.name)
+    s = Scan(dst)
+    rows = json.loads((dst / "views.json").read_text(encoding="utf-8"))
+    for i, row in enumerate(rows):
+        row["detections"] = [{k: d[k] for k in ("category", "conf", "bbox")}
+                             for d in PB.detections(s, i, PB.LOWEST_CONF)]
+    (dst / "views.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    return dst
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("scans", nargs="*", type=Path)
@@ -148,7 +168,13 @@ def main(argv=None) -> int:
     p.add_argument("--bins")
     p.add_argument("--looks", type=int, default=2)
     p.add_argument("--compare", nargs=2, type=Path)
+    p.add_argument("--freeze-detections", type=Path,
+                   help="copy the scans under this directory and write each view's detections")
     a = p.parse_args(argv)
+    if a.freeze_detections:
+        for s in a.scans:
+            print("frozen", freeze(s, a.freeze_detections), flush=True)
+        return 0
     if a.compare:
         return 0 if compare(*(json.loads(f.read_text()) for f in a.compare)) else 1
     scans = a.scans or sorted(f.parent for f in (ROOT / "data" / "runs" / "pipeline").glob("*/views.json"))
