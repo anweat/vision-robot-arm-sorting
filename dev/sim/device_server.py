@@ -83,6 +83,18 @@ class RenderCamera(C.Camera):
         return dict(super().info(), simulated=True)
 
 
+class NoMic(MI.Mic):
+    """The simulator's microphone: never looked for, never used, always `unavailable` (doc 55 仿1).
+
+    `hardware.mic.Mic` probes the machine at start-up (`arecord -l`); on the board, or on any machine with a
+    microphone, the simulator would then record the host's real sound and answer `200` instead of `unavailable`.
+    """
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.device, self.name = None, "仿真没有麦克风"
+
+
 def build(folder: Path, blocks: int = 4, seed: int = 0, map_name: str | None = W.DEFAULT_MAP.stem,
           bins: str | None = None, speed: float = 1.0, models=None, faults: dict | None = None):
     """(hardware, camera, control, closed): ready to serve; the caller closes camera and control."""
@@ -97,7 +109,7 @@ def build(folder: Path, blocks: int = 4, seed: int = 0, map_name: str | None = W
     control.time_scale = speed             # the simulated servos arrive at once; only the waiting is shortened
     closed = threading.Event()
     threading.Thread(target=S.poll, args=(control, closed), daemon=True).start()
-    hw = S.Hardware(MO.Motion(control), camera, models or M.Models(), MI.Mic(), node="sim")
+    hw = S.Hardware(MO.Motion(control), camera, models or M.Models(), NoMic(), node="sim")
     return hw, camera, control, closed
 
 
