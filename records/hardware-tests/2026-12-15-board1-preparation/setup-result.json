@@ -1,0 +1,1 @@
+{"exit": 0, "stdout": "{\"python\": \"3.12.10 (main, May 30 2025, 05:26:00) [GCC 6.3.0 20170516]\", \"platform\": \"Linux-5.10.0+-aarch64-with-glibc2.35\", \"numpy\": \"1.26.4\", \"opencv\": \"4.11.0\", \"scipy\": \"1.17.1\", \"yaml\": \"6.0.4\", \"aruco_detector\": true}\n", "stderr": "", "archives_verified": 4}

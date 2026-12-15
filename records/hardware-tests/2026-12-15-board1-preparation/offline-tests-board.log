@@ -1,0 +1,68 @@
+console_step 未加载（No module named 'console_step'）；仍按死端口跑测试
+
+== app/tests  pattern=test_*.py ==
+......s..........................................................................................{"t": 1797353748.422515, "event": "step", "session": "s", "step": "plan", "state": "started"}
+{"t": 1797353748.422948, "event": "step", "session": "s", "step": "plan", "state": "done", "result": "ok", "summary": "test"}
+..........................................................................................................................................................{"result": "ok", "summary": "test", "data": {}, "session": "/tmp/tmpsoiun__r/s"}
+{"t": 1797354008.5121388, "event": "step", "session": "twice", "step": "scan", "state": "started"}
+{"t": 1797354008.6744952, "event": "step", "session": "twice", "step": "scan", "state": "done", "result": "done", "summary": "找到 2 块、1 个桶"}
+{"result": "done", "summary": "找到 2 块、1 个桶", "data": {"blocks": 2, "dir": "/tmp/tmp0jfrdxi4/twice/scan_01", "noise": []}, "session": "/tmp/tmp0jfrdxi4/twice"}
+{"t": 1797354008.7191625, "event": "step", "session": "twice", "step": "scan", "state": "started"}
+{"t": 1797354008.8803573, "event": "step", "session": "twice", "step": "scan", "state": "done", "result": "done", "summary": "找到 2 块、1 个桶"}
+.....{"result": "done", "summary": "找到 2 块、1 个桶", "data": {"blocks": 2, "dir": "/tmp/tmp0jfrdxi4/twice/scan_02", "noise": []}, "session": "/tmp/tmp0jfrdxi4/twice"}
+ok
+{"t": 1797354008.975317, "event": "step", "session": "alone", "step": "scan", "state": "started"}
+{"t": 1797354009.1380231, "event": "step", "session": "alone", "step": "scan", "state": "done", "result": "done", "summary": "找到 2 块、1 个桶"}
+{"result": "done", "summary": "找到 2 块、1 个桶", "data": {"blocks": 2, "dir": "/tmp/tmp15j4x1zw/alone/scan_01", "noise": []}, "session": "/tmp/tmp15j4x1zw/alone"}
+{"t": 1797354009.184832, "event": "step", "session": "alone", "step": "plan", "state": "started", "block": "b1"}
+{"t": 1797354015.08493, "event": "step", "session": "alone", "step": "plan", "state": "done", "result": "ok", "summary": "10 步，去 bin2", "block": "b1"}
+{"result": "ok", "summary": "10 步，去 bin2", "data": {"steps": 10, "tiers": {"grasp": "full", "place": "full"}, "aligned": true}, "session": "/tmp/tmp15j4x1zw/alone"}
+{"t": 1797354015.1307216, "event": "step", "session": "alone", "step": "plan", "state": "started", "block": "b2"}
+{"t": 1797354015.1317363, "event": "step", "session": "alone", "step": "plan", "state": "failed", "result": "no_destination", "summary": "b2（other）没有对应的桶", "block": "b2"}
+{"result": "no_destination", "summary": "b2（other）没有对应的桶", "data": {}, "session": "/tmp/tmp15j4x1zw/alone"}
+{"t": 1797354015.1784432, "event": "step", "session": "alone", "step": "grasp", "state": "started", "block": "b1"}
+{"t": 1797354015.1860008, "event": "step", "session": "alone", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b1"}
+{"result": "done", "summary": "抓取 5 步完成", "data": {}, "session": "/tmp/tmp15j4x1zw/alone"}
+{"t": 1797354015.2334256, "event": "step", "session": "alone", "step": "check", "state": "started", "block": "b1"}
+{"t": 1797354015.234598, "event": "step", "session": "alone", "step": "check", "state": "done", "result": "holding", "summary": "夹住（读回 133.0°）", "block": "b1"}
+...................................................................................................................s......................sss.......................................sss............................................................
+----------------------------------------------------------------------
+Ran 499 tests in 476.101s
+
+OK (skipped=8)
+{"result": "holding", "summary": "夹住（读回 133.0°）", "data": {"grip_result": "holding", "j6_at_grip": 133.0, "j6_after_lift": 133.0}, "session": "/tmp/tmp15j4x1zw/alone"}
+{"t": 1797354053.626, "event": "plan", "label": "", "execute": true, "current": [90, 104, 5, 6, 95, 11], "target": [70, 105, 5, 5, 95, 11], "segments": 4, "keep_out_margin_cm": 1.7}
+{"t": 1797354053.626, "event": "segment", "index": 1, "of": 4, "command": [85, 104, 5, 6, 95, 11], "readback": [85, 104, 5, 6, 95, 11], "problems": []}
+{"t": 1797354053.627, "event": "segment", "index": 2, "of": 4, "command": [80, 104, 5, 6, 95, 11], "readback": [80, 104, 5, 6, 95, 11], "problems": []}
+{"t": 1797354053.627, "event": "segment", "index": 3, "of": 4, "command": [75, 105, 5, 5, 95, 11], "readback": [75, 105, 5, 5, 95, 11], "problems": []}
+{"t": 1797354053.627, "event": "segment", "index": 4, "of": 4, "command": [70, 105, 5, 5, 95, 11], "readback": [70, 105, 5, 5, 95, 11], "problems": []}
+{"t": 1797354053.627, "event": "done", "label": "", "readback": [70, 105, 5, 5, 95, 11]}
+{"t": 1797354053.635, "event": "plan", "label": "", "execute": true, "current": [90, 90, 90, 90, 95, 11], "target": [90, 115, 90, 90, 95, 11], "segments": 5, "keep_out_margin_cm": 21.2}
+{"t": 1797354053.636, "event": "segment", "index": 1, "of": 5, "command": [90, 95, 90, 90, 95, 11], "readback": [90, 95, 90, 90, 95, 11], "problems": []}
+{"t": 1797354053.636, "event": "segment", "index": 2, "of": 5, "command": [90, 100, 90, 90, 95, 11], "readback": [90, 100, 90, 90, 95, 11], "problems": []}
+{"t": 1797354053.636, "event": "segment", "index": 3, "of": 5, "command": [90, 105, 90, 90, 95, 11], "readback": [90, 100, 90, 90, 95, 11], "problems": ["servo 2: expected 105, read 100"]}
+{"t": 1797354053.637, "event": "retreat", "to": [90, 100, 90, 90, 95, 11], "readback": [90, 100, 90, 90, 95, 11]}
+{"t": 1797354053.644, "event": "plan", "label": "", "execute": false, "current": [90, 104, 5, 6, 95, 11], "target": [70, 105, 5, 5, 95, 11], "segments": 4, "keep_out_margin_cm": 1.7}
+
+== dev/tests  pattern=test_*.py ==
+............................................F..................................../tmp/tmp5h76em8k/execution.jsonl:1: Expecting value: line 1 column 10 (char 9)
+.................................................
+======================================================================
+FAIL: test_mic_is_unavailable (test_device_server.DeviceServerTest.test_mic_is_unavailable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/board1-861f065-20261215/code/dev/tests/test_device_server.py", line 96, in test_mic_is_unavailable
+    self.fails("unavailable", self.hw.record, 1)
+  File "/tmp/board1-861f065-20261215/code/dev/tests/test_device_server.py", line 58, in fails
+    with self.assertRaises(RemoteError) as e:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RemoteError not raised
+
+----------------------------------------------------------------------
+Ran 130 tests in 103.958s
+
+FAILED (failures=1)
+joint direction passing n signed_median signed_p90 signed_max abs_p90 abs_max (deg)
+missing readbacks: 0; warnings: 1
+
+ran=629 fail=1 err=0 skip=8
