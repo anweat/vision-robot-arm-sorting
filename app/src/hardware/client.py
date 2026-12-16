@@ -50,6 +50,8 @@ class Client:
         """(body, headers); `body`: None = GET, dict = JSON, bytes = as they are."""
         data = body if body is None or isinstance(body, bytes) else json.dumps(body).encode()
         req = urllib.request.Request(f"{self.url}/api/v1/{path}", data=data, headers={"X-Arm-Client": "1"})
+        if path == "mic/transcribe":
+            req.add_header("Content-Type", "audio/wav")
         try:
             with self.opener.open(req, timeout=timeout) as r:
                 return r.read(), dict(r.headers)
@@ -85,6 +87,10 @@ class Client:
     def detect_image(self, model: str, after: float | None = None, conf: float = 0.25) -> bytes:
         """A new frame with the boxes drawn on it."""
         return self.call(f"models/{model}/image?conf={conf}" + (f"&after={after!r}" if after is not None else ""))[0]
+
+    def transcribe(self, wav: bytes) -> dict:
+        """Upload a WAV directly, without opening a microphone."""
+        return self.json("mic/transcribe", wav)
 
     def record(self, seconds: float = 3) -> dict:
         wav, h = self.call("mic/record", dict(seconds=seconds))

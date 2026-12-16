@@ -173,6 +173,18 @@ def wait_gesture(ctx: Context, label: str = "ok", timeout_s: float = 60, **_) ->
     return Outcome("timeout", f"{timeout_s} s 内没看到手势 {label}")
 
 
+def transcribe(ctx: Context, seconds: float = 3, **_) -> Outcome:
+    if not ctx.really:
+        return Outcome("done", "空跑，未录音")
+    from hardware.client import RemoteError
+    hw = client(ctx)
+    try:
+        result = hw.transcribe(hw.record(seconds)["wav"])
+    except RemoteError as exc:
+        return Outcome("unavailable" if exc.code == "unavailable" else "failed", str(exc))
+    return Outcome("done", "转写完成", result)
+
+
 def notify(ctx: Context, text: str = "", level: str = "info", **_) -> Outcome:
     return Outcome("done", str(text))
 
@@ -184,5 +196,5 @@ def _unavailable(name: str):
     return fn
 
 
-STEPS = dict(pose=pose, joints=joints, gripper=gripper, speed=speed, wait=wait, wait_gesture=wait_gesture,
+STEPS = dict(transcribe=transcribe, pose=pose, joints=joints, gripper=gripper, speed=speed, wait=wait, wait_gesture=wait_gesture,
              notify=notify, led=led, buzzer=buzzer, say=_unavailable("say"), wait_voice=_unavailable("wait_voice"))

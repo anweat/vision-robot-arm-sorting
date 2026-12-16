@@ -161,9 +161,14 @@ CAPABILITIES: dict[str, dict] = {
         params=dict(label=P("enum", "手势", "ok", enum=["ok", "palm", "fist", "like"], required=True),
                     timeout_s=P("num", "超时", 60, min=1, max=3600, unit="s")),
         results=["matched", "timeout", "failed"], success=["matched"]),
+    "transcribe": dict(
+        group="interact", label="录音转文字", moves=False, block=False, status="ready",
+        help="用板卡麦克风录制一次并转写，需要录音设备和 WeNet 模型。空跑不录音。",
+        params=dict(seconds=P("num", "录音时长", 3, min=0.5, max=14, unit="s")),
+        results=["done", "unavailable", "failed"], success=["done"]),
     "wait_voice": dict(
         group="interact", label="等语音", moves=False, block=False, status="unavailable",
-        needs="语音识别目前不可用：板上收音与识别进程未接，/api/interact/voice 只有调试输入",
+        needs="连续语音指令尚未接入，单次录音转文字请用 transcribe",
         help="等识别到含指定词的一句话，超时给 timeout",
         params=dict(words=P("str", "指令词", "开始", required=True, help="多个词用 / 分隔"),
                     timeout_s=P("num", "超时", 60, min=1, max=3600, unit="s")),
