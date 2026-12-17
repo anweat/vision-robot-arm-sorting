@@ -87,6 +87,30 @@ class ComputeTest(unittest.TestCase):
         self.assertIn("reason", info)
         self.assertTrue(out["ok"], out["reasons"])
 
+    def test_the_map_request_carries_the_given_tuning(self):
+        """2026-12-17 (anweat): build_map sent the config file's tuning even when a Tuning was passed in."""
+        from planning import tuning as TU
+
+        located = {"table_z_m": TZ, "objects": [
+            dict(id=1, name="a", kind="block", centre_m=[0.0, 0.20], yaw_deg=0.0, size_m=[0.03, 0.03, 0.03])]}
+        t = TU.load(overrides={"trims": {"j5_trim_deg": -2}})
+        local = compute._map_local(located, (), None, t).to_dict()
+        captured = {}
+
+        def fake(kind, payload, timeout):
+            captured.update(kind=kind, payload=payload)
+            return dict(ok=True, result=local, server=compute._client_identity())
+
+        old, compute._post = compute._post, fake
+        try:
+            self.route(dict(url="http://host", timeout_s=10, tasks=["map"]))
+            m, info = compute.build_map(located, (), None, t)
+        finally:
+            compute._post = old
+        self.assertEqual(info["route"], "remote", info)
+        self.assertEqual(captured["kind"], "map")
+        self.assertEqual(captured["payload"]["tuning"]["trims"]["j5_trim_deg"], -2)
+
     def test_a_mismatched_host_is_refused_and_the_reason_kept(self):
         srv, url = serve()
         self.addCleanup(srv.shutdown)

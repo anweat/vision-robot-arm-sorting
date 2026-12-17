@@ -2,7 +2,7 @@
 
 The flow calls `plan()` and `build_map()` instead of `solve.plan` / `solve.collision_map`. With
 
-    "planning": {"remote": {"url": "http://192.168.137.102:8770", "timeout_s": 3.0, "fallback": "local"}}
+    "planning": {"remote": {"url": "http://192.168.137.102:8771", "timeout_s": 3.0, "fallback": "local"}}
 
 in the board's `planning_tuning.json` the request goes to the host, which runs the same `app/` code. The answer
 is used only when the host's `code_version` and `config_hash` match ours; on any failure (no answer, timeout,
@@ -127,8 +127,9 @@ def build_map(located: dict, extra_boxes=(), cell_m: float | None = None, tuning
     if cfg and "map" in (cfg.get("tasks") or ("plan", "map")):
         began = time.perf_counter()
         try:
+            rows = tuning_raw() if tuning is None else (getattr(tuning, "raw", None) or tuning)
             answer = _post("map", dict(located=located, extra_boxes=list(extra_boxes or ()), cell_m=cell_m,
-                                       tuning=tuning_raw()),
+                                       tuning=rows),
                            float(cfg.get("timeout_s", DEFAULT_TIMEOUT_S)))
             m = CollisionMap.load(answer["result"])
             return m, dict(route="remote", url=cfg.get("url"), seconds=round(time.perf_counter() - began, 3))

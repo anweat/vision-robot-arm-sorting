@@ -1,10 +1,13 @@
-"""Host-side compute service for the flow (docs/current/53): /api/v1/plan and /api/v1/map.
+"""Host-side compute service for the flow (docs/current/53): /api/v1/plan, /map and /scene.
 
-    python src/tools/compute_server.py --port 8770          # on the computer, with the repo's app/ code
+    python src/tools/compute_server.py            # on the computer, with the repo's app/ code (default port 8771;
+                                                 # 8770 is the simulator's -- console URL)
 
 Runs the same `app/` code as the board. The board sends its tuning with every request, so the field values
 (place_offset_m, planned_bin_xy_m, air/slow_descend) travel with the job; `code_version` and `config_hash` are
-checked both ways, and a mismatch is refused so the board falls back to computing locally.
+checked both ways, and a mismatch is refused so the board falls back to computing locally. The identity is
+computed once at startup: code updated on disk without restarting the service would still run the old bytes, so
+the hash must not move until the process does.
 
 Standard library only: no dependency the board does not already have.
 """
@@ -27,8 +30,18 @@ from planning.collision_map import CollisionMap  # noqa: E402
 MAX_BODY = 32 * 1024 * 1024          # a scan's views + images (10 views, base64 JPEGs) is ~0.6 MB; room to spare
 
 
-def _identity() -> dict:
+IDENTITY: dict | None = None        # fixed at startup by main(); a test calling Handler directly computes it
+
+
+def compute_identity() -> dict:
+    """Read the code/config hashes from disk (once, at startup)."""
     return dict(code_version=compute.code_version(), config_hash=compute.config_hash())
+
+
+def _identity() -> dict:
+    if IDENTITY is not None:
+        return IDENTITY
+    return compute_identity()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -71,10 +84,10 @@ class Handler(BaseHTTPRequestHandler):
             self._send(400, dict(ok=False, error=f"bad body: {exc}"))
             return
         who = body.get("client") or {}
-        if who.get("code_version") and who["code_version"] != compute.code_version():
+        if who.get("code_version") and who["code_version"] != _identity()["code_version"]:
             self._send(409, dict(ok=False, error="version_mismatch", server=_identity()))
             return
-        if who.get("config_hash") and who["config_hash"] != compute.config_hash():
+        if who.get("config_hash") and who["config_hash"] != _identity()["config_hash"]:
             self._send(409, dict(ok=False, error="config_mismatch", server=_identity()))
             return
         began = time.perf_counter()
@@ -106,9 +119,11 @@ class Handler(BaseHTTPRequestHandler):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--host", default="0.0.0.0")
-    ap.add_argument("--port", type=int, default=8770)
+    ap.add_argument("--port", type=int, default=8771)       # 8770 is the simulator's console port
     args = ap.parse_args()
-    ident = _identity()
+    global IDENTITY
+    IDENTITY = compute_identity()
+    ident = IDENTITY
     srv = ThreadingHTTPServer((args.host, args.port), Handler)
     print(f"compute service on http://{args.host}:{args.port}  code {ident['code_version']} "
           f"config {ident['config_hash']}", flush=True)
