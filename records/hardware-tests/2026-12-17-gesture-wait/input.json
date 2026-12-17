@@ -1,0 +1,462 @@
+[
+ {
+  "source": "runs/pipeline/20260926_214447/view_00.jpg",
+  "sha256": "b9127be7e53f0216b3e45ad975b71e5515ff903654e1030197a2f51bc1cf6d29",
+  "truth": "none",
+  "label": "fist",
+  "conf": 0.936,
+  "readback": [
+   99,
+   125,
+   0,
+   1,
+   92,
+   29
+  ]
+ },
+ {
+  "source": "runs/pipeline/20260927_004502/view_01.jpg",
+  "sha256": "93c07565522723f0ba0727595f2bc4b761d6f21f1ea915ce4896208705fdf355",
+  "truth": "none",
+  "label": "like",
+  "conf": 0.3732,
+  "readback": [
+   70,
+   125,
+   0,
+   1,
+   92,
+   29
+  ]
+ },
+ {
+  "source": "runs/pipeline/20260927_005725/view_02.jpg",
+  "sha256": "c3fcad2bf0a1373e4d234d89ce5f7865cc023d731d2337f21bd31d9466b6a957",
+  "truth": "none",
+  "label": "fist",
+  "conf": 0.9787,
+  "readback": [
+   109,
+   105,
+   14,
+   1,
+   92,
+   29
+  ]
+ },
+ {
+  "source": "runs/pipeline/20260927_010623/view_03.jpg",
+  "sha256": "3d5069fb49dd6e861040987803295392d520801142637b54418d5a513c04ac9d",
+  "truth": "none",
+  "label": "like",
+  "conf": 0.4109,
+  "readback": [
+   80,
+   120,
+   0,
+   1,
+   92,
+   29
+  ]
+ },
+ {
+  "source": "runs/pipeline/20260927_010952/view_04.jpg",
+  "sha256": "4d90aac1c453e7619091464b93f3f244a9d8517de1eea42657223a75bd4a5a28",
+  "truth": "none",
+  "label": "palm",
+  "conf": 0.3539,
+  "readback": [
+   40,
+   90,
+   29,
+   1,
+   92,
+   29
+  ]
+ },
+ {
+  "source": "runs/pipeline/20260929_201745/view_05.jpg",
+  "sha256": "c9fa20937cf7590200699a16d647900fec3e4735d9c24554e864b5a694b4c8b9",
+  "truth": "none",
+  "label": "like",
+  "conf": 0.3527,
+  "readback": [
+   49,
+   105,
+   5,
+   1,
+   91,
+   12
+  ]
+ },
+ {
+  "source": "runs/pipeline/20260929_203713/view_06.jpg",
+  "sha256": "272c0eb68090fa0ac7abd1a26d25e47690c68d182e94a46bee6c286c882a64ac",
+  "truth": "none",
+  "label": "fist",
+  "conf": 0.9444,
+  "readback": [
+   89,
+   105,
+   5,
+   1,
+   92,
+   29
+  ]
+ },
+ {
+  "source": "runs/pipeline/20260929_204548/view_07.jpg",
+  "sha256": "9727153a3cc6768724352e1ad66c2f28bac90d68d0210d2d1754696440e88054",
+  "truth": "none",
+  "label": "ok",
+  "conf": 0.8703,
+  "readback": [
+   124,
+   105,
+   5,
+   1,
+   92,
+   29
+  ]
+ },
+ {
+  "source": "runs/pipeline/20260929_204949/view_00.jpg",
+  "sha256": "e15e837d715dc7d9d4d38669f624aeee507fe9d069e7758cbbfbe28ad4ea2e4a",
+  "truth": "none",
+  "label": "fist",
+  "conf": 0.9364,
+  "readback": [
+   99,
+   125,
+   0,
+   1,
+   92,
+   29
+  ]
+ },
+ {
+  "source": "runs/pipeline/20260929_205624/view_09.jpg",
+  "sha256": "c7bdbe0449236bbc8a4b7460b87b976f88ecd574be604450ad0e90a75d8551f6",
+  "truth": "none",
+  "label": "fist",
+  "conf": 0.8748,
+  "readback": [
+   119,
+   115,
+   5,
+   5,
+   92,
+   29
+  ]
+ },
+ {
+  "source": "runs/pipeline/20261113_152445/view_01.jpg",
+  "sha256": "5050b380e975df5aafb730bb03a7c51d0ca8590d6f3838a7a75273e0321fa2ea",
+  "truth": "none",
+  "label": "palm",
+  "conf": 0.8642,
+  "readback": [
+   70,
+   125,
+   0,
+   1,
+   92,
+   29
+  ]
+ },
+ {
+  "source": "runs/pipeline/20261113_152648/view_02.jpg",
+  "sha256": "94692574a66d27c4d0b2b5a04de7c2731e028bf26df4d2af26887734faa328c7",
+  "truth": "none",
+  "label": "fist",
+  "conf": 0.372,
+  "readback": [
+   109,
+   105,
+   14,
+   0,
+   92,
+   29
+  ]
+ },
+ {
+  "source": "runs/pipeline/20261119_102204/view_00.jpg",
+  "sha256": "5baac9fb806c9274b6d503717604e5faf633eaa13fb67d2f265557d8ffb47a46",
+  "truth": "none",
+  "label": "ok",
+  "conf": 0.7539,
+  "readback": [
+   99,
+   125,
+   0,
+   1,
+   92,
+   132
+  ]
+ },
+ {
+  "source": "runs/pipeline/20261119_111331/view_06.jpg",
+  "sha256": "373fba0a403b03cc9da24c321f734fe57eb402f3bde848d8b838bc3500496c55",
+  "truth": "none",
+  "label": "fist",
+  "conf": 0.9494,
+  "readback": [
+   89,
+   105,
+   5,
+   1,
+   92,
+   29
+  ]
+ },
+ {
+  "source": "runs/pipeline/20261119_171155/view_01.jpg",
+  "sha256": "6c1ff49ee9d8abe80a1acc9e29bda5001fb965ccb4c34adbe34339c8f9c090f0",
+  "truth": "none",
+  "label": "fist",
+  "conf": 0.6171,
+  "readback": [
+   70,
+   125,
+   0,
+   1,
+   92,
+   26
+  ]
+ },
+ {
+  "source": "runs/pipeline/20261119_180900/view_02.jpg",
+  "sha256": "4c5a4de22ad27412ed7f1de921ced80bd04bc948175084a92aafceb9aa16af42",
+  "truth": "none",
+  "label": "fist",
+  "conf": 0.4426,
+  "readback": [
+   109,
+   105,
+   14,
+   1,
+   92,
+   30
+  ]
+ },
+ {
+  "source": "runs/pipeline/20261120_130312/view_04.jpg",
+  "sha256": "d6b7dfe3aed026227af54e94b38258fc8c3b8ca6f1a7695f12ef5c3e64b18126",
+  "truth": "none",
+  "label": "palm",
+  "conf": 0.4995,
+  "readback": [
+   40,
+   90,
+   29,
+   1,
+   92,
+   28
+  ]
+ },
+ {
+  "source": "runs/pipeline/20261120_131141/view_05.jpg",
+  "sha256": "a33bd7194ef3c81e58065e562867ca5741f3ad34e162c711d858de44e91ff69a",
+  "truth": "none",
+  "label": "like",
+  "conf": 0.3331,
+  "readback": [
+   61,
+   106,
+   5,
+   1,
+   92,
+   29
+  ]
+ },
+ {
+  "source": "runs/pipeline/20261120_140556/view_01.jpg",
+  "sha256": "d4ccd8b822ddf61e4d52feebc6bdbebb8ceef447f6b7434a84c16138dc22b12e",
+  "truth": "none",
+  "label": "fist",
+  "conf": 0.4116,
+  "readback": [
+   70,
+   125,
+   0,
+   1,
+   92,
+   29
+  ]
+ },
+ {
+  "source": "runs/pipeline/20261120_140947/view_02.jpg",
+  "sha256": "06ff9f19ce436d627801f5537febeb948c17118cbb995e7be867d1af86c4ee7e",
+  "truth": "none",
+  "label": "like",
+  "conf": 0.5288,
+  "readback": [
+   109,
+   105,
+   14,
+   1,
+   92,
+   29
+  ]
+ },
+ {
+  "source": "fist/fist_010.jpg",
+  "sha256": "340f384f026010bebca2cbc13c5295247d975c030792d8464add0f70063eaef6",
+  "truth": "fist",
+  "label": "fist",
+  "conf": 0.6519,
+  "readback": null
+ },
+ {
+  "source": "fist/fist_030.jpg",
+  "sha256": "9466c84c35462c2f07544aca33abccb13ec684fe99e52be9647ba23f00e96f1c",
+  "truth": "fist",
+  "label": "fist",
+  "conf": 0.4488,
+  "readback": null
+ },
+ {
+  "source": "fist/fist_050.jpg",
+  "sha256": "81bb2e826c2e9ea94734c6ce9358491a8b56144b1498aac80430342d2fb5a79c",
+  "truth": "fist",
+  "label": "fist",
+  "conf": 0.8401,
+  "readback": null
+ },
+ {
+  "source": "fist/fist_070.jpg",
+  "sha256": "100f894f9156ba5e4e1434d986896a0149fef0dc5c01fc7bd7eaea5c87feffd1",
+  "truth": "fist",
+  "label": "fist",
+  "conf": 0.8856,
+  "readback": null
+ },
+ {
+  "source": "fist/fist_090.jpg",
+  "sha256": "9b1bb9d69542e7505ceb9ca56e770ffd03d3d9ee8ae48de7b1e27f2994fda38b",
+  "truth": "fist",
+  "label": "palm",
+  "conf": 0.4724,
+  "readback": null
+ },
+ {
+  "source": "like/like_010.jpg",
+  "sha256": "a319c3b4157fd6e531525cff108923a069f4674abcec20f940c520566ddf18da",
+  "truth": "like",
+  "label": "like",
+  "conf": 0.9825,
+  "readback": null
+ },
+ {
+  "source": "like/like_030.jpg",
+  "sha256": "2609e5397fce8769804fed46cb6a493d55e8342f8075f7d5dce0e7a947a5e65d",
+  "truth": "like",
+  "label": "like",
+  "conf": 0.5407,
+  "readback": null
+ },
+ {
+  "source": "like/like_050.jpg",
+  "sha256": "153106b60f26cde755d7478410588552cfa3bfc20c1b5f00843015e2aee31696",
+  "truth": "like",
+  "label": "like",
+  "conf": 0.8169,
+  "readback": null
+ },
+ {
+  "source": "like/like_070.jpg",
+  "sha256": "e5b44fe50a547dda8fb2056432a8747d3924f01ba184367757cdca0c7d31b082",
+  "truth": "like",
+  "label": "like",
+  "conf": 0.6418,
+  "readback": null
+ },
+ {
+  "source": "like/like_090.jpg",
+  "sha256": "e79f0c3af4a4e0f77da17f7c776bcd2bf7cf63f543ddb9c7b28642a2654c1817",
+  "truth": "like",
+  "label": "like",
+  "conf": 0.7623,
+  "readback": null
+ },
+ {
+  "source": "ok/ok_010.jpg",
+  "sha256": "990823636b400f3bece692d3121dc2a3fd68ac93df56459263f73bb50cf89e59",
+  "truth": "ok",
+  "label": "ok",
+  "conf": 0.9816,
+  "readback": null
+ },
+ {
+  "source": "ok/ok_030.jpg",
+  "sha256": "8c816b4c01e3459779c3c42730de7e71b10e7a4e7e8520536a50010fd876a084",
+  "truth": "ok",
+  "label": "ok",
+  "conf": 0.9863,
+  "readback": null
+ },
+ {
+  "source": "ok/ok_050.jpg",
+  "sha256": "37ef953e5c3bf2ee07df9b674f3ce394a6f82e5dc8610122d6b35c691a26dba1",
+  "truth": "ok",
+  "label": "ok",
+  "conf": 0.9982,
+  "readback": null
+ },
+ {
+  "source": "ok/ok_070.jpg",
+  "sha256": "06c07e95b525ec19e8c17aa2f40205d47f423b1c9be024e4555d53418c810108",
+  "truth": "ok",
+  "label": "ok",
+  "conf": 0.9842,
+  "readback": null
+ },
+ {
+  "source": "ok/ok_091.jpg",
+  "sha256": "3ab7272cf2138b387eaa86b39d4ab3bbe44a09f564e432f88e1310cfd6bd1edf",
+  "truth": "ok",
+  "label": "ok",
+  "conf": 0.9307,
+  "readback": null
+ },
+ {
+  "source": "palm/palm_010.jpg",
+  "sha256": "e92b2312d23319882dfede6eaa12693c07a6265ffc1ac910d36b8ead83887a22",
+  "truth": "palm",
+  "label": "palm",
+  "conf": 0.61,
+  "readback": null
+ },
+ {
+  "source": "palm/palm_030.jpg",
+  "sha256": "4885ac57860b001869ea3ec011c71424a102f57854ac348654dc59c2492515e7",
+  "truth": "palm",
+  "label": "palm",
+  "conf": 0.8164,
+  "readback": null
+ },
+ {
+  "source": "palm/palm_050.jpg",
+  "sha256": "fc4f518c76a228a9bf3346cbc41b4e48588e06cf3dc578cddacde2c65f2ad9ea",
+  "truth": "palm",
+  "label": "palm",
+  "conf": 0.8298,
+  "readback": null
+ },
+ {
+  "source": "palm/palm_070.jpg",
+  "sha256": "6042d243c1bd5f4e87e2fe760d52ece12dc9773d087a9517bfc10fe2239e747e",
+  "truth": "palm",
+  "label": "palm",
+  "conf": 0.7442,
+  "readback": null
+ },
+ {
+  "source": "palm/palm_091.jpg",
+  "sha256": "d86e6585282b9ecfe2483b1521a03adae0d75deb20fc48f5ecba0c74bd6580a0",
+  "truth": "palm",
+  "label": "palm",
+  "conf": 0.6925,
+  "readback": null
+ }
+]

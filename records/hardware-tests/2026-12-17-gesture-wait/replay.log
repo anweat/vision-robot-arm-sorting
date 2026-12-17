@@ -1,0 +1,290 @@
+threshold 0.6 background candidates 10 correct hand candidates 17
+threshold 0.9 background candidates 5 correct hand candidates 6
+recorded background poses: 0/20 requested classification
+simulated waiting pose: 17 /20 correct and above threshold
+fist timeout 5
+like matched 5
+ok matched 3
+palm matched 3
+[
+ {
+  "source": "runs/pipeline/20260926_214447/view_00.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "runs/pipeline/20260927_004502/view_01.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "runs/pipeline/20260927_005725/view_02.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "runs/pipeline/20260927_010623/view_03.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "runs/pipeline/20260927_010952/view_04.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "runs/pipeline/20260929_201745/view_05.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "runs/pipeline/20260929_203713/view_06.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "runs/pipeline/20260929_204548/view_07.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "runs/pipeline/20260929_204949/view_00.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "runs/pipeline/20260929_205624/view_09.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "runs/pipeline/20261113_152445/view_01.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "runs/pipeline/20261113_152648/view_02.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "runs/pipeline/20261119_102204/view_00.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "runs/pipeline/20261119_111331/view_06.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "runs/pipeline/20261119_171155/view_01.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "runs/pipeline/20261119_180900/view_02.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "runs/pipeline/20261120_130312/view_04.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "runs/pipeline/20261120_131141/view_05.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "runs/pipeline/20261120_140556/view_01.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "runs/pipeline/20261120_140947/view_02.jpg",
+  "simulated_pose": false,
+  "calls": 0,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "fist/fist_010.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": true,
+  "correct": true
+ },
+ {
+  "source": "fist/fist_030.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "fist/fist_050.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": true,
+  "correct": true
+ },
+ {
+  "source": "fist/fist_070.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": true,
+  "correct": true
+ },
+ {
+  "source": "fist/fist_090.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "like/like_010.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": true,
+  "correct": true
+ },
+ {
+  "source": "like/like_030.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": false,
+  "correct": false
+ },
+ {
+  "source": "like/like_050.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": true,
+  "correct": true
+ },
+ {
+  "source": "like/like_070.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": true,
+  "correct": true
+ },
+ {
+  "source": "like/like_090.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": true,
+  "correct": true
+ },
+ {
+  "source": "ok/ok_010.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": true,
+  "correct": true
+ },
+ {
+  "source": "ok/ok_030.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": true,
+  "correct": true
+ },
+ {
+  "source": "ok/ok_050.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": true,
+  "correct": true
+ },
+ {
+  "source": "ok/ok_070.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": true,
+  "correct": true
+ },
+ {
+  "source": "ok/ok_091.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": true,
+  "correct": true
+ },
+ {
+  "source": "palm/palm_010.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": true,
+  "correct": true
+ },
+ {
+  "source": "palm/palm_030.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": true,
+  "correct": true
+ },
+ {
+  "source": "palm/palm_050.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": true,
+  "correct": true
+ },
+ {
+  "source": "palm/palm_070.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": true,
+  "correct": true
+ },
+ {
+  "source": "palm/palm_091.jpg",
+  "simulated_pose": true,
+  "calls": 1,
+  "qualified": true,
+  "correct": true
+ }
+]
