@@ -151,7 +151,14 @@ def locate(sess: FlowSession, scan_dir: str | Path | None = None, bins_design: s
     import run as R
     t = tuning or planning.tuning.default()
     run_dir = Path(scan_dir) if scan_dir else sess.file("scan")
-    scene = R.build_scene(run_dir)
+    # 2026-12-17 (round1 实机, 10 视角): refine 已经建过一次场景并写了 scene.json，locate 又建一遍 —— 板上
+    # 18.3 s × 2，臂全程不动，这就是扫描里最明显的那段卡顿。scene.json 比 views.json 新就直接用它。
+    scene_file, views_file = run_dir / "scene.json", run_dir / "views.json"
+    try:
+        fresh = scene_file.stat().st_mtime >= views_file.stat().st_mtime
+    except OSError:
+        fresh = False
+    scene = load_json(scene_file) if fresh else R.build_scene(run_dir)
     if (run_dir/'bounded_observation.json').exists():
         from pipeline.observation import weak
         for cube in scene.get('cubes', []):
