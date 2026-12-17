@@ -6,6 +6,7 @@ carries the stage-1 acceptance numbers: page rows == log lines, and events rende
 """
 import json
 import http.client
+import subprocess
 import sys
 import tempfile
 import threading
@@ -435,6 +436,50 @@ class PerceptionEndpointTest(unittest.TestCase):
     def test_unknown_paths_still_404(self):
         status, _ = self._post('/api/voice2', {})
         self.assertEqual(status, 404)
+
+
+class StopReachesTheHardwareServiceTest(unittest.TestCase):
+    """停止必须直接发 motion/stop：只杀流程进程，手臂要等操作权过期（约 2 s）才停。"""
+
+    def setUp(self):
+        self.seen = seen = []
+
+        class H(BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.rfile.read(int(self.headers.get('Content-Length') or 0))
+                seen.append((self.path, self.headers.get('X-Arm-Client')))
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b'{}')
+
+            def log_message(self, *a):
+                pass
+        self.server = ThreadingHTTPServer(('127.0.0.1', 0), H)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.addCleanup(self.server.server_close)
+        self.addCleanup(self.server.shutdown)
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.log = Path(tmp.name) / 'log.jsonl'
+        self.url = f'http://127.0.0.1:{self.server.server_port}'
+
+    def test_stop_posts_motion_stop(self):
+        self.assertIsNone(S.State(self.log, hardware=self.url).stop_all('web'))
+        self.assertEqual(self.seen, [('/api/v1/motion/stop', '1')])
+
+    def test_it_is_sent_again_once_the_flow_process_is_gone(self):
+        state = S.State(self.log, hardware=self.url)
+        state.flow = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'])
+        self.addCleanup(lambda: state.flow.poll() is None and state.flow.kill())
+        self.assertIsNone(state.stop_all('web'))
+        self.assertIsNotNone(state.flow.poll())
+        self.assertEqual(len(self.seen), 2)
+
+    def test_a_service_that_does_not_answer_is_not_reported_as_stopped(self):
+        state = S.State(self.log, hardware='http://127.0.0.1:9')
+        self.assertIn('没有确认停止', state.stop_all('web'))
+        with self.assertRaises(ValueError):
+            state.run_command('stop', None)
 
 
 if __name__ == '__main__':

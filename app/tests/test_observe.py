@@ -186,6 +186,17 @@ class ShotTest(unittest.TestCase):
         self.assertEqual(len(self.views()), 1)
         self.assertLessEqual(max(abs(a - b) for a, b in zip(self.fake.readback()[:4], OBSERVE)), 2)
 
+    def test_ctrl_c_leaves_the_arm_where_it_is(self):
+        def interrupt():
+            raise KeyboardInterrupt
+        real, OB.shot = OB.shot, lambda *a, **k: interrupt()
+        try:
+            with self.assertRaises(KeyboardInterrupt):
+                OB.visit(TWO_VIEWS, self.dir, hw=self.fake.client)
+        finally:
+            OB.shot = real
+        self.assertLessEqual(max(abs(a - b) for a, b in zip(self.fake.readback()[:4], [95, 120, 5, 0])), 2)
+
     def test_a_script_can_end_at_the_observe_pose(self):
         OB.visit(dict(name="one", settle_s=0.05, board=False, end="observe", views=[dict(pose=[95, 120, 5, 0])]),
                  self.dir, hw=self.fake.client)
