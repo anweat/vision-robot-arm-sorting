@@ -34,3 +34,11 @@ python app/run_offline_tests.py
 - 板卡 Atlas 200I DK A2，1b5822a 独立临时目录，Python 3.12.10。运行 `python app/run_offline_tests.py`，app/tests 507 项、跳过 8 项，dev/tests 131 项全部通过。[638 项日志](atlas-offline.log) 中 fail=0、err=0。
 - 现场确认机械臂静止、夹爪空、周围清空、监听和武装均关闭。沿用板上 venv-vision，在 safe_arm.exclusive_lock 内按原配置调用 Arm.read()。首轮六轴回读均为 null，[首次读数](atlas-readback.json) 无法确认平视位。按 05 安全边界停止后续硬件操作。根因未知。
 - 本次未打开相机，未发出运动指令。纸、桶、光照、速度档不适用。现场无人及手势序列仍未验收。
+
+## 2026-12-17 重连复查
+
+同一台 Atlas（davinci-mini），SSH 恢复后重新在隔离目录校验 1b5822a 归档和三份环境包。运行 `python app/run_offline_tests.py`，结果为 [638 项，失败 0、错误 0、跳过 8](reconnect-offline.log)。现场重新确认机械臂静止、夹爪空、周围清空、监听和武装关闭。纸、桶、光照和速度档不适用。
+
+[只读复查日志](reconnect-readback.log) 保留板端原始时间戳。设备节点 /dev/i2c-7 存在，检查时 fuser 未显示占用。使用 venv-vision 的 Arm_Lib 0.0.5（总线 7，地址 0x15），在 safe_arm.exclusive_lock 内调用一次 Arm.read()，用 sys.settrace 统计读取过程中捕获的 OSError。六轴仍全为 null，等待位判定为 false。Arm_serial_servo_read 捕获 60 次、raw_angle 捕获 126 次 Errno 5，计数含内部重试。read_exit=0 只说明诊断脚本执行结束，关节回读未通过。
+
+已停止硬件操作，未开相机、未动臂、未改配置。需先排查控制板供电与 I²C 通信，现有证据无法确定具体故障。恢复有效回读后再核对等待位，现场手势验收仍待做。
