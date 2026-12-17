@@ -13,15 +13,21 @@ Exit code: 0 when nothing failed, 1 otherwise (warnings do not count).
 What it looks for:
   camera   src/adapters/board_camera_server.py   /health
   console  src/teleop/server.py                  /api/status   (127.0.0.1 only)
+  hw       src/hardware/server.py                /api/v1/info  (127.0.0.1 only)
   gateway  src/web/serve.py (any number, any port) /api/health with its own --token
   sim      dev/sim/sim_server.py                 /api/status   (a simulator someone runs on the board)
   beacon   systemd arm-beacon                    (UDP 37020 broadcast for the phone relay)
   links    eth1 (cable), usb0 (board Type-C gadget), the phone's RNDIS link (driver rndis_host)
 The phone relay forwards to the board gateway port set in the App (default 8090); a gateway on any other
 port is reported with the setting the App needs.
+
+  params   config/{motion_planning,planning_tuning,arm_limits}.json and config/site/lab.json: sha256 of each
+           file, plus the J5 range the two sides must agree on (doc 55 参3). The same hashes on the computer and
+           on the board mean the same parameters; the hardware service's own limits are compared with them.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -37,10 +43,14 @@ TOKEN_FILE = APP / "data" / "gateway_token"
 ROLES = (  # (role, marker in the command line, default port)
     ("gateway", "web/serve.py", 8080),
     ("console", "teleop/server.py", 8765),
+    ("hw", "hardware/server.py", 8766),
     ("camera", "board_camera_server.py", 8080),
     ("sim", "sim_server.py", 8770),
     ("beacon", "board_beacon.py", None),
 )
+
+PARAM_FILES = ("config/motion_planning.json", "config/planning_tuning.json", "config/arm_limits.json",
+               "config/site/lab.json")   # doc 55 参3: equal hashes on both sides = equal parameters
 
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
@@ -156,6 +166,32 @@ def mask(token, show):
     return token if show else token[:2] + "…"
 
 
+def params_report():
+    """{files: {relative path: sha256 or None}, j5_verified_deg: [lo, hi]} (doc 55 参3).
+
+    The hash is of the file as it lies on this machine, so the computer and the board can be compared with
+    `sha256sum`: equal hashes mean the same default layer and the same site layer. J5 is read the way the code
+    reads it: the site file over motion_planning.json.
+    """
+    files = {}
+    for rel in PARAM_FILES:
+        p = APP / rel
+        files[rel] = hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
+    j5 = None
+    try:
+        limits = json.loads((APP / "config/motion_planning.json").read_text(encoding="utf-8"))["joint_limits_deg"]
+        j5 = [float(v) for v in limits.get("j5_verified_deg", limits["5"])]
+        site = APP / "config/site/lab.json"
+        if site.is_file():
+            node = json.loads(site.read_text(encoding="utf-8")).get("machine", {}).get("j5_verified_deg")
+            node = node.get("value") if isinstance(node, dict) else node
+            if node:
+                j5 = [float(v) for v in node]
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return dict(files=files, j5_verified_deg=j5)
+
+
 def check(show_token=False):
     procs = processes()
     ports = listening()
@@ -258,6 +294,30 @@ def check(show_token=False):
         add("info" if status == 200 else "warn", f"sim.{p['port']}",
             f"板上仿真控制台 :{p['port']} pid {p['pid']}（{status or '无响应'}）")
 
+    # parameters (doc 55 参3): the same file hashes on both sides mean the same values
+    params = params_report()
+    site_hash = params["files"]["config/site/lab.json"]
+    if site_hash:
+        add("ok", "params.site", f"现场参数 config/site/lab.json sha256 {site_hash[:12]}…"
+            f"（重部署后应不变；电脑上 sha256sum app/config/site/lab.json 应相同）")
+    else:
+        add("warn", "params.site", "没有 config/site/lab.json，这台板用的是仓库默认值",
+            "把 app/config/site/lab.json 部署上去（app/scripts/deploy.sh 会带上它）")
+    defaults = " ".join(f"{rel.rsplit('/', 1)[-1]} {h[:8]}" for rel, h in params["files"].items()
+                        if h and rel != "config/site/lab.json")
+    add("info", "params.default", f"默认层 {defaults}" if defaults else "读不到 config/ 下的参数文件")
+    for p in by_role.get("hw", []):
+        status, body, ms = http_json(f"http://127.0.0.1:{p['port']}/api/v1/info")
+        if status == 200 and body:
+            limits = body.get("motion", {}).get("limits_deg", {}).get("5")
+            same = bool(limits) and [float(v) for v in limits] == params["j5_verified_deg"]
+            add("ok" if same else "fail", "params.j5",
+                f"硬件服务 :{p['port']} J5 限位 {limits}，参数层 {params['j5_verified_deg']}（{ms} ms）",
+                None if same else "两侧参数不一致：重新部署同一版本和 config/site/，或看 config/site/lab.json")
+        else:
+            add("warn", "params.j5", f"硬件服务 :{p['port']} /api/v1/info 返回 {status or '无响应'}",
+                "服务没起来或端口不同：sh scripts/hardware_up.sh")
+
     # resources
     load = os.getloadavg()
     mem = {}
@@ -268,7 +328,7 @@ def check(show_token=False):
     add("warn" if load[0] > cores * 4 else "info", "load",
         f"负载 {load[0]:.1f}/{load[1]:.1f}/{load[2]:.1f}（{cores} 核），可用内存 {mem.get('MemAvailable')} MB")
 
-    return dict(t=round(time.time(), 1), host=os.uname().nodename, items=items, gateways=gws,
+    return dict(t=round(time.time(), 1), host=os.uname().nodename, items=items, gateways=gws, params=params,
                 processes=[dict(pid=p["pid"], role=p["role"], port=p["port"], cwd=p["cwd"],
                                 cmd=" ".join(p["argv"])[:200]) for p in procs],
                 listening=sorted(ports), links=links, relay_default_port=RELAY_DEFAULT_PORT,

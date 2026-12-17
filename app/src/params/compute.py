@@ -23,8 +23,11 @@ SITE = CONFIG / "site" / "lab.json"
 
 def _defaults() -> dict:
     planned = json.loads((CONFIG / "motion_planning.json").read_text(encoding="utf-8"))
+    limits = planned["joint_limits_deg"]
+    j5 = limits.get("j5_verified_deg", limits["5"])
     return dict(compute=dict(map=planned["map"], tuning="planning_tuning.json",
-                             debug=dict(collision=False, grasp=False)))
+                             debug=dict(collision=False, grasp=False)),
+                machine=dict(j5_verified_deg=[float(j5[0]), float(j5[1])]))
 
 
 def load(overrides: dict | None = None) -> Params:
@@ -75,3 +78,13 @@ def tuning_path() -> Path:
 def debug(which: str) -> bool:
     """A debug print switched on for this run (`collision`, `grasp`)."""
     return bool(current()[f"compute.debug.{which}"])
+
+
+def j5_verified() -> tuple[float, float]:
+    """The J5 range this arm has been checked in (doc 55 参3): the site file's value, else motion_planning.json.
+
+    Both places that used to carry their own number read this one: `hardware/motion.py` refuses commands
+    outside it, `planning/config.py` flags plans that need it.
+    """
+    lo, hi = current()["machine.j5_verified_deg"]
+    return float(lo), float(hi)
