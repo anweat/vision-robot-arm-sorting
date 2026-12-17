@@ -28,3 +28,9 @@ python app/run_offline_tests.py
 - [初次运行](first.log) 共 636 项，0 失败、1 错误、9 跳过。test_unknown_paths_still_404 请求 /api/voice2 时 Windows 报 10053，未收到 HTTP 状态码。[该用例单独重复 30 次](http.log) 均通过。未修改该接口或放宽断言，原因尚未确定。
 - 新增监听中断和超时取消抓取用例后，[最终运行](tests.log) 共 638 项，app/tests 507 项跳过 9 项，dev/tests 131 项全过。0 失败、0 错误。仍有两条本机 HTTP 连接重置 10054，已保留。日志中的本地路径前缀已替换。
 - 使用 Git 索引导出的代码副本，在 Windows 恢复 app/data 到 data 的目录联接。文档链接、两处前端脚本语法及 git diff --check 均通过。
+
+## 2026-12-17 Atlas 上板前置核对
+
+- 板卡 Atlas 200I DK A2，1b5822a 独立临时目录，Python 3.12.10。运行 `python app/run_offline_tests.py`，app/tests 507 项、跳过 8 项，dev/tests 131 项全部通过。[638 项日志](atlas-offline.log) 中 fail=0、err=0。
+- 现场确认机械臂静止、夹爪空、周围清空、监听和武装均关闭。沿用板上 venv-vision，在 safe_arm.exclusive_lock 内按原配置调用 Arm.read()。首轮六轴回读均为 null，[首次读数](atlas-readback.json) 无法确认平视位。按 05 安全边界停止后续硬件操作。根因未知。
+- 本次未打开相机，未发出运动指令。纸、桶、光照、速度档不适用。现场无人及手势序列仍未验收。
