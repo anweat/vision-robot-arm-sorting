@@ -1,0 +1,5 @@
+compare_exit=0
+[('numpy', '1.26.4'), ('opencv-python-headless', '4.11.0.86'), ('onnxruntime', '1.32.0')]
+{'run': 2, 'elapsed': 455.6097078323364, 'cpu_percent': 26.22, 'node': 'davinci-mini', 'cores': 4}
+compare2_exit=0
+finished
