@@ -8,12 +8,9 @@ back, corrects towards the command (stages._settle) and checks it before the nex
 settle wait, stopping only at the run's stops. The path is the same joint-space line through the same commands;
 what goes is the stop, the readback round trip and the correction at every intermediate pose. A run
 
-  * holds moves and gripper openings (open / wide / any J6 opening: a release is a J6 target, not jogs);
-  * never holds a `grip`: the console judges the grip (holding / empty) and the check step needs it, so a grip is
-    sent alone, as in `steps`;
-  * ends with a place's `lower` when the readback correction is on (planning/correct.py works at the set-down);
-  * stops (settles, normal tolerance) at every gripper step -- the fingers open fully before the arm goes on --
-    and at its last step; the flow then settles and checks the last step as in `steps`.
+  * holds moves only: every gripper step (open / wide / release / grip) is sent alone, as in `steps` (`joinable`);
+  * ends with a place's last `lower*` when the readback correction is on (planning/correct.py works at the set-down);
+  * stops (settles, normal tolerance) at its last step; the flow then settles and checks it as in `steps`.
 
 Scans keep their stops: a picture needs the arm still (pipeline/observe.py, adapters/capture.py).
 """

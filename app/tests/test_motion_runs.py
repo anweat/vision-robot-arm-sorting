@@ -107,9 +107,10 @@ class RunsTest(unittest.TestCase):
 
     def test_continuous_joins_between_the_grip_and_the_lower(self):
         s = steps()
-        self.assertEqual(MV.runs(s, range(len(s)), "continuous"), [[0, 1, 2], [3], [4, 5, 6, 7], [8, 9, 10]])
-        self.assertEqual(MV.runs(s, range(len(s)), "continuous", correct=False), [[0, 1, 2], [3], [4, 5, 6, 7, 8, 9, 10]])
-        self.assertEqual(MV.stops(s, [0, 1, 2]), [1, 2])               # the opening, and the run's end
+        # every gripper step (open, grip, release) goes alone since 2026-12-11: only moves are joined
+        self.assertEqual(MV.runs(s, range(len(s)), "continuous"), [[0], [1], [2], [3], [4, 5, 6, 7], [8], [9, 10]])
+        self.assertEqual(MV.runs(s, range(len(s)), "continuous", correct=False), [[0], [1], [2], [3], [4, 5, 6, 7], [8], [9, 10]])
+        self.assertEqual(MV.stops(s, [4, 5, 6, 7]), [3])               # the run's end
         self.assertEqual(MV.waypoint(s[1]), [None] * 5 + [30])
         self.assertEqual(MV.waypoint(s[0]), [100, 60, 50, 20, 200, None])
         with self.assertRaises(ValueError):
@@ -131,7 +132,7 @@ class ExecuteContinuousTest(unittest.TestCase):
             grip = next(row for row in r["rows"] if row["name"] == "grip")
             self.assertEqual(grip["grip_result"], "holding")
             start = json.loads((Path(d) / "execution.jsonl").read_text().splitlines()[-len(r["rows"]) - 2])
-            self.assertEqual(start["runs"], [[0, 2], [4, 10]])
+            self.assertEqual(start["runs"], [[4, 7], [9, 10]])
 
 
 if __name__ == "__main__":

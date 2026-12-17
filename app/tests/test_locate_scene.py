@@ -4,6 +4,7 @@
 臂全程不动（`build_scene` 把 scene.json 写好了）。locate 现在在 scene.json 比 views.json 新时直接读它。
 """
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -27,7 +28,10 @@ class LocateReuseTest(unittest.TestCase):
         scan = self.sess.path / "scan"
         scan.mkdir(parents=True)
         for name in ("scene.json", "views.json"):
-            shutil.copy2(FIXTURE / name, scan / name)
+            shutil.copy(FIXTURE / name, scan / name)
+        written = time.time() - 60                # the scan's order; a git checkout writes them in any order
+        os.utime(scan / "views.json", (written, written))
+        os.utime(scan / "scene.json", (written + 5, written + 5))
         self.scan = scan
         self.scene = json.loads((FIXTURE / "scene.json").read_text(encoding="utf-8"))
 
@@ -56,7 +60,6 @@ class LocateReuseTest(unittest.TestCase):
     def test_a_stale_scene_is_rebuilt(self):
         (self.scan / "views.json").touch()
         future = time.time() + 5
-        import os
         os.utime(self.scan / "views.json", (future, future))
         calls = []
         self.patch_build(calls)
