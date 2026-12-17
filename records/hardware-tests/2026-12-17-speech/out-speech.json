@@ -1,0 +1,32 @@
+{
+ "python": "3.10.11",
+ "node": "davinci-mini",
+ "sample_sha256": "0f42e15736a6f2561150dfebdada85d22a34e4345deb853bb7b606cddb7e00e6",
+ "source_rate": 48000,
+ "seconds": 10.24,
+ "wav_sha256": "396b83c8361c37761568a50d7578629ae23a1d3853ede3a009ccc87fb6c9b3b3",
+ "bytes": 327724,
+ "expected": "智能语音作为智能时代人机交互的关键接口各行各业爆发式的场景需求驱动行业发展进入黄金期",
+ "results": [
+  {
+   "text": "智能语音作为智能时代人机交互的关键接口各行各业爆发式的场景需求驱动行业发展进入黄金期",
+   "matches": true,
+   "seconds": 3.5927,
+   "http_s": 20.4185
+  },
+  {
+   "text": "智能语音作为智能时代人机交互的关键接口各行各业爆发式的场景需求驱动行业发展进入黄金期",
+   "matches": true,
+   "seconds": 0.1742,
+   "http_s": 0.1811
+  }
+ ],
+ "sha256": {
+  "model.py": "40a8d594576fa700030dfb9f2afb6f6ad672116df2f9cc4f2a7b1ab6f559e9a4",
+  "vocab.txt": "e270c82b324f2c91ac8f28ccf9a91c7cf450ab9a8ca7168f5f85c7a7e346e3e3",
+  "offline_encoder.om": "19c64a53117db9ccb736503771c7006b16a43a22861c4dd0bbf4dd74506c813c"
+ },
+ "missing": "unavailable",
+ "info_ok": true,
+ "frame_ok": true
+}

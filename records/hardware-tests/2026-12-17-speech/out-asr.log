@@ -1,0 +1,10 @@
+2026-12-17 15:39:36.616027: E external/org_tensorflow/tensorflow/core/framework/node_def_util.cc:675] NodeDef mentions attribute input_para_type_list which is not in the op definition: Op<name=Sum; signature=input:T, reduction_indices:Tidx -> output:T; attr=keep_dims:bool,default=false; attr=T:type,allowed=[DT_FLOAT, DT_DOUBLE, DT_INT32, DT_UINT8, DT_INT16, 6034766930529145842, DT_UINT16, DT_COMPLEX128, DT_HALF, DT_UINT32, DT_UINT64]; attr=Tidx:type,default=DT_INT32,allowed=[DT_INT32, DT_INT64]> This may be expected if your graph generating binary is newer  than this binary. Unknown attributes will be ignored. NodeDef: {{node PartitionedCall_/ReduceSum_ReduceSum_670}}
+passed
+[INFO] acl init success
+[INFO] open device 0 success
+[INFO] load model /tmp/gesture-speech-GKiDq4H0/code/app/data/models/wenet_asr/offline_encoder.om success
+[INFO] create model description success
+[INFO] unload model success, model Id is 1
+[INFO] end to destroy context
+[INFO] end to reset device is 0
+[INFO] end to finalize acl
