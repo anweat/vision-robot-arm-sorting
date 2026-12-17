@@ -1,0 +1,9 @@
+ran=635 fail=0 err=0 skip=8
+40 {'name': 'gesture', 'state': 'ready', 'error': '', 'load_s': 2.09, 'about': '课程手势模型（HRNet，整图四分类）', 'labels': ['fist', 'like', 'ok', 'palm'], 'backend': 'om'}
+[INFO] acl init success
+[INFO] open device 0 success
+[INFO] load model /tmp/gesture-speech-GKiDq4H0/code/app/data/models/gesture_hrnet/hrnet.om success
+[INFO] create model description success
+[INFO] end to destroy context
+[INFO] end to reset device is 0
+[INFO] end to finalize acl
