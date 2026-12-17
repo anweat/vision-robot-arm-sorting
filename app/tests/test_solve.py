@@ -24,11 +24,11 @@ from perception.paths import Guard  # noqa: E402
 from perception.scan import Scan  # noqa: E402
 from planning import tuning  # noqa: E402
 
-PACKAGES = ("solve", "perception", "planning", "spatial", "vision")
+PACKAGES = ("params", "solve", "perception", "planning", "spatial", "vision")   # params: the parameters layer (参1/参2)
 NETWORK = {"urllib", "socket", "requests", "http", "serial", "smbus"}
-# still reading the environment: the map, the tuning file and two debug switches go into the parameters (doc 54, step 4)
-ENVIRONMENT = {"planning/checks.py", "planning/config.py", "planning/grasp.py", "planning/tuning.py",
-               "spatial/map_registration.py"}
+# 参2 done: the map, the tuning file and the two debug switches come from params.compute; nothing here reads the
+# environment any more (a command line that takes ARM_MAP calls compute.use()).
+ENVIRONMENT = set()
 GESTURE = "vision/gesture.py"        # the gesture program: runs with the board's models, asks the console for pictures
 
 

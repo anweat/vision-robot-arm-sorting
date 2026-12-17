@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -27,6 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from flow import execute as EX         # noqa: E402
 from flow import stages as ST          # noqa: E402
 from flow.session import FlowSession   # noqa: E402
+from params import compute             # noqa: E402
 
 
 def main(argv=None) -> int:
@@ -35,6 +37,9 @@ def main(argv=None) -> int:
     for name in ("scan", "locate", "map", "plan", "execute", "verify"):
         sp = sub.add_parser(name)
         sp.add_argument("--session", help="session directory (default: a new data/flow/<stamp>)")
+        sp.add_argument("--sheet", default=os.environ.get("ARM_MAP"),
+                        help="printed map the scans were taken on (default: ARM_MAP, else the site file, else "
+                             "motion_planning.json's map)")
         if name in ("scan", "execute"):
             sp.add_argument("--really", action="store_true", help="move the arm")
             sp.add_argument("--hardware", help="hardware service URL (default ARM_HARDWARE, else the forward)")
@@ -63,6 +68,7 @@ def main(argv=None) -> int:
     vf.add_argument("--plan")
     vf.add_argument("--tolerance", type=float, default=0.015)
     a = ap.parse_args(argv)
+    compute.use(map=a.sheet)
     sess = FlowSession(a.session)
     if a.stage == "scan":
         from hardware.client import Client
