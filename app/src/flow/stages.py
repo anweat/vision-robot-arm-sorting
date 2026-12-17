@@ -114,7 +114,7 @@ def scan(sess: FlowSession, console: str | None = None, bins_design: str | None 
             with G.Session() as lease:
                 if bins_design:
                     R.use_bins(R.locate_bins(run, bins_design))  # look poses keep off the bins; blocks in them are done
-                scene = R.build_scene(run)
+                scene = compute.scene(run)[0]        # host when configured (docs 53), else here
                 R.use_registration(scene["registration"])
                 if refine_max and not isinstance(refine, dict) and refine_near is None:
                     # 2026-12-04：近看是扫描耗时的大头（实机 5 个视角 175 s、约 35 s/个）。只补最弱的

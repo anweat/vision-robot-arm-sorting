@@ -24,9 +24,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]        # app/src
 APP = ROOT.parent                                # app
-CODE_DIRS = ("planning", "solve")
-CONFIG_FILES = ("motion_planning.json", "arm_limits.json", "bins_acrylic_v2_pair.json")
+CODE_DIRS = ("planning", "solve", "perception", "vision", "spatial", "pipeline")
+CONFIG_FILES = ("motion_planning.json", "arm_limits.json", "bins_acrylic_v2_pair.json", "sorting.json")
 DEFAULT_TIMEOUT_S = 3.0
+SCENE_TIMEOUT_S = 12.0          # the scan's scene: host measured 4.3 s for 10 views (2026-12-17)
 
 
 def _sha(*chunks) -> str:
@@ -37,7 +38,8 @@ def _sha(*chunks) -> str:
 
 
 def code_version() -> str:
-    """The compute code (planning/ + solve/): host and board must run the same bytes to share a plan."""
+    """The compute code (planning/, solve/, perception/, vision/, spatial/, pipeline/): host and board must run
+    the same bytes to share a plan or a scene."""
     parts = []
     for name in CODE_DIRS:
         for p in sorted((ROOT / name).rglob("*.py")):
@@ -137,7 +139,60 @@ def build_map(located: dict, extra_boxes=(), cell_m: float | None = None, tuning
     return _map_local(located, extra_boxes, cell_m, tuning), dict(route="local", reason="not configured")
 
 
+def scene(run_dir) -> tuple[dict, dict]:
+    """The scan's scene (blocks): (scene, {"route": "remote"|"local", ...}). With "scene" in `tasks` the views
+    and their images travel to the host, which builds it with the same `run.build_scene`; on any failure it is
+    built here. Either way `<run>/scene.json` is written, so `locate` reuses it (stages.locate, 2026-12-17: the
+    scan used to build the same scene twice on the board, 18.3 s each with the arm standing still)."""
+    import base64
+    run_dir = Path(run_dir)
+    cfg = settings()
+    if cfg and "scene" in (cfg.get("tasks") or ("plan", "map", "scene")):
+        began = time.perf_counter()
+        try:
+            views = json.loads((run_dir / "views.json").read_text(encoding="utf-8"))
+            images = {}
+            for v in views:
+                name = v.get("image")
+                if not name or name in images:
+                    continue
+                p = run_dir / name
+                if not p.exists():
+                    raise FileNotFoundError(name)
+                images[name] = base64.b64encode(p.read_bytes()).decode("ascii")
+            timeout = max(float(cfg.get("timeout_s", DEFAULT_TIMEOUT_S)), SCENE_TIMEOUT_S)
+            answer = _post("scene", dict(views=views, images=images, run=str(run_dir), tuning=tuning_raw()),
+                           timeout)
+            result = answer["result"]
+            _save_scene(run_dir, result)
+            return result, dict(route="remote", url=cfg.get("url"), seconds=round(time.perf_counter() - began, 3))
+        except Exception as exc:          # noqa: BLE001 - any failure falls back, the reason is the record
+            result = _scene_local(run_dir)
+            return result, dict(route="local", url=cfg.get("url"), reason=f"{type(exc).__name__}: {exc}",
+                                seconds=round(time.perf_counter() - began, 3))
+    return _scene_local(run_dir), dict(route="local", reason="not configured")
+
+
 # ------------------------------------------------------------------------------------------- local fallbacks
+def _compute_paths() -> None:
+    """The pipeline's modules (run.py) import by bare name; make them importable from here."""
+    import sys
+    for sub in ("", "pipeline", "tasks", "tools", "spatial", "vision", "perception", "adapters"):
+        p = str((ROOT / sub) if sub else ROOT)
+        if p not in sys.path:
+            sys.path.insert(0, p)
+
+
+def _save_scene(run_dir: Path, scene: dict) -> None:
+    (run_dir / "scene.json").write_text(json.dumps(scene, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
+def _scene_local(run_dir):
+    _compute_paths()
+    import run as R
+    return R.build_scene(run_dir)
+
+
 def _plan_local(cmap, task: dict, attempts: list | None = None) -> dict:
     import solve
     return solve.plan(cmap, task, [] if attempts is None else attempts)
@@ -167,3 +222,24 @@ def run_map(located: dict, extra_boxes, cell_m, tuning: dict | None = None):
         from planning import tuning as TU
         t = TU.load(overrides=tuning)
     return solve.collision_map(located, list(extra_boxes or ()), cell_m, t)
+
+
+def run_scene(views: list, images: dict, tuning: dict | None = None, run_name: str | None = None) -> dict:
+    """The host side of /api/v1/scene: a temporary scan directory from the views and their images, then
+    build_run. The board's code_version covers perception/, vision/, spatial/, pipeline/ so the same bytes run."""
+    import base64
+    import tempfile
+    _compute_paths()
+    import run as R
+    with tempfile.TemporaryDirectory(prefix="scan-") as tmp:
+        d = Path(tmp)
+        (d / "views.json").write_text(json.dumps(views, indent=1, ensure_ascii=False), encoding="utf-8")
+        for name, b64 in (images or {}).items():
+            if not isinstance(name, str) or "/" in name or "\\" in name or name.startswith("."):
+                raise ValueError(f"bad image name {name!r}")
+            (d / name).write_bytes(base64.b64decode(b64))
+        scene = R.build_scene(d)
+    scene = dict(scene)
+    if run_name:
+        scene["run"] = run_name
+    return scene

@@ -1,6 +1,8 @@
 """compute: the host service's plan/map, the board's routing and its local fallback (docs/current/53)."""
 import json
+import shutil
 import sys
+import tempfile
 import threading
 import unittest
 from http.server import ThreadingHTTPServer
@@ -11,6 +13,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "src" / "tools"))
+SCAN_FIXTURE = Path(__file__).resolve().parent / "fixtures" / "locate_scene"
 
 import compute  # noqa: E402
 from planning import scene as S  # noqa: E402
@@ -98,6 +101,50 @@ class ComputeTest(unittest.TestCase):
         self.assertEqual(info["route"], "local")
         self.assertIn("version_mismatch", info["reason"])
         self.assertTrue(out["ok"], out["reasons"])
+
+
+class SceneComputeTest(unittest.TestCase):
+    """The scan's scene on the host (2026-12-17): the same build_run, the view images sent with the views."""
+
+    def setUp(self):
+        self.old = compute.settings
+        self.addCleanup(setattr, compute, "settings", self.old)
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.run_dir = Path(self.tmp.name) / "scan"
+        shutil.copytree(SCAN_FIXTURE, self.run_dir)
+
+    def route(self, cfg):
+        compute.settings = lambda: cfg
+
+    def test_local_when_scene_is_not_in_tasks(self):
+        srv, url = serve()
+        self.addCleanup(srv.shutdown)
+        self.route(dict(url=url, timeout_s=10, tasks=["plan", "map"]))
+        scene, info = compute.scene(self.run_dir)
+        self.assertEqual(info["route"], "local")
+        self.assertTrue((self.run_dir / "scene.json").exists())
+        self.assertTrue(scene["cubes"])
+
+    def test_the_host_builds_the_same_scene(self):
+        srv, url = serve()
+        self.addCleanup(srv.shutdown)
+        local, _ = compute.scene(self.run_dir)                # not configured -> here
+        self.route(dict(url=url, timeout_s=10, tasks=["scene"]))
+        remote, info = compute.scene(self.run_dir)
+        self.assertEqual(info["route"], "remote", info)
+        self.assertEqual([(c["map_cm"], c.get("category")) for c in remote["cubes"]],
+                         [(c["map_cm"], c.get("category")) for c in local["cubes"]])
+        self.assertTrue((self.run_dir / "scene.json").exists())
+        filed = json.loads((self.run_dir / "scene.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(filed["cubes"]), len(remote["cubes"]))
+
+    def test_a_dead_host_falls_back_to_local_scene(self):
+        self.route(dict(url="http://127.0.0.1:9", timeout_s=1, tasks=["scene"]))
+        scene, info = compute.scene(self.run_dir)
+        self.assertEqual(info["route"], "local")
+        self.assertIn("reason", info)
+        self.assertTrue(scene["cubes"])
 
 
 if __name__ == "__main__":

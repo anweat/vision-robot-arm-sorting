@@ -24,7 +24,7 @@ if str(SRC) not in sys.path:
 import compute  # noqa: E402
 from planning.collision_map import CollisionMap  # noqa: E402
 
-MAX_BODY = 8 * 1024 * 1024
+MAX_BODY = 32 * 1024 * 1024          # a scan's views + images (10 views, base64 JPEGs) is ~0.6 MB; room to spare
 
 
 def _identity() -> dict:
@@ -59,7 +59,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:               # noqa: N802
         kind = self.path.rstrip("/").rsplit("/", 1)[-1]
-        if kind not in ("plan", "map"):
+        if kind not in ("plan", "map", "scene"):
             self._send(404, dict(ok=False, error="not found"))
             return
         try:
@@ -85,6 +85,11 @@ class Handler(BaseHTTPRequestHandler):
                                           body.get("tuning"), attempts)
                 extra = dict(attempts=attempts)
                 note = f"ok={result.get('ok')} steps={len(result.get('steps') or [])}"
+            elif kind == "scene":
+                result = compute.run_scene(body.get("views") or [], body.get("images") or {}, body.get("tuning"),
+                                           body.get("run"))
+                extra = {}
+                note = f"cubes={len(result.get('cubes') or [])} views={len(body.get('views') or [])}"
             else:
                 m = compute.run_map(body["located"], body.get("extra_boxes"), body.get("cell_m"), body.get("tuning"))
                 result, extra = m.to_dict(), {}
