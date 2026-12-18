@@ -22,7 +22,7 @@ R = P["release"]
 ROLL_ZERO = float(P["roll"]["zero_deg"])
 ROLL_SIGN = float(P["roll"]["sign"])
 LIMITS = {int(k): tuple(v) for k, v in P["joint_limits_deg"].items() if k.isdigit()}
-J5_VERIFIED = tuple(P["joint_limits_deg"].get("j5_verified_deg", LIMITS[5]))
+J5_VERIFIED = compute.j5_verified()   # the site file's value, else motion_planning.json (doc 55 参3)
 PATH = P["path"]
 BINS_NAME = P["bins"]
 

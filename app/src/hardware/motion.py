@@ -16,8 +16,10 @@ from pathlib import Path
 
 from . import HardwareError
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))            # src, for params
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "teleop"))
 import core  # noqa: E402
+from params import compute  # noqa: E402
 
 KEEP = 200
 KINDS = ("waypoints_deg", "gripper", "j6_deg")
@@ -39,9 +41,10 @@ def _as_error(exc: Exception) -> HardwareError:
     return HardwareError(code, text)
 
 
-# What this arm reaches, where that is less than arm_limits.json allows. J5 sent to 182 stalls at 174
+# What this arm reaches, where that is less than arm_limits.json allows: the site file's J5 range, the same
+# number the planner flags its plans against (doc 55 参3). J5 sent to 182 stalls at 174
 # (records/hardware-tests/2026-12-03-J5-range.json); the old console does not refuse it.
-REACH = {5: (90, 175)}
+REACH = {5: compute.j5_verified()}
 
 
 class Job:
