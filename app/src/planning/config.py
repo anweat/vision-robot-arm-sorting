@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import json
-import os
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src" / "spatial"))
+
+from params import compute  # noqa: E402  which sheet and tuning file this run uses (doc 55 参2)
 
 CONFIG_DIR = ROOT / "config"
 P = json.loads((CONFIG_DIR / "motion_planning.json").read_text(encoding="utf-8"))
@@ -23,11 +24,16 @@ ROLL_SIGN = float(P["roll"]["sign"])
 LIMITS = {int(k): tuple(v) for k, v in P["joint_limits_deg"].items() if k.isdigit()}
 J5_VERIFIED = tuple(P["joint_limits_deg"].get("j5_verified_deg", LIMITS[5]))
 PATH = P["path"]
-MAP_NAME = os.environ.get("ARM_MAP", P["map"])
 BINS_NAME = P["bins"]
 
 
-def map_placement(name: str = MAP_NAME) -> tuple[float, float]:
+def map_name() -> str:
+    """The printed sheet this run works on: the site file or this run's choice over `motion_planning.json`."""
+    return compute.map_name()
+
+
+def map_placement(name: str | None = None) -> tuple[float, float]:
     """(dx, dy): base = map + (dx, dy), from the map's placement."""
-    d = json.loads((CONFIG_DIR / f"{name}.json").read_text(encoding="utf-8"))["placement"]["base_from_map"]
+    d = json.loads((CONFIG_DIR / f"{Path(name).stem if name else map_name()}.json").read_text(
+        encoding="utf-8"))["placement"]["base_from_map"]
     return float(d["dx"]), float(d["dy"])

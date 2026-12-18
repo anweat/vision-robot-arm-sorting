@@ -13,7 +13,7 @@ and, if given, nearest the forward-kinematics prediction is kept.
 from __future__ import annotations
 
 import json
-import os
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional, Sequence
@@ -22,14 +22,25 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT / "src") not in sys.path:          # imported as a top-level module with only spatial/ on the path
+    sys.path.insert(0, str(ROOT / "src"))
+
+from params import compute  # noqa: E402
+
 # The sheet on the table is the two-bin A4 layout, v4 (doc 55 参4：与 motion_planning.json 的 map 一致).
-# ARM_MAP=<name> picks another printed sheet; everything that reads DEFAULT_MAP follows it.
-DEFAULT_MAP = ROOT / "config" / f"{os.environ.get('ARM_MAP', 'map_a4_v4')}.json"
+# Which sheet this run uses comes from `params.compute` (site file, else motion_planning.json, else this run's
+# choice); a command line that still takes ARM_MAP calls `compute.use(map=...)` (doc 55 参2).
+DEFAULT_MAP = compute.map_path()
+
+
+def map_path(name: str | None = None) -> Path:
+    """The sheet's file: the given name, else the one this run works on."""
+    return compute.map_path(name)
 
 
 class TableMap:
-    def __init__(self, path: Path = DEFAULT_MAP):
-        data = json.loads(Path(path).read_text())
+    def __init__(self, path: Path | None = None):
+        data = json.loads(Path(path or map_path()).read_text())
         self.layout = {int(k): np.array(v, float) for k, v in data["layout_m"].items()}
         self.side = float(data["side_m"])
         base = data["placement"]["base_from_map"]
