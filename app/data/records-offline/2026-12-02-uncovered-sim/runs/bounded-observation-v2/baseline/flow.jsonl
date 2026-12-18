@@ -1,4 +1,0 @@
-{"t": 1796194885.283, "event": "scan", "scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\baseline\\scan", "console": "http://127.0.0.1:8785", "views": 8, "refine_views": 0, "observe": "field", "bin_views": false}
-{"t": 1796194885.284, "event": "phase_timing", "phase": "scan", "seconds": 18.553353, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\baseline", "details": {}}
-{"t": 1796194891.043, "event": "locate", "scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\baseline\\scan", "blocks": 4, "bins": 0, "placed_by": "scan registration"}
-{"t": 1796194891.044, "event": "phase_timing", "phase": "locate", "seconds": 5.759476, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v2\\baseline", "details": {}}

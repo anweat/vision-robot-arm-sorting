@@ -1,6 +1,0 @@
-{"t": 1796194296.362, "event": "map", "objects": 6, "shape": [184, 240], "cell_m": 0.0025}
-{"t": 1796194296.363, "event": "phase_timing", "phase": "map", "seconds": 0.052939, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bin-capacity-v1\\round1\\recyclable", "details": {}}
-{"t": 1796194299.969, "event": "plan", "ok": true, "steps": 11, "pick": "b15", "to": {"bin": "bin2"}, "reasons": []}
-{"t": 1796194299.971, "event": "phase_timing", "phase": "plan", "seconds": 3.602318, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bin-capacity-v1\\round1\\recyclable", "details": {"pick_s": 2.4757376000002296, "place_s": 1.0298870999999963, "place_attempts": 1}}
-{"t": 1796194315.703, "event": "execute", "backend": "console", "steps": 11, "done": 11, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
-{"t": 1796194315.704, "event": "phase_timing", "phase": "execute", "seconds": 15.731852, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bin-capacity-v1\\round1\\recyclable", "details": {}}

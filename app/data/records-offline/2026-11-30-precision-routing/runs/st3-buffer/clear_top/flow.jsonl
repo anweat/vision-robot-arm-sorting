@@ -1,6 +1,0 @@
-{"t": 1796051076.438, "event": "map", "objects": 4, "shape": [184, 240], "cell_m": 0.0025}
-{"t": 1796051076.439, "event": "phase_timing", "phase": "map", "seconds": 0.038594, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\st3-buffer\\clear_top", "details": {}}
-{"t": 1796051077.347, "event": "plan", "ok": true, "steps": 10, "pick": "b22", "to": {"table_m": [0.03, 0.17]}, "reasons": []}
-{"t": 1796051077.348, "event": "phase_timing", "phase": "plan", "seconds": 0.89023, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\st3-buffer\\clear_top", "details": {"pick_s": 0.806951300000037, "place_s": 0.04860649999955058, "place_attempts": 1}}
-{"t": 1796051084.622, "event": "execute", "backend": "console", "steps": 10, "done": 10, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
-{"t": 1796051084.622, "event": "phase_timing", "phase": "execute", "seconds": 7.273571, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\st3-buffer\\clear_top", "details": {}}

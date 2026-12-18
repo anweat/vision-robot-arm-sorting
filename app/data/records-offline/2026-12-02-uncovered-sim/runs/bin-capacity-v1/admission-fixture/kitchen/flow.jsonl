@@ -1,2 +1,0 @@
-{"t": 1796194432.669, "event": "map", "objects": 11, "shape": [184, 240], "cell_m": 0.0025}
-{"t": 1796194432.669, "event": "phase_timing", "phase": "map", "seconds": 0.059074, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bin-capacity-v1\\admission-fixture\\kitchen", "details": {}}

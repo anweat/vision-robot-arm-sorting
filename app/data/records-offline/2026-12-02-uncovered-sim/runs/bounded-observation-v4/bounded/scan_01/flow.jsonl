@@ -1,6 +1,0 @@
-{"t": 1796195495.89, "event": "scan", "scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v4\\bounded\\scan_01\\scan", "console": "http://127.0.0.1:8785", "views": 12, "refine_views": 4, "observe": "field", "bin_views": false}
-{"t": 1796195495.89, "event": "phase_timing", "phase": "scan", "seconds": 66.452655, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v4\\bounded\\scan_01", "details": {}}
-{"t": 1796195504.537, "event": "locate", "scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v4\\bounded\\scan_01\\scan", "blocks": 5, "bins": 0, "placed_by": "scan registration"}
-{"t": 1796195504.538, "event": "phase_timing", "phase": "locate", "seconds": 8.163096, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v4\\bounded\\scan_01", "details": {}}
-{"t": 1796195504.593, "event": "map", "objects": 6, "shape": [184, 240], "cell_m": 0.0025}
-{"t": 1796195504.593, "event": "phase_timing", "phase": "map", "seconds": 0.049984, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bounded-observation-v4\\bounded\\scan_01", "details": {}}

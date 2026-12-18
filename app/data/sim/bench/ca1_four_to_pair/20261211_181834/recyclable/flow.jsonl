@@ -1,5 +1,0 @@
-{"t": 1796984314.406, "event": "map", "objects": 6, "shape": [184, 240], "cell_m": 0.0025}
-{"t": 1796984314.407, "event": "phase_timing", "phase": "map", "seconds": 0.026306, "ok": true, "session": "D:\\Users\\WWW\\WWW\\Trae-CN\\temp_20261119_01\\repo\\data\\sim\\bench\\ca1_four_to_pair\\20261211_181834\\recyclable", "details": {}}
-{"t": 1796984315.295, "event": "plan", "ok": true, "steps": 10, "pick": "b145", "to": {"bin": "bin2"}, "reasons": []}
-{"t": 1796984315.295, "event": "phase_timing", "phase": "plan", "seconds": 0.853867, "ok": true, "session": "D:\\Users\\WWW\\WWW\\Trae-CN\\temp_20261119_01\\repo\\data\\sim\\bench\\ca1_four_to_pair\\20261211_181834\\recyclable", "details": {"pick_s": 0.7149541000835598, "place_s": 0.0835943000856787, "place_attempts": 1}}
-{"t": 1796984315.382, "event": "phase_timing", "phase": "execute", "seconds": 0.067192, "ok": false, "session": "D:\\Users\\WWW\\WWW\\Trae-CN\\temp_20261119_01\\repo\\data\\sim\\bench\\ca1_four_to_pair\\20261211_181834\\recyclable", "details": {}}

@@ -1,2 +1,0 @@
-{"t": 1796194058.361, "event": "map", "objects": 2, "shape": [184, 240], "cell_m": 0.0025}
-{"t": 1796194058.362, "event": "phase_timing", "phase": "map", "seconds": 0.039281, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\stack-look-v2\\normal\\blocks\\b6\\after", "details": {}}

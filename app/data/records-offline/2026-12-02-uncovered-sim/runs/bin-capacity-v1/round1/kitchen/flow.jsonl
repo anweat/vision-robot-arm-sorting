@@ -1,6 +1,0 @@
-{"t": 1796194315.796, "event": "map", "objects": 6, "shape": [184, 240], "cell_m": 0.0025}
-{"t": 1796194315.797, "event": "phase_timing", "phase": "map", "seconds": 0.058604, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bin-capacity-v1\\round1\\kitchen", "details": {}}
-{"t": 1796194317.325, "event": "plan", "ok": true, "steps": 11, "pick": "b16", "to": {"bin": "bin2"}, "reasons": []}
-{"t": 1796194317.326, "event": "phase_timing", "phase": "plan", "seconds": 1.522236, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bin-capacity-v1\\round1\\kitchen", "details": {"pick_s": 0.7190935999997237, "place_s": 0.6935354000002008, "place_attempts": 1}}
-{"t": 1796194335.882, "event": "execute", "backend": "console", "steps": 11, "done": 11, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
-{"t": 1796194335.883, "event": "phase_timing", "phase": "execute", "seconds": 18.555061, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bin-capacity-v1\\round1\\kitchen", "details": {}}

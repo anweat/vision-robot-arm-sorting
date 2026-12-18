@@ -1,6 +1,0 @@
-{"t": 1796988594.024, "event": "map", "objects": 3, "shape": [184, 240], "cell_m": 0.0025}
-{"t": 1796988594.024, "event": "phase_timing", "phase": "map", "seconds": 0.086833, "ok": true, "session": "D:\\Users\\WWW\\WWW\\Trae-CN\\temp_20261119_01\\repo\\data\\sim\\bench\\stack_levels\\20261211_192953\\level2", "details": {}}
-{"t": 1796988596.128, "event": "plan", "ok": true, "steps": 10, "pick": "b188", "to": {"stack_on": "b187"}, "reasons": []}
-{"t": 1796988596.129, "event": "phase_timing", "phase": "plan", "seconds": 2.041077, "ok": true, "session": "D:\\Users\\WWW\\WWW\\Trae-CN\\temp_20261119_01\\repo\\data\\sim\\bench\\stack_levels\\20261211_192953\\level2", "details": {"pick_s": 1.1252804002724588, "place_s": 0.8188219999428838, "place_attempts": 3}}
-{"t": 1796988600.996, "event": "execute", "backend": "hardware", "steps": 10, "done": 10, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
-{"t": 1796988600.997, "event": "phase_timing", "phase": "execute", "seconds": 4.810373, "ok": true, "session": "D:\\Users\\WWW\\WWW\\Trae-CN\\temp_20261119_01\\repo\\data\\sim\\bench\\stack_levels\\20261211_192953\\level2", "details": {}}

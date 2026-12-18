@@ -1,6 +1,0 @@
-{"t": 1796051010.933, "event": "map", "objects": 6, "shape": [184, 240], "cell_m": 0.0025}
-{"t": 1796051010.934, "event": "phase_timing", "phase": "map", "seconds": 0.037138, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-four-to-pair\\recyclable", "details": {}}
-{"t": 1796051013.395, "event": "plan", "ok": true, "steps": 11, "pick": "b15", "to": {"bin": "bin2"}, "reasons": []}
-{"t": 1796051013.396, "event": "phase_timing", "phase": "plan", "seconds": 2.457517, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-four-to-pair\\recyclable", "details": {"pick_s": 1.6966841000003114, "place_s": 0.6938685000004625, "place_attempts": 1}}
-{"t": 1796051026.48, "event": "execute", "backend": "console", "steps": 11, "done": 11, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
-{"t": 1796051026.481, "event": "phase_timing", "phase": "execute", "seconds": 13.083704, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-four-to-pair\\recyclable", "details": {}}

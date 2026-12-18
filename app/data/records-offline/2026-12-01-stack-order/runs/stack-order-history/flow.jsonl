@@ -1,7 +1,0 @@
-{"t": 1796093317.399, "event": "step", "session": "stack-order-history", "step": "flow", "state": "started", "summary": "叠积木（预设动作）", "path": ""}
-{"t": 1796093317.399, "event": "step", "session": "stack-order-history", "step": "led", "state": "started", "path": "steps[0]"}
-{"t": 1796093317.423, "event": "step", "session": "stack-order-history", "step": "led", "state": "done", "result": "done", "summary": "蓝灯", "path": "steps[0]"}
-{"t": 1796093317.423, "event": "step", "session": "stack-order-history", "step": "scan", "state": "started", "path": "steps[1]"}
-{"t": 1796093317.448, "event": "step", "session": "stack-order-history", "step": "scan", "state": "done", "result": "done", "summary": "找到 4 块、0 个桶", "path": "steps[1]"}
-{"t": 1796093323.296, "event": "stopped", "reason": "塔顶没有通过完整规划的中转空位，停止"}
-{"t": 1796093323.297, "event": "step", "session": "stack-order-history", "step": "flow", "state": "stopped", "path": "", "summary": "塔顶没有通过完整规划的中转空位，停止"}

@@ -1,6 +1,0 @@
-{"t": 1796049895.991, "event": "map", "objects": 6, "shape": [184, 240], "cell_m": 0.0025}
-{"t": 1796049895.991, "event": "phase_timing", "phase": "map", "seconds": 0.047116, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch3\\vertical-air-fine\\bin_set", "details": {}}
-{"t": 1796049898.835, "event": "plan", "ok": true, "steps": 11, "pick": "b6", "to": {"bin": "bin3", "mode": "set"}, "reasons": []}
-{"t": 1796049898.837, "event": "phase_timing", "phase": "plan", "seconds": 2.810848, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch3\\vertical-air-fine\\bin_set", "details": {"pick_s": 2.243134800000007, "place_s": 0.5005120000005263, "place_attempts": 1}}
-{"t": 1796049909.155, "event": "execute", "backend": "console", "steps": 11, "done": 11, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
-{"t": 1796049909.156, "event": "phase_timing", "phase": "execute", "seconds": 10.317779, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch3\\vertical-air-fine\\bin_set", "details": {}}

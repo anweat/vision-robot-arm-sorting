@@ -1,2 +1,0 @@
-{"t": 1796049549.606, "event": "plan", "ok": true, "steps": 12, "pick": "b17", "to": {"table_m": [0.1, 0.25]}, "reasons": []}
-{"t": 1796049549.606, "event": "phase_timing", "phase": "plan", "seconds": 1.011396, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch3\\unstack-pitch-probe\\1", "details": {"pick_s": 0.3874768999994558, "place_s": 0.3216162999997323, "place_attempts": 2}}

@@ -1,6 +1,0 @@
-{"t": 1796194558.198, "event": "map", "objects": 6, "shape": [184, 240], "cell_m": 0.0025}
-{"t": 1796194558.199, "event": "phase_timing", "phase": "map", "seconds": 0.068046, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\return-chain-v1\\baseline\\block-3", "details": {}}
-{"t": 1796194562.627, "event": "plan", "ok": true, "steps": 11, "pick": "b38", "to": {"bin": "bin3"}, "reasons": []}
-{"t": 1796194562.629, "event": "phase_timing", "phase": "plan", "seconds": 4.428757, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\return-chain-v1\\baseline\\block-3", "details": {"pick_s": 3.3038996000000225, "place_s": 0.993463199999951, "place_attempts": 1}}
-{"t": 1796194582.521, "event": "execute", "backend": "console", "steps": 11, "done": 11, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
-{"t": 1796194582.522, "event": "phase_timing", "phase": "execute", "seconds": 19.891949, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\return-chain-v1\\baseline\\block-3", "details": {}}

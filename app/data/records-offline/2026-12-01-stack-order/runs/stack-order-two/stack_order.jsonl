@@ -1,1 +1,0 @@
-{"t": 1796093586.413, "event": "probe", "name": "b16", "to": "stack", "result": "ok", "summary": "11 步，去 on b15（爪面未对正 17.9°，靠合爪扳正）", "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch5\\stack-order-two\\stack-probes\\stack-002\\blocks\\b16\\stack-002", "tower": ["b15"], "clearings": 0}

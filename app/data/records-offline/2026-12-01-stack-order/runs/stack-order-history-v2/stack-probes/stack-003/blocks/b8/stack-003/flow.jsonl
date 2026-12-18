@@ -1,2 +1,0 @@
-{"t": 1796093394.142, "event": "plan", "ok": true, "steps": 10, "pick": "b8", "to": {"table_m": [0.03, 0.17]}, "reasons": []}
-{"t": 1796093394.144, "event": "phase_timing", "phase": "plan", "seconds": 0.469201, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch5\\stack-order-history-v2\\stack-probes\\stack-003\\blocks\\b8\\stack-003", "details": {"pick_s": 0.4155739000000267, "place_s": 0.027785800000174277, "place_attempts": 1}}
