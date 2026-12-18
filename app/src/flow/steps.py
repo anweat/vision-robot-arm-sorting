@@ -228,7 +228,7 @@ def _scene_after_place(ctx: Context) -> None:
     the ordinary scan takes every block to stand on the table (stack_scan, docs/current/41, is not a step yet).
     A block put into a bin keeps the old handling (plan drops it from the first scene)."""
     dest = ctx.block.get("to") or {}
-    if "bin" in dest:
+    if "bin" in dest or not ctx.scene:      # no scene loaded (a standalone step): nothing to write back
         return
     try:
         p = ctx.block_session().load("plan.json")
@@ -456,6 +456,7 @@ def _execute(ctx: Context, phases, grip_must_hold=True, motion: str | None = Non
 
 def grasp(ctx: Context, motion: str | None = None, **_) -> Outcome:
     """S3: descend, close, lift (the plan's `pick` steps). A grip that does not hold is left to `check`."""
+    ctx.block["grip"] = None          # a new attempt: the old result is not this grip's
     r = _execute(ctx, ("pick",), grip_must_hold=False, motion=motion)
     ctx.block_session().save("grasp.json", r)
     if not r["ok"]:
@@ -473,23 +474,31 @@ def _remember_failed_jaw(ctx: Context) -> None:
 
 
 def check(ctx: Context, slip_deg: float = SLIP_DEG, **_) -> Outcome:
-    """S4: read the grasp's own log: what the grip read back, and whether J6 closed further during the lift."""
+    """S4: read the grasp's own log: what the grip read back, and whether J6 closed further during the lift.
+
+    The result stays on `ctx.block["grip"]`: `place` refuses to carry a block it did not hold (2026-12-11, a
+    manual plan -> grasp -> check -> place put air into a bin after an empty grip)."""
     g = ctx.block_session().load("grasp.json")
     rows = g.get("rows", [])
     grip = next((r for r in rows if r.get("kind") == "gripper" and "grip_result" in r), None)
     if grip is None:
+        ctx.block["grip"] = "empty"
         return Outcome("empty", "抓取记录里没有合爪这一步")
     result = grip["grip_result"]
     at_grip = grip["readback"][5]
     after = rows[-1]["readback"][5] if rows else at_grip
     data = dict(grip_result=result, j6_at_grip=at_grip, j6_after_lift=after)
     if result == "not_closed":
+        ctx.block["grip"] = "jammed"
         return Outcome("jammed", f"夹爪没有合拢（读回 {at_grip}°）", data)
     if result not in ("holding", "dry-run"):
+        ctx.block["grip"] = "empty"
         _remember_failed_jaw(ctx)
         return Outcome("empty", f"空爪（读回 {at_grip}°）", data)
     if at_grip is not None and after is not None and after - at_grip >= slip_deg:
+        ctx.block["grip"] = "slipped"
         return Outcome("slipped", f"抬起时滑脱（{at_grip}° → {after}°）", data)
+    ctx.block["grip"] = "holding"
     return Outcome("holding", f"夹住（读回 {at_grip}°）", data)
 
 
@@ -522,6 +531,10 @@ def place(ctx: Context, motion: str | None = None, correct: bool = True, **_) ->
     `correct` (D4/HT04, 2026-12-03): before the release, compare where the held block is by the readback with
     where the plan puts it and take up to planning.correct.TRIES small moves to get there (planning/correct.py).
     On by default; `correct: false` in a script gives R07 the "without correction" comparison run."""
+    grip = ctx.block.get("grip")
+    if grip is not None and grip not in ("holding", "dry-run"):
+        return Outcome("rejected", f"夹取没有成功（{grip}），不进入放置：先 relocate → grasp → check 再来",
+                       dict(grip=grip))
     r = _execute(ctx, ("place", "transit"), motion=motion, correct=bool(correct))
     if not r["ok"]:
         return Outcome("failed", f"放置中途停止：{r['stopped']}", dict(stopped=r["stopped"]))

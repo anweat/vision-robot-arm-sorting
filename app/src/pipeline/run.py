@@ -89,7 +89,11 @@ def refine(run: Path, scene: dict, session) -> dict:
                           official=board.get("official", []), t=time.time(), refine_for=c["map_cm"]))
         G.log("refine_view", cube=c["map_cm"], pose=s["pose"])
     (run / "views.json").write_text(json.dumps(views, indent=1, ensure_ascii=False))
-    return build_scene(run)
+    try:                                      # 2026-12-17: host when configured (docs 53), else here
+        import compute
+        return compute.scene(run)[0]
+    except Exception:                         # noqa: BLE001 - no compute module here: just build it
+        return build_scene(run)
 
 
 STATE_FILE = ROOT / "data" / "runs" / "bins_state.json"    # blocks given to each bin, across rounds and runs

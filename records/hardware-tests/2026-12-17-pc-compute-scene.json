@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-17",
+ "card": "53：plan / build_map / 扫描场景搬主机（实机，板卡 + 主机）",
+ "why": "扫描 90.7 s 里有两段臂静止（两次 build_scene 各 18.3 s + locate 又算 18.3 s）；plan 板上 5 s、主机 1.4–2.1 s",
+ "measured": {
+  "board_scene_10_views_s": 18.3,
+  "host_scene_10_views_s": 3.5,
+  "board_scene_6_views_s": 10.7,
+  "host_scene_6_views_s": 2.1,
+  "board_locate_forced_s": 18.5,
+  "locate_scene_reuse_s": 0.15,
+  "scan_10_views_refine2_s_before": 90.7,
+  "scan_10_views_refine2_s_after": 54.0,
+  "scan_8_views_no_refine_s": 55.0,
+  "host_plan_s": [
+   1.4,
+   2.1
+  ],
+  "board_plan_s": 5.0,
+  "single_block_s": [
+   18.72,
+   19.58
+  ],
+  "single_block_baseline_s": 48.45,
+  "round_2blocks_round1_s": 173.4,
+  "same_scene_host_vs_board": "位置差 ≤ 0.4 mm、yaw ≤ 1.3°（10 视角，blocks4：板 .om / 主机 best.onnx）"
+ },
+ "route": "plan/map/scene 都走 http://192.168.137.102:8771（默认端口 8771；8770 是仿真的 --console）",
+ "commits": [
+  "f29c7de",
+  "209cdb0",
+  "28f67ea"
+ ],
+ "how_to_repeat": [
+  "主机：ARM_CONFIG_DIR=<站点配置> python src/tools/compute_server.py（默认 8771）",
+  "板上 planning_tuning.json：planning.remote.url = http://192.168.137.102:8771，tasks = [plan, map, scene]",
+  "板上：python src/flow/orchestrator.py --script config/flows/sort_continuous.yaml --session <dir> --really --console http://127.0.0.1:8765"
+ ],
+ "not_done": "板卡 12-17 晚离线；空爪守卫的实机回归、54 s 扫描的整轮复测待补"
+}

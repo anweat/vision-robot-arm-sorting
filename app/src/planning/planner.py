@@ -49,8 +49,18 @@ def _legs(name: str, r: RT.Route, j6: float, held: bool, trim: list) -> list[Ste
                  note=r.method if i == 0 else "", trim=trim) for i, (leg, c) in enumerate(zip(r.legs, r.checks))]
 
 
-def _vertical(w, start, delta, rise, target_margin=None):
-    """Open-pad centre follows Z in 2 mm increments; every interpolated joint leg is checked."""
+def _merged(checks) -> K.Check:
+    """The worst of several checks (one per 2 mm step of a slow stretch): those steps are checked one by one,
+    but the motion is sent as one move and the console splits it into its own segments."""
+    out = None
+    for c in checks:
+        out = c if out is None else out.merge(c)
+    return out
+
+
+def _vertical(w, start, delta, rise, target_margin=None, held=None):
+    """Pad centre follows Z in 2 mm increments; every interpolated joint leg is checked. `held` is a block in
+    the fingers (a slower entry into a bin descends with one; the grasp's descent is empty-handed)."""
     pad = GR.pad_centre(start, delta)
     pitch = V.pitch_of(start)
     count = max(1, math.ceil(abs(rise) / .002))
@@ -60,8 +70,8 @@ def _vertical(w, start, delta, rise, target_margin=None):
         if q is None or not K.limits_ok(q + [start[4]]):
             return None
         q = q + [start[4]]
-        check = K.move_check(w, last, q, delta, None, target_margin=target_margin,
-                             table_margin=RT.table_allowance(w, last, q, delta, None))
+        check = K.move_check(w, last, q, delta, held, target_margin=target_margin,
+                             table_margin=RT.table_allowance(w, last, q, delta, held))
         if not check.ok:
             return None
         points.append(q); checks.append(check); last = q
@@ -227,9 +237,9 @@ def _pick_plans(w: K.World, wl: K.World, tier: str, start5, target: Target, star
                                     table_margin=RT.table_allowance(wlt, h5, mid, o.delta, None))
             if not approach.ok:
                 continue
-            descend = [Step('move', 'descend approach', mid, o.j6, False, approach, trim=trim)]
-            descend += [Step('move', 'descend slow', q, o.j6, False, check, trim=trim)
-                        for q, check in zip(list(reversed(points[:-1])) + [g5], reversed(checks))]
+            descend = [Step('move', 'descend approach', mid, o.j6, False, approach, trim=trim),
+                       Step('move', 'descend slow', g5, o.j6, False, _merged(reversed(checks)),
+                            note=f"{len(checks)} x 2 mm checked on the way down", trim=trim)]
         held = GR.held_from_grasp(g5, target.size, target.box(t.table_z).centre)
         open_check = K.sweep_check(wlt, h5, start_delta, o.delta, target_margin=t_open)
         lift_check = K.move_check(w_held, g5, h5, c_delta, held,
@@ -335,6 +345,26 @@ def _plan_place(w: K.World, start5, held: GR.Held, dest: Destination, prefer_pit
         if dest.mode == "set":
             a5, r5 = rel.above, rel.pose
             lower = K.move_check(wd, a5, r5, c_delta, held, table_margin=RT.table_allowance(wd, a5, r5, c_delta, held))
+            # the same slow last centimetres as the grasp's descent (GR5), now on the way into the bin: the
+            # release pose is reached in 2 mm steps at the slow policy, the rest of the lower stays one move
+            entry: list = []
+            lower_to = r5
+            slow = t.raw.get("execute", {}).get("slow_descend", {})
+            if slow.get("enabled", False):
+                distance = slow.get("last_m", .02)
+                if isinstance(distance, bool) or not isinstance(distance, (int, float)) or not .001 <= distance <= .02:
+                    raise ValueError("slow_descend.last_m must be in .001.. .02 m")
+                rise = min(distance, GR.pad_centre(a5, c_delta)[2] - GR.pad_centre(r5, c_delta)[2])
+                vertical = _vertical(wd, r5, c_delta, rise, held=held) if rise > 0 else None
+                if vertical is None:
+                    why.append(f"pitch {rel.pitch} J5 {rel.j5}: no checked vertical slow entry into the bin")
+                    continue
+                points, checks = vertical
+                lower_to = points[-1]
+                lower = K.move_check(wd, a5, lower_to, c_delta, held,
+                                     table_margin=RT.table_allowance(wd, a5, lower_to, c_delta, held))
+                entry = [Step('move', 'lower slow', r5, grip, True, _merged(reversed(checks)),
+                              note=f"{len(checks)} x 2 mm checked on the way in", trim=trim)]
             back = K.move_check(after, r5, a5, o.delta, None, table_margin=RT.table_allowance(after, r5, a5, o.delta, None))
             retreat = None
             if t.raw.get('execute', {}).get('vertical_retreat', {}).get('enabled', False):
@@ -356,7 +386,8 @@ def _plan_place(w: K.World, start5, held: GR.Held, dest: Destination, prefer_pit
                 why.append(f"pitch {rel.pitch} J5 {rel.j5}: no way to above the spot ({carry.reason})")
                 continue
             steps = _legs("carry", carry, grip, True, trim)
-            steps.append(Step("move", "lower", r5, grip, True, lower, trim=trim))
+            steps.append(Step("move", "lower", lower_to, grip, True, lower, trim=trim))
+            steps += entry
             steps.append(Step("gripper", "release", r5, o.j6, False, rel.checks["open"], action=o.action,
                               note=f"pads move back and apart ({o.gap_m * 1000:.0f} mm); the block is set down "
                                    + {"table": "on the table", "stack": f"on {dest.support.name if dest.support else ''}",
@@ -364,8 +395,9 @@ def _plan_place(w: K.World, start5, held: GR.Held, dest: Destination, prefer_pit
             if retreat is None:
                 steps.append(Step("move", "back off", a5, o.j6, False, back, trim=trim))
             else:
-                steps += [Step('move', 'back off vertical', q, o.j6, False, check, trim=trim)
-                          for q, check in zip(*retreat)]
+                points, checks = retreat
+                steps.append(Step('move', 'back off vertical', points[-1], o.j6, False, _merged(checks),
+                                  note=f"{len(points)} x 2 mm checked going up", trim=trim))
                 steps += _legs('back off', route, o.j6, False, trim)
         else:
             carry = RT.plan_route(w, start5, rel.pose, c_delta, held)

@@ -835,6 +835,14 @@ class Controller:
                             readback_checked=False, preclose=True))
                         current = list(goal)  # commanded state only; not logged or published as an observed pose
                         continue
+                    if passing and not motion.get('pass_readback', True):
+                        # a passed-through segment is not read back: the next one is sent as this one ends, so the
+                        # path keeps moving instead of stopping ~0.14 s every 0.4 s (arm_limits _pass_readback_note)
+                        trace['segments'].append(dict(index=n, speed_deg_s=motion.get('speed_deg_s', self.speed),
+                            send_s=sent_s, wait_s=wait_s, readback_s=0., segment_ms=seg_ms,
+                            settle_ms=settle_ms, readback_checked=False, passing=True))
+                        current = list(goal)  # commanded state only, as the preclose step above
+                        continue
                     read_at = time.perf_counter()
                     observed = self.arm.read()
                     read_s = time.perf_counter() - read_at

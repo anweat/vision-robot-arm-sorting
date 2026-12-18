@@ -22,6 +22,7 @@ for sub in ("", "pipeline", "tasks", "tools", "spatial", "vision"):
 
 import planning                                   # noqa: E402
 import solve                                      # noqa: E402
+import compute                                    # noqa: E402  (docs/current/53: plan/map on the host)
 from perception import blocks as PB               # noqa: E402
 from planning.collision_map import CollisionMap   # noqa: E402
 
@@ -113,7 +114,7 @@ def scan(sess: FlowSession, console: str | None = None, bins_design: str | None 
             with G.Session() as lease:
                 if bins_design:
                     R.use_bins(R.locate_bins(run, bins_design))  # look poses keep off the bins; blocks in them are done
-                scene = R.build_scene(run)
+                scene = compute.scene(run)[0]        # host when configured (docs 53), else here
                 R.use_registration(scene["registration"])
                 if refine_max and not isinstance(refine, dict) and refine_near is None:
                     # 2026-12-04：近看是扫描耗时的大头（实机 5 个视角 175 s、约 35 s/个）。只补最弱的
@@ -150,7 +151,14 @@ def locate(sess: FlowSession, scan_dir: str | Path | None = None, bins_design: s
     import run as R
     t = tuning or planning.tuning.default()
     run_dir = Path(scan_dir) if scan_dir else sess.file("scan")
-    scene = R.build_scene(run_dir)
+    # 2026-12-17 (round1 实机, 10 视角): refine 已经建过一次场景并写了 scene.json，locate 又建一遍 —— 板上
+    # 18.3 s × 2，臂全程不动，这就是扫描里最明显的那段卡顿。scene.json 比 views.json 新就直接用它。
+    scene_file, views_file = run_dir / "scene.json", run_dir / "views.json"
+    try:
+        fresh = scene_file.stat().st_mtime >= views_file.stat().st_mtime
+    except OSError:
+        fresh = False
+    scene = load_json(scene_file) if fresh else R.build_scene(run_dir)
     if (run_dir/'bounded_observation.json').exists():
         from pipeline.observation import weak
         for cube in scene.get('cubes', []):
@@ -174,9 +182,9 @@ def build_map(sess: FlowSession, located=None, extra_boxes: Sequence[dict] = (),
     """located.json (+ extra boxes {name, centre_m, size_m, yaw_deg}) -> collision_map.json.
     Blocks are upright boxes; bins are their four walls and floor plate under one label."""
     loc = load_json(located) if located is not None else sess.load("located.json")
-    m = solve.collision_map(loc, extra_boxes, cell_m, tuning)
+    m, info = compute.build_map(loc, extra_boxes, cell_m, tuning)
     m.source = dict(made_by="flow.build_map", located=str(sess.file("located.json")) if located is None else "given",
-                    t=time.time())
+                    t=time.time(), compute=info)
     m.save(sess.file("collision_map.json"))
     sess.log("map", objects=len(m.objects), shape=list(m.shape), cell_m=m.cell)
     return m
@@ -189,7 +197,8 @@ def plan(sess: FlowSession, task, cmap=None) -> dict:
     """Collision map + task (solve/pick_place.py) -> plan.json (pick, place, return MotionPlans)."""
     task, attempts = load_json(task), []
     src = cmap if cmap is not None else sess.file("collision_map.json")
-    out = solve.plan(CollisionMap.load(src), task, attempts)
+    out, info = compute.plan(CollisionMap.load(src), task, attempts)
+    out["compute"] = info
     for one in (*attempts, out):
         one["map"]["file"] = str(src) if isinstance(src, (str, Path)) else str(sess.file("collision_map.json"))
     if len(attempts) > 1:
@@ -301,12 +310,14 @@ class Console:
     def grip_result(self) -> str | None:
         return (self.cs.status().get("grip") or {}).get("result")
 
-    def execution_policy(self, policy, slow_speed=None):
+    def execution_policy(self, policy, slow_speed=None, precise_speed=None):
         """Per-flow speed choice, leaving every controller resistance check intact."""
         speed = self.cs.status().get("speed") or {}
         if self.original_speed is None:
             self.original_speed = speed.get("value")
-        target = slow_speed if policy == 'slow' else (speed.get("max") if policy == "air" else self.original_speed)
+        target = (slow_speed if policy == 'slow'
+                  else speed.get("max") if policy == "air"
+                  else (precise_speed or self.original_speed))
         if target is None:
             raise RuntimeError("console does not report speed limits; nothing sent for this step")
         if not speed.get('min', 3) <= target <= speed.get('max', 40):
@@ -414,6 +425,11 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
     if slow_enabled and (isinstance(slow_speed, bool) or not isinstance(slow_speed, (int, float)) or not 3 <= slow_speed <= 40):
         raise ValueError('slow_descend.speed_deg_s must be in 3..40')
     prefixes = air.get("step_prefixes", []) if air.get("enabled", False) else []
+    precise = settings.get("precise", {})
+    precise_speed = precise.get("speed")
+    if precise_speed is not None and (isinstance(precise_speed, bool)
+                                      or not isinstance(precise_speed, (int, float)) or not 3 <= precise_speed <= 40):
+        raise ValueError("execute.precise.speed must be in 3..40")
     if prefixes:
         if air.get("speed") != "max" or not isinstance(prefixes, list) or any(not isinstance(v, str) or not v for v in prefixes):
             raise ValueError("air policy needs step_prefixes and speed=max")
@@ -454,14 +470,21 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
                 group = group[:stop_after - n]
             backend.reset()
             policy = "air" if MV.is_air(p["steps"][group[0]], prefixes) else "precise"
-            if slow_enabled and p['steps'][group[0]].get('name') == 'descend slow':
+            if slow_enabled and MV.is_slow(p['steps'][group[0]]):
                 policy = 'slow'
-            if (prefixes or slow_enabled) and hasattr(backend, "execution_policy"):
+            if (prefixes or slow_enabled or precise_speed) and hasattr(backend, "execution_policy"):
                 if policy == 'slow':
                     backend.execution_policy(policy, slow_speed=slow_speed)
                 else:
-                    backend.execution_policy(policy)
-            if len(group) > 1:
+                    if precise_speed:
+                        backend.execution_policy(policy, precise_speed=precise_speed)
+                    else:
+                        backend.execution_policy(policy)
+            # a single move also goes as a trajectory in continuous mode: its own segments then pass through
+            # (no settle, and with pass_readback=false no readback) instead of stopping at every `max_step_deg`
+            one_move = (motion == "continuous" and len(group) == 1
+                        and p["steps"][group[0]]["kind"] == "move")
+            if len(group) > 1 or one_move:
                 rows_g, rb = _run_continuous(backend, p, group, None if policy == "air" else st,
                                              correct, grip_rb, tolerance_deg, final_only=policy == "air")
                 for row in rows_g:
@@ -504,7 +527,7 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
             if s["kind"] == "move" and st is not None and policy != "air":
                 first = rb
                 rb, fixes = _settle(backend, s["command"][:5], rb, st)
-            if correct and s["kind"] == "move" and s["plan"] == "place" and s["name"] == "lower":
+            if correct and s["kind"] == "move" and _is_last_lower(p, i):
                 rb, fix = _correct_held(backend, p, s["command"], rb, grip_rb)
             if s.get("action") == "grip":
                 grip_rb = rb              # where the pads really closed: the held block's model is rebuilt from it
@@ -553,6 +576,16 @@ def execute(sess: FlowSession, plan_src=None, console: str | None = None, really
     return dict(result, rows=rows)
 
 
+def _is_last_lower(p: dict, i: int) -> bool:
+    """Whether step i is the last `lower*` of a place's list: the one that reaches the set-down pose, where the
+    readback correction belongs (the entry into a bin may be several `lower slow` steps, GR5)."""
+    s = p["steps"][i]
+    if s["plan"] != "place" or not str(s["name"]).startswith("lower"):
+        return False
+    nxt = p["steps"][i + 1] if i + 1 < len(p["steps"]) else None
+    return not (nxt is not None and nxt.get("kind") == "move" and str(nxt.get("name", "")).startswith("lower"))
+
+
 def _run_continuous(backend, p: dict, group: Sequence[int], st: dict | None, correct: bool, grip_rb,
                     tolerance_deg: float, final_only: bool = False) -> tuple[list[dict], list]:
     """One run of steps as one trajectory (flow/moves.py); the settle and the readback correction at its end.
@@ -566,7 +599,7 @@ def _run_continuous(backend, p: dict, group: Sequence[int], st: dict | None, cor
     fixes, fix, first = [], None, rb
     if last["kind"] == "move" and st is not None:
         rb, fixes = _settle(backend, last["command"][:5], rb, st)
-    if correct and last["kind"] == "move" and last["plan"] == "place" and last["name"] == "lower":
+    if correct and last["kind"] == "move" and last["plan"] == "place" and str(last["name"]).startswith("lower"):
         rb, fix = _correct_held(backend, p, last["command"], rb, grip_rb)
     seconds = round(time.time() - began, 2)
     rows = []

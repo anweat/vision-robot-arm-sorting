@@ -10,7 +10,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src" / "spatial"))
 
-CONFIG_DIR = ROOT / "config"
+# A site overlay (docs/current/52 Z2.1): the field values live in another config directory and the repo keeps
+# its defaults. Set ARM_CONFIG_DIR to that directory; the board and the host must both point at the same one.
+CONFIG_DIR = Path(os.environ["ARM_CONFIG_DIR"]) if os.environ.get("ARM_CONFIG_DIR") else ROOT / "config"
 P = json.loads((CONFIG_DIR / "motion_planning.json").read_text(encoding="utf-8"))
 ARM = json.loads((CONFIG_DIR / "arm_limits.json").read_text(encoding="utf-8"))
 
