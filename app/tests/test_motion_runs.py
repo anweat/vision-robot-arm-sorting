@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "src" / "teleop"))
 sys.path.insert(0, str(ROOT / "src"))
 
 from core import Controller, SimArm  # noqa: E402
-from flow import moves as MV, stages as ST  # noqa: E402
+from flow import execute as EX, moves as MV  # noqa: E402
 from flow.session import FlowSession  # noqa: E402
 
 
@@ -123,7 +123,7 @@ class ExecuteContinuousTest(unittest.TestCase):
             plan = dict(ok=True, steps=steps(), plans=[], task=dict(start=[100, 60, 50, 20, 200], start_j6=122))
             sess.save("plan.json", plan)
             for motion in ("steps", "continuous"):
-                r = ST.execute(sess, backend=ST.DryRun([100, 60, 50, 20, 200, 122]), motion=motion, correct=False)
+                r = EX.execute(sess, backend=EX.DryRun([100, 60, 50, 20, 200, 122]), motion=motion, correct=False)
                 self.assertTrue(r["ok"], r["stopped"])
                 self.assertEqual([row["i"] for row in r["rows"]], list(range(11)))
                 self.assertEqual(r["rows"][-1]["readback"][:5], [90, 105, 5, 5, 92])

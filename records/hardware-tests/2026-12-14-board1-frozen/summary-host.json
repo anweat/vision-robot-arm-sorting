@@ -1,0 +1,130 @@
+{
+ "2026-12-01-known-level_runs_known-level-camera-v2_registration_scan": {
+  "objects": 2,
+  "plans": [
+   2,
+   2
+  ],
+  "error": null,
+  "took_s": {
+   "locate": 1.797,
+   "map": 0.019,
+   "plan": 1.863,
+   "look_pose": 0.086,
+   "stack_measure": 0.583,
+   "stack_plan_views": 1.893
+  }
+ },
+ "2026-12-01-round-audit_runs_ca1-final-scan_hazardous_scan": {
+  "objects": 3,
+  "plans": [
+   3,
+   3
+  ],
+  "error": null,
+  "took_s": {
+   "locate": 1.803,
+   "map": 0.02,
+   "plan": 1.384,
+   "look_pose": 0.07,
+   "stack_measure": 1.122,
+   "stack_plan_views": 2.565
+  }
+ },
+ "2026-12-01-round-audit_runs_ca1-final-scan_kitchen_scan": {
+  "objects": 4,
+  "plans": [
+   4,
+   4
+  ],
+  "error": null,
+  "took_s": {
+   "locate": 1.859,
+   "map": 0.073,
+   "plan": 2.154,
+   "look_pose": 0.07,
+   "stack_measure": 1.239,
+   "stack_plan_views": 3.249
+  }
+ },
+ "2026-12-01-round-audit_runs_ca1-final-scan_recyclable_scan": {
+  "objects": 4,
+  "plans": [
+   4,
+   4
+  ],
+  "error": null,
+  "took_s": {
+   "locate": 1.828,
+   "map": 0.038,
+   "plan": 2.438,
+   "look_pose": 0.073,
+   "stack_measure": 1.489,
+   "stack_plan_views": 3.281
+  }
+ },
+ "2026-12-01-round-audit_runs_ca1-final-scan_other_scan": {
+  "objects": 3,
+  "plans": [
+   3,
+   3
+  ],
+  "error": null,
+  "took_s": {
+   "locate": 1.721,
+   "map": 0.027,
+   "plan": 0.892,
+   "look_pose": 0.077,
+   "stack_measure": 0.618,
+   "stack_plan_views": 2.31
+  }
+ },
+ "2026-12-02-uncovered-sim_runs_bounded-observation-v3_bounded_scan_01_scan": {
+  "objects": 6,
+  "plans": [
+   2,
+   6
+  ],
+  "error": null,
+  "took_s": {
+   "locate": 3.094,
+   "map": 0.021,
+   "plan": 9.23,
+   "look_pose": 0.063,
+   "stack_measure": 6.36,
+   "stack_plan_views": 6.356
+  }
+ },
+ "2026-12-02-uncovered-sim_runs_stack-look-v3_normal_registration_scan": {
+  "objects": 2,
+  "plans": [
+   2,
+   2
+  ],
+  "error": null,
+  "took_s": {
+   "locate": 1.689,
+   "map": 0.019,
+   "plan": 0.604,
+   "look_pose": 0.064,
+   "stack_measure": 0.6,
+   "stack_plan_views": 1.876
+  }
+ },
+ "2026-12-02-uncovered-sim_runs_stack-look-v3_removed_registration_scan": {
+  "objects": 2,
+  "plans": [
+   2,
+   2
+  ],
+  "error": null,
+  "took_s": {
+   "locate": 1.532,
+   "map": 0.02,
+   "plan": 0.589,
+   "look_pose": 0.061,
+   "stack_measure": 0.505,
+   "stack_plan_views": 1.841
+  }
+ }
+}

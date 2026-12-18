@@ -15,6 +15,7 @@ comes through `ssh -N -L 18766:127.0.0.1:8766 root@<board>`.
     GET  /api/v1/models/<name>/image?after=T               image/jpeg with the boxes drawn (opens in a browser)
     POST /api/v1/models/<name>/detect                      the same on the picture in the request body
     POST /api/v1/mic/record {"seconds": 3}                 audio/wav
+    POST /api/v1/mic/transcribe  audio/wav                 {text, seconds}
 """
 from __future__ import annotations
 
@@ -33,6 +34,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 from hardware import HardwareError, PORT, PROTOCOL          # noqa: E402
+from hardware.speech import MAX_WAV, Speech                  # noqa: E402
 from hardware import camera as C, mic as MI, models as M, motion as MO   # noqa: E402
 
 PREFIX = "/api/v1"
@@ -42,6 +44,7 @@ MAX_JSON, MAX_IMAGE = 64 * 1024, 8 * 1024 * 1024
 class Hardware:
     def __init__(self, motion: MO.Motion, camera: C.Camera, models: M.Models, mic: MI.Mic, node: str = "board"):
         self.motion, self.camera, self.models, self.mic, self.node = motion, camera, models, mic, node
+        self.speech = Speech()
 
     def info(self) -> dict:
         import cv2
@@ -128,6 +131,8 @@ def make_handler(hw: Hardware):
                 return self.reply(hw.info())
             if path == ["motion", "state"]:
                 return self.reply(hw.motion.state())
+            if path == ["motion", "precise"]:
+                return self.reply(hw.motion.precise())
             if path[:2] == ["motion", "run"] and len(path) == 3:
                 return self.reply(hw.motion.query(path[2], _float(q, "wait_s", 0)))
             if path == ["camera", "frame"]:
@@ -168,6 +173,8 @@ def make_handler(hw: Hardware):
             return data
 
         def post(self, path, q) -> None:
+            if path == ["mic", "transcribe"]:
+                return self.reply(hw.speech.transcribe(self.body(MAX_WAV)))
             if path[0] == "models" and len(path) == 3 and path[2] == "detect":
                 r, jpeg = hw.detect(path[1], conf=_float(q, "conf", M.CONF), jpeg=self.body(MAX_IMAGE))
                 return self.detection(r, jpeg)
@@ -180,6 +187,8 @@ def make_handler(hw: Hardware):
                 return self.reply(hw.motion.stop())
             if path == ["motion", "signal"]:
                 return self.reply(hw.motion.signal(b.get("led"), b.get("beep_ms")))
+            if path == ["motion", "touch"]:
+                return self.reply(hw.motion.touch(b))
             if path == ["mic", "record"]:
                 wav, level = hw.mic.record(b.get("seconds", 3))
                 return self.reply(wav, "audio/wav", headers={"X-Mean-Db": level["mean_db"], "X-Peak-Db": level["peak_db"]})
@@ -222,6 +231,7 @@ def main(argv=None) -> int:
         stack.callback(control.stop)
         threading.Thread(target=poll, args=(control, closed), daemon=True).start()
         hw = Hardware(MO.Motion(control), cam, M.Models(), MI.Mic(a.mic), node="board" if a.hardware else "fake")
+        stack.callback(hw.speech.worker.shutdown)
         server = Server(("127.0.0.1", a.port), make_handler(hw))
         stack.callback(server.server_close)
         print(f"hardware [{control.mode}] http://127.0.0.1:{a.port}{PREFIX}/info   records: {folder}", flush=True)

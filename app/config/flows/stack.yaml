@@ -39,7 +39,12 @@ steps:
           default: [{step: back_off}, {record: missed, reason: 空爪或滑脱，不重扫重试}, {next_block: true}]
       - step: place
         on_result:
-          failed: [{step: led, with: {color: red}}, {alarm: place_failed, then: stop}]
+          failed:           # 块可能还在夹爪里：先安全放下（流5），再报警整轮停
+            - step: release_safely
+            - step: led
+              with: {color: red}
+            - alarm: place_failed
+              then: stop
       - record: sorted
   - step: home
   - step: led

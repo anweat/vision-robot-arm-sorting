@@ -60,14 +60,14 @@ else
   echo " up"
 fi
 
-# 2. gateway
+# 2. gateway（「开始」走 /api/v1 硬件服务：DEVICE=1 时启动的 device_server，见下）
 if alive local_gw; then
   echo "gateway: already running (pid $(cat "$RUN/local_gw.pid"))"
 elif listening "$WEB_PORT"; then
   echo "gateway: :$WEB_PORT is taken by another program; set WEB_PORT"; exit 1
 else
   nohup python3 app/src/web/serve.py --console "http://127.0.0.1:$SIM_PORT" --log "$RUN/log.jsonl" \
-    --port "$WEB_PORT" --flow-python "uv run $WITH python" ${BINS:+--pipeline-args "--bins $BINS"} \
+    --port "$WEB_PORT" --flow-python "uv run $WITH python" --hardware "http://127.0.0.1:$DEVICE_PORT" \
     > "$RUN/local_gw.log" 2>&1 < /dev/null &
   echo $! > "$RUN/local_gw.pid"
   i=0

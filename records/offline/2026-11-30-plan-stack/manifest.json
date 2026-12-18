@@ -671,7 +671,7 @@
   ],
   "source_worktree_sha256": {
     "app/tests/test_fine_pitch_retry.py": "dd17da59e1e9751e6dc0d4132a7f2d1cb24758dd50c4a69c19b60ffdf2f40248",
-    "dev/tools/stack_order_probe.py": "b05a4df973b144b52bbb38c4f7e6da421e920dc883b5b4cdbe4326f5434930da",
+    "archive/tools/stack_order_probe.py": "b05a4df973b144b52bbb38c4f7e6da421e920dc883b5b4cdbe4326f5434930da",
     "app/src/flow/stages.py": "4aa1e73f83ce7b3c1d04b4c23a5eba50b5840f9ac8725b0e5fa889494e2b755e",
     "app/src/planning/solver.py": "120933e8acb306ffb0092a38e3b0a393c04073c6cfb438b58a6450ee4503a524",
     "app/src/planning/planner.py": "5c87b654a1f42f53392da8c49ca2ba894330a40e7cd97c289fee5ca981d92808",

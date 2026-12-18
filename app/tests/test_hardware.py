@@ -5,6 +5,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import Mock, patch
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -64,6 +65,7 @@ class HardwareTest(unittest.TestCase):
         hw = S.Hardware(MO.Motion(self.control), self.camera,
                         M.Models(dict(blocks4=fake_model("kitchen"), official=fake_model("Fish_bone"), bad=broken)), mic, "test")
         self.server = S.Server(("127.0.0.1", 0), S.make_handler(hw))
+        self.addCleanup(hw.speech.worker.shutdown)
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
         self.url = f"http://127.0.0.1:{self.server.server_port}"
         self.hw = Client(self.url)
@@ -81,6 +83,73 @@ class HardwareTest(unittest.TestCase):
             fn(*a, **kw)
         self.assertEqual(e.exception.code, code, e.exception)
         return e.exception
+
+    def test_transcribe_reuses_thread_and_deletes_audio(self):
+        wav = MI.to_wav(bytes(32000))
+        owners, paths = [], []
+
+        def infer(name):
+            paths.append(Path(name))
+            owners.append(threading.get_ident())
+            self.assertEqual(paths[-1].read_bytes(), wav)
+            return "开始分拣"
+
+        def load():
+            owners.append(threading.get_ident())
+            return Mock(transcribe=infer)
+
+        with patch("audio.asr.load", side_effect=load) as loader:
+            for _ in range(2):
+                self.assertEqual(self.hw.transcribe(wav)["text"], "开始分拣")
+            loader.assert_called_once_with()
+        self.assertEqual(len(set(owners)), 1)
+        self.assertFalse(any(p.exists() for p in paths))
+
+    def test_transcribe_unavailable_does_not_break_service(self):
+        with patch("audio.asr.DEFAULT_DIR", Path(self.tmp.name)):
+            self.fails("unavailable", self.hw.transcribe, MI.to_wav(bytes(32000)))
+        self.assertEqual(self.hw.info()["node"], "test")
+        self.assertTrue(self.hw.frame()["jpeg"])
+
+    def test_transcribe_busy_does_not_block_info(self):
+        started, release = threading.Event(), threading.Event()
+
+        def infer(name):
+            started.set()
+            release.wait(5)
+            return "完成"
+
+        from concurrent.futures import ThreadPoolExecutor
+        wav = MI.to_wav(bytes(32000))
+        with patch("audio.asr.load", return_value=Mock(transcribe=infer)), ThreadPoolExecutor(1) as pool:
+            pending = pool.submit(self.hw.transcribe, wav)
+            try:
+                self.assertTrue(started.wait(3))
+                self.fails("busy", self.hw.transcribe, wav)
+                self.assertEqual(self.hw.info()["node"], "test")
+            finally:
+                release.set()
+            self.assertEqual(pending.result()["text"], "完成")
+
+    def test_bad_wav_rejected_before_loading(self):
+        wav = MI.to_wav(bytes(32000))
+        with patch("audio.asr.load") as loader:
+            for data in (b"", b"invalid", wav[:-2], MI.to_wav(bytes(32000), 8000), MI.to_wav(bytes(480000))):
+                self.fails("bad_request", self.hw.transcribe, data)
+            loader.assert_not_called()
+
+    def test_transcribe_flow_dry_run_and_upload(self):
+        from flow.actions import transcribe
+        from flow.steps import Context
+        hw = Mock()
+        ctx = Context(None, hw=hw)
+        transcribe(ctx)
+        hw.record.assert_not_called()
+        ctx.really = True
+        hw.record.return_value = {"wav": b"sample"}
+        hw.transcribe.return_value = {"text": "测试"}
+        self.assertEqual(transcribe(ctx).data["text"], "测试")
+        hw.transcribe.assert_called_once_with(b"sample")
 
     # ---- pictures and models
     def test_info_names_what_is_there(self):
@@ -153,6 +222,20 @@ class HardwareTest(unittest.TestCase):
 
     def test_mic_unavailable(self):
         self.fails("unavailable", self.hw.record, 1)
+
+    def test_precise_reads_without_moving(self):
+        r = self.hw.precise()
+        self.assertEqual(len(r["precise"]), 6)
+        self.assertFalse(r["raw"])              # the stand-in arm has no raw-position read
+        self.assertEqual(self.arm.writes, 0)
+
+    def test_touch_needs_the_lease_and_checked_fields(self):
+        self.fails("lease_lost", self.hw.json, "motion/touch", dict(owner="nobody"))
+        with self.hw.control("t") as arm:
+            self.fails("bad_request", arm.touch, step_mm="coarse")
+            self.fails("bad_request", arm.touch, lock_j2="yes")
+            self.fails("bad_request", arm.touch, nonsense=1)
+        self.assertEqual(self.arm.writes, 0)
 
     def test_wav_and_level(self):
         pcm = (np.sin(np.arange(16000) / 5) * 16384).astype("<i2").tobytes()

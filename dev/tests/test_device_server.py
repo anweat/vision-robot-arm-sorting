@@ -9,6 +9,8 @@ import threading
 import time
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 for sub in ("teleop", "spatial", "vision", "sim", "tools"):
@@ -18,6 +20,7 @@ sys.path.insert(0, str(ROOT / "app" / "src"))
 try:
     import world as W
     import device_server as D
+    from hardware import HardwareError
     from hardware import models as M
     from hardware.client import Client, RemoteError
     READY = (W.FACES_DIR / "index.json").exists()
@@ -95,6 +98,27 @@ class DeviceServerTest(unittest.TestCase):
     def test_mic_is_unavailable(self):
         self.fails("unavailable", self.hw.record, 1)
 
+    def test_a_microphone_on_the_host_stays_out_of_the_simulation(self):
+        """doc 55 仿1: on a machine that has a microphone (the board) the simulator must neither look for it nor
+        record it -- `unavailable`, as on a machine without one."""
+        def arecord(*a, **kw):
+            return SimpleNamespace(stdout="card 0: Camera [USB Camera], device 0: USB Audio [USB Audio]\n")
+        with mock.patch.object(D.MI.shutil, "which", return_value="/usr/bin/arecord"), \
+                mock.patch.object(D.MI.subprocess, "run", side_effect=arecord), \
+                mock.patch.object(D.MI.Mic, "_find", side_effect=AssertionError("仿真探测了宿主机麦克风")):
+            hw, camera, control, closed = D.build(
+                Path(self.tmp.name) / "mic", blocks=1, seed=1, speed=50,
+                models=M.Models(dict(blocks4=fake_model("kitchen"))))
+        try:
+            self.assertFalse(hw.mic.info()["available"])
+            with self.assertRaises(HardwareError) as e:
+                hw.mic.record(1)
+            self.assertEqual(e.exception.code, "unavailable")
+        finally:
+            closed.set()
+            camera.close()
+            control.stop()
+
     def test_detect_returns_results_and_its_picture(self):
         r = self.hw.detect("blocks4")
         self.assertEqual(r["results"][0]["label"], "kitchen")
@@ -106,6 +130,43 @@ class DeviceServerTest(unittest.TestCase):
             self.fails("start_mismatch", arm.move, [[90, 100, 5, 5, 95, None]], start_deg=[60] + REST[1:])
             self.fails("limit", arm.move, [[90, 105, 5, 5, 300, None]])
         self.assertEqual(self.hw.state()["readback_deg"], before)
+
+
+class FaultTest(unittest.TestCase):
+    """doc 55 仿3: each fault can be switched on alone, and the presets carry doc 05's measured values."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.world = W.World(1)
+        self.arm = W.WorldArm(self.world)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_a_fault_can_be_switched_on_alone(self):
+        self.world.set_faults(stop_short_deg=1.0)
+        self.assertEqual(self.world.fault_state(), {"grip_miss": 0.0, "stop_short_deg": 1.0})
+        self.world.set_faults(pose_jitter_deg=[1.2] * 5, stop_short_deg=0.0)
+        self.assertEqual(self.world.fault_state()["pose_jitter_deg"], [1.2] * 5)
+        self.assertNotIn("stop_short_deg", self.world.fault_state())
+
+    def test_the_measured_preset_matches_doc_05(self):
+        self.world.set_faults(**W.MEASURED_FAULTS)
+        st = self.world.fault_state()
+        self.assertEqual(st["stop_short_deg"], 1.0)
+        self.assertEqual(st["pose_jitter_deg"], [1.2] * 5)
+        self.assertEqual(st["servo_bias_deg"], [0.1] * 5)
+
+    def test_the_base_preset_only_moves_joint_one(self):
+        self.world.set_faults(**W.BASE_FAULTS)
+        self.assertEqual(self.world.fault_state()["servo_bias_deg"], [1.0, 0.0, 0.0, 0.0, 0.0])
+
+    def test_an_out_of_range_value_is_refused(self):
+        with self.assertRaises(ValueError):
+            self.world.set_faults(stop_short_deg=-1.0)
+        with self.assertRaises(ValueError):
+            self.world.set_faults(grip_miss=1.5)
+
 
 
 if __name__ == "__main__":

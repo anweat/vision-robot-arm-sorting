@@ -61,9 +61,11 @@ if not defined UVCMD (
 echo Using: %UVCMD%
 set "WITH=--no-project --with opencv-python<5 --with numpy --with onnxruntime"
 
-rem ---- 3. two windows: simulator console, gateway ----
+rem ---- 3. three windows: simulator console, gateway, /api/v1 device service ----
+set "DEVICE_PORT=8772"
 start "arm-sim (8771)" cmd /k %UVCMD% run --no-project --with "opencv-python<5" --with numpy --with onnxruntime dev/sim/sim_server.py --port %SIM_PORT% --speed 4 --map map_a4_v4 --bins bins_acrylic_v2_pair
-start "arm-gateway (8093)" cmd /k %UVCMD% run --no-project python app/src/web/serve.py --console http://127.0.0.1:%SIM_PORT% --log data/web/log.jsonl --port %WEB_PORT% --flow-python "%UVCMD% run !WITH! python" --pipeline-args "--bins bins_acrylic_v2_pair"
+start "arm-device (8772)" cmd /k %UVCMD% run --no-project --with "opencv-python<5" --with numpy --with onnxruntime dev/sim/device_server.py --port %DEVICE_PORT% --speed 4 --map map_a4_v4 --bins bins_acrylic_v2_pair
+start "arm-gateway (8093)" cmd /k %UVCMD% run --no-project python app/src/web/serve.py --console http://127.0.0.1:%SIM_PORT% --hardware http://127.0.0.1:%DEVICE_PORT% --log data/web/log.jsonl --port %WEB_PORT% --flow-python "%UVCMD% run !WITH! python"
 
 if /i "%~1"=="nobrowser" goto :done
 

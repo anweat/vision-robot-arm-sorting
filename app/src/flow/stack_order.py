@@ -19,9 +19,7 @@ def pose(ctx):
     if backend is not None:
         return list(backend.readback())
     if ctx.really:
-        ST._use_console(ctx.console)
-        import console_step
-        return list(console_step.status()['pose'])
+        return [float(v) for v in SP.client(ctx).state()["readback_deg"]]
     return list(ST.OBSERVE) + [30]
 
 

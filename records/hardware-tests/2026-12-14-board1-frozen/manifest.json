@@ -1,0 +1,81 @@
+{
+ "created": "2026-12-14 20:20:18",
+ "host": "Windows 11",
+ "python": "3.12.10",
+ "packages": {
+  "numpy": "1.26.4",
+  "opencv_python": "4.11.0.86",
+  "onnxruntime": "1.32.0"
+ },
+ "model": {
+  "path": "app/assets/models/blocks4/v3/best.onnx",
+  "sha256": "bb39115d21e8c4329dd396284ced6981acab1308fd3e9d9b77e7f5c77c983e05"
+ },
+ "scan_root": "records/offline",
+ "scans": [
+  {
+   "scan": "records/offline/2026-12-01-known-level/runs/known-level-camera-v2/registration/scan",
+   "slug": "2026-12-01-known-level_runs_known-level-camera-v2_registration_scan",
+   "views": 8,
+   "detections": 6,
+   "views_sha256": "343a5879e462541606092714f84c190a92d75971d1c233c56fce92ff428b5393",
+   "frozen": "records/hardware-tests/2026-12-14-board1-frozen/2026-12-01-known-level_runs_known-level-camera-v2_registration_scan/views.json"
+  },
+  {
+   "scan": "records/offline/2026-12-01-round-audit/runs/ca1-final-scan/hazardous/scan",
+   "slug": "2026-12-01-round-audit_runs_ca1-final-scan_hazardous_scan",
+   "views": 8,
+   "detections": 10,
+   "views_sha256": "f2e531c94b9930df5e0e1b6afe6c4af2b51ecc12d1840d46a806396c5f786d3c",
+   "frozen": "records/hardware-tests/2026-12-14-board1-frozen/2026-12-01-round-audit_runs_ca1-final-scan_hazardous_scan/views.json"
+  },
+  {
+   "scan": "records/offline/2026-12-01-round-audit/runs/ca1-final-scan/kitchen/scan",
+   "slug": "2026-12-01-round-audit_runs_ca1-final-scan_kitchen_scan",
+   "views": 8,
+   "detections": 14,
+   "views_sha256": "c46c4cfc82d7ff546780df04bc8536e1091673c4560b23d02e09055189b9d18e",
+   "frozen": "records/hardware-tests/2026-12-14-board1-frozen/2026-12-01-round-audit_runs_ca1-final-scan_kitchen_scan/views.json"
+  },
+  {
+   "scan": "records/offline/2026-12-01-round-audit/runs/ca1-final-scan/recyclable/scan",
+   "slug": "2026-12-01-round-audit_runs_ca1-final-scan_recyclable_scan",
+   "views": 8,
+   "detections": 15,
+   "views_sha256": "0370524c9ab40f3c2b9ee6d76c80f8f10788f7addb4319507694cdfc156dc1ca",
+   "frozen": "records/hardware-tests/2026-12-14-board1-frozen/2026-12-01-round-audit_runs_ca1-final-scan_recyclable_scan/views.json"
+  },
+  {
+   "scan": "records/offline/2026-12-01-round-audit/runs/ca1-final-scan/other/scan",
+   "slug": "2026-12-01-round-audit_runs_ca1-final-scan_other_scan",
+   "views": 8,
+   "detections": 8,
+   "views_sha256": "1e3834f648d8387e909cfabad210ff4dd01f39231492a420d4054b1ddda60f37",
+   "frozen": "records/hardware-tests/2026-12-14-board1-frozen/2026-12-01-round-audit_runs_ca1-final-scan_other_scan/views.json"
+  },
+  {
+   "scan": "records/offline/2026-12-02-uncovered-sim/runs/bounded-observation-v3/bounded/scan_01/scan",
+   "slug": "2026-12-02-uncovered-sim_runs_bounded-observation-v3_bounded_scan_01_scan",
+   "views": 15,
+   "detections": 36,
+   "views_sha256": "b3d59156e02dea35fcc398f09764a3ff20dea14832db906d5875af4930322ea8",
+   "frozen": "records/hardware-tests/2026-12-14-board1-frozen/2026-12-02-uncovered-sim_runs_bounded-observation-v3_bounded_scan_01_scan/views.json"
+  },
+  {
+   "scan": "records/offline/2026-12-02-uncovered-sim/runs/stack-look-v3/normal/registration/scan",
+   "slug": "2026-12-02-uncovered-sim_runs_stack-look-v3_normal_registration_scan",
+   "views": 8,
+   "detections": 8,
+   "views_sha256": "7abbb6d0145430a1845c0fd454337d32fa974e202132b66c2cafe8bfd9ba81fd",
+   "frozen": "records/hardware-tests/2026-12-14-board1-frozen/2026-12-02-uncovered-sim_runs_stack-look-v3_normal_registration_scan/views.json"
+  },
+  {
+   "scan": "records/offline/2026-12-02-uncovered-sim/runs/stack-look-v3/removed/registration/scan",
+   "slug": "2026-12-02-uncovered-sim_runs_stack-look-v3_removed_registration_scan",
+   "views": 8,
+   "detections": 8,
+   "views_sha256": "8104046e0b508312ed46a1576b9cb8afd654bbfee196a8b5349ee9a9bbf1cd2b",
+   "frozen": "records/hardware-tests/2026-12-14-board1-frozen/2026-12-02-uncovered-sim_runs_stack-look-v3_removed_registration_scan/views.json"
+  }
+ ]
+}

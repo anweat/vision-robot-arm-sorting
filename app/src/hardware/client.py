@@ -50,6 +50,8 @@ class Client:
         """(body, headers); `body`: None = GET, dict = JSON, bytes = as they are."""
         data = body if body is None or isinstance(body, bytes) else json.dumps(body).encode()
         req = urllib.request.Request(f"{self.url}/api/v1/{path}", data=data, headers={"X-Arm-Client": "1"})
+        if path == "mic/transcribe":
+            req.add_header("Content-Type", "audio/wav")
         try:
             with self.opener.open(req, timeout=timeout) as r:
                 return r.read(), dict(r.headers)
@@ -86,6 +88,10 @@ class Client:
         """A new frame with the boxes drawn on it."""
         return self.call(f"models/{model}/image?conf={conf}" + (f"&after={after!r}" if after is not None else ""))[0]
 
+    def transcribe(self, wav: bytes) -> dict:
+        """Upload a WAV directly, without opening a microphone."""
+        return self.json("mic/transcribe", wav)
+
     def record(self, seconds: float = 3) -> dict:
         wav, h = self.call("mic/record", dict(seconds=seconds))
         return dict(wav=wav, mean_db=float(h["X-Mean-Db"]), peak_db=float(h["X-Peak-Db"]))
@@ -93,6 +99,10 @@ class Client:
     # ---- motion -------------------------------------------------------------------------------------------
     def state(self) -> dict:
         return self.json("motion/state")
+
+    def precise(self) -> dict:
+        """Read-only: joint angles from the raw servo position (~0.1°) rather than whole degrees."""
+        return self.json("motion/precise")
 
     def stop(self) -> dict:
         return self.json("motion/stop", {})
@@ -179,6 +189,11 @@ class Arm:
 
     def gripper(self, action: str, **kw) -> dict:
         return self.run(gripper=action, **kw)
+
+    def touch(self, max_cm: float = 3.0, **kw) -> dict:
+        """Lower the tip until something holds it. **Moves the arm**; needs the lease this Arm holds."""
+        body = dict(dict(owner=self.owner, max_cm=max_cm), **kw)
+        return self.client.json("motion/touch", body, timeout=180)
 
 
 def main(argv=None) -> int:

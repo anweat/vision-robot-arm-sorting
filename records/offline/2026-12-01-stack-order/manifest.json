@@ -1382,7 +1382,7 @@
     },
     {
       "file": "source/dev/tools/stack_order_check.py",
-      "source": "dev/tools/stack_order_check.py",
+      "source": "archive/tools/stack_order_check.py",
       "sha256": "d02f184ec43c9b4c6ecf7ba0d35df1fdba12350e053a8d9721ee840cfa5f66a6",
       "bytes": 3370
     },
