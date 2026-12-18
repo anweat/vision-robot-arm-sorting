@@ -1,4 +1,4 @@
-"""Safety gates, bounded observations and execution-model retention."""
+"""Safety gates, bounded observations and execution-model retention (flow/observe.py)."""
 import copy
 import json
 from pathlib import Path
@@ -9,9 +9,9 @@ from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'app/src'))
 from flow import steps as SP, stages as ST, script as FS, orchestrator as O
+from flow import observe as B
 from flow.refine_options import validate
 from flow.session import FlowSession
-from pipeline import observation as B
 
 
 class CandidateTest(unittest.TestCase):
@@ -32,13 +32,13 @@ class CandidateTest(unittest.TestCase):
                 r=O.Runner(ctx,dict(name='probe',steps=[dict(step='home'),a])).run()
                 self.assertEqual(r['state'],'stopped');home.assert_not_called()
 
-    def test_direct_look_refuses_hardware_and_dry_run(self):
-        from flow.inspection import inspect_tower
-        with tempfile.TemporaryDirectory() as td,patch.object(ST,'_is_sim',return_value=False):
-            ctx=SP.Context(FlowSession(td),really=True,console='http://127.0.0.1:9999')
-            with self.assertRaises(RuntimeError):inspect_tower(ctx)
-            ctx.really=False
-            with self.assertRaises(RuntimeError):inspect_tower(ctx)
+    def test_direct_look_refuses_dry_run_and_missing_hardware(self):
+        # 塔复看会动臂：没有 really、没有硬件客户端都先停住，不动臂（原来是“非仿真一律拒绝”）
+        with tempfile.TemporaryDirectory() as td:
+            ctx=SP.Context(FlowSession(td),scene=dict(objects=[]),tower=['b1','b2'],really=False)
+            with self.assertRaises(RuntimeError):B.inspect_tower(ctx)
+            ctx.really=True
+            with self.assertRaises(RuntimeError):B.inspect_tower(ctx)
 
     def test_missing_look_stops_loop_and_does_not_record_sorted(self):
         with tempfile.TemporaryDirectory() as td,patch.object(ST,'_is_sim',return_value=True):
@@ -64,19 +64,18 @@ class CandidateTest(unittest.TestCase):
         self.assertTrue(all(o.get('confirmation')=='uncertain' for o in merged['objects'] if o['name']!='other'))
 
     def test_repeated_pose_never_consumes_another_image(self):
-        import run as R
-        import console_grasp as G
         with tempfile.TemporaryDirectory() as td:
             folder=Path(td);(folder/'views.json').write_text('[]')
             cube=dict(map_cm=[-9,18.5],coverage=.5,score=.2,detector=dict(views=1))
             scene=dict(cubes=[cube],registration={})
-            def refine(folder,scene,session):
-                try:G.look_pose(0,.2,[90]*6)
-                except G.ConsoleError:return scene
+            def refine(folder,scene,needs_refine=None,used_poses=None,**kw):
+                pose=(90,100,10,5)
+                if pose in used_poses:return scene        # 同一个近看姿态不拍第二张
+                used_poses.add(pose)
                 rows=json.loads((folder/'views.json').read_text());rows.append(dict(image='unit-fixture'))
                 (folder/'views.json').write_text(json.dumps(rows));return scene
-            with patch.object(R,'refine',side_effect=refine),patch.object(R,'use_registration'),patch.object(G,'look_pose',return_value=[90,100,10,5]),patch.object(G,'map_to_base',return_value=(0,.25)),patch.object(G,'log'):
-                B.refine_bounded(folder,scene,None,dict(rounds=2,max_views=8))
+            with patch.object(B,'refine',side_effect=refine):
+                B.refine_bounded(folder,scene,options=dict(rounds=2,max_views=8))
             r=json.loads((folder/'bounded_observation.json').read_text())
             self.assertEqual(r['added_views'],1);self.assertLessEqual(len(r['rounds']),2)
             self.assertEqual(r['scene']['cubes'][0]['confirmation'],'uncertain')
@@ -102,14 +101,14 @@ class CandidateTest(unittest.TestCase):
 
     def test_outside_image_coverage_is_zero_not_nan(self):
         import numpy as np
-        import run as R
+        from perception.blocks import _coverage
         weight=np.ones((10,10))
-        self.assertEqual(R._coverage(weight,20,30,20,30),0)
-        self.assertEqual(R._coverage(weight,-30,-20,-30,-20),0)
+        self.assertEqual(_coverage(weight,20,30,20,30),0)
+        self.assertEqual(_coverage(weight,-30,-20,-30,-20),0)
 
     def test_partial_coverage_uses_only_observed_image_region(self):
         import numpy as np
-        import run as R
+        from perception.blocks import _coverage
         weight=np.zeros((10,10));weight[:,5:]=1
-        self.assertEqual(R._coverage(weight,0,10,0,10),.5)
-        self.assertEqual(R._coverage(weight,-5,5,5,15),1)
+        self.assertEqual(_coverage(weight,0,10,0,10),.5)
+        self.assertEqual(_coverage(weight,-5,5,5,15),1)

@@ -154,6 +154,20 @@ class HardwareTest(unittest.TestCase):
     def test_mic_unavailable(self):
         self.fails("unavailable", self.hw.record, 1)
 
+    def test_precise_reads_without_moving(self):
+        r = self.hw.precise()
+        self.assertEqual(len(r["precise"]), 6)
+        self.assertFalse(r["raw"])              # the stand-in arm has no raw-position read
+        self.assertEqual(self.arm.writes, 0)
+
+    def test_touch_needs_the_lease_and_checked_fields(self):
+        self.fails("lease_lost", self.hw.json, "motion/touch", dict(owner="nobody"))
+        with self.hw.control("t") as arm:
+            self.fails("bad_request", arm.touch, step_mm="coarse")
+            self.fails("bad_request", arm.touch, lock_j2="yes")
+            self.fails("bad_request", arm.touch, nonsense=1)
+        self.assertEqual(self.arm.writes, 0)
+
     def test_wav_and_level(self):
         pcm = (np.sin(np.arange(16000) / 5) * 16384).astype("<i2").tobytes()
         self.assertAlmostEqual(MI.level_db(pcm)["peak_db"], -6, delta=0.2)

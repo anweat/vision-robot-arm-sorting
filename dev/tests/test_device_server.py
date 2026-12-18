@@ -108,5 +108,42 @@ class DeviceServerTest(unittest.TestCase):
         self.assertEqual(self.hw.state()["readback_deg"], before)
 
 
+class FaultTest(unittest.TestCase):
+    """doc 55 仿3: each fault can be switched on alone, and the presets carry doc 05's measured values."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.world = W.World(1)
+        self.arm = W.WorldArm(self.world)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_a_fault_can_be_switched_on_alone(self):
+        self.world.set_faults(stop_short_deg=1.0)
+        self.assertEqual(self.world.fault_state(), {"grip_miss": 0.0, "stop_short_deg": 1.0})
+        self.world.set_faults(pose_jitter_deg=[1.2] * 5, stop_short_deg=0.0)
+        self.assertEqual(self.world.fault_state()["pose_jitter_deg"], [1.2] * 5)
+        self.assertNotIn("stop_short_deg", self.world.fault_state())
+
+    def test_the_measured_preset_matches_doc_05(self):
+        self.world.set_faults(**W.MEASURED_FAULTS)
+        st = self.world.fault_state()
+        self.assertEqual(st["stop_short_deg"], 1.0)
+        self.assertEqual(st["pose_jitter_deg"], [1.2] * 5)
+        self.assertEqual(st["servo_bias_deg"], [0.1] * 5)
+
+    def test_the_base_preset_only_moves_joint_one(self):
+        self.world.set_faults(**W.BASE_FAULTS)
+        self.assertEqual(self.world.fault_state()["servo_bias_deg"], [1.0, 0.0, 0.0, 0.0, 0.0])
+
+    def test_an_out_of_range_value_is_refused(self):
+        with self.assertRaises(ValueError):
+            self.world.set_faults(stop_short_deg=-1.0)
+        with self.assertRaises(ValueError):
+            self.world.set_faults(grip_miss=1.5)
+
+
+
 if __name__ == "__main__":
     unittest.main()

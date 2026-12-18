@@ -94,6 +94,10 @@ class Client:
     def state(self) -> dict:
         return self.json("motion/state")
 
+    def precise(self) -> dict:
+        """Read-only: joint angles from the raw servo position (~0.1°) rather than whole degrees."""
+        return self.json("motion/precise")
+
     def stop(self) -> dict:
         return self.json("motion/stop", {})
 
@@ -179,6 +183,11 @@ class Arm:
 
     def gripper(self, action: str, **kw) -> dict:
         return self.run(gripper=action, **kw)
+
+    def touch(self, max_cm: float = 3.0, **kw) -> dict:
+        """Lower the tip until something holds it. **Moves the arm**; needs the lease this Arm holds."""
+        body = dict(dict(owner=self.owner, max_cm=max_cm), **kw)
+        return self.client.json("motion/touch", body, timeout=180)
 
 
 def main(argv=None) -> int:

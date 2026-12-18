@@ -1,18 +1,19 @@
 """Touch the bare table with the closed fingertips at poses spread over reach, azimuth and pitch (doc 33).
 
-Every touch is the console's fine probe (`/api/touch`): straight down in 1 mm steps at a fixed pitch, joints
-read from the raw servo position, held the moment the tip stops following its command. The contact pose that
-comes back says "the lowest finger point is on the table here", which is one equation in the joint zero
-offsets, the arm's sag and the table height; many such poses at different reach and pitch separate them
-(dev/tools/fit_touch.py). The same run also tries the reach and pitch ends that only the model has seen
-(doc 30 §11.2: ~12.5 cm near the base, ~29-31 cm fully stretched, steep pitches near the base).
+Every touch is the hardware service's fine probe (`/api/v1/motion/touch`, doc 55 流6): straight down in 1 mm
+steps at a fixed pitch, joints read from the raw servo position, held the moment the tip stops following its
+command. The contact pose that comes back says "the lowest finger point is on the table here", which is one
+equation in the joint zero offsets, the arm's sag and the table height; many such poses at different reach and
+pitch separate them (dev/tools/fit_touch.py). The same run also tries the reach and pitch ends that only the
+model has seen (doc 30 §11.2: ~12.5 cm near the base, ~29-31 cm fully stretched, steep pitches near the base).
 
-    python3 src/tasks/touch_survey.py plan [--set core|edge|all]     # list the touch poses and checks, move nothing
-    python3 src/tasks/touch_survey.py air                            # free-air probe high above the table: lag statistics
-    python3 src/tasks/touch_survey.py run [--set core] [--only 0,3]  # touch, record, lift (moves the arm)
+    python3 app/src/tasks/touch_survey.py plan [--set core|edge|all]   # list the touch poses and checks, move nothing
+    python3 app/src/tasks/touch_survey.py air                          # free-air probe high above the table: lag statistics
+    python3 app/src/tasks/touch_survey.py run [--set core] [--only 0,3]  # touch, record, lift (moves the arm)
+    python3 app/src/tasks/touch_survey.py run --url http://127.0.0.1:8770  # against the simulator (doc 55 仿1)
 
-The table must be bare under the touch points (blocks taken off; the paper map may stay). Run on the board
-next to the console (127.0.0.1:8765) with an operator watching. Results: data/runs/touch/<time>/touches.jsonl.
+The table must be bare under the touch points (blocks taken off; the paper map may stay). Run next to the
+hardware service with an operator watching. Results: data/runs/touch/<time>/touches.jsonl.
 """
 from __future__ import annotations
 
@@ -29,7 +30,7 @@ for sub in ("tools", "spatial", ""):
 
 import dofbot_kinematics as kin  # noqa: E402
 import gripper_geometry as gg  # noqa: E402
-from console_step import ConsoleError, Session, status  # noqa: E402
+from hardware.client import Client, RemoteError  # noqa: E402
 from planning import checks as CK  # noqa: E402
 from planning import config as PC  # noqa: E402
 from planning import tuning as TU  # noqa: E402
@@ -146,28 +147,44 @@ def show_plan(points: list[dict]) -> None:
               f"  hover {p['hover'][:4]}  touch {p['touch']}  platform {p['mesh_cm']:+.2f} cm")
 
 
-class Survey(Session):
+class Survey:
+    """The hardware service's motion and touch probe, with the lease held while inside the `with` block
+    (doc 55 流6: the old console's /api/goto, /api/touch and /api/precise are now motion/run, motion/touch
+    and motion/precise)."""
+
+    def __init__(self, client):
+        self.client, self.arm = client, client.control("touch-survey")
+
+    def __enter__(self):
+        self.arm.__enter__()
+        return self
+
+    def __exit__(self, *exc):
+        return self.arm.__exit__(*exc)
+
+    def pose(self) -> list:
+        return self.client.state()["readback_deg"]
+
     def goto(self, pose):
-        for k in range(10):          # the board's readback takes 0.4-2 s: a goto right after a move can find it stale
+        for k in range(10):          # a stale picture right after a move is retried, as before
             try:
-                return self._post("/api/goto", {"pose": [int(round(v)) for v in pose]}, timeout=180)
-            except ConsoleError as e:
-                if "新鲜的回读" not in str(e) or k == 9:
+                return self.arm.move([[int(round(v)) for v in pose]])
+            except RemoteError as e:
+                if e.code != "stale" or k == 9:
                     raise
                 time.sleep(0.5)
 
     def touch(self, max_cm=PROBE_CM, step_mm=1.0, stall_mm=3.0, lock_j2=False):
-        return self._post("/api/touch", {"max_cm": max_cm, "step_mm": step_mm, "stall_mm": stall_mm,
-                                         "lock_j2": lock_j2}, timeout=400)
+        return self.arm.touch(max_cm=max_cm, step_mm=step_mm, stall_mm=stall_mm, lock_j2=lock_j2)
 
 
-def here() -> list:
-    return status()["pose"]
+def here(s: Survey) -> list:
+    return s.pose()
 
 
 def travel(s: Survey, target6: list) -> None:
     """Joint-linear to target if the gripper stays clear of the table and platform on the way, else via observe."""
-    now = here()
+    now = here(s)
     ok, why = joint_path_ok(now, target6)
     if not ok:
         print(f"   via observe ({why})", flush=True)
@@ -181,10 +198,10 @@ def travel(s: Survey, target6: list) -> None:
 
 
 def close_gripper(s: Survey) -> float:
-    s.goto(here()[:5] + [J6_CLOSED])
-    rb = here()[5]
+    s.goto(here(s)[:5] + [J6_CLOSED])
+    rb = here(s)[5]
     if rb is None or rb < J6_CLOSED - 6:
-        raise ConsoleError(f"夹爪没有合到 {J6_CLOSED}（读回 {rb}）：手指间有东西或指令被忽略，触地点不可信")
+        raise RuntimeError(f"夹爪没有合到 {J6_CLOSED}（读回 {rb}）：手指间有东西或指令被忽略，触地点不可信")
     return rb
 
 
@@ -193,11 +210,11 @@ def record(out: Path, row: dict) -> None:
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
-def run(points: list[dict], out_dir: Path, air: bool = False) -> None:
+def run(points: list[dict], out_dir: Path, air: bool = False, url: str | None = None) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / "touches.jsonl"
     print(f"writing {out}", flush=True)
-    with Survey(owner="touch-survey") as s:
+    with Survey(Client(url)) as s:
         close_gripper(s)
         for i, p in enumerate(points):
             if "skipped" in p or "skipped_near_block_cm" in p:
@@ -208,13 +225,13 @@ def run(points: list[dict], out_dir: Path, air: bool = False) -> None:
             lock = bool(p.get("lock_j2"))
             hover = p["hover_locked"] if lock else p["hover"]
             travel(s, hover)
-            j6 = here()[5]
+            j6 = here(s)[5]
             if j6 is None or j6 < J6_CLOSED - 6:
-                raise ConsoleError(f"夹爪读回 {j6}：不再是闭合状态，停止")
+                raise RuntimeError(f"夹爪读回 {j6}：不再是闭合状态，停止")
             got = s.touch(max_cm=p.get("max_cm", PROBE_CM), lock_j2=lock)
             q = got["pose"][:4]
             row = dict(i=i, plan=p, result={k: v for k, v in got.items() if k != "trace"}, trace=got["trace"],
-                       readback_int=here(), j6_readback=j6, lowest_model_m=round(lowest(q), 5),
+                       readback_int=here(s), j6_readback=j6, lowest_model_m=round(lowest(q), 5),
                        fk_tip_m=[round(v, 5) for v in kin.forward(q)["tip"]],
                        seconds=round(time.time() - began, 1), air=air)
             record(out, row)
@@ -229,6 +246,7 @@ def run(points: list[dict], out_dir: Path, air: bool = False) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=("plan", "air", "run", "repeat"))
+    ap.add_argument("--url", help="hardware service (default $ARM_HARDWARE or http://127.0.0.1:18766)")
     ap.add_argument("--lock-j2", action="store_true", help="hold J2 during each descent (doc 33 §3)")
     ap.add_argument("--n", type=int, default=3, help="repeat: touches per mode at each --only point")
     ap.add_argument("--avoid", type=Path, help="a located.json (flow scan): leave out touches near its blocks")
@@ -269,7 +287,7 @@ def main() -> None:
             for k in range(a.n):
                 for lock in (False, True):
                     seq.append(dict(p, lock_j2=lock, rep=k))
-        run(seq, RUNS / f"{stamp}_repeat")
+        run(seq, RUNS / f"{stamp}_repeat", url=a.url)
         return
     if a.cmd == "air":
         # well above the table: every step is free, so the lag statistics are the threshold's baseline; once
@@ -279,9 +297,9 @@ def main() -> None:
         p = dict(j1=90, r_cm=19, pitch=150, max_cm=2.0, touch=[round(v, 2) for v in touch],
                  hover=[int(round(v)) for v in touch] + [J5, J6_CLOSED])
         p["hover_locked"] = locked_hover(p, 0.0)
-        run([dict(p, lock_j2=False), dict(p, lock_j2=True)], RUNS / f"{stamp}_air", air=True)
+        run([dict(p, lock_j2=False), dict(p, lock_j2=True)], RUNS / f"{stamp}_air", air=True, url=a.url)
         return
-    run(points, RUNS / stamp)
+    run(points, RUNS / stamp, url=a.url)
 
 
 if __name__ == "__main__":

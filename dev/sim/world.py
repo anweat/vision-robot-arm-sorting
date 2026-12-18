@@ -80,6 +80,20 @@ CONTACT_MARGIN_M = 0.002   # a finger point or block sample this near a prop box
 CONTACT_STEPS = 6          # a commanded move is checked at this many poses along the way
 MAX_CONTACTS = 200
 MAX_BIAS_DEG = 10.0
+
+# 故障的实测取值（doc 55 仿3）。数值来自 docs/current/05-板卡连接与硬件实测.md 2026-09-24：
+#   · 零位偏差拟合值均约 0.1°（0526/143「加入 1–5 号零位偏差…拟合值均约 0.1°」）
+#   · 每个姿态各不相同的舵机间隙约 1.2°（05:143 残差来源），电池册给出分辨率与间隙 ±1–2°（05:128）
+#   · 底座被手动碰转后，1 号回读只从 89 变 90，画面却平移约 2° → 底座停位差按 1° 注入（05:128）
+# 每一项都能单独给（WorldArm.set_faults），这里只是几组有依据的组合。
+MEASURED_FAULTS = dict(
+    servo_bias_deg=[0.1, 0.1, 0.1, 0.1, 0.1],
+    pose_jitter_deg=[1.2, 1.2, 1.2, 1.2, 1.2],
+    stop_short_deg=1.0,
+)
+BASE_FAULTS = dict(servo_bias_deg=[1.0, 0.0, 0.0, 0.0, 0.0])   # 底座停位差 1°，其余关节不动
+FAULT_PRESETS = dict(measured=MEASURED_FAULTS, base=BASE_FAULTS)
+
 GLASS_COLOUR = "#c8d8dc"
 BIN_COLOURS = {"recyclable": "#3f7fd0", "kitchen": "#4aa35a", "hazardous": "#d0483f", "other": "#d9b53a"}
 
