@@ -1,0 +1,32 @@
+{
+ "pick": "b12",
+ "to": {
+  "table_m": [
+   0.03,
+   0.17
+  ]
+ },
+ "start": [
+  86.58148241275657,
+  102.79341455299983,
+  7.473837128002186,
+  7.364258034936978,
+  95.27606832526273
+ ],
+ "start_j6": 30,
+ "tuning": {
+  "search": {
+   "grasp_tiers": [
+    "full"
+   ],
+   "fine_retry": {
+    "enabled": true
+   }
+  },
+  "execute": {
+   "grasp_openings": {
+    "enabled": true
+   }
+  }
+ }
+}

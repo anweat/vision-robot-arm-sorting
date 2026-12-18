@@ -1,0 +1,21 @@
+{"t": 1796194218.931, "event": "step", "session": "removed", "step": "flow", "state": "started", "summary": "stack_look_check", "path": ""}
+{"t": 1796194218.932, "event": "step", "session": "removed", "step": "scan", "state": "started", "path": "steps[0]"}
+{"t": 1796194218.972, "event": "step", "session": "removed", "step": "scan", "state": "done", "result": "done", "summary": "找到 2 块、0 个桶", "path": "steps[0]"}
+{"t": 1796194218.972, "event": "step", "session": "removed", "step": "home", "state": "started", "path": "steps[1]"}
+{"t": 1796194219.891, "event": "step", "session": "removed", "step": "home", "state": "done", "result": "done", "summary": "已回观察位", "path": "steps[1]"}
+{"t": 1796194219.892, "event": "step", "session": "removed", "step": "plan", "state": "started", "block": "b11", "path": "steps[2].do[0]"}
+{"t": 1796194219.893, "event": "step", "session": "removed", "step": "plan", "state": "failed", "result": "base", "summary": "b11 作塔底，不动", "block": "b11", "path": "steps[2].do[0]"}
+{"t": 1796194219.894, "event": "step", "session": "removed", "step": "plan", "state": "started", "block": "b12", "path": "steps[2].do[0]"}
+{"t": 1796194221.056, "event": "step", "session": "removed", "step": "plan", "state": "done", "result": "ok", "summary": "11 步，去 on b11（爪面未对正 17.9°，靠合爪扳正）", "block": "b12", "path": "steps[2].do[0]"}
+{"t": 1796194221.057, "event": "step", "session": "removed", "step": "grasp", "state": "started", "block": "b12", "path": "steps[2].do[1]"}
+{"t": 1796194224.742, "event": "step", "session": "removed", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b12", "path": "steps[2].do[1]"}
+{"t": 1796194224.742, "event": "step", "session": "removed", "step": "check", "state": "started", "block": "b12", "path": "steps[2].do[2]"}
+{"t": 1796194224.745, "event": "step", "session": "removed", "step": "check", "state": "done", "result": "holding", "summary": "夹住（读回 129°）", "block": "b12", "path": "steps[2].do[2]"}
+{"t": 1796194224.745, "event": "step", "session": "removed", "step": "place", "state": "started", "block": "b12", "path": "steps[2].do[3]"}
+{"t": 1796194230.018, "event": "step", "session": "removed", "step": "place", "state": "done", "result": "done", "summary": "已放到 on b11", "block": "b12", "path": "steps[2].do[3]"}
+{"t": 1796194230.039, "event": "step", "session": "removed", "step": "look", "state": "started", "block": "b12", "path": "steps[2].do[4]"}
+{"t": 1796194264.289, "event": "look_result", "target": "b12", "result": "missing", "layers": 2, "details": {"result": "missing", "expected_layers": 2, "expected_level": 1, "expected_map_cm": [3.001138817063337, 18.490581254499045], "category": "kitchen", "measured_map_cm": null, "offset_mm": null, "yaw_error_deg": null, "tolerance_mm": 5.0, "view_evidence": [{"view": 8, "image": "current-00.jpg", "gain": 0.3196, "informative": true, "cut_boxes": 0, "matching_boxes": 0}, {"view": 9, "image": "current-01.jpg", "gain": 0.36, "informative": true, "cut_boxes": 0, "matching_boxes": 0}], "reason": "具有可观测条件的当前视角未找到足够匹配；不能排除遮挡", "scene_updated": false, "thresholds": {"xy_search_radius_mm": 15, "min_pair_quality": 0.6, "missing_max_quality": 0.25, "min_height_gain": 0.15, "min_camera_baseline_mm": 20}, "quality": 0.0, "used_views": [8, 9], "layers": 2, "target": "b12", "scene_geometry_updated": false}}
+{"t": 1796194264.291, "event": "step", "session": "removed", "step": "look", "state": "failed", "result": "missing", "summary": "具有可观测条件的当前视角未找到足够匹配；不能排除遮挡", "block": "b12", "path": "steps[2].do[4]"}
+{"t": 1796194264.293, "event": "alarm", "kind": "look_missing", "summary": "具有可观测条件的当前视角未找到足够匹配；不能排除遮挡", "block": "b12", "needs_ack": true}
+{"t": 1796194264.293, "event": "stopped", "reason": "报警 look_missing：具有可观测条件的当前视角未找到足够匹配；不能排除遮挡"}
+{"t": 1796194264.294, "event": "step", "session": "removed", "step": "flow", "state": "stopped", "path": "", "summary": "报警 look_missing：具有可观测条件的当前视角未找到足够匹配；不能排除遮挡"}

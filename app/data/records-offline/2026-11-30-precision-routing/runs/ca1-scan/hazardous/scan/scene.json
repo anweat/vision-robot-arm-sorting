@@ -1,0 +1,237 @@
+{
+ "run": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-scan\\hazardous\\scan",
+ "registration": {
+  "method": "bundle",
+  "views": 3,
+  "map_origin_base_cm": [
+   0.06,
+   6.77,
+   -1.45
+  ],
+  "yaw_deg": -0.02,
+  "spread_cm": [
+   0.0,
+   0.0,
+   0.02
+  ],
+  "bundle": {
+   "views": 8,
+   "with_codes": 5,
+   "codes": 13,
+   "reprojection_px_median": 0.25,
+   "correction_rot_deg_median": 0.11,
+   "correction_t_mm_median": 0.4,
+   "bias_rot_deg": [
+    0.07,
+    0.04,
+    0.05
+   ],
+   "bias_t_mm": [
+    -0.8,
+    -0.1,
+    0.2
+   ],
+   "origin_cm": [
+    -0.02,
+    6.82,
+    -1.45
+   ],
+   "yaw_deg": -0.08
+  }
+ },
+ "cubes": [
+  {
+   "map_cm": [
+    9.02,
+    18.5
+   ],
+   "yaw_deg": 10.0,
+   "score": 0.569,
+   "fill": 1.0,
+   "colour": "yellow",
+   "colour_share": 1.0,
+   "coverage": 1.0,
+   "px": [
+    250,
+    35
+   ],
+   "img_yaw": 78.0,
+   "detector": {
+    "xy": [
+     9.07,
+     18.4
+    ],
+    "votes": {
+     "other": 2.67
+    },
+    "views": 3,
+    "approx": false,
+    "boxes": [
+     {
+      "view": 1,
+      "bbox": [
+       274.0,
+       35.0,
+       435.0,
+       224.0
+      ]
+     }
+    ]
+   },
+   "sticker": null,
+   "category": "other",
+   "source": "colour, detector agrees",
+   "square": {
+    "map_cm": [
+     9.0,
+     18.5
+    ],
+    "yaw_deg": 12.0
+   },
+   "roi": {
+    "n": 1,
+    "map_cm": [
+     9.02,
+     18.5
+    ],
+    "yaw_deg": 10.0,
+    "spread_cm": 0.0,
+    "views": [
+     1
+    ]
+   },
+   "checks": {
+    "roi_vs_square_cm": 0.02,
+    "roi_vs_square_deg": 2.0,
+    "detector_vs_roi_cm": 0.11,
+    "detector_vs_square_cm": 0.12,
+    "result": "roi agrees"
+   }
+  },
+  {
+   "map_cm": [
+    3.01,
+    18.48
+   ],
+   "yaw_deg": -5.5,
+   "score": 0.503,
+   "fill": 1.0,
+   "colour": "red",
+   "colour_share": 1.0,
+   "coverage": 1.0,
+   "px": [
+    190,
+    35
+   ],
+   "img_yaw": 3.0,
+   "detector": {
+    "xy": [
+     3.06,
+     18.48
+    ],
+    "votes": {
+     "hazardous": 3.68
+    },
+    "views": 4,
+    "approx": false,
+    "boxes": [
+     {
+      "view": 3,
+      "bbox": [
+       217.0,
+       6.0,
+       348.0,
+       178.0
+      ]
+     },
+     {
+      "view": 1,
+      "bbox": [
+       67.0,
+       94.0,
+       207.0,
+       272.0
+      ]
+     }
+    ]
+   },
+   "sticker": null,
+   "category": "hazardous",
+   "source": "colour, detector agrees",
+   "square": {
+    "map_cm": [
+     3.0,
+     18.5
+    ],
+    "yaw_deg": -3.0
+   },
+   "roi": {
+    "n": 2,
+    "map_cm": [
+     3.01,
+     18.48
+    ],
+    "yaw_deg": -5.5,
+    "spread_cm": 0.0,
+    "views": [
+     3,
+     1
+    ]
+   },
+   "checks": {
+    "roi_vs_square_cm": 0.02,
+    "roi_vs_square_deg": 2.5,
+    "detector_vs_roi_cm": 0.05,
+    "detector_vs_square_cm": 0.06,
+    "result": "roi agrees"
+   }
+  },
+  {
+   "map_cm": [
+    9.4,
+    7.5
+   ],
+   "yaw_deg": -45.0,
+   "score": 0.331,
+   "fill": 0.67,
+   "colour": "green",
+   "colour_share": 0.67,
+   "coverage": 1.0,
+   "px": [
+    254,
+    145
+   ],
+   "img_yaw": 45.0,
+   "detector": {
+    "xy": [
+     9.89,
+     7.4
+    ],
+    "votes": {
+     "kitchen": 1.91
+    },
+    "views": 2,
+    "approx": false,
+    "boxes": [
+     {
+      "view": 5,
+      "bbox": [
+       319.0,
+       201.0,
+       557.0,
+       473.0
+      ]
+     }
+    ]
+   },
+   "sticker": null,
+   "category": "kitchen",
+   "source": "colour, detector agrees",
+   "roi": null,
+   "checks": {
+    "result": "no roi"
+   }
+  }
+ ],
+ "t": 1796051308.2082365
+}

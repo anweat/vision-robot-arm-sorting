@@ -1,0 +1,30 @@
+{
+ "pick": "b11",
+ "to": {
+  "bin": "bin2",
+  "mode": "drop"
+ },
+ "start": [
+  89.20496278873563,
+  97.25416892221925,
+  10.145348443128375,
+  6.120611068555606,
+  99.6671145863366
+ ],
+ "start_j6": 104,
+ "tuning": {
+  "trims": {
+   "table_z_m": -0.0055
+  },
+  "search": {
+   "fine_retry": {
+    "enabled": true
+   }
+  },
+  "execute": {
+   "slow_descend": {
+    "enabled": true
+   }
+  }
+ }
+}

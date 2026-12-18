@@ -1,0 +1,10 @@
+{"t": 1796031706.363, "event": "scan", "scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch2\\scan-place-baseline\\kitchen\\scan", "console": "http://127.0.0.1:8784", "views": 8, "refine_views": 0, "observe": "field", "bin_views": false}
+{"t": 1796031706.364, "event": "phase_timing", "phase": "scan", "seconds": 18.192367, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch2\\scan-place-baseline\\kitchen", "details": {}}
+{"t": 1796031712.437, "event": "locate", "scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch2\\scan-place-baseline\\kitchen\\scan", "blocks": 4, "bins": 0, "placed_by": "scan registration"}
+{"t": 1796031712.439, "event": "phase_timing", "phase": "locate", "seconds": 6.073693, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch2\\scan-place-baseline\\kitchen", "details": {}}
+{"t": 1796031712.487, "event": "map", "objects": 4, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1796031712.488, "event": "phase_timing", "phase": "map", "seconds": 0.048935, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch2\\scan-place-baseline\\kitchen", "details": {}}
+{"t": 1796031713.36, "event": "plan", "ok": true, "steps": 10, "pick": "b4", "to": {"table_m": [-0.065, 0.27]}, "reasons": []}
+{"t": 1796031713.363, "event": "phase_timing", "phase": "plan", "seconds": 0.847984, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch2\\scan-place-baseline\\kitchen", "details": {"pick_s": 0.6641334000000825, "place_s": 0.12643179999940912, "place_attempts": 2}}
+{"t": 1796031720.225, "event": "execute", "backend": "console", "steps": 10, "done": 10, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
+{"t": 1796031720.226, "event": "phase_timing", "phase": "execute", "seconds": 6.862757, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch2\\scan-place-baseline\\kitchen", "details": {}}

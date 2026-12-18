@@ -1,0 +1,5 @@
+{"t": 1796988506.195, "event": "map", "objects": 6, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1796988506.196, "event": "phase_timing", "phase": "map", "seconds": 0.146613, "ok": true, "session": "D:\\Users\\WWW\\WWW\\Trae-CN\\temp_20261119_01\\repo\\data\\sim\\bench\\ca1_four_to_pair\\20261211_192807\\other", "details": {}}
+{"t": 1796988508.917, "event": "plan", "ok": true, "steps": 10, "pick": "b160", "to": {"bin": "bin3"}, "reasons": []}
+{"t": 1796988508.918, "event": "phase_timing", "phase": "plan", "seconds": 2.646941, "ok": true, "session": "D:\\Users\\WWW\\WWW\\Trae-CN\\temp_20261119_01\\repo\\data\\sim\\bench\\ca1_four_to_pair\\20261211_192807\\other", "details": {"pick_s": 2.293482600012794, "place_s": 0.15695229987613857, "place_attempts": 1}}
+{"t": 1796988509.222, "event": "phase_timing", "phase": "execute", "seconds": 0.249561, "ok": false, "session": "D:\\Users\\WWW\\WWW\\Trae-CN\\temp_20261119_01\\repo\\data\\sim\\bench\\ca1_four_to_pair\\20261211_192807\\other", "details": {}}

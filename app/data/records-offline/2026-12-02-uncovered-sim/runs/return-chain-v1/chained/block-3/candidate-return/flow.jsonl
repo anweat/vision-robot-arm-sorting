@@ -1,0 +1,6 @@
+{"t": 1796194664.476, "event": "map", "objects": 6, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1796194664.477, "event": "phase_timing", "phase": "map", "seconds": 0.039726, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\return-chain-v1\\chained\\block-3\\candidate-return", "details": {}}
+{"t": 1796194666.905, "event": "plan", "ok": true, "steps": 11, "pick": "b44", "to": {"bin": "bin3"}, "reasons": []}
+{"t": 1796194666.907, "event": "phase_timing", "phase": "plan", "seconds": 2.429037, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\return-chain-v1\\chained\\block-3\\candidate-return", "details": {"pick_s": 1.8457511000001432, "place_s": 0.5211440999996739, "place_attempts": 1}}
+{"t": 1796194675.999, "event": "execute", "backend": "console", "steps": 11, "done": 11, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
+{"t": 1796194676.0, "event": "phase_timing", "phase": "execute", "seconds": 9.092628, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\return-chain-v1\\chained\\block-3\\candidate-return", "details": {}}

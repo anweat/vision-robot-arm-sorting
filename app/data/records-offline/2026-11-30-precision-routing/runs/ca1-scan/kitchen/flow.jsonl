@@ -1,0 +1,10 @@
+{"t": 1796051275.46, "event": "scan", "scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-scan\\kitchen\\scan", "console": "http://127.0.0.1:8784", "views": 8, "refine_views": 0, "observe": "field", "bin_views": false}
+{"t": 1796051275.46, "event": "phase_timing", "phase": "scan", "seconds": 16.299345, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-scan\\kitchen", "details": {}}
+{"t": 1796051276.9, "event": "locate", "scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-scan\\kitchen\\scan", "blocks": 4, "bins": 2, "placed_by": "scan registration"}
+{"t": 1796051276.901, "event": "phase_timing", "phase": "locate", "seconds": 1.440542, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-scan\\kitchen", "details": {}}
+{"t": 1796051276.931, "event": "map", "objects": 6, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1796051276.932, "event": "phase_timing", "phase": "map", "seconds": 0.029515, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-scan\\kitchen", "details": {}}
+{"t": 1796051277.922, "event": "plan", "ok": true, "steps": 10, "pick": "b4", "to": {"bin": "bin2"}, "reasons": []}
+{"t": 1796051277.924, "event": "phase_timing", "phase": "plan", "seconds": 0.972342, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-scan\\kitchen", "details": {"pick_s": 0.8839850000003935, "place_s": 0.034364000000095984, "place_attempts": 1}}
+{"t": 1796051290.786, "event": "execute", "backend": "console", "steps": 10, "done": 10, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
+{"t": 1796051290.786, "event": "phase_timing", "phase": "execute", "seconds": 12.862304, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\ca1-scan\\kitchen", "details": {}}

@@ -1,0 +1,97 @@
+{
+ "scenario": "scan_place",
+ "source": "D:\\30817\\vision-robot-arm-sorting-convergence\\dev\\sim\\scenarios\\scan_place.yaml",
+ "console": "http://127.0.0.1:8784",
+ "sim_speed": 4.0,
+ "overrides": {
+  "fault": {
+   "stop_short_deg": 1.5
+  },
+  "tuning": {
+   "execute": {
+    "air": {
+     "enabled": true
+    }
+   }
+  }
+ },
+ "sweeps": [],
+ "repeat": 1,
+ "table": [
+  {
+   "case": "kitchen",
+   "combo": {},
+   "ok": "1/1",
+   "off_target_mm": 3.0,
+   "fall_mm": 5.5,
+   "execute_s": 4.84,
+   "stops": 9.0
+  },
+  {
+   "case": "other",
+   "combo": {},
+   "ok": "1/1",
+   "off_target_mm": 2.2,
+   "fall_mm": 8.7,
+   "execute_s": 5.1,
+   "stops": 9.0
+  }
+ ],
+ "runs": [
+  {
+   "scenario": "scan_place",
+   "seed": 7,
+   "blocks": {
+    "K": "b31",
+    "H": "b32",
+    "R": "b33",
+    "O": "b34"
+   },
+   "faults": {
+    "stop_short_deg": 1.5,
+    "grip_miss": 0.0,
+    "pose_jitter_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "servo_bias_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "overrides": {
+    "fault": {
+     "stop_short_deg": 1.5
+    },
+    "tuning": {
+     "execute": {
+      "air": {
+       "enabled": true
+      }
+     }
+    }
+   },
+   "sim_speed": 4.0,
+   "seconds": 47,
+   "ok": true,
+   "combo": {},
+   "cases": [
+    {
+     "case": "kitchen",
+     "ok": true
+    },
+    {
+     "case": "other",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "ok": true
+}

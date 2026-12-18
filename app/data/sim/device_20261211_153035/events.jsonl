@@ -1,0 +1,2 @@
+{"t": 1796974244.582019, "event": "control", "mode": "simulation", "config_sha256": "6a20edd0a522aea4e8c42132ebec57fb19c217a5deda3c9c71ff57e3b7c577b5", "speed": 20, "owner": "t-12ed86"}
+{"t": 1796974244.6217418, "event": "stop_future_commands", "mode": "simulation", "config_sha256": "6a20edd0a522aea4e8c42132ebec57fb19c217a5deda3c9c71ff57e3b7c577b5", "speed": 20}

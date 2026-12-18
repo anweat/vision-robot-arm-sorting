@@ -1,0 +1,73 @@
+{
+ "kind": "all",
+ "device": "http://127.0.0.1:8773",
+ "scenarios": [
+  {
+   "scenario": "ca1_four_to_pair",
+   "ok": false,
+   "cases": "1/4",
+   "seconds": [
+    21
+   ]
+  },
+  {
+   "scenario": "ca1_four_to_pair_scan",
+   "ok": false,
+   "cases": "0/4",
+   "seconds": [
+    11
+   ]
+  },
+  {
+   "scenario": "gr3_tower_20261125",
+   "ok": true,
+   "cases": "1/1",
+   "seconds": [
+    14
+   ]
+  },
+  {
+   "scenario": "pair_round",
+   "ok": true,
+   "cases": "4/4",
+   "seconds": [
+    39
+   ]
+  },
+  {
+   "scenario": "scan_place",
+   "ok": false,
+   "cases": "0/2",
+   "seconds": [
+    5
+   ]
+  },
+  {
+   "scenario": "st3_buffer_20261125",
+   "ok": true,
+   "cases": "2/2",
+   "seconds": [
+    14
+   ]
+  },
+  {
+   "scenario": "stack_levels",
+   "ok": true,
+   "cases": "3/3",
+   "seconds": [
+    28
+   ]
+  },
+  {
+   "scenario": "vertical",
+   "ok": false,
+   "cases": "1/5",
+   "seconds": [
+    60
+   ]
+  }
+ ],
+ "passed": 4,
+ "total": 8,
+ "seconds": 195
+}

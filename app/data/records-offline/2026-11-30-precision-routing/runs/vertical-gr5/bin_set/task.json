@@ -1,0 +1,30 @@
+{
+ "pick": "b12",
+ "to": {
+  "bin": "bin3",
+  "mode": "set"
+ },
+ "start": [
+  87.95976921910284,
+  97.5885058169743,
+  9.607420961709007,
+  7.418410817621599,
+  99.11807207496547
+ ],
+ "start_j6": 114,
+ "tuning": {
+  "trims": {
+   "table_z_m": -0.0055
+  },
+  "search": {
+   "fine_retry": {
+    "enabled": true
+   }
+  },
+  "execute": {
+   "slow_descend": {
+    "enabled": true
+   }
+  }
+ }
+}

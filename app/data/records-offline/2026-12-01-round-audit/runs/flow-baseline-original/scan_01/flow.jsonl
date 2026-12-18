@@ -1,0 +1,2 @@
+{"t": 1796096495.064, "event": "map", "objects": 6, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1796096495.065, "event": "phase_timing", "phase": "map", "seconds": 0.024626, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch7\\flow-baseline-original\\scan_01", "details": {}}

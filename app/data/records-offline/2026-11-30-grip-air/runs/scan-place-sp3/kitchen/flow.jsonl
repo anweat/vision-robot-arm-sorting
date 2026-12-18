@@ -1,0 +1,10 @@
+{"t": 1796031762.099, "event": "scan", "scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch2\\scan-place-sp3\\kitchen\\scan", "console": "http://127.0.0.1:8784", "views": 8, "refine_views": 0, "observe": "field", "bin_views": false}
+{"t": 1796031762.099, "event": "phase_timing", "phase": "scan", "seconds": 15.978827, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch2\\scan-place-sp3\\kitchen", "details": {}}
+{"t": 1796031764.072, "event": "locate", "scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch2\\scan-place-sp3\\kitchen\\scan", "blocks": 4, "bins": 0, "placed_by": "scan registration"}
+{"t": 1796031764.078, "event": "phase_timing", "phase": "locate", "seconds": 1.978227, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch2\\scan-place-sp3\\kitchen", "details": {}}
+{"t": 1796031764.103, "event": "map", "objects": 4, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1796031764.104, "event": "phase_timing", "phase": "map", "seconds": 0.025411, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch2\\scan-place-sp3\\kitchen", "details": {}}
+{"t": 1796031764.487, "event": "plan", "ok": true, "steps": 10, "pick": "b4", "to": {"table_m": [-0.065, 0.27]}, "reasons": []}
+{"t": 1796031764.488, "event": "phase_timing", "phase": "plan", "seconds": 0.380055, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch2\\scan-place-sp3\\kitchen", "details": {"pick_s": 0.2937130000000252, "place_s": 0.05953309999949852, "place_attempts": 2}}
+{"t": 1796031769.328, "event": "execute", "backend": "console", "steps": 10, "done": 10, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
+{"t": 1796031769.328, "event": "phase_timing", "phase": "execute", "seconds": 4.840216, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch2\\scan-place-sp3\\kitchen", "details": {}}

@@ -1,0 +1,36 @@
+{
+ "pick": "b36",
+ "to": {
+  "bin": "bin2"
+ },
+ "start": [
+  89.604134184606,
+  105.99372587696703,
+  5.687041911154804,
+  4.149708815879595,
+  92.85996597302707
+ ],
+ "start_j6": 30,
+ "return_to": [
+  90,
+  105,
+  5,
+  5,
+  92
+ ],
+ "tuning": {
+  "trims": {
+   "table_z_m": -0.0055
+  },
+  "search": {
+   "fine_retry": {
+    "enabled": true
+   }
+  },
+  "execute": {
+   "grasp_openings": {
+    "enabled": true
+   }
+  }
+ }
+}

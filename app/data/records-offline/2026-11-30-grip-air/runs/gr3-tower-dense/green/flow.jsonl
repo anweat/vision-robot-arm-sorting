@@ -1,0 +1,4 @@
+{"t": 1796031821.244, "event": "map", "objects": 4, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1796031821.244, "event": "phase_timing", "phase": "map", "seconds": 0.028963, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch2\\gr3-tower-dense\\green", "details": {}}
+{"t": 1796031822.823, "event": "plan", "ok": false, "steps": 0, "pick": "b42", "to": {"table_m": [-0.085, 0.255]}, "reasons": ["[full] pitches 101-144 reach it inside the joint limits", "[full] pitch 144 J5 92.0 open: pads +0 mm: open fingers: gripper hits b40; no IK", "[full] pitch 144 J5 92.0 j6: pads +0 mm: open fingers: gripper hits b40; no IK"]}
+{"t": 1796031822.824, "event": "phase_timing", "phase": "plan", "seconds": 1.575506, "ok": false, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch2\\gr3-tower-dense\\green", "details": {"pick_s": 1.5539395999999215, "place_s": 0.0, "place_attempts": 0}}

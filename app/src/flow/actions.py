@@ -15,6 +15,8 @@ import time
 import urllib.request
 from pathlib import Path
 
+from params import compute
+
 from .capabilities import CAPABILITIES
 from .steps import Context, Outcome, arm_backend, client
 
@@ -95,7 +97,8 @@ def gripper(ctx: Context, action: str = "open", **_) -> Outcome:
     backend, owned = arm_backend(ctx)
     if backend is not None:
         try:
-            backend.gripper(action, {"grip": 133, "open": 30, "wide": 11}.get(action, 30))
+            deg = compute.gripper_deg()
+            backend.gripper(action, deg.get(action, deg["open"]))
             result = backend.grip_result() if hasattr(backend, "grip_result") else None
         finally:
             if owned:

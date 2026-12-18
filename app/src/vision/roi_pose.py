@@ -41,7 +41,9 @@ for sub in ("", "spatial", "vision"):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-BLOCK = 0.03                 # cube edge, metres
+from params import compute  # noqa: E402
+
+BLOCK = compute.block_side_m()   # doc 55 参4: one definition, motion_planning.json block_side_m
 HALF = BLOCK / 2
 TOP_Z = BLOCK                # top face height
 MIN_SCORE = 0.055            # mean |grad . normal| along the silhouette (normalised gradient)

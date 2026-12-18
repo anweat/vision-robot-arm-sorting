@@ -16,7 +16,7 @@ P = json.loads((CONFIG_DIR / "motion_planning.json").read_text(encoding="utf-8")
 ARM = json.loads((CONFIG_DIR / "arm_limits.json").read_text(encoding="utf-8"))
 
 TABLE_Z = float(P["table_z_model_m"])
-BLOCK = float(P["block_side_m"])
+BLOCK = compute.block_side_m()      # doc 55 参4: one definition, motion_planning.json block_side_m
 G = P["grasp"]
 R = P["release"]
 ROLL_ZERO = float(P["roll"]["zero_deg"])
@@ -24,7 +24,7 @@ ROLL_SIGN = float(P["roll"]["sign"])
 LIMITS = {int(k): tuple(v) for k, v in P["joint_limits_deg"].items() if k.isdigit()}
 J5_VERIFIED = compute.j5_verified()   # the site file's value, else motion_planning.json (doc 55 参3)
 PATH = P["path"]
-BINS_NAME = P["bins"]
+BINS_NAME = compute.bins_design()   # doc 55 参4: one definition, motion_planning.json bins
 
 
 def map_name() -> str:

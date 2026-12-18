@@ -1,0 +1,3 @@
+{"t": 1796984145.246, "event": "start", "backend": "hardware", "readback": [87.17770377255057, 95.69122340108137, 16.31410264299858, 13.635923572336603, 96.06399255388752, 30.0], "plan": "plan.json", "phases": null, "motion": "steps", "runs": []}
+{"t": 1796984145.345, "event": "execution_fault", "reason": "RemoteError: [limit] 计划被拒绝，未发送任何指令：servo 5: target 176 outside course limit [90, 175]", "ok": false}
+{"t": 1796984145.346, "event": "end", "backend": "hardware", "steps": 11, "done": 0, "ok": false, "stopped": "RemoteError: [limit] 计划被拒绝，未发送任何指令：servo 5: target 176 outside course limit [90, 175]", "phases": null, "motion": "steps"}

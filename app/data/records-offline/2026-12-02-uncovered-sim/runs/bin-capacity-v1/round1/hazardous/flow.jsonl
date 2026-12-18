@@ -1,0 +1,6 @@
+{"t": 1796194335.98, "event": "map", "objects": 6, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1796194335.981, "event": "phase_timing", "phase": "map", "seconds": 0.077831, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bin-capacity-v1\\round1\\hazardous", "details": {}}
+{"t": 1796194338.348, "event": "plan", "ok": true, "steps": 11, "pick": "b17", "to": {"bin": "bin3"}, "reasons": []}
+{"t": 1796194338.35, "event": "phase_timing", "phase": "plan", "seconds": 2.362147, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bin-capacity-v1\\round1\\hazardous", "details": {"pick_s": 1.082771600000342, "place_s": 1.1565565000000788, "place_attempts": 1}}
+{"t": 1796194357.054, "event": "execute", "backend": "console", "steps": 11, "done": 11, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
+{"t": 1796194357.054, "event": "phase_timing", "phase": "execute", "seconds": 18.703399, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bin-capacity-v1\\round1\\hazardous", "details": {}}

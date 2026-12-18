@@ -1,0 +1,4 @@
+{"t": 1796194661.781, "event": "map", "objects": 6, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1796194661.782, "event": "phase_timing", "phase": "map", "seconds": 0.038266, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\return-chain-v1\\chained\\block-3\\lookahead", "details": {}}
+{"t": 1796194664.432, "event": "plan", "ok": true, "steps": 10, "pick": "b45", "to": {"bin": "bin3"}, "reasons": []}
+{"t": 1796194664.433, "event": "phase_timing", "phase": "plan", "seconds": 2.650615, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\return-chain-v1\\chained\\block-3\\lookahead", "details": {"pick_s": 2.526663799999824, "place_s": 0.06584250000014435, "place_attempts": 1}}

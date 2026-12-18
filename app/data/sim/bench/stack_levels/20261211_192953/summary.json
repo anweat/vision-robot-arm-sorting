@@ -1,0 +1,87 @@
+{
+ "scenario": "stack_levels",
+ "source": "D:\\Users\\WWW\\WWW\\Trae-CN\\temp_20261119_01\\repo\\dev\\sim\\scenarios\\stack_levels.yaml",
+ "device": "http://127.0.0.1:8773",
+ "sim_speed": 6.0,
+ "overrides": {},
+ "sweeps": [],
+ "repeat": 1,
+ "table": [
+  {
+   "case": "level2",
+   "combo": {},
+   "ok": "1/1",
+   "off_target_mm": 1.8,
+   "fall_mm": 3.8,
+   "execute_s": 4.87,
+   "stops": 10.0
+  },
+  {
+   "case": "level3",
+   "combo": {},
+   "ok": "1/1",
+   "off_target_mm": 0.8,
+   "fall_mm": 5.4,
+   "execute_s": 5.35,
+   "stops": 11.0
+  },
+  {
+   "case": "unstack_top",
+   "combo": {},
+   "ok": "1/1",
+   "off_target_mm": 2.0,
+   "fall_mm": 7.4,
+   "execute_s": 5.77,
+   "stops": 10.0
+  }
+ ],
+ "runs": [
+  {
+   "scenario": "stack_levels",
+   "seed": 3,
+   "blocks": {
+    "A": "b187",
+    "B": "b188",
+    "C": "b189"
+   },
+   "faults": {
+    "stop_short_deg": 1.0,
+    "grip_miss": 0.0,
+    "pose_jitter_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "servo_bias_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "overrides": {},
+   "sim_speed": 6.0,
+   "seconds": 28,
+   "ok": true,
+   "combo": {},
+   "cases": [
+    {
+     "case": "level2",
+     "ok": true
+    },
+    {
+     "case": "level3",
+     "ok": true
+    },
+    {
+     "case": "unstack_top",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "ok": true
+}

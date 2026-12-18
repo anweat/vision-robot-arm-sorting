@@ -1,0 +1,7 @@
+{"t": 1796096495.038, "event": "step", "session": "flow-baseline-original", "step": "flow", "state": "started", "summary": "four_block_check", "path": ""}
+{"t": 1796096495.039, "event": "step", "session": "flow-baseline-original", "step": "scan", "state": "started", "path": "steps[0]"}
+{"t": 1796096495.065, "event": "step", "session": "flow-baseline-original", "step": "scan", "state": "done", "result": "done", "summary": "找到 4 块、2 个桶", "path": "steps[0]"}
+{"t": 1796096495.066, "event": "step", "session": "flow-baseline-original", "step": "plan", "state": "started", "block": "b1", "path": "steps[1].do[0]"}
+{"t": 1796096499.357, "event": "step", "session": "flow-baseline-original", "step": "plan", "state": "failed", "result": "rejected", "summary": "解算不通过：[full] pitches 133-150 reach it inside the joint limits；[full] pitch 150 J5 243.0 open: pads +0 mm: fingertips too near the table; pads +2 mm: fingertips too near the table; pads +4 mm: closing: gripper hits bin3; pads +6 mm: closing: gripper hits bin3", "block": "b1", "path": "steps[1].do[0]"}
+{"t": 1796096499.357, "event": "stopped", "reason": "plan rejected"}
+{"t": 1796096499.357, "event": "step", "session": "flow-baseline-original", "step": "flow", "state": "stopped", "path": "", "summary": "plan rejected"}

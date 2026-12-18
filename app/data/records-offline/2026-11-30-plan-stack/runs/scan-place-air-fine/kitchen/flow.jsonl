@@ -1,0 +1,10 @@
+{"t": 1796049963.91, "event": "scan", "scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch3\\scan-place-air-fine\\kitchen\\scan", "console": "http://127.0.0.1:8784", "views": 8, "refine_views": 0, "observe": "field", "bin_views": false}
+{"t": 1796049963.91, "event": "phase_timing", "phase": "scan", "seconds": 16.88379, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch3\\scan-place-air-fine\\kitchen", "details": {}}
+{"t": 1796049966.253, "event": "locate", "scan_dir": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch3\\scan-place-air-fine\\kitchen\\scan", "blocks": 4, "bins": 0, "placed_by": "scan registration"}
+{"t": 1796049966.254, "event": "phase_timing", "phase": "locate", "seconds": 2.343684, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch3\\scan-place-air-fine\\kitchen", "details": {}}
+{"t": 1796049966.281, "event": "map", "objects": 4, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1796049966.281, "event": "phase_timing", "phase": "map", "seconds": 0.026894, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch3\\scan-place-air-fine\\kitchen", "details": {}}
+{"t": 1796049966.721, "event": "plan", "ok": true, "steps": 10, "pick": "b4", "to": {"table_m": [-0.065, 0.27]}, "reasons": []}
+{"t": 1796049966.723, "event": "phase_timing", "phase": "plan", "seconds": 0.436926, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch3\\scan-place-air-fine\\kitchen", "details": {"pick_s": 0.33489819999977044, "place_s": 0.06941160000042146, "place_attempts": 2}}
+{"t": 1796049972.014, "event": "execute", "backend": "console", "steps": 10, "done": 10, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
+{"t": 1796049972.014, "event": "phase_timing", "phase": "execute", "seconds": 5.291014, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch3\\scan-place-air-fine\\kitchen", "details": {}}

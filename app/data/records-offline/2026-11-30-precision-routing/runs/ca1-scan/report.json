@@ -1,0 +1,302 @@
+{
+ "scenario": "ca1_four_to_pair_scan",
+ "seed": 7,
+ "blocks": {
+  "R": "b35",
+  "K": "b36",
+  "H": "b37",
+  "O": "b38"
+ },
+ "faults": {
+  "stop_short_deg": 1.5,
+  "grip_miss": 0.0,
+  "pose_jitter_deg": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "servo_bias_deg": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "overrides": {
+  "tuning": {
+   "search": {
+    "fine_retry": {
+     "enabled": true
+    }
+   }
+  }
+ },
+ "sim_speed": 4.0,
+ "cases": [
+  {
+   "case": "recyclable",
+   "block": "b35",
+   "category_truth": "recyclable",
+   "category_located": "recyclable",
+   "to": {
+    "bin": "bin2"
+   },
+   "planned": true,
+   "grasp": {
+    "pitch": 139,
+    "tier": "touching",
+    "bottom_cm": 0
+   },
+   "release": {
+    "pitch": 152,
+    "j5": 253.0,
+    "mode": "set",
+    "into": "bin",
+    "open_j6": 30.0,
+    "gap_mm": 61.4,
+    "level_deg": 15.4,
+    "fall_cm": 2.3
+   },
+   "execute_s": 12.0,
+   "executed": true,
+   "stopped": null,
+   "motion": "steps",
+   "stops": 11,
+   "steps": 11,
+   "correction": {
+    "first": [
+     -2.67,
+     0.41,
+     -3.42
+    ],
+    "nudges": [],
+    "applied": false,
+    "reason": "nudge refused: gripper hits bin2",
+    "held_model": "grip readback",
+    "last_error_mm": [
+     -2.67,
+     0.41,
+     -3.42
+    ],
+    "note": "held block 2.7 mm / -3.4 mm off at the readback -> 2.7 mm / -3.4 mm after 0 nudge(s)"
+   },
+   "truth": {
+    "landed": {
+     "on": "p39",
+     "fall_mm": 18.3,
+     "offset_mm": null,
+     "toppled": false
+    },
+    "inside": "p39",
+    "perched": false,
+    "off_target_mm": 4.9,
+    "contacts": 0,
+    "block_contacts": 0,
+    "platform_contacts": 0,
+    "inside_bin": "bin2",
+    "expected_bin": "bin2"
+   },
+   "ok": true
+  },
+  {
+   "case": "kitchen",
+   "block": "b36",
+   "category_truth": "kitchen",
+   "category_located": "kitchen",
+   "to": {
+    "bin": "bin2"
+   },
+   "planned": true,
+   "grasp": {
+    "pitch": 143,
+    "tier": "touching",
+    "bottom_cm": 0
+   },
+   "release": {
+    "pitch": 151,
+    "j5": 263.0,
+    "mode": "set",
+    "into": "bin",
+    "open_j6": 30.0,
+    "gap_mm": 61.4,
+    "level_deg": 9.1,
+    "fall_cm": 0.3
+   },
+   "execute_s": 12.86,
+   "executed": true,
+   "stopped": null,
+   "motion": "steps",
+   "stops": 10,
+   "steps": 10,
+   "correction": {
+    "first": [
+     -0.74,
+     -0.0,
+     -1.28
+    ],
+    "nudges": [],
+    "applied": false,
+    "reason": "within the servo tolerance",
+    "held_model": "grip readback",
+    "last_error_mm": [
+     -0.74,
+     -0.0,
+     -1.28
+    ],
+    "note": "held block 0.7 mm / -1.3 mm off at the readback -> 0.7 mm / -1.3 mm after 0 nudge(s)"
+   },
+   "truth": {
+    "landed": {
+     "on": "b35",
+     "fall_mm": 0.0,
+     "offset_mm": 2.3,
+     "toppled": false
+    },
+    "inside": "p39",
+    "perched": false,
+    "off_target_mm": 3.7,
+    "contacts": 0,
+    "block_contacts": 2,
+    "platform_contacts": 0,
+    "inside_bin": "bin2",
+    "expected_bin": "bin2"
+   },
+   "ok": true
+  },
+  {
+   "case": "hazardous",
+   "block": "b37",
+   "category_truth": "hazardous",
+   "category_located": "hazardous",
+   "to": {
+    "bin": "bin3"
+   },
+   "planned": true,
+   "grasp": {
+    "pitch": 143,
+    "tier": "touching",
+    "bottom_cm": 0
+   },
+   "release": {
+    "pitch": 154,
+    "j5": 94.0,
+    "mode": "set",
+    "into": "bin",
+    "open_j6": 30.0,
+    "gap_mm": 61.4,
+    "level_deg": 11.0,
+    "fall_cm": 1.8
+   },
+   "execute_s": 7.39,
+   "executed": true,
+   "stopped": null,
+   "motion": "steps",
+   "stops": 11,
+   "steps": 11,
+   "correction": {
+    "first": [
+     0.66,
+     -0.27,
+     0.89
+    ],
+    "nudges": [],
+    "applied": false,
+    "reason": "within the servo tolerance",
+    "held_model": "grip readback",
+    "last_error_mm": [
+     0.66,
+     -0.27,
+     0.89
+    ],
+    "note": "held block 0.7 mm / +0.9 mm off at the readback -> 0.7 mm / +0.9 mm after 0 nudge(s)"
+   },
+   "truth": {
+    "landed": {
+     "on": "p40",
+     "fall_mm": 19.4,
+     "offset_mm": null,
+     "toppled": false
+    },
+    "inside": "p40",
+    "perched": false,
+    "off_target_mm": 1.7,
+    "contacts": 0,
+    "block_contacts": 0,
+    "platform_contacts": 0,
+    "inside_bin": "bin3",
+    "expected_bin": "bin3"
+   },
+   "ok": true
+  },
+  {
+   "case": "other",
+   "block": "b38",
+   "category_truth": "other",
+   "category_located": "other",
+   "to": {
+    "bin": "bin3"
+   },
+   "planned": true,
+   "grasp": {
+    "pitch": 139,
+    "tier": "full",
+    "bottom_cm": 0
+   },
+   "release": {
+    "pitch": 152,
+    "j5": 270.0,
+    "mode": "set",
+    "into": "bin",
+    "open_j6": 30.0,
+    "gap_mm": 61.4,
+    "level_deg": 13.0,
+    "fall_cm": 1.8
+   },
+   "execute_s": 12.19,
+   "executed": true,
+   "stopped": null,
+   "motion": "steps",
+   "stops": 12,
+   "steps": 12,
+   "correction": {
+    "first": [
+     0.07,
+     3.4,
+     0.68
+    ],
+    "nudges": [],
+    "applied": false,
+    "reason": "nudge refused: gripper hits b1",
+    "held_model": "grip readback",
+    "last_error_mm": [
+     0.07,
+     3.4,
+     0.68
+    ],
+    "note": "held block 3.4 mm / +0.7 mm off at the readback -> 3.4 mm / +0.7 mm after 0 nudge(s)"
+   },
+   "truth": {
+    "landed": {
+     "on": "b37",
+     "fall_mm": 14.7,
+     "offset_mm": 1.6,
+     "toppled": false
+    },
+    "inside": "p40",
+    "perched": false,
+    "off_target_mm": 2.4,
+    "contacts": 0,
+    "block_contacts": 0,
+    "platform_contacts": 0,
+    "inside_bin": "bin3",
+    "expected_bin": "bin3"
+   },
+   "ok": true
+  }
+ ],
+ "seconds": 121,
+ "ok": true
+}

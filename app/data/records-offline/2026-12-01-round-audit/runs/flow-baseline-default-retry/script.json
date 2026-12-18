@@ -1,0 +1,76 @@
+{
+ "name": "four_block_check",
+ "speed": 20,
+ "steps": [
+  {
+   "step": "scan",
+   "with": {
+    "source": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch7\\flow-baseline-default-retry\\source.json"
+   }
+  },
+  {
+   "for_each": "blocks",
+   "order": "reach",
+   "do": [
+    {
+     "step": "plan",
+     "with": {
+      "to": "by_class"
+     },
+     "on_result": {
+      "rejected": [
+       {
+        "stop": "plan rejected"
+       }
+      ],
+      "no_destination": [
+       {
+        "stop": "destination unavailable"
+       }
+      ]
+     }
+    },
+    {
+     "step": "grasp",
+     "on_result": {
+      "failed": [
+       {
+        "stop": "grasp failed"
+       }
+      ]
+     }
+    },
+    {
+     "step": "check",
+     "on_result": {
+      "holding": [],
+      "default": [
+       {
+        "step": "back_off"
+       },
+       {
+        "stop": "not holding"
+       }
+      ]
+     }
+    },
+    {
+     "step": "place",
+     "on_result": {
+      "failed": [
+       {
+        "stop": "place failed"
+       }
+      ]
+     }
+    },
+    {
+     "record": "sorted"
+    }
+   ]
+  },
+  {
+   "step": "home"
+  }
+ ]
+}

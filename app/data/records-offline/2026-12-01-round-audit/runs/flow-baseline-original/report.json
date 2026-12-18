@@ -1,0 +1,75 @@
+{
+ "date": "2026-12-01",
+ "evidence_type": "simulation_flow_only",
+ "seed": 3,
+ "layout": "spread",
+ "chain": false,
+ "sim_speed": 4.0,
+ "fault_stop_short_deg": 1.5,
+ "result": {
+  "state": "stopped",
+  "reason": "plan rejected",
+  "seconds": 4.3,
+  "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch7\\flow-baseline-original",
+  "sorted": 0,
+  "missed": 0,
+  "skipped": 0,
+  "alarms": 0
+ },
+ "placements": [
+  {
+   "category": "hazardous",
+   "id": "b1",
+   "expected_bin": 3,
+   "actual_bin": null,
+   "correct": false
+  },
+  {
+   "category": "kitchen",
+   "id": "b2",
+   "expected_bin": 2,
+   "actual_bin": null,
+   "correct": false
+  },
+  {
+   "category": "other",
+   "id": "b3",
+   "expected_bin": 3,
+   "actual_bin": null,
+   "correct": false
+  },
+  {
+   "category": "recyclable",
+   "id": "b4",
+   "expected_bin": 2,
+   "actual_bin": null,
+   "correct": false
+  }
+ ],
+ "plans": [
+  {
+   "block": "b1",
+   "ok": false,
+   "destination": null,
+   "return_to": [
+    90,
+    105,
+    5,
+    5,
+    92
+   ],
+   "transition_move_steps": 0
+  }
+ ],
+ "contacts": {
+  "contacts": 0,
+  "block_contacts": 0,
+  "platform_contacts": 0
+ },
+ "all_four_correct": false,
+ "limits": [
+  "One initial truth-based scene; no image recognition or inter-block rescan.",
+  "Same full-tier, dense-opening and fine-search settings for baseline and chain comparison."
+ ],
+ "strict_no_contact_pass": false
+}

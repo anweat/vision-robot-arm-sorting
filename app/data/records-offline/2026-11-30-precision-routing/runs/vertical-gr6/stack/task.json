@@ -1,0 +1,29 @@
+{
+ "pick": "b3",
+ "to": {
+  "stack_on": "b4"
+ },
+ "start": [
+  90,
+  105,
+  5,
+  5,
+  95
+ ],
+ "start_j6": 30,
+ "tuning": {
+  "trims": {
+   "table_z_m": -0.0055
+  },
+  "execute": {
+   "vertical_retreat": {
+    "enabled": true
+   }
+  },
+  "search": {
+   "fine_retry": {
+    "enabled": true
+   }
+  }
+ }
+}

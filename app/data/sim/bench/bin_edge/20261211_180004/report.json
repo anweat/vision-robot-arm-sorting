@@ -1,0 +1,49 @@
+{
+ "scenario": "bin_edge",
+ "seed": 5,
+ "blocks": {
+  "E": "b5"
+ },
+ "faults": {
+  "stop_short_deg": 1.0,
+  "grip_miss": 0.0,
+  "pose_jitter_deg": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "servo_bias_deg": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "overrides": {},
+ "sim_speed": 6.0,
+ "cases": [
+  {
+   "case": "beside_bin2",
+   "block": "b5",
+   "category_truth": "kitchen",
+   "category_located": "kitchen",
+   "to": {
+    "bin": "bin2",
+    "mode": "set"
+   },
+   "planned": false,
+   "ok": false,
+   "reasons": [
+    "[full] pitches 142-158 reach it inside the joint limits",
+    "[full] pitch 150 J5 121.0 open: pads +0 mm: fingertips too near the table; pads +2 mm: fingertips too near the table; pads +4 mm: open fingers: gripper hits bin2; pads +6 mm: open fingers: gripper hits bin2",
+    "[full] pitch 150 J5 121.0 narrow: pads +0 mm: fingertips too near the table; pads +2 mm: fingertips too near the table; pads +4 mm: open fingers: gripper hits bin2; pads +6 mm: open fingers: gripper hits bin2",
+    "[full] pitch 150 J5 121.0 tight: pads +0 mm: fingertips too near the table; pads +2 mm: fingertips too near the table; pads +4 mm: open fingers: gripper hits bin2; pads +6 mm: open fingers: gripper hits bin2"
+   ]
+  }
+ ],
+ "seconds": 2,
+ "ok": false
+}

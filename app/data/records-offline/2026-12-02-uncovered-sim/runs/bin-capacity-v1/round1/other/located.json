@@ -1,0 +1,114 @@
+{
+ "objects": [
+  {
+   "id": 1,
+   "name": "b15",
+   "kind": "block",
+   "class": "recyclable",
+   "centre_m": [
+    0.0966,
+    0.1386
+   ],
+   "yaw_deg": 40.7,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.002,
+   "bottom_m": 0.002
+  },
+  {
+   "id": 2,
+   "name": "b16",
+   "kind": "block",
+   "class": "kitchen",
+   "centre_m": [
+    0.09050000000000001,
+    0.1391
+   ],
+   "yaw_deg": -39.5,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.002,
+   "bottom_m": 0.032
+  },
+  {
+   "id": 3,
+   "name": "b17",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    -0.0892,
+    0.1328
+   ],
+   "yaw_deg": 32.5,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.002,
+   "bottom_m": 0.002
+  },
+  {
+   "id": 4,
+   "name": "b18",
+   "kind": "block",
+   "class": "other",
+   "centre_m": [
+    0.0907,
+    0.2525
+   ],
+   "yaw_deg": 10.0,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.002,
+   "bottom_m": 0.0
+  },
+  {
+   "id": 5,
+   "name": "bin2",
+   "kind": "bin",
+   "class": "kitchen",
+   "design": "bins_acrylic_v2_pair",
+   "centre_m": [
+    0.095,
+    0.14
+   ],
+   "yaw_deg": 0.0,
+   "size_m": [
+    0.084,
+    0.084,
+    0.042
+   ],
+   "sigma_xy_m": 0.002
+  },
+  {
+   "id": 6,
+   "name": "bin3",
+   "kind": "bin",
+   "class": "hazardous",
+   "design": "bins_acrylic_v2_pair",
+   "centre_m": [
+    -0.095,
+    0.14
+   ],
+   "yaw_deg": 0.0,
+   "size_m": [
+    0.084,
+    0.084,
+    0.042
+   ],
+   "sigma_xy_m": 0.002
+  }
+ ],
+ "table_z_m": -0.014199999999999999,
+ "placed_by": "simulator truth (dev/sim/harness.py)"
+}

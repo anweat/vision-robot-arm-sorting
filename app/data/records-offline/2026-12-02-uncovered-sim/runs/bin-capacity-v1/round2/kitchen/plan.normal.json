@@ -1,0 +1,861 @@
+{
+ "task": {
+  "pick": "b20",
+  "to": {
+   "bin": "bin2"
+  },
+  "start": [
+   89.28722307862016,
+   119.80986764069195,
+   12.435669936279082,
+   1.3964657450658693,
+   94.88486695944532
+  ],
+  "start_j6": 30,
+  "tuning": {
+   "trims": {
+    "table_z_m": -0.0055
+   },
+   "search": {
+    "fine_retry": {
+     "enabled": true
+    }
+   }
+  }
+ },
+ "ok": false,
+ "tuning": {
+  "source": "D:\\30817\\vision-robot-arm-sorting-convergence\\app\\config\\planning_tuning.json + overrides",
+  "values": {
+   "errors": {
+    "target_xy_m": 0.005,
+    "target_yaw_deg": 5.0,
+    "obstacle_xy_m": 0.004,
+    "obstacle_height_m": 0.003,
+    "table_z_m": 0.002,
+    "arm_xy_m": 0.003,
+    "arm_z_m": 0.003
+   },
+   "combine": "rss",
+   "clearances": {
+    "neighbour_m": 0.004,
+    "target_open_m": 0.0005,
+    "target_touch_m": 0.0005,
+    "arm_body_m": 0.005,
+    "path_table_m": 0.01,
+    "fingertip_table_m": 0.002,
+    "closed_fingertip_table_m": 0.001,
+    "platform_mesh_m": 0.001,
+    "target_touch_inset_m": 0.005
+   },
+   "trims": {
+    "table_z_m": -0.0055,
+    "pad_centre_height_m": 0.018,
+    "grasp_offset_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "place_offset_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "j5_trim_deg": 0.0,
+    "grip_command_deg": 133,
+    "prefer_pitch_deg": 150
+   },
+   "search": {
+    "pitch_step_deg": null,
+    "pitch_max_tried": null,
+    "grasp_candidate_limit": 8,
+    "fine_retry": {
+     "enabled": true,
+     "pitch_step_deg": 2,
+     "pitch_max_tried": 200,
+     "grasp_candidate_limit": 128
+    },
+    "cell_m": 0.015,
+    "z_min_above_table_m": 0.02,
+    "z_max_above_table_m": 0.26,
+    "xy_pad_m": 0.08,
+    "max_expansions": 6000,
+    "joint_cost_m_per_deg": 0.0004,
+    "clearance_cost_m": 0.01,
+    "clearance_band_m": 0.02,
+    "pitches_deg": [
+     150,
+     140,
+     160,
+     130,
+     170,
+     120,
+     180,
+     110,
+     185,
+     100,
+     90
+    ],
+    "edge_max_joint_deg": 6.0,
+    "coarse_stride": 3,
+    "shortcut": true,
+    "samples_per_m": 120,
+    "min_samples": 4,
+    "coarse_pad_m": 0.003,
+    "repairs": 4,
+    "heuristic_weight": 1.2
+   },
+   "map": {
+    "unknown_top_m": null,
+    "clear_platform": true,
+    "out_of_map_free": true,
+    "cell_m": 0.0025
+   },
+   "checks": {
+    "platform_hull": false,
+    "platform_links": [
+     "link3",
+     "link4"
+    ]
+   },
+   "execute": {
+    "two_step_grip": {
+     "enabled": false,
+     "extra_gap_m": 0.005
+    },
+    "grasp_openings": {
+     "enabled": false,
+     "min_extra_gap_m": 0.008,
+     "j6_step_deg": 10
+    },
+    "air": {
+     "enabled": false,
+     "step_prefixes": [
+      "transit",
+      "carry",
+      "back off"
+     ],
+     "speed": "max"
+    },
+    "slow_descend": {
+     "enabled": false,
+     "last_m": 0.02,
+     "speed_deg_s": 8
+    },
+    "vertical_retreat": {
+     "enabled": false
+    },
+    "settle_deg": 1.5,
+    "extra_deg": 3.0,
+    "tries": 2,
+    "joints": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  "derived": {
+   "table_z_cm": -1.42,
+   "neighbour_mm": 9.0,
+   "obstacle_dz_mm": 4.24,
+   "arm_body_mm": 10.0,
+   "target_open_mm": 6.46
+  }
+ },
+ "map": {
+  "objects": 10,
+  "shape": [
+   184,
+   240
+  ],
+  "source": {
+   "made_by": "flow.build_map",
+   "located": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bin-capacity-v1\\round2\\kitchen\\located.json",
+   "t": 1796194389.5719004
+  },
+  "file": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch8\\bin-capacity-v1\\round2\\kitchen\\collision_map.json"
+ },
+ "plans": [
+  {
+   "kind": "pick",
+   "ok": true,
+   "summary": {
+    "target": {
+     "x_cm": -2.93,
+     "y_cm": 25.25,
+     "yaw_deg": 0.0,
+     "size_mm": 30.0,
+     "label": 6,
+     "name": "b20"
+    },
+    "target_label": 6,
+    "grasp": {
+     "pitch": 143,
+     "j5": 263.5,
+     "grasp": [
+      96.59,
+      36.72,
+      42.88,
+      47.4,
+      263.5
+     ],
+     "hover": [
+      96.59,
+      36.7,
+      63.79,
+      26.51,
+      263.5
+     ],
+     "opening": "narrow",
+     "open_j6": 95.0,
+     "open_gap_mm": 50.0,
+     "pad_cm": [
+      -2.93,
+      25.25,
+      0.38
+     ],
+     "hover_rise_cm": 3.0,
+     "aligned": true,
+     "residual_deg": 0.2,
+     "tilt_deg": 5.1,
+     "room_mm": 10.0,
+     "checks": {
+      "open": {
+       "ok": true,
+       "failed": null,
+       "limits_ok": true,
+       "platform_cm": null,
+       "platform_mesh_cm": 7.02,
+       "table_cm": 1.28,
+       "obstacles_cm": 0.17,
+       "worst_obstacle": "b20",
+       "arm_body_cm": 7.29,
+       "arm_body_hit": "table (arm links)",
+       "notes": []
+      },
+      "close": {
+       "ok": true,
+       "failed": null,
+       "limits_ok": true,
+       "platform_cm": null,
+       "platform_mesh_cm": 7.02,
+       "table_cm": 0.75,
+       "obstacles_cm": 0.29,
+       "worst_obstacle": "b21",
+       "arm_body_cm": 7.29,
+       "arm_body_hit": "table (arm links)",
+       "notes": []
+      },
+      "descend": {
+       "ok": true,
+       "failed": null,
+       "limits_ok": true,
+       "platform_cm": null,
+       "platform_mesh_cm": 6.94,
+       "table_cm": 0.72,
+       "obstacles_cm": 0.17,
+       "worst_obstacle": "b20",
+       "arm_body_cm": 7.29,
+       "arm_body_hit": "table (arm links)",
+       "notes": []
+      }
+     }
+    },
+    "candidate": 0,
+    "pitch": 143,
+    "pitch_verified": true,
+    "j5": 263.5,
+    "aligned": true,
+    "opening": "narrow",
+    "open_j6": 95.0,
+    "pad_above_table_cm": 1.8,
+    "fingertips_above_table_cm": 0.67,
+    "fk_tip_at_grasp_cm": [
+     -3.04,
+     26.28,
+     -1.27
+    ],
+    "room_to_neighbours_mm": 10.0,
+    "held_block": {
+     "centre_mm": [
+      0.11,
+      -2.3,
+      102.93
+     ],
+     "rot": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       -0.8018,
+       0.5976
+      ],
+      [
+       0.0,
+       -0.5976,
+       -0.8018
+      ]
+     ],
+     "side_mm": 30.0,
+     "tilt_deg": 5.1
+    },
+    "route": {
+     "method": "direct",
+     "time_s": 0.031
+    },
+    "table_z_cm": -1.42,
+    "alternatives": 7,
+    "grasp_tier": "full",
+    "tier_note": "",
+    "j5_verified": false,
+    "j5_range": [
+     263.5,
+     263.5
+    ],
+    "console_hull_min_cm": 6.84
+   },
+   "reasons": [
+    "pitch 133 J5 262.5 open: pads +0 mm: open fingers: gripper hits b21; pads +2 mm: open fingers: gripper hits b21; pads +4 mm: open fingers: gripper hits b21; pads +6 mm: open fingers: gripper hits b21",
+    "pitch 133 J5 90 open: pads +0 mm: open fingers: gripper hits b21; pads +2 mm: open fingers: gripper hits b21; pads +4 mm: open fingers: gripper hits b21; pads +6 mm: open fingers: gripper hits b21",
+    "pitch 133 J5 270.0 open: pads +0 mm: open fingers: gripper hits b21; pads +2 mm: open fingers: gripper hits b21; pads +4 mm: open fingers: gripper hits b21; pads +6 mm: open fingers: gripper hits b21",
+    "pitch 128 J5 261.5 open: pads +0 mm: open fingers: gripper hits b21; pads +2 mm: open fingers: gripper hits b21; pads +4 mm: open fingers: gripper hits b21; pads +6 mm: open fingers: gripper hits b21",
+    "pitch 128 J5 90 open: pads +0 mm: open fingers: gripper hits b21; pads +2 mm: open fingers: gripper hits b21; pads +4 mm: open fingers: gripper hits b21; pads +6 mm: open fingers: gripper hits b21",
+    "pitch 128 J5 270.0 open: pads +0 mm: open fingers: gripper hits b21; pads +2 mm: open fingers: gripper hits b21; pads +4 mm: open fingers: gripper hits b21; pads +6 mm: open fingers: gripper hits b21"
+   ],
+   "steps": [
+    {
+     "kind": "move",
+     "name": "to hover",
+     "joints": [
+      96.6,
+      36.7,
+      63.8,
+      26.5,
+      263.5
+     ],
+     "j6": 30.0,
+     "command": [
+      97,
+      37,
+      64,
+      27,
+      264,
+      30
+     ],
+     "trim": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "held": false,
+     "action": null,
+     "note": "direct",
+     "check": {
+      "ok": true,
+      "failed": null,
+      "limits_ok": true,
+      "platform_cm": null,
+      "platform_mesh_cm": 4.82,
+      "table_cm": 4.27,
+      "obstacles_cm": 1.46,
+      "worst_obstacle": "b21",
+      "arm_body_cm": 7.29,
+      "arm_body_hit": "table (arm links)",
+      "notes": []
+     }
+    },
+    {
+     "kind": "gripper",
+     "name": "open",
+     "joints": [
+      96.6,
+      36.7,
+      63.8,
+      26.5,
+      263.5
+     ],
+     "j6": 95.0,
+     "command": [
+      97,
+      37,
+      64,
+      27,
+      264,
+      95
+     ],
+     "trim": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "held": false,
+     "action": "narrow",
+     "note": "jaw 50 mm; pads 9 mm back from closed",
+     "check": {
+      "ok": true,
+      "failed": null,
+      "limits_ok": true,
+      "platform_cm": null,
+      "platform_mesh_cm": 6.94,
+      "table_cm": 4.28,
+      "obstacles_cm": 0.76,
+      "worst_obstacle": "b20",
+      "arm_body_cm": 7.29,
+      "arm_body_hit": "table (arm links)",
+      "notes": []
+     }
+    },
+    {
+     "kind": "move",
+     "name": "descend",
+     "joints": [
+      96.6,
+      36.7,
+      42.9,
+      47.4,
+      263.5
+     ],
+     "j6": 95.0,
+     "command": [
+      97,
+      37,
+      43,
+      47,
+      264,
+      95
+     ],
+     "trim": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "held": false,
+     "action": null,
+     "note": "joint-linear from the hover",
+     "check": {
+      "ok": true,
+      "failed": null,
+      "limits_ok": true,
+      "platform_cm": null,
+      "platform_mesh_cm": 6.94,
+      "table_cm": 0.72,
+      "obstacles_cm": 0.17,
+      "worst_obstacle": "b20",
+      "arm_body_cm": 7.29,
+      "arm_body_hit": "table (arm links)",
+      "notes": []
+     }
+    },
+    {
+     "kind": "gripper",
+     "name": "grip",
+     "joints": [
+      96.6,
+      36.7,
+      42.9,
+      47.4,
+      263.5
+     ],
+     "j6": 133.0,
+     "command": [
+      97,
+      37,
+      43,
+      47,
+      264,
+      133
+     ],
+     "trim": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "held": false,
+     "action": "grip",
+     "note": "closes on 30 mm at J6 ~134 (table); pads sweep 9 mm forward",
+     "check": {
+      "ok": true,
+      "failed": null,
+      "limits_ok": true,
+      "platform_cm": null,
+      "platform_mesh_cm": 7.02,
+      "table_cm": 0.75,
+      "obstacles_cm": 0.29,
+      "worst_obstacle": "b21",
+      "arm_body_cm": 7.29,
+      "arm_body_hit": "table (arm links)",
+      "notes": []
+     }
+    },
+    {
+     "kind": "move",
+     "name": "lift",
+     "joints": [
+      96.6,
+      36.7,
+      63.8,
+      26.5,
+      263.5
+     ],
+     "j6": 133.0,
+     "command": [
+      97,
+      37,
+      64,
+      27,
+      264,
+      133
+     ],
+     "trim": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "held": true,
+     "action": null,
+     "note": "",
+     "check": {
+      "ok": true,
+      "failed": null,
+      "limits_ok": true,
+      "platform_cm": null,
+      "platform_mesh_cm": 6.94,
+      "table_cm": 0.2,
+      "obstacles_cm": 3.19,
+      "worst_obstacle": "bin3",
+      "arm_body_cm": 7.29,
+      "arm_body_hit": "table (arm links)",
+      "notes": []
+     }
+    }
+   ]
+  },
+  {
+   "kind": "place",
+   "ok": false,
+   "summary": {
+    "destination": {
+     "x_cm": 9.5,
+     "y_cm": 14.0,
+     "yaw_deg": null,
+     "rim_z_cm": 2.78,
+     "into": "bin",
+     "mode": "set",
+     "name": "bin2",
+     "support_z_cm": 4.78
+    }
+   },
+   "reasons": [
+    "[full] grasp 0 (pitch 143 J5 263.5): place: no release pose",
+    "[full] grasp 1 (pitch 138 J5 263.0): place: no release pose",
+    "[full] grasp 2 (pitch 133 J5 262.5): place: no release pose",
+    "[full] grasp 3 (pitch 128 J5 261.5): place: no release pose",
+    "[full] grasp 4 (pitch 143 J5 90): place: no release pose",
+    "[full] grasp 5 (pitch 143 J5 270.0): place: no release pose",
+    "[full] grasp 6 (pitch 138 J5 90): place: no release pose",
+    "[full] grasp 7 (pitch 138 J5 270.0): place: no release pose",
+    "[touching] grasp 0 (pitch 143 J5 263.5): place: no release pose",
+    "[touching] grasp 1 (pitch 138 J5 263.0): place: no release pose",
+    "[touching] grasp 2 (pitch 133 J5 262.5): place: no release pose",
+    "[touching] grasp 3 (pitch 128 J5 261.5): place: no release pose",
+    "[touching] grasp 4 (pitch 143 J5 90): place: no release pose",
+    "[touching] grasp 5 (pitch 143 J5 270.0): place: no release pose",
+    "[touching] grasp 6 (pitch 138 J5 90): place: no release pose",
+    "[touching] grasp 7 (pitch 138 J5 270.0): place: no release pose",
+    "[pipeline] grasp 0 (pitch 143 J5 263.5): place: no release pose",
+    "[pipeline] grasp 1 (pitch 138 J5 263.0): place: no release pose",
+    "[pipeline] grasp 2 (pitch 133 J5 262.5): place: no release pose",
+    "[pipeline] grasp 3 (pitch 128 J5 261.5): place: no release pose",
+    "[pipeline] grasp 4 (pitch 143 J5 90): place: no release pose",
+    "[pipeline] grasp 5 (pitch 143 J5 270.0): place: no release pose",
+    "[pipeline] grasp 6 (pitch 138 J5 90): place: no release pose",
+    "[pipeline] grasp 7 (pitch 138 J5 270.0): place: no release pose"
+   ],
+   "steps": []
+  }
+ ],
+ "timing": {
+  "pick_s": 2.897317799999655,
+  "place_s": 0.0059572999994088605,
+  "place_attempts": 24
+ },
+ "steps": [
+  {
+   "plan": "pick",
+   "index": 0,
+   "kind": "move",
+   "name": "to hover",
+   "joints": [
+    96.6,
+    36.7,
+    63.8,
+    26.5,
+    263.5
+   ],
+   "j6": 30.0,
+   "command": [
+    97,
+    37,
+    64,
+    27,
+    264,
+    30
+   ],
+   "trim": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": false,
+   "action": null,
+   "note": "direct",
+   "check": {
+    "ok": true,
+    "failed": null,
+    "limits_ok": true,
+    "platform_cm": null,
+    "platform_mesh_cm": 4.82,
+    "table_cm": 4.27,
+    "obstacles_cm": 1.46,
+    "worst_obstacle": "b21",
+    "arm_body_cm": 7.29,
+    "arm_body_hit": "table (arm links)",
+    "notes": []
+   }
+  },
+  {
+   "plan": "pick",
+   "index": 1,
+   "kind": "gripper",
+   "name": "open",
+   "joints": [
+    96.6,
+    36.7,
+    63.8,
+    26.5,
+    263.5
+   ],
+   "j6": 95.0,
+   "command": [
+    97,
+    37,
+    64,
+    27,
+    264,
+    95
+   ],
+   "trim": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": false,
+   "action": "narrow",
+   "note": "jaw 50 mm; pads 9 mm back from closed",
+   "check": {
+    "ok": true,
+    "failed": null,
+    "limits_ok": true,
+    "platform_cm": null,
+    "platform_mesh_cm": 6.94,
+    "table_cm": 4.28,
+    "obstacles_cm": 0.76,
+    "worst_obstacle": "b20",
+    "arm_body_cm": 7.29,
+    "arm_body_hit": "table (arm links)",
+    "notes": []
+   }
+  },
+  {
+   "plan": "pick",
+   "index": 2,
+   "kind": "move",
+   "name": "descend",
+   "joints": [
+    96.6,
+    36.7,
+    42.9,
+    47.4,
+    263.5
+   ],
+   "j6": 95.0,
+   "command": [
+    97,
+    37,
+    43,
+    47,
+    264,
+    95
+   ],
+   "trim": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": false,
+   "action": null,
+   "note": "joint-linear from the hover",
+   "check": {
+    "ok": true,
+    "failed": null,
+    "limits_ok": true,
+    "platform_cm": null,
+    "platform_mesh_cm": 6.94,
+    "table_cm": 0.72,
+    "obstacles_cm": 0.17,
+    "worst_obstacle": "b20",
+    "arm_body_cm": 7.29,
+    "arm_body_hit": "table (arm links)",
+    "notes": []
+   }
+  },
+  {
+   "plan": "pick",
+   "index": 3,
+   "kind": "gripper",
+   "name": "grip",
+   "joints": [
+    96.6,
+    36.7,
+    42.9,
+    47.4,
+    263.5
+   ],
+   "j6": 133.0,
+   "command": [
+    97,
+    37,
+    43,
+    47,
+    264,
+    133
+   ],
+   "trim": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": false,
+   "action": "grip",
+   "note": "closes on 30 mm at J6 ~134 (table); pads sweep 9 mm forward",
+   "check": {
+    "ok": true,
+    "failed": null,
+    "limits_ok": true,
+    "platform_cm": null,
+    "platform_mesh_cm": 7.02,
+    "table_cm": 0.75,
+    "obstacles_cm": 0.29,
+    "worst_obstacle": "b21",
+    "arm_body_cm": 7.29,
+    "arm_body_hit": "table (arm links)",
+    "notes": []
+   }
+  },
+  {
+   "plan": "pick",
+   "index": 4,
+   "kind": "move",
+   "name": "lift",
+   "joints": [
+    96.6,
+    36.7,
+    63.8,
+    26.5,
+    263.5
+   ],
+   "j6": 133.0,
+   "command": [
+    97,
+    37,
+    64,
+    27,
+    264,
+    133
+   ],
+   "trim": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "held": true,
+   "action": null,
+   "note": "",
+   "check": {
+    "ok": true,
+    "failed": null,
+    "limits_ok": true,
+    "platform_cm": null,
+    "platform_mesh_cm": 6.94,
+    "table_cm": 0.2,
+    "obstacles_cm": 3.19,
+    "worst_obstacle": "bin3",
+    "arm_body_cm": 7.29,
+    "arm_body_hit": "table (arm links)",
+    "notes": []
+   }
+  }
+ ],
+ "reasons": [
+  "[full] grasp 0 (pitch 143 J5 263.5): place: no release pose",
+  "[full] grasp 1 (pitch 138 J5 263.0): place: no release pose",
+  "[full] grasp 2 (pitch 133 J5 262.5): place: no release pose",
+  "[full] grasp 3 (pitch 128 J5 261.5): place: no release pose",
+  "[full] grasp 4 (pitch 143 J5 90): place: no release pose",
+  "[full] grasp 5 (pitch 143 J5 270.0): place: no release pose",
+  "[full] grasp 6 (pitch 138 J5 90): place: no release pose",
+  "[full] grasp 7 (pitch 138 J5 270.0): place: no release pose",
+  "[touching] grasp 0 (pitch 143 J5 263.5): place: no release pose",
+  "[touching] grasp 1 (pitch 138 J5 263.0): place: no release pose",
+  "[touching] grasp 2 (pitch 133 J5 262.5): place: no release pose",
+  "[touching] grasp 3 (pitch 128 J5 261.5): place: no release pose",
+  "[touching] grasp 4 (pitch 143 J5 90): place: no release pose",
+  "[touching] grasp 5 (pitch 143 J5 270.0): place: no release pose",
+  "[touching] grasp 6 (pitch 138 J5 90): place: no release pose",
+  "[touching] grasp 7 (pitch 138 J5 270.0): place: no release pose",
+  "[pipeline] grasp 0 (pitch 143 J5 263.5): place: no release pose",
+  "[pipeline] grasp 1 (pitch 138 J5 263.0): place: no release pose",
+  "[pipeline] grasp 2 (pitch 133 J5 262.5): place: no release pose",
+  "[pipeline] grasp 3 (pitch 128 J5 261.5): place: no release pose",
+  "[pipeline] grasp 4 (pitch 143 J5 90): place: no release pose",
+  "[pipeline] grasp 5 (pitch 143 J5 270.0): place: no release pose",
+  "[pipeline] grasp 6 (pitch 138 J5 90): place: no release pose",
+  "[pipeline] grasp 7 (pitch 138 J5 270.0): place: no release pose"
+ ]
+}

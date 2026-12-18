@@ -1,0 +1,12 @@
+{
+ "round": 1,
+ "category": "kitchen",
+ "id": "b16",
+ "count_before": 1,
+ "planned": true,
+ "executed": true,
+ "correct": true,
+ "reasons": [],
+ "stopped": null,
+ "actual_bin": 2
+}

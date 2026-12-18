@@ -1,0 +1,6 @@
+{"t": 1796050930.369, "event": "map", "objects": 6, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1796050930.369, "event": "phase_timing", "phase": "map", "seconds": 0.040162, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\vertical-gr5\\stack", "details": {}}
+{"t": 1796050931.337, "event": "plan", "ok": true, "steps": 20, "pick": "b9", "to": {"stack_on": "b10"}, "reasons": []}
+{"t": 1796050931.338, "event": "phase_timing", "phase": "plan", "seconds": 0.940347, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\vertical-gr5\\stack", "details": {"pick_s": 0.8492287999997643, "place_s": 0.065142399999786, "place_attempts": 1}}
+{"t": 1796050939.851, "event": "execute", "backend": "console", "steps": 20, "done": 20, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
+{"t": 1796050939.852, "event": "phase_timing", "phase": "execute", "seconds": 8.513208, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch4\\vertical-gr5\\stack", "details": {}}

@@ -1,0 +1,21 @@
+{"t": 1796194048.558, "event": "step", "session": "normal", "step": "flow", "state": "started", "summary": "stack_look_check", "path": ""}
+{"t": 1796194048.558, "event": "step", "session": "normal", "step": "scan", "state": "started", "path": "steps[0]"}
+{"t": 1796194048.593, "event": "step", "session": "normal", "step": "scan", "state": "done", "result": "done", "summary": "找到 2 块、0 个桶", "path": "steps[0]"}
+{"t": 1796194048.593, "event": "step", "session": "normal", "step": "home", "state": "started", "path": "steps[1]"}
+{"t": 1796194049.46, "event": "step", "session": "normal", "step": "home", "state": "done", "result": "done", "summary": "已回观察位", "path": "steps[1]"}
+{"t": 1796194049.463, "event": "step", "session": "normal", "step": "plan", "state": "started", "block": "b5", "path": "steps[2].do[0]"}
+{"t": 1796194049.463, "event": "step", "session": "normal", "step": "plan", "state": "failed", "result": "base", "summary": "b5 作塔底，不动", "block": "b5", "path": "steps[2].do[0]"}
+{"t": 1796194049.464, "event": "step", "session": "normal", "step": "plan", "state": "started", "block": "b6", "path": "steps[2].do[0]"}
+{"t": 1796194050.455, "event": "step", "session": "normal", "step": "plan", "state": "done", "result": "ok", "summary": "11 步，去 on b5（爪面未对正 17.9°，靠合爪扳正）", "block": "b6", "path": "steps[2].do[0]"}
+{"t": 1796194050.456, "event": "step", "session": "normal", "step": "grasp", "state": "started", "block": "b6", "path": "steps[2].do[1]"}
+{"t": 1796194053.997, "event": "step", "session": "normal", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b6", "path": "steps[2].do[1]"}
+{"t": 1796194053.997, "event": "step", "session": "normal", "step": "check", "state": "started", "block": "b6", "path": "steps[2].do[2]"}
+{"t": 1796194053.999, "event": "step", "session": "normal", "step": "check", "state": "done", "result": "holding", "summary": "夹住（读回 129°）", "block": "b6", "path": "steps[2].do[2]"}
+{"t": 1796194053.999, "event": "step", "session": "normal", "step": "place", "state": "started", "block": "b6", "path": "steps[2].do[3]"}
+{"t": 1796194058.362, "event": "step", "session": "normal", "step": "place", "state": "done", "result": "done", "summary": "已放到 on b5", "block": "b6", "path": "steps[2].do[3]"}
+{"t": 1796194058.363, "event": "step", "session": "normal", "step": "look", "state": "started", "block": "b6", "path": "steps[2].do[4]"}
+{"t": 1796194059.648, "event": "step", "session": "normal", "step": "look", "state": "failed", "result": "failed", "summary": "ValueError: map_cm must contain two finite numbers", "block": "b6", "path": "steps[2].do[4]"}
+{"t": 1796194059.648, "event": "alarm", "kind": "look_failed", "summary": "ValueError: map_cm must contain two finite numbers", "block": "b6", "needs_ack": true}
+{"t": 1796194059.649, "event": "step", "session": "normal", "step": "home", "state": "started", "path": "steps[3]"}
+{"t": 1796194059.762, "event": "step", "session": "normal", "step": "home", "state": "done", "result": "done", "summary": "已回观察位", "path": "steps[3]"}
+{"t": 1796194059.763, "event": "step", "session": "normal", "step": "flow", "state": "done", "path": "", "summary": "放好 0，夹空 0，跳过 0"}

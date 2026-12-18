@@ -1,0 +1,6 @@
+{"t": 1796049884.28, "event": "map", "objects": 6, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1796049884.281, "event": "phase_timing", "phase": "map", "seconds": 0.045068, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch3\\vertical-air-fine\\unstack", "details": {}}
+{"t": 1796049885.529, "event": "plan", "ok": true, "steps": 13, "pick": "b5", "to": {"table_m": [0.1, 0.25]}, "reasons": []}
+{"t": 1796049885.531, "event": "phase_timing", "phase": "plan", "seconds": 1.244825, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch3\\vertical-air-fine\\unstack", "details": {"pick_s": 0.2635858999992706, "place_s": 0.32361910000054195, "place_attempts": 2}}
+{"t": 1796049895.907, "event": "execute", "backend": "console", "steps": 13, "done": 13, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
+{"t": 1796049895.908, "event": "phase_timing", "phase": "execute", "seconds": 10.376257, "ok": true, "session": "D:\\30817\\vision-robot-arm-sorting-convergence\\data\\convergence-batch3\\vertical-air-fine\\unstack", "details": {}}

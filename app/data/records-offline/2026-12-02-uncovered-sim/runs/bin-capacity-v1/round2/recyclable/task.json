@@ -1,0 +1,27 @@
+{
+ "pick": "b19",
+ "to": {
+  "bin": "bin2"
+ },
+ "start": [
+  89.28722307862016,
+  119.80986764069195,
+  12.435669936279082,
+  1.3964657450658693,
+  94.88486695944532
+ ],
+ "start_j6": 30,
+ "tuning": {
+  "trims": {
+   "table_z_m": -0.0055
+  },
+  "search": {
+   "fine_retry": {
+    "enabled": false
+   },
+   "pitch_step_deg": 2,
+   "pitch_max_tried": 200,
+   "grasp_candidate_limit": 128
+  }
+ }
+}

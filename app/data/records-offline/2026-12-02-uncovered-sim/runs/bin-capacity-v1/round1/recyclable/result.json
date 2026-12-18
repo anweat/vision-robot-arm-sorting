@@ -1,0 +1,12 @@
+{
+ "round": 1,
+ "category": "recyclable",
+ "id": "b15",
+ "count_before": 0,
+ "planned": true,
+ "executed": true,
+ "correct": true,
+ "reasons": [],
+ "stopped": null,
+ "actual_bin": 2
+}

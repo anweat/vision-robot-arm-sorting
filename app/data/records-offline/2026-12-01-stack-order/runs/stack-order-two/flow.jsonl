@@ -1,0 +1,21 @@
+{"t": 1796093585.46, "event": "step", "session": "stack-order-two", "step": "flow", "state": "started", "summary": "叠积木（预设动作）", "path": ""}
+{"t": 1796093585.46, "event": "step", "session": "stack-order-two", "step": "led", "state": "started", "path": "steps[0]"}
+{"t": 1796093585.473, "event": "step", "session": "stack-order-two", "step": "led", "state": "done", "result": "done", "summary": "蓝灯", "path": "steps[0]"}
+{"t": 1796093585.473, "event": "step", "session": "stack-order-two", "step": "scan", "state": "started", "path": "steps[1]"}
+{"t": 1796093585.494, "event": "step", "session": "stack-order-two", "step": "scan", "state": "done", "result": "done", "summary": "找到 2 块、0 个桶", "path": "steps[1]"}
+{"t": 1796093585.498, "event": "step", "session": "stack-order-two", "step": "plan", "state": "started", "block": "b15", "path": "steps[2].do[0]"}
+{"t": 1796093585.498, "event": "step", "session": "stack-order-two", "step": "plan", "state": "failed", "result": "base", "summary": "b15 作塔底，不动", "block": "b15", "path": "steps[2].do[0]"}
+{"t": 1796093586.413, "event": "step", "session": "stack-order-two", "step": "plan", "state": "started", "block": "b16", "path": "steps[2].do[0]"}
+{"t": 1796093587.263, "event": "step", "session": "stack-order-two", "step": "plan", "state": "done", "result": "ok", "summary": "11 步，去 on b15（爪面未对正 17.9°，靠合爪扳正）", "block": "b16", "path": "steps[2].do[0]"}
+{"t": 1796093587.263, "event": "step", "session": "stack-order-two", "step": "grasp", "state": "started", "block": "b16", "path": "steps[2].do[1]"}
+{"t": 1796093590.418, "event": "step", "session": "stack-order-two", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b16", "path": "steps[2].do[1]"}
+{"t": 1796093590.418, "event": "step", "session": "stack-order-two", "step": "check", "state": "started", "block": "b16", "path": "steps[2].do[2]"}
+{"t": 1796093590.419, "event": "step", "session": "stack-order-two", "step": "check", "state": "done", "result": "holding", "summary": "夹住（读回 129°）", "block": "b16", "path": "steps[2].do[2]"}
+{"t": 1796093590.419, "event": "step", "session": "stack-order-two", "step": "place", "state": "started", "block": "b16", "path": "steps[2].do[3]"}
+{"t": 1796093594.324, "event": "step", "session": "stack-order-two", "step": "place", "state": "done", "result": "done", "summary": "已放到 on b15", "block": "b16", "path": "steps[2].do[3]"}
+{"t": 1796093594.324, "event": "pipeline_sorted", "cube": [-8.9, 25.2], "category": "kitchen", "bin": "on b15", "seconds": 7.9, "source": "flow"}
+{"t": 1796093594.324, "event": "step", "session": "stack-order-two", "step": "home", "state": "started", "path": "steps[3]"}
+{"t": 1796093594.572, "event": "step", "session": "stack-order-two", "step": "home", "state": "done", "result": "done", "summary": "已回观察位", "path": "steps[3]"}
+{"t": 1796093594.572, "event": "step", "session": "stack-order-two", "step": "led", "state": "started", "path": "steps[4]"}
+{"t": 1796093594.603, "event": "step", "session": "stack-order-two", "step": "led", "state": "done", "result": "done", "summary": "灭灯", "path": "steps[4]"}
+{"t": 1796093594.603, "event": "step", "session": "stack-order-two", "step": "flow", "state": "done", "path": "", "summary": "放好 1，夹空 0，跳过 0"}
