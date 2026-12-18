@@ -1,0 +1,8 @@
+largest difference: {'xy_mm': 0.0, 'yaw_deg': 0.0, 'joint_deg': 0.0}  limits: {'xy_mm': 2.0, 'yaw_deg': 2.0, 'joint_deg': 0.1}
+same blocks, classes, plan outcomes, look poses and height views
+  locate                 15.3 s ->     57.8 s   x0.3
+  look_pose               0.6 s ->      3.4 s   x0.2
+  map                     0.2 s ->      1.1 s   x0.2
+  plan                   19.2 s ->    177.6 s   x0.1
+  stack_measure          12.5 s ->    106.4 s   x0.1
+  stack_plan_views       23.4 s ->    105.3 s   x0.2

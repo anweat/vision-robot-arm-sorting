@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-16",
+  "commit": "0c7ea2339175db4c88db3f67e6a284e667502e8e",
+  "device": "Windows host",
+  "python": "3.12.10",
+  "packages": {
+    "opencv-python": "4.11.0.86",
+    "numpy": "1.26.4",
+    "onnxruntime": "1.32.0",
+    "scipy": "1.17.1",
+    "pyyaml": "6.0.4"
+  },
+  "compare_exit": 0,
+  "board_run": false,
+  "stages_s": {
+    "locate": 32.87,
+    "map": 0.407,
+    "plan": 55.749,
+    "look_pose": 1.546,
+    "stack_measure": 37.872,
+    "stack_plan_views": 81.85
+  }
+}

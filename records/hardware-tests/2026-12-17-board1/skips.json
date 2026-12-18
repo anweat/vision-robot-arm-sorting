@@ -1,0 +1,23 @@
+{
+ "windows": [
+  "test_board_beacon.ProcTest.test_finds_running_gateway_in_proc",
+  "test_safe_arm.SafeArmTest.test_execute_writes_six_values_in_small_steps",
+  "test_safe_arm.SafeArmTest.test_resistance_retreats_to_last_verified_pose",
+  "test_teleop.HTTPTest.test_cross_site_and_missing_token_rejected",
+  "test_teleop.HTTPTest.test_freeze_calibration_measure_sample_export",
+  "test_teleop.HTTPTest.test_simulation_does_not_import_hardware_library",
+  "test_teleop_localization.BoardPerHueTest.test_red_next_to_yellow_and_background_is_found",
+  "test_teleop_localization.BoardSplitTest.test_board_localization_terminates_on_real_frames",
+  "test_teleop_localization.PhoneParallaxTest.test_blocks_on_marker_centres_within_a_centimetre"
+ ],
+ "atlas": [
+  "test_archive.SafeUnderTest.test_windows_drive_letters_are_refused",
+  "test_teleop.BrowserGeometryTest.test_frontend_pose_and_camera_match_python_kinematics",
+  "test_teleop.HTTPTest.test_cross_site_and_missing_token_rejected",
+  "test_teleop.HTTPTest.test_freeze_calibration_measure_sample_export",
+  "test_teleop.HTTPTest.test_simulation_does_not_import_hardware_library",
+  "test_teleop_localization.BoardPerHueTest.test_red_next_to_yellow_and_background_is_found",
+  "test_teleop_localization.BoardSplitTest.test_board_localization_terminates_on_real_frames",
+  "test_teleop_localization.PhoneParallaxTest.test_blocks_on_marker_centres_within_a_centimetre"
+ ]
+}

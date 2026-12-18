@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-15",
+  "commit": "861f065dbb4ded1955da28e09467744934d8f755",
+  "ssh_connected": true,
+  "board": "davinci-mini",
+  "board1_status": "blocked_offline_preflight_failed",
+  "original_28_status": "batch_not_identified",
+  "agreed_substitute_scans": 8,
+  "substitute_source": "simulation_recordings",
+  "motion_executed": false,
+  "production_environment_changed": false,
+  "offline_test_status": "completed_failed",
+  "isolated_runtime_import_status": "passed",
+  "limits": [
+    "Not a physical validation.",
+    "Original system OpenCV 4.5.4 lacks required ArUco APIs.",
+    "The substitute batch does not replace the original 28 real-arm scans."
+  ],
+  "verified_regular_source_files": 2287,
+  "prior_incomplete_test_runs": "interrupted_not_passed",
+  "tests": 629,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 8,
+  "app_tests": {
+    "ran": 499,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 8,
+    "seconds": 476.101
+  },
+  "dev_tests": {
+    "ran": 130,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 103.958
+  },
+  "failed_test": "test_device_server.DeviceServerTest.test_mic_is_unavailable",
+  "failure": "RemoteError not raised",
+  "root_cause": "dev/sim/device_server.py constructs hardware.mic.Mic(), which auto-discovers an actual microphone on the board instead of staying unavailable in simulation",
+  "board_replay_executed": false,
+  "substitute_batch_acceptance": "not_run_on_board",
+  "physical_arm_motion": false,
+  "microphone_side_effect": "The simulation unit test requested a one-second recording using an actual available device. No WAV committed."
+}
