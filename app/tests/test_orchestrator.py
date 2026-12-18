@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "src" / "tools"))
 
-from flow import miniyaml, orchestrator as O, stages as ST, steps as SP  # noqa: E402
+from flow import execute as EX, miniyaml, orchestrator as O, stages as ST, steps as SP  # noqa: E402
 from flow.session import FlowSession  # noqa: E402
 
 LOCATED = dict(objects=[
@@ -23,24 +23,25 @@ LOCATED = dict(objects=[
 ])
 
 
-class Arm(ST.DryRun):
+class Arm(EX.DryRun):
     """Dry run whose grip reads what the test says, and whose J6 can drift during the lift."""
 
     def __init__(self, grips=("holding",), slip=0):
         super().__init__(ST.OBSERVE + [30])
         self.grips, self.slip, self.closed = list(grips), slip, False
 
-    def gripper(self, action, j6):
+    def gripper(self, action, j6, preclose_j6=None, speed_deg_s=None):
         self.closed = j6 > 100
-        return super().gripper(action, j6)
+        return super().gripper(action, j6, preclose_j6=preclose_j6, speed_deg_s=speed_deg_s)
 
     def grip_result(self):
         return self.grips.pop(0) if len(self.grips) > 1 else self.grips[0]
 
-    def move(self, cmd5):
-        super().move(cmd5)
+    def move(self, cmd5, speed_deg_s=None, settle=None):
+        rec = super().move(cmd5, speed_deg_s=speed_deg_s, settle=settle)
         if self.closed and self.slip:
             self.pose[5] += self.slip
+        return rec
 
 
 class Base(unittest.TestCase):
@@ -154,32 +155,29 @@ class FlowRunTest(Base):
         with self.assertRaises(RuntimeError):
             SP.scan(ctx)
 
-    def test_a_flow_process_registers_on_the_planners_map(self):
-        """Z1.6（52）：不设 ARM_MAP 时，流程进程的配准原本退回 v2，规划却用 v4。"""
+    def test_the_default_sheet_is_the_planners_map(self):
+        """参4：缺省地图改成 v4，和 motion_planning.json 的 map 一致（Z1.6 的配准/规划不一致随之消失）。"""
         import os
         import subprocess
-        code = ("import os, runpy, sys; sys.argv = ['orchestrator', '--help']\n"
-                "try: runpy.run_path(sys.argv_path, run_name='__main__')\n"
-                "except SystemExit: pass\n"
-                "import map_registration as M; print(os.environ['ARM_MAP'], M.DEFAULT_MAP.stem)")
-        code = code.replace("sys.argv_path", repr(str(ROOT / "src" / "flow" / "orchestrator.py")))
+        code = ("import sys; sys.path.insert(0, 'src/spatial'); import map_registration as M; "
+                "print(M.DEFAULT_MAP.stem)")
         env = {k: v for k, v in os.environ.items() if k != "ARM_MAP"}
         out = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=120,
                              cwd=str(ROOT))
         planner_map = json.loads((ROOT / "config" / "motion_planning.json").read_text(encoding="utf-8"))["map"]
-        self.assertEqual(out.stdout.split()[-2:], [planner_map, planner_map], out.stderr[-2000:])
+        self.assertEqual(out.stdout.strip(), planner_map, out.stderr[-2000:])
 
     def test_a_scan_that_fails_midway_returns_to_the_observe_pose(self):
         """Z1.2（52）：2026-12-03 实机扫描中途出错，臂停在最后一个近看位，下一步 grasp 因起点偏 14° 被拒。"""
         arm = Arm()
         arm.pose[:5] = [90, 85, 25, 0, 90]                 # left at a close-look pose
         ctx = SP.Context(sess=FlowSession(self.dir / "x"), backend=lambda: arm, really=True)
-        real = ST.scan
+        real = SP._observe_scan
 
         def broken(*a, **k):
             raise ValueError("pixel_to_plane: ray above the horizon")
-        ST.scan = broken
-        self.addCleanup(setattr, ST, "scan", real)
+        SP._observe_scan = broken
+        self.addCleanup(setattr, SP, "_observe_scan", real)
         with self.assertRaisesRegex(RuntimeError, "扫描失败.*已回观察位"):
             SP.scan(ctx)
         self.assertEqual(arm.pose[:5], list(ST.OBSERVE))

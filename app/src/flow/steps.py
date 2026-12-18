@@ -1,22 +1,26 @@
 """The steps of docs/current/32-操作逻辑简化与分步任务.md §2, each callable on its own.
 
 Every step is `fn(ctx, **params) -> Outcome`. `Outcome.result` is a short word the flow script branches on
-(`on_result:` in config/flows/*.yaml); `summary` is the Chinese line a page shows. The steps reuse
-src/flow/stages.py (scan / locate / map / plan / execute / verify) and keep their files in the session
-directory, so any step can also be run alone from the CLI or the gateway, picking up the previous step's
-files (`orchestrator.py --step grasp --session S --block b3`).
+(`on_result:` in config/flows/*.yaml); `summary` is the Chinese line a page shows. The steps keep their files
+in the session directory, so any step can also be run alone from the CLI or the gateway, picking up the
+previous step's files (`orchestrator.py --step grasp --session S --block b3`).
 
-| step     | moves the arm | results                                   |
-|----------|---------------|-------------------------------------------|
-| scan     | yes           | done, empty                               |
-| relocate | no            | found, gone                               |
-| plan     | no            | ok, rejected, no_destination, gone, base  |
-| grasp    | yes           | done, failed                              |
-| check    | no            | holding, empty, slipped, jammed           |
-| back_off | yes           | done, failed                              |
-| place    | yes           | done, failed                              |
-| verify   | no            | ok, mismatch                              |
-| home     | yes           | done, failed                              |
+The arm is moved through the hardware service (doc 55 流4): observation by flow/observe.py (scan / bin views /
+close looks / tall-tower views) and execution by flow/execute.py (`motion/run`), both on `hardware/client.py`.
+`locate` / `build_map` / `plan` / `verify` are offline and still come from flow/stages.py.
+
+| step           | moves the arm | results                                   |
+|----------------|---------------|-------------------------------------------|
+| scan           | yes           | done, empty                               |
+| relocate       | no            | found, gone                               |
+| plan           | no            | ok, rejected, no_destination, gone, base  |
+| grasp          | yes           | done, failed                              |
+| check          | no            | holding, empty, slipped, jammed           |
+| back_off       | yes           | done, failed                              |
+| place          | yes           | done, failed                              |
+| release_safely | yes           | done, failed                              |
+| verify         | no            | ok, mismatch                              |
+| home           | yes           | done, failed                              |
 """
 from __future__ import annotations
 
@@ -28,9 +32,14 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
+from . import execute as EX
+from . import observe as OB
+from . import bins as BN
 from . import stages as ST
 from .session import FlowSession, load_json
 
+ROOT = Path(__file__).resolve().parents[2]
+OPEN_J6 = 30            # arm_limits.json gripper.open_deg: the fingers fully open
 SLIP_DEG = 3            # J6 closing this much further across the lift: the block left the fingers (console_grasp)
 FIND_RADIUS_M = 0.03    # a block found again after a rescan must be this close to where it was
 # to: table with no table_m -- a free spot on the page (docs/current/35 §10.1, carry.yaml)
@@ -56,10 +65,12 @@ class Outcome:
 class Context:
     """What the steps share within one run (or one standalone step)."""
     sess: FlowSession
-    console: str | None = None          # console URL; None = console_step's default (the real arm)
+    console: str | None = None          # old console URL; only the stages.py path still reads it
     really: bool = False                # False: nothing moves (execute runs as a dry run, scan refuses)
     backend: Callable | None = None     # () -> execute backend; tests pass a DryRun-like object
     sink: Callable | None = None        # (event, **fields): contract log + session log
+    hw: object | None = None            # hardware.client.Client; None: one at $ARM_HARDWARE (made when needed)
+    speed: float | None = None          # the script's top-level `speed`: °/s of every move execute sends
     scene: dict | None = None           # located.json of the latest scan
     map_path: Path | None = None
     block: dict | None = None           # the block being handled
@@ -109,6 +120,72 @@ class Context:
                         self.sorted.append(named)
 
 
+# ---------------------------------------------------------------------------------------- hardware service
+
+def client(ctx: Context):
+    """The hardware service client the steps use: ctx.hw, else the one $ARM_HARDWARE (or the forward) names."""
+    if ctx.hw is None:
+        from hardware.client import Client
+        ctx.hw = Client()
+    return ctx.hw
+
+
+def arm_backend(ctx: Context):
+    """(backend, owned): ctx.backend when the caller gave one, else flow.execute.Hardware on the hardware
+    service (`owned`: close it at the end). (None, False) when nothing may move."""
+    backend = ctx.make_backend()
+    if backend is not None:
+        return backend, False
+    if not ctx.really:
+        return None, False
+    return EX.Hardware(client=client(ctx)), True
+
+
+def is_simulation(ctx: Context) -> bool:
+    """What the hardware service says about itself (`info`: motion.kind == simulation)."""
+    try:
+        info = client(ctx).info()
+    except Exception:                         # no service at all: treat it as the real arm, the stricter side
+        return False
+    return (info.get("motion") or info).get("kind") == "simulation"
+
+
+# ---------------------------------------------------------------------------------------- gripper readback
+
+def gripper_limits() -> tuple[float, float]:
+    """arm_limits.json `gripper`: J6 reads as holding on a block in this range (angles grow as the gripper
+    closes; 2026-09-25 held blocks read 128-129, a grip that never moved read 29)."""
+    g = json.loads((ROOT / "config" / "arm_limits.json").read_text(encoding="utf-8"))["gripper"]
+    return float(g["holding_if_readback_above_deg"]), float(g["holding_if_readback_below_deg"])
+
+
+def readback(ctx: Context) -> list:
+    """J1-J6 now: the caller's backend (tests), else the hardware service."""
+    backend = ctx.make_backend()
+    if backend is not None and hasattr(backend, "readback"):
+        return list(backend.readback())
+    return [float(v) for v in client(ctx).state()["readback_deg"]]
+
+
+def require_empty_gripper(ctx: Context) -> float | None:
+    """Refuse to start while a block is in the fingers; returns the J6 readback (None: nothing to ask, a dry run).
+
+    A scan taken holding a block is missing that block, and the first move of the run opens the gripper and drops
+    it wherever the arm then stands (2026-09-27: a run scanned all eight views carrying one and reported three
+    blocks on the table). Checked here, before anything moves, rather than by the first grasp."""
+    if not ctx.really and ctx.backend is None:
+        return None
+    rb = readback(ctx)
+    j6 = rb[5] if len(rb) > 5 else None
+    if j6 is None:
+        return None
+    lo, hi = gripper_limits()
+    if lo <= float(j6) < hi:
+        raise RuntimeError(f"夹爪里还夹着东西（J6 读回 {float(j6):.0f}°，夹住区间 {lo:.0f}–{hi:.0f}°）："
+                           f"先张爪再运行，否则这次扫描看不到那块，开头张开夹爪会把它丢在半路")
+    return float(j6)
+
+
 def archive_stale_blocks(ctx: Context) -> None:
     """Rename <session>/blocks to blocks.<n>/ so a stale plan.json cannot be read as the current block's.
 
@@ -126,14 +203,37 @@ def archive_stale_blocks(ctx: Context) -> None:
 
 
 def in_bin(o: dict, scene: dict) -> str | None:
-    """Name of the bin whose outer footprint holds this block's centre (a block already put away), else None."""
+    """Name of the bin whose opening holds this block's centre (a block already put away), else None.
+
+    The opening, not the outer footprint: a block resting against the outside of a bin still has its centre
+    inside the outer box, and the flow then took it for sorted and left it on the table without a word
+    (2026-12-10 仿真, three runs: the blue block 4.16 cm from an 8.4 cm bin's centre -- opening 8.0 cm)."""
     for b in bin_objects(scene):
+        half = bin_opening_half_m(b.get("design"))
+        hx = half if half is not None else b["size_m"][0] / 2
+        hy = half if half is not None else b["size_m"][1] / 2
         a = math.radians(-b.get("yaw_deg", 0.0))
         dx, dy = o["centre_m"][0] - b["centre_m"][0], o["centre_m"][1] - b["centre_m"][1]
         x, y = dx * math.cos(a) - dy * math.sin(a), dx * math.sin(a) + dy * math.cos(a)
-        if abs(x) <= b["size_m"][0] / 2 and abs(y) <= b["size_m"][1] / 2:
+        if abs(x) <= hx and abs(y) <= hy:
             return b["name"]
     return None
+
+
+OPENING_HALF_M: dict = {}       # design name -> half of the opening, or None when its config cannot be read
+
+
+def bin_opening_half_m(design: str | None) -> float | None:
+    """Half of a bin design's opening (`config/<design>.json` `geometry_mm.inner`); None without a design."""
+    if not design:
+        return None
+    if design not in OPENING_HALF_M:
+        try:
+            g = json.loads((ROOT / "config" / f"{design}.json").read_text(encoding="utf-8"))["geometry_mm"]
+            OPENING_HALF_M[design] = float(g["inner"]) / 2000
+        except (OSError, ValueError, KeyError, TypeError):
+            OPENING_HALF_M[design] = None
+    return OPENING_HALF_M[design]
 
 
 def blocks(scene: dict) -> list[dict]:
@@ -172,6 +272,25 @@ def mark_noise(scene: dict, min_views: int, min_score: float = 0.0) -> list[str]
             o["noise"] = True
             out.append(o["name"])
     return out
+
+
+def _noise_gate(ctx: Context, sub: FlowSession, located: dict, min_views, min_score) -> list[str]:
+    """The phantom gate (mark_noise), on the first scan of the session only.
+
+    It belongs with the opening scan, which near-looks the weak blocks. A closing scan or a rescan inside a
+    retry looks from the whole field only, where a real block is often seen from 1-2 views (2026-12-10 仿真:
+    the closing scan dropped the real b3 and b4), so `min_views` there would delete blocks, not phantoms.
+    Every scan after the first therefore logs that the gate was skipped and keeps the scene as it is."""
+    if not (min_views or min_score):
+        return []
+    if ctx.scans > 1:
+        sub.log("noise_gate_skipped", scan=ctx.scans, min_views=int(min_views),
+                note="不是这次会话的第一次扫描（不近看），幻影门槛跳过")
+        return []
+    names = mark_noise(located, int(min_views), float(min_score or 0.0))
+    if names:
+        sub.save("located.json", located)
+    return names
 
 
 def bin_objects(scene: dict) -> list[dict]:
@@ -269,12 +388,53 @@ def _scene_after_place(ctx: Context) -> None:
 
 # ---------------------------------------------------------------------------------------------- steps
 
+def _observe_scan(ctx: Context, run: Path, bins: str | None = None, refine=False, near=None,
+                  observe: str = "field", refine_max: int = 0, speed: float | None = None) -> int:
+    """The moving part of S1, through flow/observe.py: the observation script, the bin views, then the close
+    looks (or the bounded candidate). Returns how many close-look views were added."""
+    from perception import blocks as PB
+    hw = client(ctx)
+    if isinstance(refine, dict):
+        from .refine_options import validate
+        validate(refine)
+        if not is_simulation(ctx):         # 有界补拍只在本机仿真验证过（doc 55 流5/板4）
+            raise RuntimeError('bounded refine candidate is simulation-only; hardware support pending')
+    OB.scan(run, hw=hw, script=observe, speed_deg_s=speed, sink=ctx.sink)
+    if bins and OB.bin_views_path(bins).exists():
+        OB.scan_bins(run, hw=hw, design=bins, speed_deg_s=speed, sink=ctx.sink)
+    before = len(json.loads((run / "views.json").read_text(encoding="utf-8")))
+    if not (refine is True or isinstance(refine, dict) or near is not None):
+        return 0
+    scene = PB.build_run(run)
+    needs = None
+    if near is not None:                       # a retry: look again at the blocks around the empty grip
+        def needs(cube, _near=tuple(near)):
+            return math.dist(OB.map_to_base(cube["map_cm"], scene.get("registration")), _near) < 0.04
+    elif refine_max and not isinstance(refine, dict):
+        # 2026-12-04：近看是扫描耗时的大头（实机 5 个视角 175 s、约 35 s/个）。只补最弱的
+        # 前 N 块（score/coverage 升序），其余块用整场视角的结果；0 = 全补（原行为）。
+        weakest = sorted((c for c in scene["cubes"] if PB.needs_refine(c)),
+                         key=lambda c: (float(c.get("score") or 0.0), float(c.get("coverage") or 0.0)))
+        keep = {id(c) for c in weakest[:int(refine_max)]}
+        needs = lambda cube, _keep=keep: id(cube) in _keep
+    located = OB._bins_in_scan(run, bins)       # look poses keep off the bins; a block in one is done
+    if isinstance(refine, dict):
+        OB.refine_bounded(run, scene, hw=hw, options=refine, sink=ctx.sink)
+    else:
+        OB.refine(run, scene, hw=hw, needs_refine=needs, bins=located, speed_deg_s=speed, sink=ctx.sink)
+    return len(json.loads((run / "views.json").read_text(encoding="utf-8"))) - before
+
+
 def scan(ctx: Context, bins: str | None = None, source: str | None = None, refine=False, min_views: int = 0,
          min_score: float = 0.0, refine_max: int = 0, speed: float = 0,
          observe: str = "field", **_) -> Outcome:
     """S1: scan poses -> views -> back to the observe pose -> located.json -> collision map, in
     <session>/scan_<n>/. `source`: use this located.json instead of scanning (no arm motion; for replaying a
     recorded scene)."""
+    if not source:                       # before a session directory or a pose: a held block stops the run here
+        if not ctx.really:
+            raise RuntimeError("scan moves the arm: run with --really (or give `source:` a located.json)")
+        require_empty_gripper(ctx)
     ctx.scans += 1
     # `--step scan` starts a fresh Context each call (scans = 0): without this the second scan of a session wrote
     # into scan_01 and overwrote the first one's views (2026-12-03 实机 hw1203pm_ht09).
@@ -284,14 +444,13 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
     if source:
         sub.save("located.json", load_json(source))
     else:
-        if not ctx.really:
-            raise RuntimeError("scan moves the arm: run with --really (or give `source:` a located.json)")
         # refine: true -- a close view of the weakly seen blocks; "block" -- of the current block (a retry)
         near = ctx.block["centre_m"] if refine == "block" and ctx.block else None
+        speed = float(speed) if speed else None
+        run = sub.file("scan")           # the views live in <session>/scan_<n>/scan/, as locate expects
         try:
-            ST.scan(sub, console=ctx.console, bins_design=bins, really=True, confirm=lambda _q: "yes",
-                    refine=refine if isinstance(refine, dict) else refine is True, refine_near=near, observe=observe,
-                    refine_max=int(refine_max or 0), speed=(float(speed) if speed else None))
+            refined = _observe_scan(ctx, run, bins=bins, refine=refine, near=near, observe=observe,
+                                    refine_max=int(refine_max or 0), speed=speed)
         except Exception as exc:
             # Z1.2 (docs/current/52): a scan that fails midway left the arm at its last (close-look) view, and the
             # next grasp was refused for starting 14 deg off the observe pose (2026-12-03 实机 hw1203pm_ht09).
@@ -301,17 +460,16 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
         back = home(ctx)                 # plans start at the observe pose; the scan ends at its last view
         if back.result != "done":
             raise RuntimeError(f"扫描后回观察位失败：{back.summary}")
+        views = json.loads((run / "views.json").read_text(encoding="utf-8"))
+        sub.log("scan", scan_dir=str(run), views=len(views), refine_views=refined,
+                observe=observe if isinstance(observe, str) else observe.get("name"),
+                bin_views=(run / "bin_views.json").exists())
         ST.locate(sub, bins_design=bins)
     archive_stale_blocks(ctx)        # 名字每次扫描都会重新分配，旧的 blocks/<名字>/ 不能当当前块用
-    noise = []
-    if min_views or min_score:
-        located = sub.load("located.json")
-        noise = mark_noise(located, int(min_views), float(min_score or 0.0))
-        sub.save("located.json", located)
+    noise = _noise_gate(ctx, sub, sub.load("located.json"), min_views, min_score)
     if isinstance(refine, dict) and ctx.scene is not None and ctx.tower:
-        from pipeline.observation import reconcile_towers
         sub.save('located.before-tower-reconciliation.json', sub.load('located.json'))
-        sub.save('located.json', reconcile_towers(sub.load('located.json'), ctx.scene, ctx.tower))
+        sub.save('located.json', OB.reconcile_towers(sub.load('located.json'), ctx.scene, ctx.tower))
     ST.build_map(sub)
     ctx.scene = sub.load("located.json")
     ctx.map_path = sub.file("collision_map.json")
@@ -364,7 +522,7 @@ def plan(ctx: Context, to="by_class", table_m=None, start=None, tuning=None, on=
     if name in ctx.tower and name != ctx.tower[-1]:
         return Outcome('rejected', '不能从已知塔的中间取块')
     if to == "by_class":
-        from pipeline.bin_routing import scene_bin, capacity
+        from perception.bin_routing import scene_bin, capacity
         cls = ctx.block.get("class")
         if current.get("class_uncertain") or not cls:
             # 2026-12-04 实机：蓝色块被弱判成 kitchen 0.222 直接进了厨余桶。类别不确定就不硬分。
@@ -384,8 +542,14 @@ def plan(ctx: Context, to="by_class", table_m=None, start=None, tuning=None, on=
                 accepted += 1
         seen = sum(o.get('kind') == 'block' and in_bin(o, ctx.scene) == target['name']
                    for o in ctx.scene.get('objects', []))
-        count = max(accepted, seen)
+        # 跨次计数（流5）：上一轮或上一个进程放进去的块，扫描可能只看得到一部分（叠在桶里、桶底贴纸），
+        # 所以记下的计数也算一路，三者取最大（pipeline/run.py saved_counts 的同一条口径）。计数文件在本次
+        # 会话的上级目录（data/flow/），换一个进程、下一轮都还看得见。
+        saved = (BN.counts(target.get('design'), [target['name']], root=ctx.sess.path.parent)
+                 or {}).get(target['name'], 0)
+        count = max(accepted, seen, saved)
         if count >= capacity():
+            ctx.emit("bin_full", bin=target["name"], count=count, category=cls, by="flow")
             return Outcome('no_destination', f"{target['name']} 已满（{count} 块），先清桶")
         dests = [{"bin": target["name"], "mode": bin_mode}]
     elif to == "table":
@@ -449,9 +613,10 @@ def plan(ctx: Context, to="by_class", table_m=None, start=None, tuning=None, on=
 
 def _execute(ctx: Context, phases, grip_must_hold=True, motion: str | None = None,
              correct: bool = True) -> dict:
-    return ST.execute(ctx.block_session(), console=ctx.console, really=ctx.really, confirm=lambda _q: "yes",
+    return EX.execute(ctx.block_session(), really=ctx.really, confirm=lambda _q: "yes",
                       backend=ctx.make_backend(), phases=phases, grip_must_hold=grip_must_hold,
-                      motion=motion or ctx.motion, correct=correct)
+                      motion=motion or ctx.motion, correct=correct, speed_deg_s=ctx.speed,
+                      client=ctx.hw, owner="flow-execute")
 
 
 def grasp(ctx: Context, motion: str | None = None, **_) -> Outcome:
@@ -497,12 +662,9 @@ def back_off(ctx: Context, **_) -> Outcome:
     """Open, rise to the grasp's hover pose, go to the observe pose. Used before a retry and after a jam."""
     p = ctx.block_session().load("plan.json")
     pick = [s for s in p["steps"] if s["plan"] == "pick"]
-    backend = ctx.make_backend()
-    owned = backend is None
-    if owned:
-        if not ctx.really:
-            return Outcome("done", "空跑：未动")
-        backend = ST.Console(ctx.console)
+    backend, owned = arm_backend(ctx)
+    if backend is None:
+        return Outcome("done", "空跑：未动")
     try:
         backend.gripper("open", 30)
         if pick:
@@ -516,6 +678,57 @@ def back_off(ctx: Context, **_) -> Outcome:
     return Outcome("done", "已张爪退回观察位")
 
 
+def release_safely(ctx: Context, **_) -> Outcome:
+    """S6b: get a still-held block down without carrying it anywhere new, and say where it landed (流5).
+
+    The old `tasks/console_grasp.py` `release_safely`. Two cases. The tip is already down among the blocks
+    (≤ table + 1.5 block sides): open right there, which drops the block a centimetre or two onto the table and
+    beats dragging it across the other blocks. Otherwise go back to this grasp's hover pose (the plan's first
+    pick step) and open there: the block lands near where it was picked, then the arm returns to the start pose.
+    Nothing new is planned -- the pose it stopped at is a point on the path it already checked."""
+    backend, owned = arm_backend(ctx)
+    if backend is None:
+        return Outcome("done", "空跑：未动")
+    try:
+        from planning.config import BLOCK, TABLE_Z
+        from planning.route import tip
+        rb = backend.readback()
+        if float(tip(rb)[2]) <= TABLE_Z + 1.5 * BLOCK:
+            backend.gripper("open", OPEN_J6)
+            where = "在原地松手"
+        else:
+            p = ctx.block_session().load("plan.json")
+            pick = [s for s in p["steps"] if s["plan"] == "pick"]
+            start = list(p["task"].get("start") or ST.OBSERVE)
+            backend.move(pick[0]["command"][:5] if pick else start)
+            backend.gripper("open", OPEN_J6)
+            backend.move(start)
+            where = "放回抓取位置"
+    except Exception as exc:
+        return Outcome("failed", f"安全放下失败：{exc}")
+    finally:
+        if owned:
+            backend.close()
+    ctx.sess.log("released_safely", where=where, readback=rb)
+    return Outcome("done", where)
+
+
+def _count_into_bin(ctx: Context) -> int | None:
+    """A block went into a bin: keep its count across runs (flow/bins.py). None for a table or a tower, and for a
+    dry run -- nothing moved, so nothing was added."""
+    dest = ctx.block.get("to") or {}
+    if "bin" not in dest:
+        return None
+    design = next((o.get("design") for o in (ctx.scene or {}).get("objects", [])
+                   if o.get("name") == dest["bin"]), None)
+    if not ctx.really:
+        ctx.sess.log("bin_count_skipped", bin=dest["bin"], design=design, note="空跑：没有真的放进桶，不计数")
+        return None
+    n = BN.add(design, dest["bin"], root=ctx.sess.path.parent)
+    ctx.sess.log("bin_count", bin=dest["bin"], design=design, count=n)
+    return n
+
+
 def place(ctx: Context, motion: str | None = None, correct: bool = True, **_) -> Outcome:
     """S6: carry, release, return (the plan's `place` and `transit` steps).
 
@@ -525,6 +738,7 @@ def place(ctx: Context, motion: str | None = None, correct: bool = True, **_) ->
     r = _execute(ctx, ("place", "transit"), motion=motion, correct=bool(correct))
     if not r["ok"]:
         return Outcome("failed", f"放置中途停止：{r['stopped']}", dict(stopped=r["stopped"]))
+    count = _count_into_bin(ctx)
     ctx.sorted.append(ctx.block)
     _scene_after_place(ctx)
     if ctx.block.get('_stack_buffer'):
@@ -560,18 +774,14 @@ def verify(ctx: Context, scope: str = "round", tolerance_m: float = 0.015, **_) 
 
 
 def look(ctx: Context, at="tower", registration=None, **_) -> Outcome:
-    from .inspection import inspect_tower
-    result = inspect_tower(ctx, at=at, registration=registration)
+    result = OB.inspect_tower(ctx, at=at, registration=registration, speed_deg_s=ctx.speed)
     return Outcome(result['result'], result.get('reason', result['result']), result)
 
 
 def home(ctx: Context, **_) -> Outcome:
-    backend = ctx.make_backend()
-    owned = backend is None
-    if owned:
-        if not ctx.really:
-            return Outcome("done", "空跑：未动")
-        backend = ST.Console(ctx.console)
+    backend, owned = arm_backend(ctx)
+    if backend is None:
+        return Outcome("done", "空跑：未动")
     try:
         backend.move(ST.OBSERVE)
     except Exception as exc:
@@ -583,7 +793,8 @@ def home(ctx: Context, **_) -> Outcome:
 
 
 STEPS: dict[str, Callable[..., Outcome]] = dict(scan=scan, relocate=relocate, plan=plan, grasp=grasp, check=check,
-                                                back_off=back_off, place=place, verify=verify, look=look, home=home)
+                                                back_off=back_off, place=place, release_safely=release_safely,
+                                                verify=verify, look=look, home=home)
 
 
 def order_blocks(scene: dict, order: str = "reach") -> list[dict]:

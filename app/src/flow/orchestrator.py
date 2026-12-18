@@ -1,9 +1,10 @@
 """Runs a flow script (config/flows/*.yaml) or one step on its own (docs/current/32 §2–§3).
 
-    python src/flow/orchestrator.py --script config/flows/sort.yaml --console http://127.0.0.1:8770 --really
+    python src/flow/orchestrator.py --script config/flows/sort.yaml --hardware http://127.0.0.1:8770 --really
     python src/flow/orchestrator.py --script config/flows/sort.yaml --source data/flow/x/located.json   # dry run
     python src/flow/orchestrator.py --step plan  --session data/flow/S --block b3
-    python src/flow/orchestrator.py --step grasp --session data/flow/S --block b3 --really --console URL
+    python src/flow/orchestrator.py --step grasp --session data/flow/S --block b3 --really --hardware URL
+    python src/flow/orchestrator.py --empty-bins bins_acrylic_v2_pair   # the bins were emptied: counts to 0
 
 Without --really nothing moves: scan needs `source:` (or --source), execute runs as a dry run. With --log the
 contract events (`step`, `alarm`, `pipeline_*`, `stopped`) also go to that log, which the gateway and the
@@ -37,13 +38,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "src" / "tools"))
 
-if __name__ == "__main__":
-    # Z1.6 (docs/current/52): a flow process registers the scan against the sheet the planner uses. ARM_MAP unset
-    # made the registration (spatial/map_registration.py) fall back to map_a4_v2 -- the frozen pipeline's sheet --
-    # while planning used map_a4_v4. Only for a flow process: the old pipeline and its tests keep v2.
-    import os
-    os.environ.setdefault("ARM_MAP", json.loads((ROOT / "config" / "motion_planning.json")
-                                                .read_text(encoding="utf-8"))["map"])
+# 配准用的地图就是规划用的那张：缺省已是 map_a4_v4（doc 55 参4），不再在这里改 ARM_MAP。
 
 from flow import actions as A                   # noqa: E402
 from flow import miniyaml                       # noqa: E402
@@ -141,12 +136,12 @@ class Runner:
                     return True
                 return any(bounded(v) for v in a.values())
             return isinstance(a, list) and any(bounded(v) for v in a)
+        sim = SP.is_simulation(self.ctx) if self.ctx.really else False
         if self.ctx.really and ('look' in c['uses'] or bounded(self.script)):
-            if not SP.ST._is_sim(SP.ST._use_console(self.ctx.console)):
+            if not sim:
                 raise StopFlow('复看/有界补拍候选仅限仿真，整份脚本在任何动作前拒绝实机执行')
-        unavailable = [u for u in c['unavailable'] if not (
-            CAPABILITIES[u].get('simulation_only') and self.ctx.really
-            and SP.ST._is_sim(SP.ST._use_console(self.ctx.console)))]
+        unavailable = [u for u in c['unavailable']
+                       if not (CAPABILITIES[u].get('simulation_only') and sim)]
         if unavailable:
             raise StopFlow("脚本用到了还不可用的能力：" + "；".join(
                 f"{u}（{CAPABILITIES[u]['needs']}）" for u in unavailable))
@@ -324,14 +319,24 @@ def make_sink(sess: FlowSession, log: Path | None, echo: bool = True):
     return sink
 
 
-def set_speed(console: str | None, speed) -> None:
-    """The script's speed, through the console (any client may set it)."""
-    if not console or speed is None:
+def _hardware(url: str | None):
+    """The hardware service client the steps share: `--hardware`, else None (each step makes one at
+    $ARM_HARDWARE or the default forward when it first needs it)."""
+    if not url:
+        return None
+    from hardware.client import Client
+    return Client(url)
+
+
+def script_speed(ctx: SP.Context, speed) -> None:
+    """A script's top-level `speed`: every move execute sends goes at this °/s.
+
+    The speed travels with each action now (`speed_deg_s` of `motion/run`), so there is no global setting to
+    make first: it is kept in the context, and the `speed` step can change it mid-script."""
+    if speed is None:
         return
-    import console_step
-    console_step.BASE = console.rstrip("/")
-    boot = console_step.call("/api/bootstrap")
-    console_step.call("/api/speed", dict(speed=speed), token=boot.get("token", ""), owner="flow")
+    ctx.speed = float(speed)
+    ctx.sess.log("speed", value=ctx.speed, what="脚本顶层的 speed：execute 的每个动作按它发")
 
 
 def main(argv=None) -> int:
@@ -339,10 +344,14 @@ def main(argv=None) -> int:
     what = ap.add_mutually_exclusive_group(required=True)
     what.add_argument("--script", help="flow script, e.g. config/flows/sort.yaml")
     what.add_argument("--step", choices=sorted(STEPS) + ["retry"], help="run one step on its own")
+    what.add_argument("--empty-bins", metavar="DESIGN",
+                      help="the bins of this design are empty: set their counts to 0 and stop (do this before the "
+                           "first run, and after taking blocks out); counts are kept in data/flow/bin_counts.json")
     ap.add_argument("--session", help="session directory (default: a new data/flow/<stamp>)")
     ap.add_argument("--block", help="--step: the block (name in the session's latest scan)")
     ap.add_argument("--with", dest="params", default="{}", help="--step: JSON parameters")
-    ap.add_argument("--console", help="console URL (simulator http://127.0.0.1:8770)")
+    ap.add_argument("--console", help="old console URL (only src/flow/stages.py still speaks to it)")
+    ap.add_argument("--hardware", help="hardware service URL (default $ARM_HARDWARE; moves the arm with --really)")
     ap.add_argument("--really", action="store_true", help="move the arm (else: dry run)")
     ap.add_argument("--source", help="use this located.json for every scan instead of scanning")
     ap.add_argument("--log", type=Path, help="contract log to append events to (gateway / simulator log)")
@@ -353,17 +362,26 @@ def main(argv=None) -> int:
         load_script(args.script)
         print("ok")
         return 0
+    if args.empty_bins:
+        from flow import bins as BN
+        BN.forget(args.empty_bins, root=Path(args.session).resolve().parent if args.session else None)
+        print(f"{args.empty_bins} 的桶计数已清零（桶是空的）")
+        return 0
     sess = FlowSession(args.session)
-    ctx = SP.Context(sess=sess, console=args.console, really=args.really, sink=make_sink(sess, args.log))
+    ctx = SP.Context(sess=sess, console=args.console, really=args.really, hw=_hardware(args.hardware),
+                     sink=make_sink(sess, args.log))
     if args.script:
         script = load_script(args.script)
         if args.source:
             _with_source(script["steps"], args.source)
-        if args.really:
-            set_speed(args.console, script.get("speed"))
+        script_speed(ctx, script.get("speed"))
         out = Runner(ctx, script).run()
         return 0 if out["state"] == "done" else 1
-    params = json.loads(args.params) or default_params(args.step)
+    given = json.loads(args.params) or {}
+    if not isinstance(given, dict):
+        raise SystemExit('--with 要一个 JSON 对象，例如 --with \'{"min_views": 3}\'')
+    # --with 只覆盖它写到的参数：没写到的仍按脚本里这一步的 with（2026-12-11 前是整份替换，单步跑会丢掉 bins）
+    params = dict(default_params(args.step), **given)
     if args.step == "scan" and args.source:
         params.setdefault("source", args.source)
     if args.block:

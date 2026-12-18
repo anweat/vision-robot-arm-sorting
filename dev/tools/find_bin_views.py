@@ -31,6 +31,8 @@ ROOT = Path(__file__).resolve().parents[2]
 for sub in ("spatial", "pipeline", "tasks"):
     sys.path.insert(0, str(ROOT / "dev" / sub))
     sys.path.insert(0, str(ROOT / "app" / "src" / sub))
+for sub in ("pipeline", "tasks", "tools", "adapters"):
+    sys.path.insert(0, str(ROOT / "archive" / "legacy_pipeline" / sub))
 
 import bins as B  # noqa: E402
 import workspace  # noqa: E402

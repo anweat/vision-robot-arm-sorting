@@ -9,6 +9,8 @@ import threading
 import time
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 for sub in ("teleop", "spatial", "vision", "sim", "tools"):
@@ -18,6 +20,7 @@ sys.path.insert(0, str(ROOT / "app" / "src"))
 try:
     import world as W
     import device_server as D
+    from hardware import HardwareError
     from hardware import models as M
     from hardware.client import Client, RemoteError
     READY = (W.FACES_DIR / "index.json").exists()
@@ -94,6 +97,27 @@ class DeviceServerTest(unittest.TestCase):
 
     def test_mic_is_unavailable(self):
         self.fails("unavailable", self.hw.record, 1)
+
+    def test_a_microphone_on_the_host_stays_out_of_the_simulation(self):
+        """doc 55 仿1: on a machine that has a microphone (the board) the simulator must neither look for it nor
+        record it -- `unavailable`, as on a machine without one."""
+        def arecord(*a, **kw):
+            return SimpleNamespace(stdout="card 0: Camera [USB Camera], device 0: USB Audio [USB Audio]\n")
+        with mock.patch.object(D.MI.shutil, "which", return_value="/usr/bin/arecord"), \
+                mock.patch.object(D.MI.subprocess, "run", side_effect=arecord), \
+                mock.patch.object(D.MI.Mic, "_find", side_effect=AssertionError("仿真探测了宿主机麦克风")):
+            hw, camera, control, closed = D.build(
+                Path(self.tmp.name) / "mic", blocks=1, seed=1, speed=50,
+                models=M.Models(dict(blocks4=fake_model("kitchen"))))
+        try:
+            self.assertFalse(hw.mic.info()["available"])
+            with self.assertRaises(HardwareError) as e:
+                hw.mic.record(1)
+            self.assertEqual(e.exception.code, "unavailable")
+        finally:
+            closed.set()
+            camera.close()
+            control.stop()
 
     def test_detect_returns_results_and_its_picture(self):
         r = self.hw.detect("blocks4")

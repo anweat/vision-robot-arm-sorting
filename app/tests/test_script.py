@@ -308,18 +308,18 @@ class GatewayTest(unittest.TestCase):
             status, body = self.call("/api/cmd", dict(cmd="run_preset", preset="wave"))
         self.assertEqual(status, 501)
         self.assertIn("流程脚本", body["error"])
-        for preset in ("dance", "stack", "carry"):          # each is config/flows/<preset>.yaml; no console here
+        for preset in ("dance", "stack", "carry"):          # each is config/flows/<preset>.yaml; no service here
             status, body = self.call("/api/cmd", dict(cmd="run_preset", preset=preset))
             self.assertEqual(status, 409, preset)
-            self.assertIn("未接控制台", body["error"])
+            self.assertIn("未接硬件服务", body["error"])      # 流9：新流程的执行侧是 /api/v1，不是旧控制台
 
     def test_run_script_refuses_before_spawning(self):
         status, body = self.call("/api/cmd", dict(cmd="run_script", name="ready_signal"))
         self.assertEqual(status, 409)
         self.assertIn("还不可用", body["error"])
         status, body = self.call("/api/cmd", dict(cmd="run_script", name="gripper_check"))
-        self.assertEqual(status, 409)                       # no console in this test
-        self.assertIn("未接控制台", body["error"])
+        self.assertEqual(status, 409)                       # no hardware service in this test
+        self.assertIn("未接硬件服务", body["error"])
 
 
 if __name__ == "__main__":

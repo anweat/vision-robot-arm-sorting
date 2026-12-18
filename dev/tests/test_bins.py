@@ -3,14 +3,18 @@
 where they are missing."""
 import json
 import math
+import os
 import sys
 import unittest
 from pathlib import Path
 
+os.environ.setdefault('ARM_MAP', 'map_a4_v2')   # 归档的旧流水线按 v2 纸的码位（归3 后缺省是 v4）
 ROOT = Path(__file__).resolve().parents[2]
 for sub in ('teleop', 'spatial', 'vision', 'sim', 'pipeline', 'tasks', 'tools'):
     sys.path.insert(0, str(ROOT / 'dev' / sub))
     sys.path.insert(0, str(ROOT / 'app' / 'src' / sub))
+for sub in ('pipeline', 'tasks', 'tools', 'adapters'):
+    sys.path.insert(0, str(ROOT / 'archive' / 'legacy_pipeline' / sub))
 try:
     import cv2
     import numpy as np

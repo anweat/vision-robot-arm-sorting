@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import Mock
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from flow import moves as M, stages as ST
+from flow import execute as EX, moves as M
 from flow.session import FlowSession
 from planning import gripper as G, planner as P, solver as V
 
@@ -21,15 +21,14 @@ class PrecisionCandidatesTest(unittest.TestCase):
         groups=M.policy_runs(steps,list(range(5)),'continuous',False,['transit'],slow=True)
         self.assertEqual(groups,[[0],[1],[2,3],[4]])
 
-    def test_console_uses_slow_speed_then_restores_original(self):
-        c=ST.Console.__new__(ST.Console);c.original_speed=None;c.applied_speed=None
-        c.cs=Mock();c.session=Mock();c.session.__exit__=Mock()
-        c.cs.status.return_value={'speed':{'value':20,'min':3,'max':40}}
-        c.execution_policy('slow',slow_speed=8)
-        c.session._post.assert_called_with('/api/speed',{'speed':8})
-        c.cs.status.return_value={'speed':{'value':8,'min':3,'max':40}}
-        c.close()
-        c.session._post.assert_called_with('/api/speed',{'speed':20})
+    def test_slow_policy_uses_its_own_speed_and_nothing_sets_a_global_speed(self):
+        """流4：/api/speed 没有了；每个动作自带 speed_deg_s，slow 用自己的设定，air 用板卡上限。"""
+        from types import SimpleNamespace
+        backend=SimpleNamespace(max_speed_deg_s=lambda: 40.0)
+        self.assertEqual(EX._speed_deg_s('slow',backend,8,None),8)
+        self.assertEqual(EX._speed_deg_s('air',backend,8,None),40)
+        self.assertEqual(EX._speed_deg_s('precise',backend,8,None),EX.SPEED_DEG_S)
+        self.assertEqual(EX._speed_deg_s('slow',backend,8,15),15)
 
     def test_vertical_waypoints_keep_open_pad_xy_and_checks_refuse_obstruction(self):
         from planning import checks as K
