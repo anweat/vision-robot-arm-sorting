@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-17",
+  "revision": "1b5822ac8e7fd0989c7a19e8aded712b78a210ad",
+  "device": "Atlas 200I DK A2",
+  "reads": [
+    {
+      "pose": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "in_range": false
+    }
+  ],
+  "stop_reason": "missing_readback",
+  "camera_opened": false,
+  "motion_commands": 0
+}

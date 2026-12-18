@@ -1,0 +1,16 @@
+# 两层、三层叠放（docs/current/55 仿2）：先叠到两层，再在顶上叠第三层，最后把顶层取下来放回桌面。
+# 每种情况接着上一种留下的桌面（stack_on 用上次那个块的 id，高度从真值里读）。
+name: stack_levels
+title: 两层、三层叠放（规划 + 执行，真值定位）
+seed: 3
+locate: truth
+table_trim: true
+faults: {stop_short_deg: 1.0}
+blocks:
+  - {tag: A, category: other, map_cm: [-3.0, 18.0], yaw: 8.0}
+  - {tag: B, category: recyclable, map_cm: [4.0, 15.0], yaw: 0.0}
+  - {tag: C, category: kitchen, map_cm: [-8.0, 20.0], yaw: -12.0}
+cases:
+  - {name: level2, pick: B, to: {stack_on: A}, expect: {"on": A}}
+  - {name: level3, pick: C, to: {stack_on: B}, expect: {"on": B}}
+  - {name: unstack_top, pick: C, to: {table_m: [0.10, 0.25]}, expect: {"on": table}}

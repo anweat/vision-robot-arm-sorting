@@ -44,10 +44,10 @@
     "app/src/teleop/server.py": "7414fcf59608da2556dd7c5686eedff21817b8df812d691f2512c1b0305e51b1",
     "app/src/tools/console_step.py": "86a4e24cc530c771433e52751ccf53c7ad71d5312721131ddc36514e00684680",
     "app/tests/test_convergence_grip_air.py": "1ce84188abbdce246d6390a2168167aaa5421fb5f2640b7c0a862a008d2ed8dc",
-    "dev/tools/convergence_audit.py": "c7001455bdbd3754d04f9a397601281688a86759bf05d55a95524b6edbb8ef6a",
-    "dev/tools/grasp_opening_replay.py": "c795cc25cdd0afb66bb68272b6ce15d0669698be243b54ec0bbd32586f94873e",
+    "archive/tools/convergence_audit.py": "c7001455bdbd3754d04f9a397601281688a86759bf05d55a95524b6edbb8ef6a",
+    "archive/tools/grasp_opening_replay.py": "c795cc25cdd0afb66bb68272b6ce15d0669698be243b54ec0bbd32586f94873e",
     "dev/sim/scenarios/gr3_tower_20261125.yaml": "3d52b9d0435ad20269278702102c766c8c0827bbd16fe03aff0d64d7f2db257a",
-    "dev/tests/test_convergence_audit.py": "ed1a2625ffa4b4f4fa44ff550f73ca08354c942eabcb4e9854e294df3c316da6"
+    "archive/tests/test_convergence_audit.py": "ed1a2625ffa4b4f4fa44ff550f73ca08354c942eabcb4e9854e294df3c316da6"
   },
   "files": [
     {

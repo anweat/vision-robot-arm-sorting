@@ -24,7 +24,7 @@
 
 语音/手势的判定**只有一份**：本服务持有的 src/interact/intents.py（武装、连续帧、阈值、冷却、
 accepted/ignored/rejected 三态，口径见 25-语音手势接口.md）。受理的指令由本服务执行（开始、停止、
-夹爪、预设动作）并写 interaction 事件；流程脚本的「等手势」也读这里的识别记录。实机控制台没有
+夹爪、预设动作）并写 interaction 事件；流程脚本的「等手势」独立读取硬件服务的新帧。实机控制台没有
 这组端点（2026-11-20 起不再代理），仿真控制台自己那一份只给它的独立页面用。
 
 实机接入前用 --replay 回放样例日志：页面、事件名、字段与实机相同，可以先验收
@@ -426,13 +426,14 @@ class State:
     def __init__(self, log_path: Path, token: str | None = None,
                  scene_json: Path | None = None, scene_image: Path | None = None,
                  console: Console | None = None, timers: Timers | None = None,
-                 archive: Path | None = None):
+                 archive: Path | None = None, hardware: str | None = None):
         self.log_path = log_path
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
         self.token = token
         self.scene_json = scene_json
         self.scene_image = scene_image
         self.console = console
+        self.hardware = hardware                 # 新流程的执行侧（/api/v1 硬件服务），与旧控制台是两回事（文档 54）
         self.timers = timers
         self.archive = archive
         self.mode = "manual"
@@ -447,8 +448,7 @@ class State:
         self.replay = False                      # --replay 时为真：页面据此标"回放"，不冒充实时
         self.flow = None                         # 编排器子进程（src/flow/orchestrator.py）
         self.flow_python = [sys.executable]      # 跑编排器的解释器（要 numpy 等；--flow-python 改）
-        self.task = "pipeline"                   # 「开始」跑什么：pipeline 已验证的旧流水线（默认）/ flow 分步编排器
-        self.pipeline_args: list[str] = []       # 传给 src/pipeline/task.py → run.py 的参数（如 --bins DESIGN）
+        self.task = "flow"                       # 「开始」跑什么：只有分步编排器（旧流水线已归档，doc 55 归3）
         self.flow_out = None
         self.flow_script: str | None = None      # 正在/最近跑的流程脚本名（run_script；「开始」跑 flow 时为 sort）
         # 流程脚本：config/flows 随应用发布（只读），data/flows 是各端保存的（文档 35）
@@ -583,32 +583,31 @@ class State:
         )
 
     def _spawn_flow(self, args: list[str], source: str, command: str, script: str = "flow", log: bool = True) -> dict:
-        """Run the task executor against the console as a child process: src/flow/orchestrator.py
-        (文档 32 §3), or with script="pipeline" src/pipeline/task.py（已验证的旧流水线，文档 34 §4.2）。
+        """Run the task executor as a child process (文档 32 §3): src/flow/orchestrator.py on the hardware service
+        (`/api/v1`, `--hardware`). The old pipeline (src/pipeline/task.py on the old console) was archived in
+        doc 55 归3; `--task pipeline` and `--pipeline-args` are gone with it.
 
         同一时刻只跑一个流程；页面持有的操作权先放掉（流程用自己的 owner 取得），
         事件按日志契约写进本服务的活日志，页面经 SSE 直接看到 step / alarm / pipeline_* 。"""
-        console = self.console
-        if console is None:
-            return dict(ok=False, error="未接控制台，没有可启动的任务执行侧")
+        console, hardware = self.console, self.hardware
+        if not hardware:
+            return dict(ok=False, error="未接硬件服务：用 --hardware http://127.0.0.1:8770 或 ARM_HARDWARE 指定，"
+                                        "流程没有执行侧")
         if self.flow and self.flow.poll() is None:
             return dict(ok=False, error="已有流程在运行；先停止")
-        try:
-            console.stop()
-        except ValueError:
-            pass
-        self.arm_off()
-        if script == "pipeline":
-            cmd = [*self.flow_python, str(ROOT / "src" / "pipeline" / "task.py"),
-                   "--console", console.base, "--log", str(self.log_path), *args]
-        else:
-            cmd = [*self.flow_python, str(ROOT / "src" / "flow" / "orchestrator.py"), *args,
-                   "--console", console.base, "--really", "--log", str(self.log_path)]
+        if console is not None:
+            try:
+                console.stop()
+            except ValueError:
+                pass
+            self.arm_off()
+        cmd = [*self.flow_python, str(ROOT / "src" / "flow" / "orchestrator.py"), *args,
+               "--hardware", hardware, "--really", "--log", str(self.log_path)]
         self.flow_out = ROOT / "data" / "flow" / "gateway_last.out"
         self.flow_out.parent.mkdir(parents=True, exist_ok=True)
         env = dict(os.environ, ARM_GATEWAY=self.base_url, ARM_GATEWAY_TOKEN=self.token or "")
         self.flow = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=self.flow_out.open("w"), stderr=subprocess.STDOUT)
-        self.flow_script = {"flow": "sort", "pipeline": None, "step": None}.get(script, script)
+        self.flow_script = {"flow": "sort", "step": None}.get(script, script)
         if log:                                  # 语音/手势触发的由 intents 的事件记（带 confidence / detail）
             try:
                 self.append(dict(t=time.time(), event="interaction", source=source, command=command))
@@ -617,14 +616,11 @@ class State:
         return dict(ok=True, started=True, pid=self.flow.pid, args=args, task=script)
 
     def start_task(self, source: str = "web", log: bool = True) -> dict:
-        """启动一整轮分拣（按钮、语音、手势、定时都走这里）：默认 `--task pipeline` 跑已在实机验证的
-        旧流水线（src/pipeline/task.py → run.py）；`--task flow` 按 config/flows/sort.yaml 跑分步编排器
-        （新规划器对实机扫描太保守，文档 34 §4.2，优化前只作试验）。
+        """启动一整轮分拣（按钮、语音、手势、定时都走这里）：按 config/flows/sort.yaml 跑分步编排器
+        （doc 55 流9 切成默认入口，归3 把旧流水线归档后只剩这一条路）。
         有没确认的报警时，只有人在页面上点的「开始」能启动；语音、手势、定时一律拒绝（文档 32 §3.2）。"""
         if source not in ("web", "mobile", "button") and self.alarms():
             return dict(ok=False, error="有未确认的报警，先在页面上点“知道了”")
-        if self.task == "pipeline":
-            return self._spawn_flow(list(self.pipeline_args), source, "start", script="pipeline", log=log)
         return self._spawn_flow(["--script", FLOW_SCRIPT], source, "start", log=log)
 
     def run_script(self, name: str, source: str = "web", log: bool = True) -> dict:
@@ -659,6 +655,17 @@ class State:
         if command == "stop":
             self.stop_all(source)
             return "已停止"
+        if source == "gesture" and (self.hardware or not self.console_sim()):
+            from hardware.client import Client
+            from interact.gesture_wait import waiting
+            if not self.hardware:
+                raise ValueError("未配置手势硬件服务")
+            try:
+                ready = waiting(Client(self.hardware).state())
+            except Exception as exc:
+                raise ValueError("无法确认手势等待位") from exc
+            if not ready:
+                raise ValueError("手势指令仅在静止的 gesture_view 平视位可用")
         if command == "start":
             r = self.start_task(source=source, log=False)
             if not r.get("ok"):
@@ -695,7 +702,8 @@ class State:
         if self.listener and self.listener.poll() is None:
             return dict(ok=True, already=True, pid=self.listener.pid)
         cmd = [*self.flow_python, str(ROOT / "src" / "interact" / "bridge.py"), "--gateway", self.base_url,
-               *(["--token", self.token] if self.token else []), "listen", *(["--voice"] if voice else [])]
+               *(["--token", self.token] if self.token else []), "listen",
+               *(["--hardware", self.hardware] if self.hardware else []), *(["--voice"] if voice else [])]
         self.listener_out = ROOT / "data" / "web" / "listen.out"
         self.listener_out.parent.mkdir(parents=True, exist_ok=True)
         self.listener = subprocess.Popen(cmd, cwd=ROOT, stdout=self.listener_out.open("w"), stderr=subprocess.STDOUT)
@@ -1043,7 +1051,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/scripts":
             st = self.state
             return self._send(dict(scripts=st.scripts.list(), running=st.flow_script if st.flow_state()["running"] else None,
-                                   start_runs="sort" if st.task == "flow" else None, task=st.task))
+                                   start_runs="sort", task=st.task))
         if path == "/api/scripts/capabilities":
             return self._send(capability_catalog())
         if path.startswith("/api/scripts/"):
@@ -1401,7 +1409,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def split_command(text: str, windows: bool | None = None) -> list[str]:
-    """Split a command line given as one option (--flow-python, --pipeline-args). POSIX rules eat the
+    """Split a command line given as one option (--flow-python). POSIX rules eat the
     backslashes of a Windows path (C:\\Users\\... -> C:Users...), so on Windows split without escapes and only
     drop the quotes around a word ("opencv-python<5")."""
     if not (os.name == "nt" if windows is None else windows):
@@ -1434,17 +1442,16 @@ def main(argv=None) -> int:
     parser.add_argument("--loop", action="store_true", help="回放结束后循环")
     parser.add_argument("--scene-json", help="最近一次扫描的 scene.json")
     parser.add_argument("--scene-image", help="最近一次扫描的重建图")
-    parser.add_argument("--console", help="控制台地址：仿真 http://127.0.0.1:8770，或实机控制台；不接则运动类指令按 501 返回")
+    parser.add_argument("--console", help="旧控制台地址：仿真 http://127.0.0.1:8770，或实机控制台；页面显示和操作权用")
+    parser.add_argument("--hardware", default=os.environ.get("ARM_HARDWARE"),
+                        help="硬件服务地址（/api/v1，文档 54）：实机 http://<板卡>:8080，仿真 http://127.0.0.1:8770；"
+                             "「开始」、脚本、单步都经它执行，也可以用 ARM_HARDWARE 给")
     parser.add_argument("--timers", help="启用 W4 定时启动并把任务存在这个文件里；不传则整个功能关闭（默认关闭）")
     parser.add_argument("--archive", default="data/archive",
                         help="E6 未知物体图片的存档目录（H1-6 往这里写，页面从这里读）")
     parser.add_argument("--flow-python", default=None,
                         help="跑编排器的命令（它要 numpy/opencv/onnxruntime），如 "
                              "\"uv run --with 'opencv-python<5' --with numpy --with onnxruntime python\"；默认本解释器")
-    parser.add_argument("--task", choices=("pipeline", "flow"), default="pipeline",
-                        help="「开始」跑什么：pipeline 已在实机验证的旧流水线（默认）；flow 分步编排器（试验，文档 34 §4.2）")
-    parser.add_argument("--pipeline-args", default="",
-                        help="--task pipeline 时传给 run.py 的参数，如 \"--bins bins_acrylic_v2_pair --bin-side left\"")
     parser.add_argument("--port", type=int, default=8080)
     parser.add_argument("--lan", action="store_true", help="监听所有网卡，手机可访问（强制开启 token 鉴权）")
     parser.add_argument("--token", help="开启简单鉴权，请求带 X-Token 或 ?token=")
@@ -1463,12 +1470,11 @@ def main(argv=None) -> int:
                   archive=ROOT / args.archive if args.archive else None,
                   scene_json=ROOT / args.scene_json if args.scene_json else None,
                   scene_image=ROOT / args.scene_image if args.scene_image else None,
+                  hardware=args.hardware,
 )
     state.base_url = f"http://127.0.0.1:{args.port}"
     if args.flow_python:
         state.flow_python = split_command(args.flow_python)
-    state.task = args.task
-    state.pipeline_args = split_command(args.pipeline_args)
     if console is not None:
         threading.Thread(target=state.poll_console, daemon=True).start()
     if timers is not None:

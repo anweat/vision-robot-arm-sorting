@@ -28,6 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 for sub in ("", "tools", "tasks", "pipeline", "spatial", "vision"):
     sys.path.insert(0, str(ROOT / "app" / "src" / sub) if sub else str(ROOT / "app" / "src"))
+for sub in ("pipeline", "tasks", "tools", "adapters"):
+    sys.path.insert(0, str(ROOT / "archive" / "legacy_pipeline" / sub))
 
 # name -> blocks to place in order: (category, map_cm, yaw_deg, up). A place already taken stacks.
 CASES = {

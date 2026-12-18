@@ -128,6 +128,8 @@ def make_handler(hw: Hardware):
                 return self.reply(hw.info())
             if path == ["motion", "state"]:
                 return self.reply(hw.motion.state())
+            if path == ["motion", "precise"]:
+                return self.reply(hw.motion.precise())
             if path[:2] == ["motion", "run"] and len(path) == 3:
                 return self.reply(hw.motion.query(path[2], _float(q, "wait_s", 0)))
             if path == ["camera", "frame"]:
@@ -180,6 +182,8 @@ def make_handler(hw: Hardware):
                 return self.reply(hw.motion.stop())
             if path == ["motion", "signal"]:
                 return self.reply(hw.motion.signal(b.get("led"), b.get("beep_ms")))
+            if path == ["motion", "touch"]:
+                return self.reply(hw.motion.touch(b))
             if path == ["mic", "record"]:
                 wav, level = hw.mic.record(b.get("seconds", 3))
                 return self.reply(wav, "audio/wav", headers={"X-Mean-Db": level["mean_db"], "X-Peak-Db": level["peak_db"]})

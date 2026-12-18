@@ -2,8 +2,7 @@
 # 扫描 → 抬到平视位（腕部相机正对前方）→ 蓝灯 + 短鸣 → 等操作员比 OK → 回观察位 → 逐块抓放。
 # 灯的约定：绿=放好，黄=夹空重试，红=失败放弃，蓝=等人，灭=结束。
 # 抓放用分步编排器（新规划器）：离线回放实机扫描可抓 152/163，但还没有上实机跑过整轮（文档 34 §8）。
-# 识别端要在跑（网页「手动操作 → 语音与手势」的监听开关，或 bridge.py listen），且最好保持未武装：
-# 武装时 OK 还会执行 interaction.json 映射的“开始”。
+# 等手势由流程直接读硬件服务，无需另开监听。超时停止，不进入抓取。
 name: gesture_sort
 title: 手势确认后分拣
 description: 扫描 → 平视等 OK 手势（蓝灯）→ 逐块抓放（绿/黄/红灯）→ 再扫核对
@@ -27,7 +26,7 @@ steps:
   - step: wait_gesture
     with: {label: ok, timeout_s: 180}
     on_result:
-      timeout: [{step: notify, with: {text: 三分钟没等到 OK 手势，直接开始抓取}}]
+      timeout: [{stop: 未确认 OK 手势，取消抓取}]
   - step: home
   - for_each: blocks
     order: reach

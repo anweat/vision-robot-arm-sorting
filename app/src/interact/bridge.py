@@ -1,12 +1,12 @@
 """Recognisers -> the gateway (E1 gesture, E7 voice). Runs on the board, next to the models.
 
-    wrist camera frame -> src/vision/gesture.py (hrnet.om) -> (label, confidence) -> POST <gateway>/api/interact/gesture
+    hardware service (gesture_view only) -> hrnet.om -> (label, confidence) -> POST <gateway>/api/interact/gesture
     microphone (arecord) -> src/audio/asr.py (WeNet .om) -> text           -> POST <gateway>/api/interact/voice
 
 This file only feeds recognitions. Whether one is a command -- armed switch, keyword match, threshold,
 N frames in a row, cooldown -- is decided in one place, src/interact/intents.py, held by the gateway
 (src/web/serve.py), which also runs the command (start / stop / gripper / run_preset) and writes the
-`interaction` event. A flow script's `wait_gesture` reads the same recognitions from the gateway.
+`interaction` event. Flow waits read the hardware service directly.
 (PR #7 ran the rules here and posted /api/cmd, because the real console had no /api/interact; the gateway
 now holds them for the real arm and the simulator alike.)
 
@@ -17,9 +17,7 @@ now holds them for the real arm and the simulator alike.)
     python3 src/interact/bridge.py listen                             # gesture until stopped (the gateway's 监听)
     python3 src/interact/bridge.py listen --voice --mic 3             # and record 3 s at a time
 
-Models: data/models/gesture_hrnet/hrnet.om, data/models/wenet_asr/ (Release assets-v4); both need ais_bench,
-so `gesture`/`listen` only work on the board. The board has no confirmed audio input yet (2026-11-19), so
-`--voice` is off by default.
+Gesture inference uses --hardware or ARM_HARDWARE. Voice still runs on the board.
 """
 from __future__ import annotations
 
@@ -38,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[2]
 for sub in ("vision", "audio"):
     sys.path.insert(0, str(ROOT / "src" / sub))
 
-SNAPSHOT = os.environ.get("ARM_CAMERA", "http://127.0.0.1:8080/snapshot.jpg")
+sys.path.insert(0, str(ROOT / "src"))
 GESTURE_HZ = 6.0           # frames per second offered to the rules (hrnet ~9 ms on the NPU; the camera ~7.6 fps)
 
 
@@ -81,16 +79,27 @@ def run_gesture(args, gw: Gateway) -> int:
             say(gw.gesture(args.label, args.confidence), f"手势 {args.label}")
             time.sleep(0.05)
         return 0
-    import gesture as G
-    model = G.Gesture(args.gesture_dir)
-    deadline = time.time() + args.seconds if args.seconds else float("inf")
-    while time.time() < deadline:
-        began = time.time()
-        frame = G.grab(args.url)
-        if frame is not None:
-            c = model.classify(frame)
-            say(gw.gesture(c["label"], c["confidence"]), f"手势 {c['label']} {c['confidence']:.2f}")
-        time.sleep(max(0.0, 1.0 / GESTURE_HZ - (time.time() - began)))
+    from hardware.client import Client
+    from interact.gesture_wait import Reader
+    reader = Reader(Client(args.hardware))
+    pending = None
+    deadline = time.monotonic() + args.seconds if args.seconds else float("inf")
+    while time.monotonic() < deadline:
+        began = time.monotonic()
+        try:
+            row = reader.read()
+        except Exception:
+            if pending:
+                gw.gesture(pending, 0.0)
+            raise
+        if row:
+            pending = row["label"]
+            say(gw.gesture(pending, row["conf"]), f"手势 {pending} {row['conf']:.2f}")
+        elif pending:
+            # A low-confidence frame breaks the gateway streak without issuing a command.
+            gw.gesture(pending, 0.0)
+            pending = None
+        time.sleep(max(0.0, 1.0 / GESTURE_HZ - (time.monotonic() - began)))
     return 0
 
 
@@ -158,8 +167,7 @@ def main(argv: list[str] | None = None) -> int:
     v = sub.add_parser("voice", help="转写一段 wav，或 --text 直接给一句话")
     L = sub.add_parser("listen", help="常驻：手势（可选语音），给网关的「监听」开关用")
     for q in (g, L):
-        q.add_argument("--url", default=SNAPSHOT, help="相机快照地址")
-        q.add_argument("--gesture-dir", help="手势模型目录（默认 data/models/gesture_hrnet）")
+        q.add_argument("--hardware", help="手势硬件服务地址，默认 ARM_HARDWARE 或本机转发")
     g.add_argument("--seconds", type=float, default=30.0, help="识别多少秒（0 = 一直）")
     g.add_argument("--label", help="跳过识别：直接给标签")
     g.add_argument("--times", type=int, default=3, help="配合 --label：连发几帧")

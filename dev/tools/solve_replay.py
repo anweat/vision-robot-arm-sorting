@@ -32,12 +32,28 @@ OBSERVE = [90, 105, 5, 5, 92]
 LIMITS = dict(xy_mm=2.0, yaw_deg=2.0, joint_deg=0.1)      # docs/current/54 section 3.6
 
 
+def _stack_inputs(run: Path, bins: str | None):
+    """Scan, views and bins for perception/stack (what stack_scan.load and console_grasp used to return)."""
+    from perception import blocks as PB
+    from perception import stack as S
+    from perception.paths import Guard
+    from perception.scan import Scan
+    scan = Scan(Path(run))
+    scan.register()
+    scan.camera_poses()
+    found = PB.BinSet(bins) if bins else None
+    if found is not None and (Path(run) / "bin_views.json").exists():
+        PB.locate_run(Path(run), found, Guard.from_limits().table_z)
+    return scan, S.views_of(scan, S.DET_CONF), found
+
+
 def replay(scan: Path, work: Path, bins: str | None, looks: int) -> dict:
-    sys.path[:0] = [p for p in (str(APP / "src"), str(APP / "src" / "tasks"), str(APP / "src" / "pipeline")) if p not in sys.path]
+    sys.path[:0] = [str(APP / "src")] if str(APP / "src") not in sys.path else []
     from flow import stages as ST
     from flow.session import FlowSession
-    import console_grasp as G
-    import stack_scan as SS
+    from perception import stack as S
+    from perception.paths import Guard
+    import solve
     run = work / scan.name
     run.mkdir(parents=True)
     for f in scan.iterdir():
@@ -71,17 +87,16 @@ def replay(scan: Path, work: Path, bins: str | None, looks: int) -> dict:
                                  steps=[[s["plan"], s["name"], [round(float(v), 3) for v in s["command"]]] for s in p["steps"]]))
     out["looks"] = []
     for b in blocks[:looks]:
-        try:
-            out["looks"].append(timed("look_pose", G.look_pose, *b["centre_m"], OBSERVE))
-        except G.ConsoleError as exc:
-            out["looks"].append(str(exc))
-    sc = timed("stack_measure", SS.measure, run, bins)
+        out["looks"].append(timed("look_pose", solve.look_pose, b["centre_m"], OBSERVE))
+    scan_, views, found = _stack_inputs(run, bins)
+    sc = timed("stack_measure", S.measure, scan_, views, found)
     out["stack"] = [{k: b[k] for k in ("level", "map_cm", "yaw_deg", "category", "score")} for b in sc["blocks"]]
 
     def heights():
-        s, views = SS.load(run)
-        sol = SS.Solver(views, SS.bins_in_map(s, bins, run))
-        return SS.plan_views(SS.columns(sol, sol.hypotheses()), s.base_T_map, OBSERVE)
+        in_map = S.bins_in_map(scan_, found)
+        sol = S.Solver(views, in_map)
+        return S.plan_views(S.columns(sol, sol.hypotheses()), scan_.base_T_map, OBSERVE,
+                            Guard.from_limits(), in_map)
     out["height_views"] = [v["pose"] for v in timed("stack_plan_views", heights)]
     return dict(out, took_s=took)
 
@@ -126,6 +141,26 @@ def compare(a: dict, b: dict) -> bool:
     return not wrong and all(worst[k] <= LIMITS[k] for k in LIMITS)
 
 
+def freeze(scan: Path, out_root: Path) -> Path:
+    """Copy one scan and write the detector's boxes into each view's `detections`, so both sides read the same
+    boxes instead of their own model (doc 55 board task 1)."""
+    sys.path[:0] = [str(APP / "src")] if str(APP / "src") not in sys.path else []
+    from perception import blocks as PB
+    from perception.scan import Scan
+    dst = out_root / scan.name
+    dst.mkdir(parents=True, exist_ok=True)
+    for f in scan.iterdir():
+        if f.suffix in (".jpg", ".json"):
+            shutil.copy(f, dst / f.name)
+    s = Scan(dst)
+    rows = json.loads((dst / "views.json").read_text(encoding="utf-8"))
+    for i, row in enumerate(rows):
+        row["detections"] = [{k: d[k] for k in ("category", "conf", "bbox")}
+                             for d in PB.detections(s, i, PB.LOWEST_CONF)]
+    (dst / "views.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+    return dst
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("scans", nargs="*", type=Path)
@@ -133,7 +168,13 @@ def main(argv=None) -> int:
     p.add_argument("--bins")
     p.add_argument("--looks", type=int, default=2)
     p.add_argument("--compare", nargs=2, type=Path)
+    p.add_argument("--freeze-detections", type=Path,
+                   help="copy the scans under this directory and write each view's detections")
     a = p.parse_args(argv)
+    if a.freeze_detections:
+        for s in a.scans:
+            print("frozen", freeze(s, a.freeze_detections), flush=True)
+        return 0
     if a.compare:
         return 0 if compare(*(json.loads(f.read_text()) for f in a.compare)) else 1
     scans = a.scans or sorted(f.parent for f in (ROOT / "data" / "runs" / "pipeline").glob("*/views.json"))

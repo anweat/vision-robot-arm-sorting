@@ -79,54 +79,6 @@ def reach(target: Sequence[float], rb: Sequence[float], held: GR.Held) -> dict:
     return out
 
 
-def nudge(cmd: Sequence[float], rb: Sequence[float], held: GR.Held) -> dict:
-    """{command, error_mm, moved_deg, applied, reason}: a new command for the pose the arm is at (commanded
-    `cmd`, read back `rb`) that puts the held block where `cmd` meant it to be. The offset between command and
-    readback is taken to stay for a move this small."""
-    return set_down(cmd, rb, cmd, held)
-
-
-def set_down(above_cmd: Sequence[float], above_rb: Sequence[float], lower_cmd: Sequence[float],
-             held: GR.Held) -> dict:
-    """As nudge, for a pose `lower_cmd` other than the one read back (kept for comparisons; see the module
-    note on why the descent is not corrected from the pose above)."""
-    err = centre(above_rb, held) - centre(above_cmd, held)
-    out = dict(error_mm=[round(float(v) * 1000, 2) for v in err], command=list(lower_cmd[:5]), moved_deg=None,
-               applied=False, reason=None)
-    n = float(np.linalg.norm(err))
-    if n < MIN_ERROR_M:
-        out["reason"] = "within the servo tolerance"
-        return out
-    if n > MAX_ERROR_M:
-        out["reason"] = f"{n * 1000:.1f} mm is more than a servo stopping short (> {MAX_ERROR_M * 1000:.0f}): not corrected"
-        return out
-    goal = centre(lower_cmd, held) - err
-    q = np.array(lower_cmd[:5], float)
-    for _ in range(4):                     # Gauss-Newton on J1-J4, numerical Jacobian
-        c = centre(q, held)
-        r = goal - c
-        if np.linalg.norm(r) < 2e-4:
-            break
-        jac = np.zeros((3, 4))
-        for j in range(4):
-            dq = q.copy()
-            dq[j] += 0.5
-            jac[:, j] = (centre(dq, held) - c) / 0.5
-        step = np.linalg.lstsq(jac, r, rcond=None)[0]
-        q[:4] += step
-    moved = q[:4] - np.array(lower_cmd[:4], float)
-    out["moved_deg"] = [round(float(v), 2) for v in moved]
-    if np.abs(moved).max() > MAX_STEP_DEG:
-        out["reason"] = f"needs {np.abs(moved).max():.1f} deg on one joint (> {MAX_STEP_DEG:.0f}): not corrected"
-        return out
-    residual = float(np.linalg.norm(goal - centre(q, held)))
-    if residual > 5e-4:
-        out["reason"] = f"no joint change takes it there ({residual * 1000:.1f} mm left): not corrected"
-        return out
-    out.update(command=[round(float(v), 2) for v in q], applied=True)
-    return out
-
-
 def lower_ok(world, above_rb: Sequence[float], lower: Sequence[float], held: GR.Held) -> "object":
     """A corrective move with the block held, checked as the planner checks a set-down (planner._plan_place)."""
     from . import checks as K

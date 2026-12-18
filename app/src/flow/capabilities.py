@@ -123,6 +123,10 @@ CAPABILITIES: dict[str, dict] = {
                                 help="steps：每一步停下、读回核对再走下一步；continuous：合爪、放下前修正之间的各步连成一条轨迹一次发出，"
                                      "只在张爪处和末尾停（docs/current/42 §4，未上实机）。不填按脚本顶层 motion")),
         results=["done", "failed"], success=["done"]),
+    "release_safely": dict(
+        group="grasp", label="安全放下", moves=True, block=True, status="ready",
+        help="放置失败后把还夹着的块放下：指尖已经贴近桌面就原地松手，否则回这次抓取的悬停位松手，再回起点；不重新规划",
+        params={}, results=["done", "failed"], success=["done"]),
     # ---- motion ----------------------------------------------------------------------------------------
     "home": dict(
         group="motion", label="回观察位", moves=True, block=False, status="ready",
@@ -152,8 +156,7 @@ CAPABILITIES: dict[str, dict] = {
     # ---- interaction -----------------------------------------------------------------------------------
     "wait_gesture": dict(
         group="interact", label="等手势", moves=False, block=False, status="ready",
-        help="等识别端报来指定手势（连续帧、阈值、冷却由网关的 intents 判）；识别端是 src/interact/bridge.py "
-             "（板上 hrnet.om，网页「手动操作」里可开关），也可在调试面板代发。没人比划就到点给 timeout",
+        help="仅在静止的 gesture_view 平视位，通过硬件服务连续确认新帧。不会自动移臂或执行映射指令。超时不放行",
         params=dict(label=P("enum", "手势", "ok", enum=["ok", "palm", "fist", "like"], required=True),
                     timeout_s=P("num", "超时", 60, min=1, max=3600, unit="s")),
         results=["matched", "timeout", "failed"], success=["matched"]),

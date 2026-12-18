@@ -1,21 +1,22 @@
-"""The flow steps that are plain console actions, not part of the grasp chain (capabilities.py groups
+"""The flow steps that are plain arm actions, not part of the grasp chain (capabilities.py groups
 motion / interact / signal / flow): pose, gripper, speed, wait, wait_gesture, notify, and the ones the
 board cannot do yet (led, buzzer, say, wait_voice), which refuse with what is missing.
 
 Same shape as src/flow/steps.py: `fn(ctx, **params) -> Outcome`. Without `ctx.really` nothing moves (a dry
-run answers "空跑"). Tests pass `ctx.backend` with the methods used here (goto / gripper / speed / interact).
-Only the standard library plus src/tools/console_step.py.
+run answers "空跑"). Tests pass `ctx.backend` with the methods used here (goto / gripper / speed).
+Everything that really moves or lights up goes through the hardware service (src/hardware/client.py, doc 55
+流4): `motion/run` for the named poses and joint angles, `motion/signal` for the LED and the buzzer.
 """
 from __future__ import annotations
 
 import json
-import os
 import time
-import urllib.request
+from pathlib import Path
 
 from .capabilities import CAPABILITIES
-from .steps import Context, Outcome
+from .steps import Context, Outcome, arm_backend, client
 
+ROOT = Path(__file__).resolve().parents[2]
 POLL_S = 0.3
 
 
@@ -23,66 +24,57 @@ class Unavailable(RuntimeError):
     pass
 
 
-def _console(ctx: Context):
-    """console_step pointed at ctx.console (the same module the grasp steps use)."""
-    import console_step
-    if ctx.console:
-        console_step.BASE = ctx.console.rstrip("/")
-    return console_step
+def named_pose(name: str) -> list:
+    """[J1..J6] of config/arm_limits.json `named_poses`; null keeps that joint where it is."""
+    poses = json.loads((ROOT / "config" / "arm_limits.json").read_text(encoding="utf-8")).get("named_poses") or {}
+    if name not in poses:
+        raise ValueError(f"没有命名位姿 {name!r}（有：{', '.join(k for k in poses if not k.startswith('_'))}）")
+    return list(poses[name])
 
 
-def _with_session(ctx: Context, fn):
-    cs = _console(ctx)
-    with cs.Session(owner="flow-action") as s:
-        return fn(s)
+def _move(ctx: Context, target, what: str) -> Outcome:
+    """One move of the plain actions: the caller's backend (`goto`), else `motion/run`."""
+    backend, owned = arm_backend(ctx)
+    if backend is not None and hasattr(backend, "goto"):
+        if isinstance(target, str):
+            backend.goto(named=target)
+        else:
+            backend.goto(pose=list(target))
+        return Outcome("done", f"已到 {what}")
+    if backend is None:
+        return Outcome("done", f"空跑：未动（{what}）")
+    try:
+        backend.move(named_pose(target) if isinstance(target, str) else list(target))
+    except Exception as exc:
+        return Outcome("failed", f"到 {what} 失败：{exc}")
+    finally:
+        if owned:
+            backend.close()
+    return Outcome("done", f"已到 {what}")
 
 
 def pose(ctx: Context, named: str = "observe_v1", **_) -> Outcome:
-    backend = ctx.make_backend()
-    if backend is not None and hasattr(backend, "goto"):
-        backend.goto(named=named)
-        return Outcome("done", f"已到 {named}")
-    if not ctx.really:
-        return Outcome("done", f"空跑：未动（{named}）")
-    try:
-        _with_session(ctx, lambda s: s._post("/api/goto", dict(named=named), timeout=120))
-    except Exception as exc:
-        return Outcome("failed", f"到 {named} 失败：{exc}")
-    return Outcome("done", f"已到 {named}")
+    return _move(ctx, named, named)
 
 
 def joints(ctx: Context, pose=None, **_) -> Outcome:
-    """Absolute joint angles (None keeps that joint): the console checks the whole path, then moves in
-    speed-sized segments (/api/goto). A dance is a list of these."""
-    backend = ctx.make_backend()
-    if backend is not None and hasattr(backend, "goto"):
-        backend.goto(pose=list(pose))
-        return Outcome("done", f"已到 {pose}")
-    if not ctx.really:
-        return Outcome("done", f"空跑：未动（{pose}）")
-    try:
-        _with_session(ctx, lambda s: s._post("/api/goto", dict(pose=list(pose)), timeout=120))
-    except Exception as exc:
-        return Outcome("failed", f"到 {pose} 失败：{exc}")
-    return Outcome("done", f"已到 {pose}")
+    """Absolute joint angles (None keeps that joint): the whole path checked before it is sent (motion/run).
+    A dance is a list of these."""
+    return _move(ctx, list(pose), str(pose))
 
 
 def _signal(ctx: Context, path: str, body: dict, what: str) -> Outcome:
-    """/api/led and /api/beep: no lease, nothing moves; the console owns the I2C bus."""
+    """LED and buzzer: `motion/signal` takes no lease and moves nothing."""
     backend = ctx.make_backend()
     if backend is not None and hasattr(backend, "signal"):
         backend.signal(path, body)
         return Outcome("done", what)
     if not ctx.really:
         return Outcome("done", f"空跑：{what}")
-    cs = _console(ctx)
     try:
-        boot = cs.call("/api/bootstrap")
-        r = cs.call(path, body, token=boot.get("token", ""), owner="flow")
+        client(ctx).signal(led=body.get("colour"), beep_ms=body.get("ms"))
     except Exception as exc:
         return Outcome("failed", f"{what}失败：{exc}")
-    if r.get("error"):
-        return Outcome("failed", f"{what}被拒：{r['error']}")
     return Outcome("done", what)
 
 
@@ -98,18 +90,16 @@ def buzzer(ctx: Context, ms: int = 120, **_) -> Outcome:
 
 
 def gripper(ctx: Context, action: str = "open", **_) -> Outcome:
-    backend = ctx.make_backend()
+    backend, owned = arm_backend(ctx)
     if backend is not None:
-        backend.gripper(action, {"grip": 133, "open": 30, "wide": 11}.get(action, 30))
-        result = backend.grip_result() if hasattr(backend, "grip_result") else None
-    elif not ctx.really:
-        return Outcome("done", f"空跑：夹爪未动（{action}）")
-    else:
         try:
-            r = _with_session(ctx, lambda s: s.grip(action))
-        except Exception as exc:
-            return Outcome("failed", f"夹爪 {action} 失败：{exc}")
-        result = (r.get("grip") or {}).get("result") if isinstance(r, dict) else None
+            backend.gripper(action, {"grip": 133, "open": 30, "wide": 11}.get(action, 30))
+            result = backend.grip_result() if hasattr(backend, "grip_result") else None
+        finally:
+            if owned:
+                backend.close()
+    else:
+        return Outcome("done", f"空跑：夹爪未动（{action}）")
     if action == "grip" and result == "not_closed":
         # 2026-12-03 实机：J6 锁死后连发 6 次合爪都停在 29°，这里却一直报「已合拢」，gripper_check 三轮全“通过”。
         return Outcome("failed", "夹爪没有合拢：舵机不响应（读回仍在张开位），先给机械臂断电重上电")
@@ -119,21 +109,15 @@ def gripper(ctx: Context, action: str = "open", **_) -> Outcome:
 
 
 def speed(ctx: Context, value: float = 20, **_) -> Outcome:
+    """The speed now travels with each action (`speed_deg_s` of motion/run), so there is no global setting
+    left to change: the value is kept in the session and the execution steps send it with every move."""
     backend = ctx.make_backend()
     if backend is not None and hasattr(backend, "speed"):
         backend.speed(value)
         return Outcome("done", f"速度 {value}°/s")
-    if not ctx.really:
-        return Outcome("done", f"空跑：速度未改（{value}°/s）")
-    cs = _console(ctx)
-    try:
-        boot = cs.call("/api/bootstrap")
-        r = cs.call("/api/speed", dict(speed=value), token=boot.get("token", ""), owner="flow")
-    except Exception as exc:
-        return Outcome("failed", f"改速度失败：{exc}")
-    if r.get("error"):
-        return Outcome("failed", f"改速度被拒：{r['error']}")
-    return Outcome("done", f"速度 {value}°/s")
+    ctx.speed = float(value)
+    ctx.sess.log("speed", value=float(value), what="execute 的每个动作按它发（speed_deg_s）")
+    return Outcome("done", f"速度 {value}°/s（记在会话里，后面的动作按它发）")
 
 
 def wait(ctx: Context, seconds: float = 2, **_) -> Outcome:
@@ -143,47 +127,34 @@ def wait(ctx: Context, seconds: float = 2, **_) -> Outcome:
     return Outcome("done", f"等了 {seconds} s")
 
 
-def _interact(ctx: Context) -> dict:
-    """The recognitions, from the gateway that holds the voice/gesture rules (it starts the orchestrator with
-    ARM_GATEWAY / ARM_GATEWAY_TOKEN); without a gateway, from the console (the simulator has its own)."""
-    backend = ctx.make_backend()
-    if backend is not None and hasattr(backend, "interact"):
-        return backend.interact()
-    gateway = os.environ.get("ARM_GATEWAY")
-    if gateway:
-        req = urllib.request.Request(gateway.rstrip("/") + "/api/interact",
-                                     headers={"X-Token": os.environ.get("ARM_GATEWAY_TOKEN", "")})
-        with urllib.request.urlopen(req, timeout=5) as r:
-            return json.loads(r.read())
-    return _console(ctx).call("/api/interact")
-
-
 def wait_gesture(ctx: Context, label: str = "ok", timeout_s: float = 60, **_) -> Outcome:
-    """Wait for the recogniser to report `label` (the console's intents.py decides what counts: threshold,
-    N frames in a row). Looks at /api/interact `recent` for a gesture newer than the start: accepted (it also
-    ran the mapped command) or rejected (not armed, cooldown) both mean the hand was seen."""
-    if not ctx.really and ctx.backend is None:
-        return Outcome("matched", f"空跑：当作看到了 {label}")
-    began = time.time()
-    seen_ids: set = set()
-    try:
-        first = _interact(ctx)
-        seen_ids = {r.get("id") for r in first.get("recent", [])}
-    except Exception as exc:
-        return Outcome("failed", f"读不到手势接口：{exc}")
-    while time.time() - began < float(timeout_s):
+    """Observe only. A gateway event may be stale, rejected, or injected by a debug client."""
+    from interact.gesture_wait import Reader
+    from interact.intents import load_config
+
+    if not ctx.really:
+        if ctx.backend is None:
+            return Outcome("matched", f"空跑：当作看到了 {label}")
+        return Outcome("timeout", "模拟后端未提供手势相机")
+    deadline = time.monotonic() + float(timeout_s)
+    rules = load_config()["gesture"]
+    reader = Reader(client(ctx))
+    count = 0
+    while time.monotonic() < deadline:
         try:
-            state = _interact(ctx)
+            row = reader.read()
         except Exception as exc:
-            return Outcome("failed", f"读不到手势接口：{exc}")
-        for r in state.get("recent", []):
-            if r.get("id") in seen_ids:
-                continue
-            seen_ids.add(r.get("id"))
-            if r.get("source") == "gesture" and r.get("input") == label:
-                return Outcome("matched", f"看到手势 {label}（{r.get('status')}：{r.get('reason', '')}）")
-        time.sleep(POLL_S)
-    return Outcome("timeout", f"{timeout_s} s 内没看到手势 {label}")
+            return Outcome("failed", f"手势服务不可用：{exc}")
+        if time.monotonic() >= deadline:
+            break
+        if row and row["label"] == label and row["conf"] >= rules["threshold"]:
+            count += 1
+            if count >= rules["frames"]:
+                return Outcome("matched", f"连续 {count} 帧确认 {label}")
+        else:
+            count = 0
+        time.sleep(max(0, min(POLL_S, deadline - time.monotonic())))
+    return Outcome("timeout", f"{timeout_s} s 内未在平视等待位确认 {label}")
 
 
 def notify(ctx: Context, text: str = "", level: str = "info", **_) -> Outcome:
