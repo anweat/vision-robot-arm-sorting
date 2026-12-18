@@ -1,6 +1,6 @@
 """Offline audit of bench report.json: completion and zero-contact acceptance are separate.
 
-python dev/tools/convergence_audit.py <bench output directories> ... --json report.json
+python archive/tools/convergence_audit.py <bench output directories> ... --json report.json
 Unknown/unexecuted contact samples never become zero. Does not contact a console.
 """
 import argparse

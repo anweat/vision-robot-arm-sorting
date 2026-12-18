@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'dev/sim'))
 import harness as H
 from flow import stages as ST, steps as SP
 from flow.session import FlowSession
-from pipeline.observation import reconcile_towers
+from flow.observe import reconcile_towers
 import stack_scan as S
 import console_grasp as G
 
