@@ -1,0 +1,12 @@
+scan_rc=0
+scan on the real arm (http://127.0.0.1:8766). Is the area around the arm clear and someone on site? [yes/no] {
+ "scan_dir": "/root/arm-app/data/flow/board2-clean-after-r1fail-192522/scan",
+ "hardware"
+locate_rc=0
+REG [0.6, 7.34, -1.31] 4.94 [0.2, 8.48, -1.31]
+OBJ b1 hazardous [-0.0248, 0.1933] -2.5 5
+OBJ b2 kitchen [0.018, 0.2344] 0.0 5
+OBJ b3 other [0.0936, 0.2743] -41.8 3
+OBJ b4 None [-0.114, 0.2694] -3.0 None
+session_path=/root/arm-app/data/flow/board2-clean-after-r1fail-192522
+2026-12-22T19:26:02+00:00
