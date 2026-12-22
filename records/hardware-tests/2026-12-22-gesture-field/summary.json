@@ -93,5 +93,21 @@
     },
     "max_conf": 0.8971,
     "correct_above_threshold": null
+  },
+  "fist_other_hand": {
+    "file": "gesture-sample-fist-other-hand.jsonl",
+    "frames": 36,
+    "labels": {
+      "fist": 30,
+      "palm": 2,
+      "like": 4
+    },
+    "high_conf": 25,
+    "high_conf_by_label": {
+      "fist": 23,
+      "like": 2
+    },
+    "max_conf": 0.979,
+    "correct_above_threshold": null
   }
 }
