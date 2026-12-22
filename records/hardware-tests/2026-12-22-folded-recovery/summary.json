@@ -1,0 +1,70 @@
+{
+  "actual": [
+    90,
+    183,
+    -6,
+    -3,
+    92,
+    -3
+  ],
+  "target": [
+    90,
+    60,
+    80,
+    40,
+    92,
+    0
+  ],
+  "max_step_deg": 5,
+  "segment_count": 25,
+  "whole_path_keepout_margin_cm": 5.926,
+  "first_segment": [
+    90,
+    178,
+    -3,
+    -1,
+    92,
+    -3
+  ],
+  "final_segment": [
+    90,
+    60,
+    80,
+    40,
+    92,
+    0
+  ],
+  "final_waiting_gate": true,
+  "max_segment_step_deg": 5,
+  "outside_course_segments": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "minima": {
+    "keepout_mm": 59.2629,
+    "platform_mm": 12.1203,
+    "fingers_table_mm": 175.5284,
+    "links_table_mm": 67.36
+  },
+  "sim_commands_sent": 25,
+  "sim_segments_match": true,
+  "sim_non_segment_events": []
+}

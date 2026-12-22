@@ -19,6 +19,8 @@
 3. 使用 planning.checks.pose_check、原始工作区约束和平台网格。关节插值采样间距不超过 0.25°，默认档所有采样余量均为正。夹爪开度按模型边界估计，未覆盖线缆、完整自碰、现场物体及动力学误差。不能由此批准动臂。
 4. [汇总](summary.json) 的 simulated_final_gate 仅描述假设已到达后的角度判断。reject 是离线检查结论。gate 是本次输入的姿态判断。[逐段记录](segments.csv) 中步长取相邻目标的最大关节差，首段相对于原读数，outside_course 为超出课程范围的关节。
 
+> 2026-12-22 后续补充：同一读数下 `safe_arm` 路径到 gesture_view 的离线核对通过（25 段、最大 5°），见 [折叠位 safe_arm 恢复路径](../2026-12-22-folded-recovery/README.md)；仍未执行，未动臂。
+
 ## 复现
 
 从仓库根目录运行，脚本使用隔离的 SimArm 和临时日志目录。未加载 Arm_Lib，不需要登录板卡。
