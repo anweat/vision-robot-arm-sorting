@@ -17,6 +17,7 @@
 | OK（重试，用户确认姿势正确） | 8 s | 48 | ok 48 | 48（ok 48） | 0.9999 | 48/48 帧识别为 ok 且达到阈值（100%） |
 | 张掌 palm | 6 s | 36 | palm 36 | 36（palm 36） | 0.991 | 36/36 帧识别为 palm 且达到阈值（100%） |
 | 握拳 fist（用户确认没有伸拇指） | 6 s | 36 | like 36 | 36（like 36） | 0.9975 | **正确 fist 0/36 帧**；全部被识别为 like，置信度很高 |
+| 握拳重测（用户要求再测一次） | 6 s | 36 | like 36 | 32（like 32） | 0.8971 | **再次全部被识别为 like**；正确 fist 0/36 帧 |
 | 点赞 like | 6 s | 36 | like 31、palm 5 | 1（like 1） | 0.6363 | 标签正确 31/36，但达到阈值仅 **1/36 帧**，没有连续 3 帧达到阈值 |
 
 四次用户确认手势（OK 重试、张掌、握拳、点赞）合计 156 帧中，标签正确且达到阈值的帧为 **85/156（54.5%）**；其中握拳 0/36、点赞 1/36。各样本时长不等，这个总数只用于索引，不应当作均衡数据集准确率。
@@ -25,7 +26,7 @@
 
 - **无手基线**：本次平视等待位、当前场景和操作员下，15 秒 90 帧没有达到阈值的误识别；`waiting()` 在采样起止都为 true。证据范围仅限本次单场景、单操作员，未测试不同操作员/光照。
 - **OK、张掌**：本次采样识别正常。
-- **握拳**：被稳定误判为 `like`（36/36 帧，最高 0.9975）。若以后武装手势指令，`like` 映射到 `gripper:open`，握拳本应映射 `gripper:grip`，这是**危险的方向错误**。
+- **握拳**：两次采样共 72 帧全部被识别为 `like`（最高 0.9975 / 0.8971；两次分别 36/36、32/36 帧达到阈值），正确 `fist` 0/72 帧。若以后武装手势指令，`like` 映射到 `gripper:open`，握拳本应映射 `gripper:grip`，这是**危险的方向错误**。
 - **点赞**：标签多数正确但置信度几乎都低于阈值，不能可靠触发。
 - 因此 **语3 现场验证未通过**；只保留等待位姿态门控、3 连续帧、去抖等规则，不能据此开启武装手势控制。未启动网关/未武装，本次没有向任何映射指令发送请求，也没有移动机械臂。需要模型侧（手势分类，板3 样本）或交互规则负责人继续处理。
 
@@ -36,6 +37,7 @@
 - [gesture-sample-ok.jsonl](gesture-sample-ok.jsonl)
 - [gesture-sample-palm.jsonl](gesture-sample-palm.jsonl)
 - [gesture-sample-fist.jsonl](gesture-sample-fist.jsonl)
+- [gesture-sample-fist-repeat.jsonl](gesture-sample-fist-repeat.jsonl)
 - [gesture-sample-like.jsonl](gesture-sample-like.jsonl)
 - [summary.json](summary.json)、[sampler.py](sampler.py)
 

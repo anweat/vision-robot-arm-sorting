@@ -80,5 +80,18 @@
     },
     "max_conf": 0.6363,
     "correct_above_threshold": null
+  },
+  "fist_repeat": {
+    "file": "gesture-sample-fist-repeat.jsonl",
+    "frames": 36,
+    "labels": {
+      "like": 36
+    },
+    "high_conf": 32,
+    "high_conf_by_label": {
+      "like": 32
+    },
+    "max_conf": 0.8971,
+    "correct_above_threshold": null
   }
 }
