@@ -1,0 +1,84 @@
+{
+  "nohand": {
+    "file": "gesture-sample-nohand.jsonl",
+    "frames": 90,
+    "labels": {
+      "fist": 84,
+      "like": 6
+    },
+    "high_conf": 0,
+    "high_conf_by_label": {},
+    "max_conf": 0.3732,
+    "correct_above_threshold": null
+  },
+  "ok": {
+    "file": "gesture-sample-ok-attempt1.jsonl",
+    "frames": 36,
+    "labels": {
+      "palm": 7,
+      "fist": 22,
+      "ok": 1,
+      "like": 6
+    },
+    "high_conf": 12,
+    "high_conf_by_label": {
+      "palm": 3,
+      "fist": 9
+    },
+    "max_conf": 0.8564,
+    "correct_above_threshold": null
+  },
+  "ok2": {
+    "file": "gesture-sample-ok.jsonl",
+    "frames": 48,
+    "labels": {
+      "ok": 48
+    },
+    "high_conf": 48,
+    "high_conf_by_label": {
+      "ok": 48
+    },
+    "max_conf": 0.9999,
+    "correct_above_threshold": null
+  },
+  "palm": {
+    "file": "gesture-sample-palm.jsonl",
+    "frames": 36,
+    "labels": {
+      "palm": 36
+    },
+    "high_conf": 36,
+    "high_conf_by_label": {
+      "palm": 36
+    },
+    "max_conf": 0.991,
+    "correct_above_threshold": null
+  },
+  "fist": {
+    "file": "gesture-sample-fist.jsonl",
+    "frames": 36,
+    "labels": {
+      "like": 36
+    },
+    "high_conf": 36,
+    "high_conf_by_label": {
+      "like": 36
+    },
+    "max_conf": 0.9975,
+    "correct_above_threshold": null
+  },
+  "like": {
+    "file": "gesture-sample-like.jsonl",
+    "frames": 36,
+    "labels": {
+      "like": 31,
+      "palm": 5
+    },
+    "high_conf": 1,
+    "high_conf_by_label": {
+      "like": 1
+    },
+    "max_conf": 0.6363,
+    "correct_above_threshold": null
+  }
+}
