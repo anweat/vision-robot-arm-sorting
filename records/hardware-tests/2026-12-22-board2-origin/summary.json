@@ -1,0 +1,481 @@
+{
+  "date": "2026-12-22",
+  "device": "Atlas 200I DK A2 (davinci-mini)",
+  "app_base": "63009a2",
+  "map": "map_a4_v4",
+  "hardware_service": "127.0.0.1:8766 (stopped at end of this partial attempt)",
+  "gateway": "not started / not armed",
+  "status": "incomplete",
+  "required_grips": 6,
+  "successful_grips": 3,
+  "origin_methods": [
+    "median (per-view median)",
+    "bundle (joint view solve)",
+    "touch calibration (map placement)"
+  ],
+  "touch_calibration": {
+    "x_cm": 0.07,
+    "y_cm": 6.75,
+    "z_cm": -1.42,
+    "yaw_deg": -0.8,
+    "source": "app/config/map_a4_v4.json placement.base_from_map; yaw not applied (carried from v2 touch calibration)"
+  },
+  "scans": [
+    {
+      "code": "S0",
+      "session": "board2-live-180458",
+      "note": "initial scan before any grip",
+      "date_note": "2026-12-22 (board UTC; see command logs for timestamps)",
+      "views": 6,
+      "registration_yaw_deg": 3.04,
+      "median": {
+        "x_cm": 1.09,
+        "y_cm": 7.03,
+        "yaw_deg": 3.04
+      },
+      "bundle": {
+        "x_cm": 0.51,
+        "y_cm": 8.14,
+        "yaw_deg": 3.17
+      },
+      "touch": {
+        "x_cm": 0.07,
+        "y_cm": 6.75,
+        "yaw_deg": -0.8
+      },
+      "blocks": {
+        "b1": {
+          "centre_m": [
+            0.038,
+            0.2145
+          ],
+          "yaw_deg": -3.0,
+          "views": 6
+        },
+        "b2": {
+          "centre_m": [
+            -0.021,
+            0.2024
+          ],
+          "yaw_deg": 5.5,
+          "views": 5
+        }
+      },
+      "located_objects": [
+        "b1",
+        "b2"
+      ]
+    },
+    {
+      "code": "S1",
+      "session": "board2-after-180745",
+      "note": "after b2 grip trial 1",
+      "date_note": "2026-12-22 (board UTC; see command logs for timestamps)",
+      "views": 6,
+      "registration_yaw_deg": 3.02,
+      "median": {
+        "x_cm": 1.09,
+        "y_cm": 6.99,
+        "yaw_deg": 3.02
+      },
+      "bundle": {
+        "x_cm": 0.48,
+        "y_cm": 8.19,
+        "yaw_deg": 2.96
+      },
+      "touch": {
+        "x_cm": 0.07,
+        "y_cm": 6.75,
+        "yaw_deg": -0.8
+      },
+      "blocks": {
+        "b1": {
+          "centre_m": [
+            0.0377,
+            0.2137
+          ],
+          "yaw_deg": -3.7,
+          "views": 6
+        },
+        "b2": {
+          "centre_m": [
+            -0.0174,
+            0.1997
+          ],
+          "yaw_deg": 2.5,
+          "views": 5
+        }
+      },
+      "located_objects": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    {
+      "code": "S2",
+      "session": "board2-afterfail-181342",
+      "note": "after b1 failed attempt, safe retract, then scan",
+      "date_note": "2026-12-22 (board UTC; see command logs for timestamps)",
+      "views": 6,
+      "registration_yaw_deg": 2.86,
+      "median": {
+        "x_cm": 1.14,
+        "y_cm": 7.0,
+        "yaw_deg": 2.86
+      },
+      "bundle": {
+        "x_cm": 0.5,
+        "y_cm": 8.07,
+        "yaw_deg": 2.83
+      },
+      "touch": {
+        "x_cm": 0.07,
+        "y_cm": 6.75,
+        "yaw_deg": -0.8
+      },
+      "blocks": {
+        "b1": {
+          "centre_m": [
+            0.0386,
+            0.214
+          ],
+          "yaw_deg": -3.0,
+          "views": 6
+        },
+        "b2": {
+          "centre_m": [
+            -0.0169,
+            0.1999
+          ],
+          "yaw_deg": 2.8,
+          "views": 5
+        }
+      },
+      "located_objects": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    {
+      "code": "S3",
+      "session": "board2-after-b1-181525",
+      "note": "after b1 retry succeeded",
+      "date_note": "2026-12-22 (board UTC; see command logs for timestamps)",
+      "views": 6,
+      "registration_yaw_deg": 3.41,
+      "median": {
+        "x_cm": 1.02,
+        "y_cm": 6.95,
+        "yaw_deg": 3.41
+      },
+      "bundle": {
+        "x_cm": 0.31,
+        "y_cm": 8.19,
+        "yaw_deg": 3.1
+      },
+      "touch": {
+        "x_cm": 0.07,
+        "y_cm": 6.75,
+        "yaw_deg": -0.8
+      },
+      "blocks": {
+        "b1": {
+          "centre_m": [
+            0.0433,
+            0.214
+          ],
+          "yaw_deg": -12.2,
+          "views": 6
+        },
+        "b2": {
+          "centre_m": [
+            -0.0177,
+            0.1993
+          ],
+          "yaw_deg": 2.5,
+          "views": 5
+        }
+      },
+      "located_objects": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    {
+      "code": "S4",
+      "session": "board2-after-b2second-181722",
+      "note": "after b2 grip trial 2; b1 second attempt failed after this scan",
+      "date_note": "2026-12-22 (board UTC; see command logs for timestamps)",
+      "views": 6,
+      "registration_yaw_deg": 3.39,
+      "median": {
+        "x_cm": 1.01,
+        "y_cm": 6.95,
+        "yaw_deg": 3.39
+      },
+      "bundle": {
+        "x_cm": 0.32,
+        "y_cm": 8.19,
+        "yaw_deg": 3.25
+      },
+      "touch": {
+        "x_cm": 0.07,
+        "y_cm": 6.75,
+        "yaw_deg": -0.8
+      },
+      "blocks": {
+        "b1": {
+          "centre_m": [
+            0.0431,
+            0.2141
+          ],
+          "yaw_deg": -12.5,
+          "views": 6
+        },
+        "b2": {
+          "centre_m": [
+            -0.0141,
+            0.2002
+          ],
+          "yaw_deg": 2.8,
+          "views": 6
+        }
+      },
+      "located_objects": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "id": "b2-1",
+      "object": "b2",
+      "before": "S0",
+      "after": "S1",
+      "ok": true,
+      "execute_session": "board2-live-180458",
+      "note": "grip holding 129; 10/10 steps",
+      "execution": {
+        "steps": 10,
+        "done": 10,
+        "ok": true,
+        "stopped": null,
+        "grip": [
+          {
+            "result": "holding",
+            "readback": [
+              96.0,
+              65.0,
+              8.0,
+              47.0,
+              92.0,
+              129.0
+            ],
+            "problem": null
+          }
+        ]
+      },
+      "before_centre_m": [
+        -0.021,
+        0.2024
+      ],
+      "after_centre_m": [
+        -0.0174,
+        0.1997
+      ],
+      "before_yaw_deg": 5.5,
+      "after_yaw_deg": 2.5,
+      "delta_x_cm": 0.36,
+      "delta_y_cm": -0.27,
+      "shift_cm": 0.45,
+      "direction_deg": -36.87,
+      "delta_yaw_deg": -3.0
+    },
+    {
+      "id": "b1-1-failed",
+      "object": "b1",
+      "before": "S1",
+      "after": "S2",
+      "ok": false,
+      "execute_session": "board2-after-180745",
+      "note": "step 3 grip not_closed; J6 command 133 readback 29; retracted to safe pose",
+      "execution": {
+        "steps": 10,
+        "done": 3,
+        "ok": false,
+        "stopped": "step 3 grip: grip reads 'not_closed', not holding",
+        "grip": [
+          {
+            "result": "not_closed",
+            "readback": [
+              80.0,
+              57.0,
+              23.0,
+              41.0,
+              98.0,
+              29.0
+            ],
+            "problem": "grip reads 'not_closed', not holding"
+          }
+        ]
+      },
+      "before_centre_m": [
+        0.0377,
+        0.2137
+      ],
+      "after_centre_m": [
+        0.0386,
+        0.214
+      ],
+      "before_yaw_deg": -3.7,
+      "after_yaw_deg": -3.0,
+      "delta_x_cm": 0.09,
+      "delta_y_cm": 0.03,
+      "shift_cm": 0.095,
+      "direction_deg": 18.43,
+      "delta_yaw_deg": 0.7
+    },
+    {
+      "id": "b1-1-retry-ok",
+      "object": "b1",
+      "before": "S2",
+      "after": "S3",
+      "ok": true,
+      "execute_session": "board2-afterfail-181342",
+      "note": "grip holding 128; 10/10 steps",
+      "execution": {
+        "steps": 10,
+        "done": 10,
+        "ok": true,
+        "stopped": null,
+        "grip": [
+          {
+            "result": "holding",
+            "readback": [
+              80.0,
+              56.0,
+              24.0,
+              40.0,
+              99.0,
+              128.0
+            ],
+            "problem": null
+          }
+        ]
+      },
+      "before_centre_m": [
+        0.0386,
+        0.214
+      ],
+      "after_centre_m": [
+        0.0433,
+        0.214
+      ],
+      "before_yaw_deg": -3.0,
+      "after_yaw_deg": -12.2,
+      "delta_x_cm": 0.47,
+      "delta_y_cm": 0.0,
+      "shift_cm": 0.47,
+      "direction_deg": 0.0,
+      "delta_yaw_deg": -9.2
+    },
+    {
+      "id": "b2-2",
+      "object": "b2",
+      "before": "S3",
+      "after": "S4",
+      "ok": true,
+      "execute_session": "board2-after-b1-181525",
+      "note": "grip holding 129; 10/10 steps",
+      "execution": {
+        "steps": 10,
+        "done": 10,
+        "ok": true,
+        "stopped": null,
+        "grip": [
+          {
+            "result": "holding",
+            "readback": [
+              95.0,
+              71.0,
+              -1.0,
+              53.0,
+              90.0,
+              129.0
+            ],
+            "problem": null
+          }
+        ]
+      },
+      "before_centre_m": [
+        -0.0177,
+        0.1993
+      ],
+      "after_centre_m": [
+        -0.0141,
+        0.2002
+      ],
+      "before_yaw_deg": 2.5,
+      "after_yaw_deg": 2.8,
+      "delta_x_cm": 0.36,
+      "delta_y_cm": 0.09,
+      "shift_cm": 0.371,
+      "direction_deg": 14.04,
+      "delta_yaw_deg": 0.3
+    },
+    {
+      "id": "b1-2-failed",
+      "object": "b1",
+      "before": "S4",
+      "after": null,
+      "ok": false,
+      "execute_session": "board2-after-b2second-181722",
+      "note": "step 3 grip not_closed; J6 command 133 readback 29; retracted and hardware service stopped; no post-scan",
+      "execution": {
+        "steps": 10,
+        "done": 3,
+        "ok": false,
+        "stopped": "step 3 grip: grip reads 'not_closed', not holding",
+        "grip": [
+          {
+            "result": "not_closed",
+            "readback": [
+              78.0,
+              55.0,
+              24.0,
+              41.0,
+              90.0,
+              29.0
+            ],
+            "problem": "grip reads 'not_closed', not holding"
+          }
+        ]
+      }
+    }
+  ],
+  "final_arm_readback_deg": [
+    116,
+    105,
+    5,
+    2,
+    90,
+    29
+  ],
+  "caveats": [
+    "Only b2 (2) and b1 (1) grips succeeded: 3/6; left/centre/right each twice not yet achieved.",
+    "b1 attempts 1 and 2 failed at grip with not_closed; J6 readback stayed 29 after command 133.",
+    "Air test at safe pose: open 30 -> grip 132 (empty) -> open 29, so J6 moved there; cause of b1 low-pose failure not determined.",
+    "After scans also contain one/two-view weak block detections b3+; they are in raw located.json but not used as true blocks.",
+    "Displacements are in base coordinates from located.json centre_m of each scan; each scan has its own registration. No origin method selected yet."
+  ]
+}

@@ -1,0 +1,166 @@
+session=data/flow/board2-after-180745
+scan_rc=0
+scan on the real arm (http://127.0.0.1:8766). Is the area around the arm clear and someone on site? [yes/no] {
+ "scan_dir": "/root/arm-app/data/flow/board2-after-180745/scan",
+ "hardware": "http://127.0.0.1:8766",
+ "views": 8,
+ "refine_views": 0,
+ "observe": "field",
+ "bin_views": false
+}
+session: /root/arm-app/data/flow/board2-after-180745
+
+locate_rc=0
+{
+ "objects": [
+  {
+   "name": "b1",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    0.0377,
+    0.2137
+   ],
+   "yaw_deg": -3.7,
+   "sigma_xy_m": 0.006
+  },
+  {
+   "name": "b2",
+   "kind": "block",
+   "class": "kitchen",
+   "centre_m": [
+    -0.0174,
+    0.1997
+   ],
+   "yaw_deg": 2.5,
+   "sigma_xy_m": 0.006
+  },
+  {
+   "name": "b3",
+   "kind": "block",
+   "class": "other",
+   "centre_m": [
+    -0.0151,
+    0.3009
+   ],
+   "yaw_deg": 0.0,
+   "sigma_xy_m": 0.006
+  },
+  {
+   "name": "b4",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    0.1619,
+    0.2319
+   ],
+   "yaw_deg": 0.0,
+   "sigma_xy_m": 0.006
+  }
+ ],
+ "placed_by": "scan registration"
+}
+session: /root/arm-app/data/flow/board2-after-180745
+=== located summary ===
+{
+ "scan_dir": "/root/arm-app/data/flow/board2-after-180745/scan",
+ "registration": {
+  "method": "bundle",
+  "views": 6,
+  "map_origin_base_cm": [
+   1.09,
+   6.99,
+   -1.28
+  ],
+  "yaw_deg": 3.02,
+  "spread_cm": [
+   0.34,
+   0.18,
+   0.28
+  ],
+  "bundle": {
+   "views": 8,
+   "with_codes": 8,
+   "codes": 35,
+   "reprojection_px_median": 1.12,
+   "correction_rot_deg_median": 1.27,
+   "correction_t_mm_median": 2.8,
+   "bias_rot_deg": [
+    2.31,
+    -0.57,
+    0.63
+   ],
+   "bias_t_mm": [
+    -2.1,
+    -3.9,
+    -1.9
+   ],
+   "origin_cm": [
+    0.48,
+    8.19,
+    -1.28
+   ],
+   "yaw_deg": 2.96
+  }
+ },
+ "objects": [
+  {
+   "name": "b1",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    0.0377,
+    0.2137
+   ],
+   "yaw_deg": -3.7,
+   "map_cm": [
+    2.68,
+    14.38
+   ]
+  },
+  {
+   "name": "b2",
+   "kind": "block",
+   "class": "kitchen",
+   "centre_m": [
+    -0.0174,
+    0.1997
+   ],
+   "yaw_deg": 2.5,
+   "map_cm": [
+    -2.83,
+    12.98
+   ]
+  },
+  {
+   "name": "b3",
+   "kind": "block",
+   "class": "other",
+   "centre_m": [
+    -0.0151,
+    0.3009
+   ],
+   "yaw_deg": 0.0,
+   "map_cm": [
+    -2.6,
+    23.1
+   ]
+  },
+  {
+   "name": "b4",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    0.1619,
+    0.2319
+   ],
+   "yaw_deg": 0.0,
+   "map_cm": [
+    15.1,
+    16.2
+   ]
+  }
+ ]
+}
+session_path=/root/arm-app/data/flow/board2-after-180745
+2026-12-22T18:08:26+00:00

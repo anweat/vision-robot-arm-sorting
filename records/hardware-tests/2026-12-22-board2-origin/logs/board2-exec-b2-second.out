@@ -1,0 +1,18 @@
+=== before ===
+2026-12-22T18:16:41+00:00
+{"t": 1797963402.0073636, "readback_deg": [117, 105, 5, 1, 92, 30], "observed_at": 1797963401.5733092, "command_deg": [118, 106, 5, 0, 92, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "open", "command": 30, "readback": 30, "at": 1797963312.428343, "holding": false, "result": null}, "error": null}
+execute_rc=0
+end [{'t': 1797963433.987, 'event': 'end', 'backend': 'hardware', 'steps': 10, 'done': 10, 'ok': True, 'stopped': None, 'phases': None, 'motion': 'steps'}]
+step 0 to hover move None [95.0, 74.0, 21.0, 26.0, 90.0, 30.0] None
+step 1 open gripper None [95.0, 74.0, 21.0, 26.0, 90.0, 94.0] None
+step 2 descend move None [95.0, 71.0, -1.0, 53.0, 90.0, 94.0] None
+step 3 grip gripper holding [95.0, 71.0, -1.0, 53.0, 90.0, 129.0] None
+step 4 lift move None [95.0, 75.0, 21.0, 27.0, 90.0, 129.0] None
+step 5 carry move None [94.0, 75.0, 17.0, 31.0, 90.0, 129.0] None
+step 6 lower move None [95.0, 71.0, 0.0, 51.0, 90.0, 129.0] None
+step 7 release gripper None [94.0, 71.0, 0.0, 51.0, 90.0, 94.0] None
+step 8 back off move None [94.0, 73.0, 16.0, 31.0, 90.0, 94.0] None
+step 9 transit move None [116.0, 105.0, 5.0, 2.0, 91.0, 94.0] None
+=== after state ===
+{"t": 1797963434.2401266, "readback_deg": [116, 105, 5, 2, 91, 94], "observed_at": 1797963434.1219587, "command_deg": [117, 105, 5, 1, 92, 95], "moving": false, "run": null, "lease": null, "grip": {"action": "grip", "command": 133, "readback": 129, "at": 1797963414.7000785, "holding": true, "result": "holding"}, "error": null}
+2026-12-22T18:17:14+00:00

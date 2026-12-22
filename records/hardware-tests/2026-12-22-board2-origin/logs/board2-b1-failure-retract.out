@@ -1,0 +1,9 @@
+=== before ===
+2026-12-22T18:12:49+00:00
+{"t": 1797963169.271095, "readback_deg": [80, 56, 23, 41, 98, 29], "observed_at": 1797963169.0363235, "command_deg": [80, 58, 23, 41, 99, 133], "moving": false, "run": null, "lease": null, "grip": {"action": "grip", "command": 133, "readback": 29, "at": 1797963094.269313, "holding": false, "result": "not_closed"}, "error": null}
+lift done None
+transit done None
+state {'t': 1797963176.4705608, 'readback_deg': [116, 106, 5, 2, 92, 30], 'observed_at': 1797963176.4394631, 'command_deg': [117, 106, 5, 1, 92, 30], 'moving': False, 'run': None, 'lease': None, 'grip': {'action': 'grip', 'command': 133, 'readback': 29, 'at': 1797963094.269313, 'holding': False, 'result': 'not_closed'}, 'error': None}
+=== after ===
+{"t": 1797963176.5350835, "readback_deg": [116, 106, 5, 2, 92, 30], "observed_at": 1797963176.4394631, "command_deg": [117, 106, 5, 1, 92, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "grip", "command": 133, "readback": 29, "at": 1797963094.269313, "holding": false, "result": "not_closed"}, "error": null}
+2026-12-22T18:12:56+00:00

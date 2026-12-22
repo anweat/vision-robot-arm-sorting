@@ -1,0 +1,67 @@
+=== date ===
+2026-12-22T18:06:22+00:00
+=== state ===
+{"t": 1797962782.56289, "readback_deg": [117, 106, 5, 1, 92, 0], "observed_at": 1797962782.331003, "command_deg": [118, 106, 5, 0, 92, 0], "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+map_rc=0
+{
+ "objects": [
+  "b1",
+  "b2"
+ ],
+ "shape": [
+  184,
+  240
+ ],
+ "file": "/root/arm-app/data/flow/board2-live-180458/collision_map.json"
+}
+session: /root/arm-app/data/flow/board2-live-180458
+=== plan b1 (return to same centre) ===
+plan_b1_rc=0
+{
+ "ok": true,
+ "steps": [
+  "pick:to hover [80, 53, 57, 11, 100, 30]",
+  "pick:open [80, 53, 57, 11, 100, 95]",
+  "pick:descend [80, 56, 24, 40, 100, 95]",
+  "pick:grip [80, 56, 24, 40, 100, 133]",
+  "pick:lift [80, 53, 57, 11, 100, 133]",
+  "place:carry [80, 55, 49, 16, 100, 133]",
+  "place:lower [80, 56, 26, 38, 100, 133]",
+  "place:release [80, 56, 26, 38, 100, 100]",
+  "place:back off [80, 55, 49, 16, 100, 100]",
+  "transit:transit [90, 105, 5, 5, 92, 100]"
+ ],
+ "reasons": []
+}
+session: /root/arm-app/data/flow/board2-live-180458
+
+=== plan b2 ===
+plan_b2_rc=0
+{
+ "ok": true,
+ "steps": [
+  "pick:to hover [96, 67, 34, 19, 92, 30]",
+  "pick:open [96, 67, 34, 19, 92, 30]",
+  "pick:descend [96, 65, 8, 47, 92, 30]",
+  "pick:grip [96, 65, 8, 47, 92, 133]",
+  "pick:lift [96, 67, 34, 19, 92, 133]",
+  "place:carry [96, 68, 28, 24, 92, 133]",
+  "place:lower [96, 66, 9, 45, 92, 133]",
+  "place:release [96, 66, 9, 45, 92, 30]",
+  "place:back off [96, 68, 28, 24, 92, 30]",
+  "transit:transit [90, 105, 5, 5, 92, 30]"
+ ],
+ "reasons": []
+}
+session: /root/arm-app/data/flow/board2-live-180458
+
+=== files ===
+total 312
+drwxr-xr-x  3 root root   4096 Dec 22 18:06 .
+drwxr-xr-x 63 root root   4096 Dec 22 18:04 ..
+-rw-r--r--  1 root root 266661 Dec 22 18:06 collision_map.json
+-rw-r--r--  1 root root   1758 Dec 22 18:06 flow.jsonl
+-rw-r--r--  1 root root   2061 Dec 22 18:05 located.json
+-rw-r--r--  1 root root  23753 Dec 22 18:06 plan.json
+drwxr-xr-x  2 root root   4096 Dec 22 18:05 scan
+-rw-r--r--  1 root root    121 Dec 22 18:06 task.json

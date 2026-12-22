@@ -1,0 +1,30 @@
+=== date ===
+2026-12-22T18:11:52+00:00
+=== state ===
+{"t": 1797963112.5955267, "readback_deg": [79, 57, 23, 41, 98, 29], "observed_at": 1797963112.2913744, "command_deg": [80, 58, 23, 41, 99, 133], "moving": false, "run": null, "lease": null, "grip": {"action": "grip", "command": 133, "readback": 29, "at": 1797963094.269313, "holding": false, "result": "not_closed"}, "error": null}
+=== precise ===
+{"pose": [79, 57, 23, 41, 98, 29], "precise": [80.02, 56.05, 22.5, 40.75, 98.65, 29.95], "raw": true, "t": 1797963113.039955}
+=== hardware server log tail ===
+hardware [hardware] http://127.0.0.1:8766/api/v1/info   records: /root/arm-hw/data/hardware/20261222_180452
+=== recent hardware records ===
+20261222_180452
+server.log
+server.pid
+20261222_180013
+20261222_175901
+20261222_175400
+20261222_175223
+20261222_174229
+=== hardware log dirs tail ===
+--- /root/arm-hw/data/hardware/20261222_175400/events.jsonl
+{"t": 1797962086.8860562, "event": "stop_future_commands", "mode": "hardware", "config_sha256": "2b363e65b7fddeef5492b4990bd724507810e214f6f9844d7ef7403160885aab", "speed": 20}
+--- /root/arm-hw/data/hardware/20261222_175901/events.jsonl
+{"t": 1797962388.9501672, "event": "stop_future_commands", "mode": "hardware", "config_sha256": "2b363e65b7fddeef5492b4990bd724507810e214f6f9844d7ef7403160885aab", "speed": 20}
+--- /root/arm-hw/data/hardware/20261222_180013/events.jsonl
+{"t": 1797962478.8137257, "event": "stop_future_commands", "mode": "hardware", "config_sha256": "2b363e65b7fddeef5492b4990bd724507810e214f6f9844d7ef7403160885aab", "speed": 20}
+--- /root/arm-hw/data/hardware/20261222_180452/events.jsonl
+{"t": 1797963093.517589, "event": "command", "mode": "hardware", "config_sha256": "2b363e65b7fddeef5492b4990bd724507810e214f6f9844d7ef7403160885aab", "speed": 20.0, "current": [79, 56, 23, 41, 98, 29], "target": [80, 58, 23, 41, 99, 133], "margin_cm": 95.49769515458674, "kind": "gripper"}
+{"t": 1797963094.264948, "event": "readback", "mode": "hardware", "config_sha256": "2b363e65b7fddeef5492b4990bd724507810e214f6f9844d7ef7403160885aab", "speed": 20.0, "target": [80, 58, 23, 41, 99, 133], "observed": [80, 57, 23, 41, 98, 29], "problems": [], "kind": "gripper", "timing": {"index": 0, "speed_deg_s": 20.0, "send_s": 0.0018198329998995177, "wait_s": 0.6006279369994445, "readback_s": 0.14430897899910633, "segment_ms": 400, "settle_ms": 200}}
+{"t": 1797963094.2695022, "event": "gripper", "mode": "hardware", "config_sha256": "2b363e65b7fddeef5492b4990bd724507810e214f6f9844d7ef7403160885aab", "speed": 20.0, "action": "grip", "command": 133, "readback": 29, "at": 1797963094.269313, "holding": false, "result": "not_closed"}
+{"t": 1797963094.2736144, "event": "speed", "mode": "hardware", "config_sha256": "2b363e65b7fddeef5492b4990bd724507810e214f6f9844d7ef7403160885aab", "speed": 20.0, "by": "flow-execute-7c9b4b"}
+{"t": 1797963094.298889, "event": "stop_future_commands", "mode": "hardware", "config_sha256": "2b363e65b7fddeef5492b4990bd724507810e214f6f9844d7ef7403160885aab", "speed": 20.0}
