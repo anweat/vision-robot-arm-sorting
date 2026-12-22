@@ -1,0 +1,146 @@
+{
+  "start": [
+    90,
+    183,
+    -6,
+    -3,
+    92,
+    -3
+  ],
+  "static_step_deg": 5,
+  "gate": false,
+  "default_speed_deg_s": 20,
+  "runtime_step_deg": 8.0,
+  "course_first_step": {
+    "1": [
+      85,
+      95
+    ],
+    "2": [
+      178,
+      180
+    ],
+    "3": null,
+    "4": [
+      0,
+      2
+    ],
+    "5": [
+      90,
+      97
+    ],
+    "6": [
+      0,
+      2
+    ]
+  },
+  "soft_first_step": {
+    "1": [
+      85,
+      95
+    ],
+    "2": null,
+    "3": null,
+    "4": null,
+    "5": [
+      95,
+      97
+    ],
+    "6": null
+  },
+  "routes": {
+    "direct_preview": {
+      "segments": 16,
+      "samples": 493,
+      "first_step_deg": 8,
+      "max_step_deg": 8,
+      "outside_course_segments": 16,
+      "minimum": {
+        "keepout_mm": 59.2629,
+        "platform_mesh_mm": 12.1203,
+        "fingers_table_mm": 175.5284,
+        "links_table_mm": 67.36
+      },
+      "simulated_final_gate": true,
+      "reject": true
+    },
+    "direct_controller": {
+      "segments": 15,
+      "samples": 493,
+      "first_step_deg": 11,
+      "max_step_deg": 11,
+      "outside_course_segments": 15,
+      "minimum": {
+        "keepout_mm": 59.2629,
+        "platform_mesh_mm": 12.1203,
+        "fingers_table_mm": 175.5284,
+        "links_table_mm": 67.36
+      },
+      "simulated_final_gate": true,
+      "reject": true,
+      "sim_confirmed_segments": 15
+    },
+    "observe_preview": {
+      "segments": 20,
+      "samples": 613,
+      "first_step_deg": 8,
+      "max_step_deg": 8,
+      "outside_course_segments": 20,
+      "minimum": {
+        "keepout_mm": 18.3092,
+        "platform_mesh_mm": 12.1203,
+        "fingers_table_mm": 80.9861,
+        "links_table_mm": 67.36
+      },
+      "simulated_final_gate": true,
+      "reject": true
+    },
+    "observe_controller": {
+      "segments": 20,
+      "samples": 613,
+      "first_step_deg": 11,
+      "max_step_deg": 11,
+      "outside_course_segments": 20,
+      "minimum": {
+        "keepout_mm": 18.3092,
+        "platform_mesh_mm": 12.1203,
+        "fingers_table_mm": 80.9861,
+        "links_table_mm": 67.36
+      },
+      "simulated_final_gate": true,
+      "reject": true,
+      "sim_confirmed_segments": 20
+    },
+    "upright_preview": {
+      "segments": 19,
+      "samples": 585,
+      "first_step_deg": 8,
+      "max_step_deg": 8,
+      "outside_course_segments": 19,
+      "minimum": {
+        "keepout_mm": 59.2629,
+        "platform_mesh_mm": 12.1203,
+        "fingers_table_mm": 175.5284,
+        "links_table_mm": 67.36
+      },
+      "simulated_final_gate": true,
+      "reject": true
+    },
+    "upright_controller": {
+      "segments": 19,
+      "samples": 597,
+      "first_step_deg": 11,
+      "max_step_deg": 11,
+      "outside_course_segments": 19,
+      "minimum": {
+        "keepout_mm": 59.2629,
+        "platform_mesh_mm": 12.1203,
+        "fingers_table_mm": 175.5284,
+        "links_table_mm": 67.36
+      },
+      "simulated_final_gate": true,
+      "reject": true,
+      "sim_confirmed_segments": 19
+    }
+  }
+}
