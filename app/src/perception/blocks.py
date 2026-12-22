@@ -560,7 +560,7 @@ def located(scene: dict, tuning, found: BinSet | None = None, apply_yaw: bool = 
     else:
         ox, oy = PC.map_placement()
         spread = 0.0
-        placed_by = f"map placement ({PC.MAP_NAME}, touch calibration)"
+        placed_by = f"map placement ({PC.map_name()}, touch calibration)"
     yaw = math.radians(reg.get("yaw_deg", 0.0)) if apply_yaw and reg.get("views") else 0.0
     c, s = math.cos(yaw), math.sin(yaw)
     sigma = math.hypot(float(t.errors["target_xy_m"]), spread)

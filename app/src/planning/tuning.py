@@ -1,11 +1,15 @@
 """Scene errors, clearances, trims and search settings (config/planning_tuning.json), separate from the model.
 
-    t = tuning.load()                                   # the file (or $ARM_PLANNING_TUNING)
+    t = tuning.load()                                   # config/planning_tuning.json (or the site layer's file)
     t = tuning.load(overrides={"errors": {"target_xy_m": 0.006}, "trims": {"j5_trim_deg": -2}})
     t.neighbour()  t.target_open(0.03)  t.table_z ...   # the clearances the checks use
 
 Errors widen clearances: `combine` "sum" adds every error that applies (worst case), "rss" adds their
 root-sum-square. A collision map's own per-object sigma_xy_m replaces obstacle_xy_m when larger.
+
+Which file is the tuning: `params.compute` (default `config/planning_tuning.json`, the site file or this run's
+`tuning=` over it); a command line that used to point `ARM_PLANNING_TUNING` somewhere calls
+`compute.use(tuning=...)` instead (doc 55 参2).
 """
 
 from __future__ import annotations
@@ -13,9 +17,10 @@ from __future__ import annotations
 import copy
 import json
 import math
-import os
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from params import compute
 
 from . import config as C
 
@@ -120,7 +125,7 @@ class Tuning:
 
 
 def load(path: str | Path | None = None, overrides: dict | None = None) -> Tuning:
-    p = Path(path or os.environ.get("ARM_PLANNING_TUNING") or PATH)
+    p = Path(path) if path else compute.tuning_path()
     raw = json.loads(p.read_text(encoding="utf-8"))
     if overrides:
         raw = _merge(raw, overrides)

@@ -7,13 +7,13 @@ All clearances come from the World's Tuning (scene errors included); vectorized 
 
 from __future__ import annotations
 
-import os
-
 import math
 from dataclasses import dataclass, field
 from typing import Sequence
 
 import numpy as np
+
+from params import compute
 
 from . import body as B
 from . import config as C
@@ -113,7 +113,7 @@ def pose_check(w: World, q5: Sequence[float], delta: float, held=None, *, target
     m = t.map
     obstacles, name = w.cmap.clearance(pts, t.table_z, t.neighbour() + pad, t.obstacle_dz(), w.exclude,
                                        m.get("unknown_top_m"), m.get("out_of_map_free", True))
-    if os.environ.get("COLL_DEBUG") and name and obstacles < 0:
+    if compute.debug("collision") and name and obstacles < 0:
         try:
             g, lab = w.cmap.grown(t.neighbour() + pad, t.obstacle_dz(), w.exclude,
                                   t.map.get("unknown_top_m"))

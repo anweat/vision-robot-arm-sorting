@@ -1,11 +1,12 @@
-"""Parameters in three layers (doc 55 参1): defaults → site → run."""
+"""Parameters in three layers (doc 55 参1): defaults → site → run; the site layer itself (参3)."""
 import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+APP = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(APP / "src"))
 
 from params import Params   # noqa: E402
 
@@ -71,6 +72,64 @@ class HashTest(unittest.TestCase):
 
     def test_a_different_value_hashes_differently(self):
         self.assertNotEqual(Params(defaults={"x": 1}).hash(), Params(defaults={"x": 2}).hash())
+
+
+class SiteFileTest(unittest.TestCase):
+    """参3: the site layer holds this arm's values, each with its reason, and nothing else carries them."""
+
+    def test_every_site_entry_carries_its_value_reason_date_and_status(self):
+        tree = json.loads((APP / "config" / "site" / "lab.json").read_text(encoding="utf-8"))
+        leaves = []
+
+        def walk(node, key):
+            if isinstance(node, dict) and "value" in node:
+                leaves.append((key, node))
+            elif isinstance(node, dict):
+                for k, v in node.items():
+                    if not k.startswith("_"):
+                        walk(v, f"{key}.{k}" if key else k)
+
+        walk(tree, "")
+        self.assertTrue(leaves)
+        for key, node in leaves:
+            self.assertLessEqual(set(node), {"value", "note", "date", "status"}, key)
+            self.assertTrue(node.get("note"), key)
+            self.assertRegex(node.get("date", ""), r"^\d{4}-\d{2}-\d{2}$", key)
+            self.assertTrue(node.get("status"), key)
+
+    def test_the_j5_range_is_decided_by_the_site_file(self):
+        from params import compute
+        compute.use()
+        self.assertEqual(compute.j5_verified(), (90.0, 175.0))
+        self.assertEqual(compute.current().explain("machine.j5_verified_deg")["layer"], "site")
+
+    def test_the_two_places_that_had_their_own_number_read_the_same_one(self):
+        from hardware import motion as MO
+        from planning import config as C
+        from params import compute
+        self.assertEqual(tuple(MO.REACH[5]), C.J5_VERIFIED)
+        self.assertEqual(tuple(MO.REACH[5]), compute.j5_verified())
+
+
+class SiteDeployTest(unittest.TestCase):
+    """参3: a redeploy keeps the board's site parameters, and the board check reports them."""
+
+    def test_both_deploy_scripts_put_the_board_site_copy_back(self):
+        for name in ("deploy.sh", "hardware_deploy.sh"):
+            text = (APP / "scripts" / name).read_text(encoding="utf-8")
+            self.assertIn("config/site", text, name)
+            self.assertIn("site.keep", text, name)
+
+    def test_board_check_reports_the_hashes_both_sides_compare(self):
+        sys.path.insert(0, str(APP / "scripts"))
+        try:
+            import board_check
+        finally:
+            sys.path.remove(str(APP / "scripts"))
+        got = board_check.params_report()
+        self.assertEqual(set(got["files"]), set(board_check.PARAM_FILES))
+        self.assertTrue(got["files"]["config/site/lab.json"])
+        self.assertEqual(got["j5_verified_deg"], [90.0, 175.0])
 
 
 if __name__ == "__main__":

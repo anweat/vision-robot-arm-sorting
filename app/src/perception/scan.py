@@ -77,7 +77,7 @@ SCANS = Memory(8)            # registrations and scenes, per set of views
 
 class Scan:
     """`run`: a folder with views.json and its pictures; or `views` ({image: BGR array, readback, ...}) themselves.
-    `table`: the printed map, else the one ARM_MAP names."""
+    `table`: the printed map, else the one this run works on (params.compute, doc 55 参2)."""
 
     def __init__(self, run: Path | None = None, views: list[dict] | None = None, table: TableMap | None = None):
         if views is None:

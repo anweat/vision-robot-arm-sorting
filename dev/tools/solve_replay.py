@@ -8,7 +8,7 @@ how long each took. Nothing moves and the scans are copied, not written to.
 Per scan: locate (blocks and bins), the collision map, a plan for every block (into its bin with --bins, else back where
 it stood), look poses for the first blocks, the stacked-block scene and the height views it asks for. --compare prints
 the largest difference of each kind and exits 1 when any is above the limits of docs/current/54 section 3.6.
-ARM_MAP must name the sheet the scans were taken on.
+--map (or ARM_MAP) must name the sheet the scans were taken on; without either, the computing parameters' sheet is used.
 """
 from __future__ import annotations
 
@@ -167,6 +167,9 @@ def main(argv=None) -> int:
     p.add_argument("--out", type=Path)
     p.add_argument("--bins")
     p.add_argument("--looks", type=int, default=2)
+    p.add_argument("--map", default=os.environ.get("ARM_MAP"),
+                   help="printed map the scans were taken on (default: ARM_MAP, else the site file, else "
+                        "motion_planning.json's map)")
     p.add_argument("--compare", nargs=2, type=Path)
     p.add_argument("--freeze-detections", type=Path,
                    help="copy the scans under this directory and write each view's detections")
@@ -178,7 +181,10 @@ def main(argv=None) -> int:
     if a.compare:
         return 0 if compare(*(json.loads(f.read_text()) for f in a.compare)) else 1
     scans = a.scans or sorted(f.parent for f in (ROOT / "data" / "runs" / "pipeline").glob("*/views.json"))
-    res = dict(node=platform.node(), map=os.environ.get("ARM_MAP"), bins=a.bins, scans={})
+    sys.path[:0] = [str(APP / "src")] if str(APP / "src") not in sys.path else []
+    from params import compute
+    compute.use(map=a.map)
+    res = dict(node=platform.node(), map=compute.map_name(), bins=a.bins, scans={})
     with tempfile.TemporaryDirectory() as tmp:
         for s in scans:
             r = res["scans"][s.name] = replay(s, Path(tmp), a.bins, a.looks)
