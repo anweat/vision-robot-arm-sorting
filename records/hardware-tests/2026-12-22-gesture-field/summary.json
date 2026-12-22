@@ -9,7 +9,8 @@
     "high_conf": 0,
     "high_conf_by_label": {},
     "max_conf": 0.3732,
-    "correct_above_threshold": null
+    "correct_above_threshold": null,
+    "valid_for_accuracy": true
   },
   "ok": {
     "file": "gesture-sample-ok-attempt1.jsonl",
@@ -26,7 +27,9 @@
       "fist": 9
     },
     "max_conf": 0.8564,
-    "correct_above_threshold": null
+    "correct_above_threshold": null,
+    "valid_for_accuracy": false,
+    "invalid_reason": "用户反馈第一次尝试姿势或位置可能不对"
   },
   "ok2": {
     "file": "gesture-sample-ok.jsonl",
@@ -39,7 +42,8 @@
       "ok": 48
     },
     "max_conf": 0.9999,
-    "correct_above_threshold": null
+    "correct_above_threshold": null,
+    "valid_for_accuracy": true
   },
   "palm": {
     "file": "gesture-sample-palm.jsonl",
@@ -52,7 +56,8 @@
       "palm": 36
     },
     "max_conf": 0.991,
-    "correct_above_threshold": null
+    "correct_above_threshold": null,
+    "valid_for_accuracy": true
   },
   "fist": {
     "file": "gesture-sample-fist.jsonl",
@@ -65,7 +70,9 @@
       "like": 36
     },
     "max_conf": 0.9975,
-    "correct_above_threshold": null
+    "correct_above_threshold": null,
+    "valid_for_accuracy": false,
+    "invalid_reason": "用户事后确认展示失误"
   },
   "like": {
     "file": "gesture-sample-like.jsonl",
@@ -79,7 +86,8 @@
       "like": 1
     },
     "max_conf": 0.6363,
-    "correct_above_threshold": null
+    "correct_above_threshold": null,
+    "valid_for_accuracy": true
   },
   "fist_repeat": {
     "file": "gesture-sample-fist-repeat.jsonl",
@@ -92,7 +100,9 @@
       "like": 32
     },
     "max_conf": 0.8971,
-    "correct_above_threshold": null
+    "correct_above_threshold": null,
+    "valid_for_accuracy": false,
+    "invalid_reason": "用户事后确认展示失误（前两次握拳）"
   },
   "fist_other_hand": {
     "file": "gesture-sample-fist-other-hand.jsonl",
@@ -108,6 +118,7 @@
       "like": 2
     },
     "max_conf": 0.979,
-    "correct_above_threshold": null
+    "correct_above_threshold": null,
+    "valid_for_accuracy": true
   }
 }
