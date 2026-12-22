@@ -1,0 +1,12 @@
+=== python312 imports of deployed compute modules ===
+onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+imports_ok cv2 4.11.0 numpy 1.26.4 ort 1.32.0
+import_rc=0
+=== venv files ===
+drwxr-xr-x 6 root root 4096 Dec 22 16:19 /root/arm-app/python312
+drwxr-xr-x 5 root root 4096 Dec 22 17:15 /root/arm-app/venv312
+drwxr-xr-x 2 root root 4096 Dec 22 17:15 /root/arm-app/wheels
+d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3  flatbuffers-26.12.11-py3-none-any.whl
+9fad7dcb1aac3c7f0584a5a8133e3a43eeb2fe127f47e3632d43d677c66c102b  numpy-1.26.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+e36c187006e7a7c8b8d6d57f1a209dd63f52430dca6c282b177718ad6b841054  onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_aarch64.whl
+2026-12-22T17:17:39+00:00

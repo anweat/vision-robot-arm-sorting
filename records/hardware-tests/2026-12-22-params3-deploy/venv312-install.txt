@@ -1,0 +1,33 @@
+=== date ===
+2026-12-22T17:15:50+00:00
+copy_rc=0
+Python 3.12.10
+py_rc=0
+venv_rc=0
+Python 3.12.10
+venv_py_rc=0
+pip 25.0.1 from /root/arm-app/venv312/lib/python3.12/site-packages/pip (python 3.12)
+pip_rc=0
+=== offline wheel install ===
+Looking in links: /root/arm-app/wheels
+Processing /root/arm-app/wheels/numpy-1.26.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+Processing /root/arm-app/wheels/opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+Processing /root/arm-app/wheels/scipy-1.17.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl
+Processing /root/arm-app/wheels/pyyaml-6.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl
+Processing /root/arm-app/wheels/onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_aarch64.whl
+Processing /root/arm-app/wheels/flatbuffers-26.12.11-py3-none-any.whl
+Processing /root/arm-app/wheels/packaging-26.4-py3-none-any.whl
+Processing /root/arm-app/wheels/protobuf-7.37.0-cp310-abi3-manylinux2014_aarch64.whl
+Installing collected packages: flatbuffers, PyYAML, protobuf, packaging, numpy, scipy, opencv-python-headless, onnxruntime
+Successfully installed PyYAML-6.0.4 flatbuffers-26.12.11 numpy-1.26.4 onnxruntime-1.32.0 opencv-python-headless-4.11.0.86 packaging-26.4 protobuf-7.37.0 scipy-1.17.1
+install_rc=0
+=== verify ===
+onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+python 3.12.10
+opencv 4.11.0 numpy 1.26.4 scipy 1.17.1 yaml 6.0.4 ort 1.32.0
+ArucoDetector True True
+verify_rc=0
+94M	/root/arm-app/python312
+362M	/root/arm-app/venv312
+/dev/root        48G   23G   24G  50% /
+2026-12-22T17:16:56+00:00

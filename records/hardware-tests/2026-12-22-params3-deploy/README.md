@@ -61,6 +61,12 @@
 
 ## 4. 遗留
 
-1. **常驻计算环境尚未切换**：板上 `/root/arm-app` 仍只有旧的 `venv-vision`（硬件服务本次报 OpenCV 4.10.0 / NumPy 1.24.2），没有把 3.12.10 + OpenCV 4.11.0.86 的隔离环境落成常驻部署环境，也没有把 4.11 的 aarch64 wheel 放进 `/root/arm-app/wheels/` 并记 sha256。`board_up.sh`、`hardware_up.sh` 仍用 `venv-vision`。按 55 §4.2，正式部署环境切换和版本登记还要做；版本变化后先重跑板1。本次参3核对不把它记为已完成。
+1. **常驻计算环境已备好但尚未切换**：2026-12-22 已把 3.12 的 aarch64 wheel 存进 `/root/arm-app/wheels/` 并写 sha256，已建 `/root/arm-app/venv312` 并离线安装、验证导入（见 §5）。但 `board_up.sh`、`hardware_up.sh` 仍指向 `venv-vision`（本次硬件服务报 OpenCV 4.10.0 / NumPy 1.24.2），脚本接线和“哪些服务改用 venv312”尚未决定；硬件服务使用课程环境的 Arm_Lib，切换不能只改解释器路径。按 55 §4.2，正式切换后需要重跑板1；本次参3核对不把“已切换”记为完成。
 2. **Windows 工作树的 CRLF 问题**：见 §2；需要代码侧决定是否加 `.gitattributes` 或改部署打包方式，使从 Windows 部署也不会把 `.sh` 写成 CRLF，且两侧哈希比较有统一口径。
 3. 本次未运行 `board_up.sh` 的相机/控制台/网关全链路，未动臂，未做板2/板4实机验收。
+
+## 5. 常驻运行时准备（2026-12-22 17:15，未切换）
+
+- `/root/arm-app/wheels/` 新增 8 个适用于 Python 3.12 的 aarch64 wheel：`opencv-python-headless 4.11.0.86`、`numpy 1.26.4`、`scipy 1.17.1`、`PyYAML 6.0.4`、`onnxruntime 1.32.0`、`flatbuffers 26.12.11`、`packaging 26.4`、`protobuf 7.37.0`；原有 OpenCV 4.10.0.84 wheel 保留。清单与哈希见 [python312-wheels.sha256](python312-wheels.sha256)，板上 `sha256sum -c` 全部 OK（[wheels-upload.txt](wheels-upload.txt)）。
+- 把隔离测试用的独立 Python 3.12.10 复制到 `/root/arm-app/python312`，并创建 `/root/arm-app/venv312`；在 `--no-index --find-links /root/arm-app/wheels` 下安装上述 wheel，导入验证 `cv2 4.11.0`、`numpy 1.26.4`、`scipy 1.17.1`、`onnxruntime 1.32.0`，且 `cv2.aruco.ArucoDetector` / `DetectorParameters` 存在；从 `/root/arm-app` 可导入 `planning`、`perception`、`solve`、`params.compute`、`flow.capabilities`。见 [venv312-install.txt](venv312-install.txt)、[venv312-imports.txt](venv312-imports.txt)。
+- **尚未接到任何启动脚本**：`/root/arm-app/scripts/board_up.sh` 仍定义 `VPY=/root/arm-app/venv-vision/bin/python`（控制台与网关共用），`hardware_up.sh` 默认 `ARM_PYTHON=/root/arm-app/venv-vision/bin/python`。另外 `app/scripts/board_up.sh` 在 PR #26 还有未合并改动，所以本次先只准备环境，不在板侧改启动脚本。
