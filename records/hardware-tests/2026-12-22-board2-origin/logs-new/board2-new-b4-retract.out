@@ -1,0 +1,8 @@
+=== state before ===
+{"t": 1797966311.93582, "readback_deg": [113, 24, 50, 64, 90, 132], "observed_at": 1797966311.6432323, "command_deg": [113, 25, 50, 64, 90, 133], "moving": false, "run": null, "lease": null, "grip": {"action": "grip", "command": 133, "readback": 132, "at": 1797966303.4687824, "holding": false, "result": "empty"}, "error": null}
+open done None
+state {'t': 1797966313.1104345, 'readback_deg': [113, 24, 50, 64, 90, 29], 'observed_at': 1797966313.094614, 'command_deg': [113, 25, 50, 64, 90, 30], 'moving': False, 'run': None, 'lease': 'board2-empty-retract-854c67', 'grip': {'action': 'open', 'command': 30, 'readback': 29, 'at': 1797966313.099093, 'holding': False, 'result': None}, 'error': None}
+hover done None
+transit done None
+final {'t': 1797966321.1748013, 'readback_deg': [116, 105, 5, 2, 90, 29], 'observed_at': 1797966321.1441731, 'command_deg': [117, 105, 5, 1, 91, 30], 'moving': False, 'run': None, 'lease': None, 'grip': {'action': 'open', 'command': 30, 'readback': 29, 'at': 1797966313.099093, 'holding': False, 'result': None}, 'error': None}
+2026-12-22T19:05:21+00:00

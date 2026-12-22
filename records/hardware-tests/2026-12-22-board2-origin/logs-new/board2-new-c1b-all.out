@@ -1,0 +1,95 @@
+=== before ===
+2026-12-22T18:50:22+00:00
+{"t": 1797965422.6338549, "readback_deg": [117, 105, 5, 1, 91, 29], "observed_at": 1797965422.2278938, "command_deg": [118, 106, 5, 0, 92, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "open", "command": 30, "readback": 29, "at": 1797965336.7928596, "holding": false, "result": null}, "error": null}
+map_rc=0
+plan_rc=0
+{
+ "ok": true,
+ "steps": [
+  "pick:to hover [90, 45, 63, 12, 94, 30]",
+  "pick:open [90, 45, 63, 12, 94, 30]",
+  "pick:descend [90, 48, 36, 36, 94, 30]",
+  "pick:grip [90, 48, 36, 36, 94, 133]",
+  "pick:lift [90, 45, 63, 12, 94, 133]",
+  "place:carry [90, 43, 68, 9, 94, 133]",
+  "place:lower [90, 48, 38, 34, 94, 133]",
+  "place:release [90, 48, 38, 34, 94, 30]",
+  "place:back off [90, 43, 68, 9, 94, 30]",
+  "transit:transit [117, 105, 5, 1, 91, 30]"
+ ],
+ "reasons": []
+}
+session: /root/arm-app/data/flow/board2-new-after-c1fail-184913
+
+plan_ok=1
+exec_cli_rc=0
+END {'t': 1797965458.762, 'event': 'end', 'backend': 'hardware', 'steps': 10, 'done': 10, 'ok': True, 'stopped': None, 'phases': None, 'motion': 'steps'}
+GRIPSTEP 1 open None [90.0, 45.0, 62.0, 12.0, 93.0, 29.0] None
+GRIPSTEP 3 grip holding [90.0, 48.0, 36.0, 36.0, 93.0, 129.0] None
+GRIPSTEP 7 release None [90.0, 47.0, 38.0, 34.0, 93.0, 29.0] None
+exec_ok=1
+after_session=data/flow/board2-new-after-c1b-185059
+scan_rc=0
+scan on the real arm (http://127.0.0.1:8766). Is the area around the arm clear and someone on site? [yes/no] {
+ "scan_dir": "/root/arm-app/data/flow/board2-new-after-c1b-185059/scan",
+ "hardware": "http://127.0.0.1:8766",
+ "views": 8,
+ "refine_views": 0,
+ "observe": "field",
+ "bin_views": false
+}
+session: /root/arm-app/data/flow/board2-new-after-c1b-185059
+
+locate_rc=0
+{
+ "objects": [
+  {
+   "name": "b1",
+   "kind": "block",
+   "class": "other",
+   "centre_m": [
+    0.0706,
+    0.2368
+   ],
+   "yaw_deg": -15.2,
+   "sigma_xy_m": 0.0058
+  },
+  {
+   "name": "b2",
+   "kind": "block",
+   "class": "kitchen",
+   "centre_m": [
+    -0.0041,
+    0.2284
+   ],
+   "yaw_deg": 4.2,
+   "sigma_xy_m": 0.0058
+  },
+  {
+   "name": "b3",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    -0.1079,
+    0.2452
+   ],
+   "yaw_deg": -13.3,
+   "sigma_xy_m": 0.0058
+  },
+  {
+   "name": "b4",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    -0.0669,
+    0.2433
+   ],
+   "yaw_deg": 3.0,
+   "sigma_xy_m": 0.0058
+  }
+ ],
+ "placed_by": "scan registration"
+}
+session: /root/arm-app/data/flow/board2-new-after-c1b-185059
+after_path=/root/arm-app/data/flow/board2-new-after-c1b-185059
+2026-12-22T18:51:40+00:00

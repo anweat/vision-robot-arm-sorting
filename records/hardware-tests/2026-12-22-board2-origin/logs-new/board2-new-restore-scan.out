@@ -1,0 +1,16 @@
+state {"t": 1797966233.443935, "readback_deg": [117, 106, 5, 1, 91, 29], "observed_at": 1797966233.2769873, "command_deg": [118, 106, 5, 0, 92, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "open", "command": 30, "readback": 29, "at": 1797965618.7235956, "holding": false, "result": null}, "error": null}
+
+scan_rc=0
+scan on the real arm (http://127.0.0.1:8766). Is the area around the arm clear and someone on site? [yes/no] {
+ "scan_dir": "/root/arm-app/data/flow/board2-new-after-restore-190353/scan",
+ "hardware": "http://127.0.0.1:8766",
+ "views": 8,
+ "refine_vi
+locate_rc=0
+REG [-0.08, 6.97, -1.15] 4.5 [-0.42, 8.14, -1.15]
+OBJ b1 other [0.0897, 0.2395] -16.3 5
+OBJ b2 hazardous [-0.0321, 0.1868] -5.5 5
+OBJ b3 kitchen [0.0109, 0.2307] 3.2 5
+OBJ b4 None [-0.1148, 0.2647] -12.0 None
+session_path=/root/arm-app/data/flow/board2-new-after-restore-190353
+2026-12-22T19:04:33+00:00

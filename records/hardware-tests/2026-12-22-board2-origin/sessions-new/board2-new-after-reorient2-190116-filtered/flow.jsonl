@@ -1,0 +1,12 @@
+{"t": 1797966107.975, "event": "scan", "scan_dir": "/root/arm-app/data/flow/board2-new-after-reorient2-190116/scan", "hardware": "http://127.0.0.1:8766", "views": 8, "refine_views": 0, "observe": "field", "bin_views": false}
+{"t": 1797966107.975, "event": "phase_timing", "phase": "scan", "seconds": 30.418358, "ok": true, "session": "/root/arm-app/data/flow/board2-new-after-reorient2-190116", "details": {}}
+{"t": 1797966117.818, "event": "locate", "scan_dir": "/root/arm-app/data/flow/board2-new-after-reorient2-190116/scan", "blocks": 5, "bins": 0, "placed_by": "scan registration"}
+{"t": 1797966117.819, "event": "phase_timing", "phase": "locate", "seconds": 8.983537, "ok": true, "session": "/root/arm-app/data/flow/board2-new-after-reorient2-190116", "details": {}}
+{"t": 1797966131.134, "event": "map", "objects": 5, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1797966131.134, "event": "phase_timing", "phase": "map", "seconds": 0.167021, "ok": true, "session": "/root/arm-app/data/flow/board2-new-after-reorient2-190116", "details": {}}
+{"t": 1797966138.66, "event": "plan", "ok": false, "steps": 5, "pick": "b2", "to": {"table_m": [-0.0907, 0.2406], "yaw_deg": null}, "reasons": ["[pipeline] grasp 0 (pitch 141 J5 270.0): place: [touching] pitch 141 J5 270.0: release pose: gripper hits b5", "[pipeline] grasp 1 (pitch 136 J5 270.0): place: [touching] pitch 136 J5 270.0: release pose: gripper hits b5", "[pipeline] grasp 2 (pitch 131 J5 270.0): place: [touching] pitch 131 J5 270.0: release pose: gripper hits b5"]}
+{"t": 1797966138.661, "event": "phase_timing", "phase": "plan", "seconds": 6.677631, "ok": false, "session": "/root/arm-app/data/flow/board2-new-after-reorient2-190116", "details": {"pick_s": 6.362283826999828, "place_s": 0.24147620799999459, "place_attempts": 4}}
+{"t": 1797966146.056, "event": "map", "objects": 3, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1797966146.057, "event": "phase_timing", "phase": "map", "seconds": 0.162849, "ok": true, "session": "/root/arm-app/data/flow/board2-new-after-reorient2-190116-filtered", "details": {}}
+{"t": 1797966149.114, "event": "plan", "ok": true, "steps": 10, "pick": "b2", "to": {"table_m": [-0.0907, 0.2406], "yaw_deg": null}, "reasons": []}
+{"t": 1797966149.115, "event": "phase_timing", "phase": "plan", "seconds": 2.158973, "ok": true, "session": "/root/arm-app/data/flow/board2-new-after-reorient2-190116-filtered", "details": {"pick_s": 1.7022311020000416, "place_s": 0.24902454100015348, "place_attempts": 1}}

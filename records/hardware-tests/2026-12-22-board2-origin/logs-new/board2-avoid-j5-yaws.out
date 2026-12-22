@@ -1,0 +1,30 @@
+=== yaw 0 ===
+ok True
+pick True j5 254.5 pitch 152 aligned True reasons0 ['pitch 167 J5 270.0 open: pads +0 mm: fingertips too near the table; no IK', 'pitch 167 J5 270.0 narrow: pads +0 mm: fingertips too near the table; no IK']
+place True j5 261.0 pitch 152 aligned None reasons0 ['[full] pitch 157 J5 173.0: the block would come down 37 deg off level', '[full] pitch 162 J5 90: the block would come down 45 deg off level']
+transit True j5 None pitch None aligned None reasons0 []
+top []
+=== yaw -30 ===
+ok True
+pick True j5 255.5 pitch 157 aligned True reasons0 ['pitch 167 J5 270.0 narrow: pads +0 mm: fingertips too near the table; no IK', 'pitch 167 J5 270.0 tight: pads +0 mm: fingertips too near the table; no IK']
+place True j5 229.5 pitch 157 aligned None reasons0 ['[full] pitch 152 J5 90: the block would land 38 deg off the requested yaw (J5 90-270)', '[full] pitch 162 J5 143.5: the block would come down 36 deg off level']
+transit True j5 None pitch None aligned None reasons0 []
+top []
+=== yaw 30 ===
+ok True
+pick True j5 90 pitch 152 aligned False reasons0 ['pitch 167 J5 90 open: pads +0 mm: fingertips too near the table; no IK', 'pitch 167 J5 90 narrow: pads +0 mm: fingertips too near the table; no IK']
+place True j5 114.5 pitch 152 aligned None reasons0 ['[full] pitch 162 J5 113.0: the fingers cannot open there without touching something (down to 38 mm)', '[full] pitch 162 J5 201.0: the block would come down 38 deg off level']
+transit True j5 None pitch None aligned None reasons0 []
+top []
+=== yaw 90 ===
+ok True
+pick True j5 254.5 pitch 152 aligned True reasons0 ['pitch 167 J5 270.0 open: pads +0 mm: fingertips too near the table; no IK', 'pitch 167 J5 270.0 narrow: pads +0 mm: fingertips too near the table; no IK']
+place True j5 261.0 pitch 152 aligned None reasons0 ['[full] pitch 157 J5 173.0: the block would come down 37 deg off level', '[full] pitch 162 J5 90: the block would come down 45 deg off level']
+transit True j5 None pitch None aligned None reasons0 []
+top []
+=== yaw -15 ===
+ok True
+pick True j5 254.5 pitch 152 aligned True reasons0 ['pitch 167 J5 270.0 open: pads +0 mm: fingertips too near the table; no IK', 'pitch 167 J5 270.0 narrow: pads +0 mm: fingertips too near the table; no IK']
+place True j5 244.0 pitch 152 aligned None reasons0 ['[full] pitch 157 J5 90: the block would land 23 deg off the requested yaw (J5 90-270)', '[full] pitch 162 J5 158.0: the block would come down 38 deg off level']
+transit True j5 None pitch None aligned None reasons0 []
+top []

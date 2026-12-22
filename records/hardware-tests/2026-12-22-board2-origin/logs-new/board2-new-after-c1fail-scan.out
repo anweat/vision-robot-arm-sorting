@@ -1,0 +1,64 @@
+scan_rc=0
+scan on the real arm (http://127.0.0.1:8766). Is the area around the arm clear and someone on site? [yes/no] {
+ "scan_dir": "/root/arm-app/data/flow/board2-new-after-c1fail-184913/scan",
+ "hardware": "http://127.0.0.1:8766",
+ "views": 8,
+ "refine_views": 0,
+ "observe": "field",
+ "bin_views": false
+}
+session: /root/arm-app/data/flow/board2-new-after-c1fail-184913
+
+locate_rc=0
+{
+ "objects": [
+  {
+   "name": "b1",
+   "kind": "block",
+   "class": "other",
+   "centre_m": [
+    0.0704,
+    0.2367
+   ],
+   "yaw_deg": -14.8,
+   "sigma_xy_m": 0.0059
+  },
+  {
+   "name": "b2",
+   "kind": "block",
+   "class": "kitchen",
+   "centre_m": [
+    -0.0005,
+    0.2271
+   ],
+   "yaw_deg": 2.2,
+   "sigma_xy_m": 0.0059
+  },
+  {
+   "name": "b3",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    -0.1087,
+    0.2468
+   ],
+   "yaw_deg": -14.0,
+   "sigma_xy_m": 0.0059
+  },
+  {
+   "name": "b4",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    0.103,
+    0.1907
+   ],
+   "yaw_deg": 0.0,
+   "sigma_xy_m": 0.0059
+  }
+ ],
+ "placed_by": "scan registration"
+}
+session: /root/arm-app/data/flow/board2-new-after-c1fail-184913
+session_path=/root/arm-app/data/flow/board2-new-after-c1fail-184913
+2026-12-22T18:49:54+00:00

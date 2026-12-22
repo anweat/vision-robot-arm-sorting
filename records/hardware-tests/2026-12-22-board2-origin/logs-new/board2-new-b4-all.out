@@ -1,0 +1,44 @@
+before 2026-12-22T19:04:45+00:00
+{"t": 1797966285.8422549, "readback_deg": [117, 105, 5, 1, 91, 29], "observed_at": 1797966285.73275, "command_deg": [118, 106, 5, 0, 92, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "open", "command": 30, "readback": 29, "at": 1797965618.7235956, "holding": false, "result": null}, "error": null}
+map_rc=0
+{
+ "objects": [
+  "b1",
+  "b2",
+  "b3",
+  "b4"
+ ],
+ "shape": [
+  184,
+  240
+ ],
+ "file": "/root/arm-app/data/flow/board2-new-after-restore-190353/collision_map.json"
+}
+session: /root/arm-app/data/flow/board2-new-after-restore-190353
+
+plan_rc=0
+{
+ "ok": true,
+ "steps": [
+  "pick:to hover [113, 29, 64, 46, 90, 30]",
+  "pick:open [113, 29, 64, 46, 90, 30]",
+  "pick:descend [113, 25, 50, 64, 90, 30]",
+  "pick:grip [113, 25, 50, 64, 90, 133]",
+  "pick:lift [113, 29, 64, 46, 90, 133]",
+  "place:carry [113, 29, 67, 44, 90, 133]",
+  "place:lower [113, 26, 51, 62, 90, 133]",
+  "place:release [113, 26, 51, 62, 90, 30]",
+  "place:back off [113, 29, 67, 44, 90, 30]",
+  "transit:transit [117, 105, 5, 1, 91, 30]"
+ ],
+ "reasons": []
+}
+session: /root/arm-app/data/flow/board2-new-after-restore-190353
+
+J5 [90, 90, 90, 90, 90, 90, 90, 90, 90, 91]
+limits_ok=YES
+exec_cli_rc=0
+END {'t': 1797966303.509, 'event': 'end', 'backend': 'hardware', 'steps': 10, 'done': 3, 'ok': False, 'stopped': "step 3 grip: grip reads 'empty', not holding", 'phases': None, 'motion': 'steps'}
+GRIPSTEP 1 open None [113.0, 28.0, 63.0, 46.0, 90.0, 29.0] None
+GRIPSTEP 3 grip empty [113.0, 24.0, 50.0, 64.0, 90.0, 132.0] grip reads 'empty', not holding
+exec_ok=0

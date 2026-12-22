@@ -1,0 +1,102 @@
+=== before ===
+2026-12-22T18:46:42+00:00
+{"t": 1797965202.3934171, "readback_deg": [117, 106, 5, 1, 91, 29], "observed_at": 1797965202.1821547, "command_deg": [118, 106, 5, 0, 92, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "open", "command": 30, "readback": 29, "at": 1797965142.0708692, "holding": false, "result": null}, "error": null}
+map_rc=0
+plan_rc=0
+{
+ "ok": true,
+ "steps": [
+  "pick:to hover [73, 37, 63, 22, 90, 30]",
+  "pick:open [73, 37, 63, 22, 90, 95]",
+  "pick:descend [73, 39, 50, 34, 90, 95]",
+  "pick:grip [73, 39, 50, 34, 90, 133]",
+  "pick:lift [73, 37, 63, 22, 90, 133]",
+  "place:carry [73, 36, 68, 19, 90, 133]",
+  "place:lower [73, 39, 52, 32, 90, 133]",
+  "place:release [73, 39, 52, 32, 90, 80]",
+  "place:back off [73, 36, 68, 19, 90, 80]",
+  "transit:transit [117, 106, 5, 1, 91, 80]"
+ ],
+ "reasons": []
+}
+session: /root/arm-app/data/flow/board2-new-after-r1-184549
+
+plan_ok=1
+exec_cli_rc=0
+END {'t': 1797965241.857, 'event': 'end', 'backend': 'hardware', 'steps': 10, 'done': 10, 'ok': True, 'stopped': None, 'phases': None, 'motion': 'steps'}
+OKE 1
+STEP 0 to hover move None [73.0, 37.0, 62.0, 22.0, 90.0, 29.0] None
+STEP 1 open gripper None [73.0, 37.0, 62.0, 22.0, 90.0, 94.0] None
+STEP 2 descend move None [73.0, 39.0, 50.0, 34.0, 90.0, 94.0] None
+STEP 3 grip gripper holding [73.0, 39.0, 50.0, 34.0, 90.0, 129.0] None
+STEP 4 lift move None [73.0, 37.0, 62.0, 22.0, 90.0, 129.0] None
+STEP 5 carry move None [73.0, 36.0, 67.0, 20.0, 90.0, 129.0] None
+STEP 6 lower move None [73.0, 38.0, 53.0, 32.0, 90.0, 129.0] None
+STEP 7 release gripper None [73.0, 38.0, 52.0, 32.0, 90.0, 79.0] None
+STEP 8 back off move None [73.0, 36.0, 67.0, 20.0, 90.0, 79.0] None
+STEP 9 transit move None [116.0, 106.0, 5.0, 2.0, 90.0, 79.0] None
+after_session=data/flow/board2-new-after-r2-184722
+scan_rc=0
+scan on the real arm (http://127.0.0.1:8766). Is the area around the arm clear and someone on site? [yes/no] {
+ "scan_dir": "/root/arm-app/data/flow/board2-new-after-r2-184722/scan",
+ "hardware": "http://127.0.0.1:8766",
+ "views": 8,
+ "refine_views": 0,
+ "observe": "field",
+ "bin_views": false
+}
+session: /root/arm-app/data/flow/board2-new-after-r2-184722
+
+locate_rc=0
+{
+ "objects": [
+  {
+   "name": "b1",
+   "kind": "block",
+   "class": "other",
+   "centre_m": [
+    0.0715,
+    0.2375
+   ],
+   "yaw_deg": -14.7,
+   "sigma_xy_m": 0.0059
+  },
+  {
+   "name": "b2",
+   "kind": "block",
+   "class": "kitchen",
+   "centre_m": [
+    0.0046,
+    0.2273
+   ],
+   "yaw_deg": 4.8,
+   "sigma_xy_m": 0.0059
+  },
+  {
+   "name": "b3",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    -0.1078,
+    0.2462
+   ],
+   "yaw_deg": -7.5,
+   "sigma_xy_m": 0.0059
+  },
+  {
+   "name": "b4",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    0.1202,
+    0.1712
+   ],
+   "yaw_deg": 0.0,
+   "sigma_xy_m": 0.0059
+  }
+ ],
+ "placed_by": "scan registration"
+}
+session: /root/arm-app/data/flow/board2-new-after-r2-184722
+after_path=/root/arm-app/data/flow/board2-new-after-r2-184722
+2026-12-22T18:48:02+00:00

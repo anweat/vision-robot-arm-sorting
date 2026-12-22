@@ -1,0 +1,10 @@
+=== before ===
+2026-12-22T18:48:55+00:00
+{"t": 1797965335.6135068, "readback_deg": [89, 47, 39, 33, 98, 127], "observed_at": 1797965335.4343684, "command_deg": [89, 47, 39, 33, 98, 128], "moving": false, "run": null, "lease": null, "grip": {"action": "grip", "command": 133, "readback": 128, "at": 1797965307.0646298, "holding": true, "result": "holding"}, "error": "遇到阻力或偏差，已停在当前读回位置：servo 6: expected 133, read 128"}
+open done None
+state {'t': 1797965336.804531, 'readback_deg': [89, 47, 39, 33, 98, 29], 'observed_at': 1797965336.7884114, 'command_deg': [89, 47, 39, 33, 98, 30], 'moving': False, 'run': None, 'lease': 'board2-center-retract-53426a', 'grip': {'action': 'open', 'command': 30, 'readback': 29, 'at': 1797965336.7928596, 'holding': False, 'result': None}, 'error': None}
+back_off done None
+transit done None
+final {'t': 1797965343.1857233, 'readback_deg': [116, 105, 5, 2, 91, 29], 'observed_at': 1797965343.1556587, 'command_deg': [117, 105, 5, 1, 91, 30], 'moving': False, 'run': None, 'lease': None, 'grip': {'action': 'open', 'command': 30, 'readback': 29, 'at': 1797965336.7928596, 'holding': False, 'result': None}, 'error': None}
+=== after ===
+2026-12-22T18:49:03+00:00

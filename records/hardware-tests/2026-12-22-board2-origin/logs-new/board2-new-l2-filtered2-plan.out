@@ -1,0 +1,37 @@
+before [('b1', 5, 'other'), ('b2', 3, 'hazardous'), ('b3', 5, 'kitchen'), ('b4', 1, None), ('b5', 1, None)]
+kept [('b1', 5), ('b2', 3), ('b3', 5)]
+map_rc=0
+{
+ "objects": [
+  "b1",
+  "b2",
+  "b3"
+ ],
+ "shape": [
+  184,
+  240
+ ],
+ "file": "/root/arm-app/data/flow/board2-new-after-reorient2-190116-filtered/collision_map.json"
+}
+session: /root/arm-app/data/flow/board2-new-after-reorient2-190116-filtered
+
+plan_rc=0
+{
+ "ok": true,
+ "steps": [
+  "pick:to hover [111, 39, 61, 29, 270, 30]",
+  "pick:open [111, 39, 61, 29, 270, 30]",
+  "pick:descend [111, 39, 41, 50, 270, 30]",
+  "pick:grip [111, 39, 41, 50, 270, 133]",
+  "pick:lift [111, 39, 61, 29, 270, 133]",
+  "place:carry [111, 38, 65, 26, 270, 133]",
+  "place:lower [111, 39, 42, 48, 270, 133]",
+  "place:release [111, 39, 42, 48, 270, 30]",
+  "place:back off [111, 38, 65, 26, 270, 30]",
+  "transit:transit [117, 106, 5, 1, 91, 30]"
+ ],
+ "reasons": []
+}
+session: /root/arm-app/data/flow/board2-new-after-reorient2-190116-filtered
+
+2026-12-22T19:02:29+00:00
