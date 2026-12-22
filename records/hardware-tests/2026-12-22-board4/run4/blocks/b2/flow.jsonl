@@ -1,0 +1,2 @@
+{"t": 1797975733.596, "event": "plan", "ok": true, "steps": 11, "pick": "b2", "to": {"bin": "bin3", "mode": "set"}, "reasons": []}
+{"t": 1797975733.596, "event": "phase_timing", "phase": "plan", "seconds": 14.678955, "ok": true, "session": "/root/arm-app/data/flow/board4-full-run4-2136/blocks/b2", "details": {"pick_s": 9.836762594999527, "place_s": 4.582816788000855, "place_attempts": 1}}

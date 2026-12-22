@@ -1,0 +1,1 @@
+{"t": 1797975733.8146405, "readback_deg": [89, 105, 4, 5, 92, 29], "observed_at": 1797975733.3684044, "command_deg": [90, 105, 5, 5, 92, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "open", "command": 30, "readback": 29, "at": 1797975676.9997227, "holding": false, "result": null}, "error": null}

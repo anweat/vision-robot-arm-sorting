@@ -1,0 +1,10 @@
+{
+ "state": "failed",
+ "reason": "RuntimeError: unverified J5 263.0",
+ "seconds": 201.4,
+ "session": "/root/arm-app/data/flow/board4-full-run4-2136",
+ "sorted": 0,
+ "missed": 0,
+ "skipped": 1,
+ "alarms": 0
+}

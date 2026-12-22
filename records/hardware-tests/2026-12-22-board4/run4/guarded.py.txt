@@ -1,0 +1,61 @@
+import sys,json,pathlib,math,time
+from flow import orchestrator as O, steps as SP,observe as OB
+import numpy as np
+P=pathlib.Path
+base=P("data/flow/board4-inspect-2127")
+ref=json.loads((base/"located.json").read_text())
+targets={"other":"bin3","hazardous":"bin3","kitchen":"bin2"}
+centres={a["class"]:a["centre_m"] for a in ref["objects"] if a["name"] in ("b1","b2","b3")}
+limits=[(0,180),(-10,180),(-10,180),(-10,180),(90,175),(0,180)]
+def require(ok,why):
+ if not ok:raise RuntimeError(why)
+def check(p):
+ require(p["ok"] and p["steps"] and len(p["plans"])>=2,"incomplete")
+ for a in p["plans"][:2]:
+  s=a["summary"]
+  require(a["ok"] and s.get("j5_verified") is True and 90<=s["j5"]<=175,"unverified J5 "+str(s.get("j5")))
+  require(s.get("grasp_tier","full")!="pipeline" and s.get("place_tier","full")!="pipeline","unprotected tier")
+ for step in p["steps"]:
+  cmd=step["command"]
+  require(step["check"]["ok"] and len(cmd)==6 and all(v is None or lo<=v<=hi for v,(lo,hi) in zip(cmd,limits)) and cmd[4] is not None,"unsafe step "+str(cmd))
+ print("validated",len(p["steps"]),[a["summary"]["j5"] for a in p["plans"][:2]],flush=True)
+for name in ("b1","b2","b3"):check(json.loads((base/("check-"+name)/"plan.json").read_text()))
+sc=OB._parse(P("config/observe/field.yaml"))
+sc["views"]=[sc["views"][i] for i in [0,1,2,3,4,6]]
+sc["on_blocked"]="stop"
+g=OB._guard()
+obs=[(np.eye(2),[x,.14,g.table_z+.025],[.055,.055,.025]) for x in [-.095,.095]]
+obs += [(np.eye(2),[*xy,g.table_z+.018],[.035,.035,.018]) for xy in centres.values()]
+def scan(ctx,run,**kw):
+ hw=SP.client(ctx)
+ st=hw.state()
+ require(not any(st.get(k) for k in ("moving","error","lease","run")) and st["readback_deg"][5]<40,"arm not free "+str(st))
+ rows=OB.check(sc,start=st["readback_deg"],obstacles=obs)
+ print("guard",rows,flush=True)
+ require(len(rows)==6 and all(r["ok"] and r["pose"][4]==92 for r in rows),"view blocked")
+ OB.visit(sc,run,hw=hw,obstacles=obs,sink=ctx.sink)
+ return 0
+SP._observe_scan=scan
+original=O.Runner.step
+def step(self,a,*args,**kwargs):
+ name=a["step"]
+ ctx=self.ctx
+ print(time.time(),name,flush=True)
+ if name=="grasp":
+  b=ctx.block
+  require(b.get("class") in targets and b.get("bin")==targets[b["class"]],"unexpected route")
+  require(math.dist(b["centre_m"],centres[b["class"]])<.012,"position changed")
+  check(ctx.block_session().load("plan.json"))
+  if ctx.really:
+   s=SP.client(ctx).state()
+   require(not any(s.get(k) for k in ("moving","error","lease","run")) and s["readback_deg"][5]<40,"not ready "+str(s))
+ return original(self,a,*args,**kwargs)
+O.Runner.step=step
+if "--really" in sys.argv:
+ require("--source" not in sys.argv,"live scan required")
+ hw=O._hardware("http://127.0.0.1:8766")
+ d=hw.info()
+ require(d["commit"]=="63009a2" and d["motion"]["limits_deg"]["5"]==[90,175] and all(m["state"]=="ready" for m in d["models"]),"hardware not ready")
+ s=hw.state()
+ require(s["readback_deg"]==[89,105,4,1,92,29] and not any(s.get(k) for k in ("moving","error","lease","run")),"start mismatch")
+sys.exit(O.main())
