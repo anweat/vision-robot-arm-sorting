@@ -33,3 +33,12 @@ Windows 日志已替换用户目录与工作区前缀。原目录 core.symlinks=
 现场人员报告一根线曾松动，复测前确认已接稳，具体是哪根线尚未确认。现场安全条件与上一轮相同。Atlas 未重启，沿用 1b5822a 同一目录并核对原 638 项测试结果，未重复运行整套测试。按相同方式调用一次 Arm.read()，前后读取 /proc/uptime，随后提取 dmesg 中 I²C-7 的最后两行。
 
 [本轮读数与内核日志](wire-readback.log) 显示六轴仍全为 null。检查区间为开机后 1397.93 至 1406.09 秒，内核在 1406.010789 和 1406.070912 秒记录地址无应答，均在本轮内。现场验收仍受阻，未动臂、未开相机，已停止检查。
+
+## 12 月 22 日最后一次只读复查，通信恢复，等待位未通过
+
+Atlas davinci-mini，现场确认接线稳定、空爪、静止、周围清空，监听与武装关闭。沿用同轮 1b5822a 代码归档，未重跑全套测试。未动臂、未开相机，纸、桶、光照及速度档不适用。下列时间为板端原始时间。
+
+1. [环境](recovered-env.log) 中 hisi-i2c 驱动已绑定，SCL7/SDA7 已分配给 I²C-7。检查时 fuser 未显示总线占用。[arm-beacon 服务](recovered-service.log) 用于 UDP 公告，检查时未发现它持有总线设备。
+2. 板端 16:00:24，venv-vision、Python 3.10.11、Arm_Lib 0.0.5。在 /tmp/safe_arm.lock 排他锁下直接调用一次 Arm_Device().Arm_get_hardversion()，[固件版本](recovered-firmware.log) 为 0.20，与 05 历史记录一致。
+3. 板端 16:00:45，核验原归档 SHA-256，按原流程以 safe_arm.exclusive_lock 和 Arm.read() 连读两次。[两次结果](recovered-joints.log) 均为 [90, 183, -6, -3, 92, -3] 度，无 OSError，内核摘录未见新增地址无应答。仅确认本轮通信恢复，无法确定之前的故障原因或长期稳定性。
+4. J2、J3、J4、J6 回读超出 arm_limits.json 的课程标称范围，未确认实际机械角度。前四轴不满足 gesture_view 的 [90, 60, 80, 40] 度及 ±4 度容差，pose_gate 两次均为 false。已停止操作，待现场核实姿态与读数，语3 现场验收未完成。
