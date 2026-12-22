@@ -120,5 +120,35 @@
     "max_conf": 0.979,
     "correct_above_threshold": null,
     "valid_for_accuracy": true
+  },
+  "fist_prep3": {
+    "file": "gesture-sample-fist-prep3.jsonl",
+    "frames": 36,
+    "labels": {
+      "palm": 5,
+      "fist": 25,
+      "like": 6
+    },
+    "high_conf": 15,
+    "high_conf_by_label": {
+      "fist": 15
+    },
+    "max_conf": 0.9116,
+    "valid_for_accuracy": null
+  },
+  "fist_hold20": {
+    "file": "gesture-sample-fist-hold20.jsonl",
+    "frames": 36,
+    "labels": {
+      "fist": 14,
+      "like": 22
+    },
+    "high_conf": 17,
+    "high_conf_by_label": {
+      "fist": 9,
+      "like": 8
+    },
+    "max_conf": 0.908,
+    "valid_for_accuracy": null
   }
 }
