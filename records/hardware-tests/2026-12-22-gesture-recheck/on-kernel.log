@@ -1,0 +1,18 @@
+2026-12-22T15:20:08+00:00
+kernel
+[ 1280.595002] hisi-i2c 82060000.i2c7: hisi_i2c_handle_errors_v400: slave address not acknowledged (7bit mode)
+[ 1280.625103] hisi-i2c 82060000.i2c7: hisi_i2c_handle_errors_v400: slave address not acknowledged (7bit mode)
+[ 1280.685231] hisi-i2c 82060000.i2c7: hisi_i2c_handle_errors_v400: slave address not acknowledged (7bit mode)
+[ 1280.715352] hisi-i2c 82060000.i2c7: hisi_i2c_handle_errors_v400: slave address not acknowledged (7bit mode)
+[ 1280.745457] hisi-i2c 82060000.i2c7: hisi_i2c_handle_errors_v400: slave address not acknowledged (7bit mode)
+[ 1280.805553] hisi-i2c 82060000.i2c7: hisi_i2c_handle_errors_v400: slave address not acknowledged (7bit mode)
+[ 1280.835669] hisi-i2c 82060000.i2c7: hisi_i2c_handle_errors_v400: slave address not acknowledged (7bit mode)
+[ 1280.865724] hisi-i2c 82060000.i2c7: hisi_i2c_handle_errors_v400: slave address not acknowledged (7bit mode)
+[ 1280.925829] hisi-i2c 82060000.i2c7: hisi_i2c_handle_errors_v400: slave address not acknowledged (7bit mode)
+[ 1280.955928] hisi-i2c 82060000.i2c7: hisi_i2c_handle_errors_v400: slave address not acknowledged (7bit mode)
+[ 1280.985993] hisi-i2c 82060000.i2c7: hisi_i2c_handle_errors_v400: slave address not acknowledged (7bit mode)
+[ 1281.046082] hisi-i2c 82060000.i2c7: hisi_i2c_handle_errors_v400: slave address not acknowledged (7bit mode)
+adapter
+/sys/devices/platform/82060000.i2c7/i2c-7
+status
+unsupported
