@@ -1,0 +1,63 @@
+=== start hardware ===
+up on 127.0.0.1:8766
+start_rc=0
+models_ready=1
+state={"t": 1797968946.5098546, "readback_deg": [117, 106, 5, 1, 91, 29], "observed_at": 1797968946.3014123, "command_deg": null, "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+map_rc=0
+{
+ "objects": [
+  "bin2",
+  "bin3",
+  "b1",
+  "b2",
+  "b3",
+  "b4"
+ ],
+ "shape": [
+  184,
+  240
+ ],
+ "file": "/root/arm-app/data/flow/board4-setup2-194627/collision_map.json"
+}
+session: /root/arm-app/data/flow/board4-setup2-194627
+
+plan_rc=0
+{
+ "ok": true,
+ "steps": [
+  "pick:to hover [87, 42, 61, 17, 96, 30]",
+  "pick:open [87, 42, 61, 17, 96, 30]",
+  "pick:descend [87, 44, 44, 33, 96, 30]",
+  "pick:grip [87, 44, 44, 33, 96, 133]",
+  "pick:lift [87, 42, 61, 17, 96, 133]",
+  "place:carry 1/2 [62, 79, 38, 3, 96, 133]",
+  "place:carry 2/2 [56, 79, 38, 0, 96, 133]",
+  "place:lower [56, 85, 4, 27, 96, 133]",
+  "place:release [56, 85, 4, 27, 96, 30]",
+  "place:back off [56, 79, 38, 0, 96, 30]",
+  "transit:transit [117, 106, 5, 1, 91, 30]"
+ ],
+ "reasons": []
+}
+session: /root/arm-app/data/flow/board4-setup2-194627
+
+J5 [96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 91]
+limits_ok=YES
+=== execute --really ===
+2026-12-22T19:49:25+00:00
+exec_cli_rc=0
+END {'t': 1797968996.638, 'event': 'end', 'backend': 'hardware', 'steps': 11, 'done': 11, 'ok': True, 'stopped': None, 'phases': None, 'motion': 'steps'}
+STEP 0 pick to hover move None [87.0, 42.0, 60.0, 17.0, 95.0, 29.0] 
+STEP 1 pick open gripper None [86.0, 42.0, 60.0, 17.0, 95.0, 29.0] 
+STEP 2 pick descend move None [86.0, 44.0, 44.0, 33.0, 95.0, 29.0] 
+STEP 3 pick grip gripper holding [86.0, 44.0, 44.0, 33.0, 95.0, 130.0] 
+STEP 4 pick lift move None [86.0, 42.0, 60.0, 18.0, 95.0, 130.0] 
+STEP 5 place carry 1/2 move None [62.0, 78.0, 38.0, 4.0, 95.0, 130.0] 
+STEP 6 place carry 2/2 move None [56.0, 78.0, 38.0, 1.0, 95.0, 130.0] 
+STEP 7 place lower move None [56.0, 85.0, 5.0, 27.0, 95.0, 130.0] 
+STEP 8 place release gripper None [56.0, 85.0, 5.0, 27.0, 95.0, 29.0] 
+STEP 9 place back off move None [56.0, 80.0, 37.0, 1.0, 95.0, 29.0] 
+STEP 10 transit transit move None [116.0, 105.0, 5.0, 1.0, 91.0, 29.0] 
+=== state after ===
+{"t": 1797968996.8826199, "readback_deg": [116, 105, 5, 1, 91, 29], "observed_at": 1797968996.601235, "command_deg": [117, 106, 5, 1, 91, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "open", "command": 30, "readback": 29, "at": 1797968988.538275, "holding": false, "result": null}, "error": null}
+2026-12-22T19:49:56+00:00

@@ -1,0 +1,18 @@
+up on 127.0.0.1:8766
+start_rc=0
+models_ready=1
+session=data/flow/board4-full-setup4-204939
+scan_rc=0
+locate_rc=0
+REG [0.02, 6.99, -1.41] 3.32 [-0.6, 8.51, -1.41]
+OBJ b1 block other [0.028, 0.1952] 31.0 6
+OBJ b2 block hazardous [-0.027, 0.232] 31.5 5
+OBJ b3 block kitchen [0.0306, 0.2545] 4.5 5
+OBJ b4 block None [-0.1188, 0.2669] -3.0 None
+OBJ b5 block None [0.1292, 0.2659] -3.0 None
+OBJ b6 block None [0.0562, 0.1579] -3.0 3
+OBJ b7 block None [0.0972, 0.2059] 3.0 2
+OBJ bin2 bin kitchen [0.095, 0.14] 0.0 None
+OBJ bin3 bin hazardous [-0.095, 0.14] 0.0 None
+scan_path=/root/arm-app/data/flow/board4-full-setup4-204939
+2026-12-22T20:50:22+00:00

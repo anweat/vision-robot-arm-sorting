@@ -1,0 +1,43 @@
+up on 127.0.0.1:8766
+start_rc=0
+models_ready=1
+session=data/flow/board4-full-run-202514
+2026-12-22T20:25:14+00:00
+orchestrator_rc=1
+2026-12-22T20:27:05+00:00
+step scan  done done 找到 3 块、2 个桶；4 处只被不到 3 个视角看到、无贴纸，按扫描噪声去掉（b4,b5,b6,b7）
+step plan b2 done ok 11 步，去 bin2
+step grasp b2 done done 抓取 5 步完成
+step check b2 done holding 夹住（读回 129.0°）
+step place b2 done done 已放到 bin2
+pipeline_sorted kitchen bin2 
+step plan b1 done ok 11 步，去 bin3
+step grasp b1 failed failed RemoteError: [limit] 计划被拒绝，未发送任何指令：servo 5: target 179 outside course limit [90.0, 175.0]
+alarm   RemoteError: [limit] 计划被拒绝，未发送任何指令：servo 5: target 179 outside course limit [90.0, 175.0]
+stopped 报警 grasp_failed：RemoteError: [limit] 计划被拒绝，未发送任何指令：servo 5: target 179 outside course limit [90.0, 175.0]  
+=== summary ===
+{
+ "state": "stopped",
+ "reason": "报警 grasp_failed：RemoteError: [limit] 计划被拒绝，未发送任何指令：servo 5: target 179 outside course limit [90.0, 175.0]",
+ "seconds": 109.5,
+ "session": "/root/arm-app/data/flow/board4-full-run-202514",
+ "sorted": 1,
+ "missed": 0,
+ "skipped": 0,
+ "alarms": 1
+}
+=== session tail ===
+total 28
+drwxr-xr-x  4 root root 4096 Dec 22 20:27 .
+drwxr-xr-x 99 root root 4096 Dec 22 20:26 ..
+drwxr-xr-x  4 root root 4096 Dec 22 20:26 blocks
+-rw-r--r--  1 root root 6176 Dec 22 20:27 flow.jsonl
+-rw-r--r--  1 root root  315 Dec 22 20:27 flow_result.json
+drwxr-xr-x  3 root root 4096 Dec 22 20:26 scan_01
+{"t": 1797971225.5350702, "readback_deg": [89, 105, 5, 5, 92, 110], "observed_at": 1797971225.215706, "command_deg": [90, 105, 5, 5, 92, 110], "moving": false, "run": null, "lease": null, "grip": {"action": "grip", "command": 133, "readback": 129, "at": 1797971193.8062565, "holding": true, "result": "holding"}, "error": null}
+session_path=/root/arm-app/data/flow/board4-full-run-202514
+=== stop hardware ===
+stopped
+stop_rc=0
+no service ports
+2026-12-22T20:27:10+00:00

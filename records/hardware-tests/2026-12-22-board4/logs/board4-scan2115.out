@@ -1,0 +1,16 @@
+high_j1_100 direct 
+high_j1_70 direct 
+mid_j1_110 direct 
+high_j1_80 direct 
+side_j1_65 direct 
+near_j1_90 around 
+nviews 7
+{'t': 1797974216.454296, 'readback_deg': [89, 105, 4, 1, 92, 29], 'observed_at': 1797974216.3690329, 'command_deg': [90, 105, 5, 0, 92, 29], 'moving': False, 'run': None, 'lease': None, 'grip': None, 'error': None}
+{'method': 'bundle', 'views': 7, 'map_origin_base_cm': [0.11, 7.02, -1.25], 'yaw_deg': 2.85, 'spread_cm': [0.36, 0.2, 0.37], 'bundle': {'views': 7, 'with_codes': 7, 'codes': 36, 'reprojection_px_median': 1.25, 'correction_rot_deg_median': 1.57, 'correction_t_mm_median': 2.5, 'bias_rot_deg': [3.08, -
+b1 hazardous [-0.0304, 0.2521] 0.2 None
+b2 kitchen [0.0322, 0.2532] -3.5 None
+b3 None [-0.1209, 0.2772] 0.0 None
+b4 None [0.1281, 0.2672] -3.0 None
+b5 other [-0.0279, 0.1982] -2.2 None
+bin2 kitchen [0.095, 0.14] 0.0 None
+bin3 hazardous [-0.095, 0.14] 0.0 None

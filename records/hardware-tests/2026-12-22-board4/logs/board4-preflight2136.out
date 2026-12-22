@@ -1,0 +1,20 @@
+[90, 105, 5, 5, 92]
+['b4', 'b5', 'b6', 'b7']
+b1 other None False 7 0.648
+b2 hazardous None False 5 0.537
+b3 kitchen None False 6 0.522
+b4 None True True None 0.264
+b5 None True True None 0.221
+b6 None True True 2 0.134
+b7 None True True 1 -1.0
+bin2 kitchen None None None None
+bin3 hazardous None None None None
+True [[82, 52, 53, 7, 126, 30], [82, 52, 53, 7, 126, 30]] {'bin': 'bin3'}
+True [[97, 37, 62, 27, 112, 30], [97, 37, 62, 27, 112, 30]] {'bin': 'bin3'}
+True [[84, 39, 61, 27, 100, 30], [84, 39, 61, 27, 100, 95]] {'bin': 'bin2'}
+{
+ "bins_acrylic_v2_pair/bin2": 2,
+ "bins_acrylic_v2_pair/bin3": 1
+}
+
+ok

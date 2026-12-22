@@ -1,0 +1,15 @@
+=== A x=-0.030 y=0.230 ===
+ok True
+steps 11 top []
+=== B x=-0.050 y=0.230 ===
+ok True
+steps 11 top []
+=== C x=-0.030 y=0.220 ===
+ok True
+steps 10 top []
+=== D x=-0.050 y=0.220 ===
+ok True
+steps 11 top []
+=== E x=-0.030 y=0.240 ===
+ok True
+steps 11 top []

@@ -1,0 +1,42 @@
+=== blocks dirs ===
+/root/arm-app/data/flow/board4-full-run-202514/blocks/b1/collision_map.json
+/root/arm-app/data/flow/board4-full-run-202514/blocks/b1/execution.jsonl
+/root/arm-app/data/flow/board4-full-run-202514/blocks/b1/flow.jsonl
+/root/arm-app/data/flow/board4-full-run-202514/blocks/b1/located.json
+/root/arm-app/data/flow/board4-full-run-202514/blocks/b1/plan.json
+/root/arm-app/data/flow/board4-full-run-202514/blocks/b1/task.json
+/root/arm-app/data/flow/board4-full-run-202514/blocks/b2/execution.jsonl
+/root/arm-app/data/flow/board4-full-run-202514/blocks/b2/flow.jsonl
+/root/arm-app/data/flow/board4-full-run-202514/blocks/b2/grasp.json
+/root/arm-app/data/flow/board4-full-run-202514/blocks/b2/plan.json
+/root/arm-app/data/flow/board4-full-run-202514/blocks/b2/task.json
+=== flow tail ===
+{"t": 1797971170.279, "event": "step", "session": "board4-full-run-202514", "step": "scan", "state": "done", "result": "done", "summary": "找到 3 块、2 个桶；4 处只被不到 3 个视角看到、无贴纸，按扫描噪声去掉（b4,b5,b6,b7）", "path": "steps[0]"}
+{"t": 1797971170.279, "event": "step", "session": "board4-full-run-202514", "step": "plan", "state": "started", "block": "b2", "path": "steps[1].do[0]"}
+{"t": 1797971178.95, "event": "step", "session": "board4-full-run-202514", "step": "plan", "state": "done", "result": "ok", "summary": "11 步，去 bin2", "block": "b2", "path": "steps[1].do[0]"}
+{"t": 1797971178.95, "event": "step", "session": "board4-full-run-202514", "step": "grasp", "state": "started", "block": "b2", "path": "steps[1].do[1]"}
+{"t": 1797971196.484, "event": "step", "session": "board4-full-run-202514", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b2", "path": "steps[1].do[1]"}
+{"t": 1797971196.485, "event": "step", "session": "board4-full-run-202514", "step": "check", "state": "started", "block": "b2", "path": "steps[1].do[2]"}
+{"t": 1797971196.486, "event": "step", "session": "board4-full-run-202514", "step": "check", "state": "done", "result": "holding", "summary": "夹住（读回 129.0°）", "block": "b2", "path": "steps[1].do[2]"}
+{"t": 1797971196.487, "event": "step", "session": "board4-full-run-202514", "step": "place", "state": "started", "block": "b2", "path": "steps[1].do[3]"}
+{"t": 1797971218.677, "event": "bin_count", "bin": "bin2", "design": "bins_acrylic_v2_pair", "count": 1}
+{"t": 1797971218.677, "event": "step", "session": "board4-full-run-202514", "step": "place", "state": "done", "result": "done", "summary": "已放到 bin2", "block": "b2", "path": "steps[1].do[3]"}
+{"t": 1797971218.678, "event": "pipeline_sorted", "cube": [2.7, 15.3], "category": "kitchen", "bin": "bin2", "seconds": 48.4, "source": "flow"}
+{"t": 1797971218.678, "event": "step", "session": "board4-full-run-202514", "step": "plan", "state": "started", "block": "b1", "path": "steps[1].do[0]"}
+{"t": 1797971224.67, "event": "step", "session": "board4-full-run-202514", "step": "plan", "state": "done", "result": "ok", "summary": "11 步，去 bin3", "block": "b1", "path": "steps[1].do[0]"}
+{"t": 1797971224.67, "event": "step", "session": "board4-full-run-202514", "step": "grasp", "state": "started", "block": "b1", "path": "steps[1].do[1]"}
+{"t": 1797971225.242, "event": "step", "session": "board4-full-run-202514", "step": "grasp", "state": "failed", "result": "failed", "summary": "RemoteError: [limit] 计划被拒绝，未发送任何指令：servo 5: target 179 outside course limit [90.0, 175.0]", "block": "b1", "path": "steps[1].do[1]"}
+{"t": 1797971225.243, "event": "alarm", "kind": "grasp_failed", "summary": "RemoteError: [limit] 计划被拒绝，未发送任何指令：servo 5: target 179 outside course limit [90.0, 175.0]", "block": "b1", "needs_ack": true}
+{"t": 1797971225.243, "event": "stopped", "reason": "报警 grasp_failed：RemoteError: [limit] 计划被拒绝，未发送任何指令：servo 5: target 179 outside course limit [90.0, 175.0]"}
+{"t": 1797971225.243, "event": "step", "session": "board4-full-run-202514", "step": "flow", "state": "stopped", "path": "", "summary": "报警 grasp_failed：RemoteError: [limit] 计划被拒绝，未发送任何指令：servo 5: target 179 outside course limit [90.0, 175.0]"}
+=== plan j5 for b1 ===
+FILE /root/arm-app/data/flow/board4-full-run-202514/blocks/b1/plan.json ok True task b1 {'bin': 'bin3', 'mode': 'set'}
+  pick ok True j5 259.0 j5_verified False steps [[97, 33, 70, 19, 259, 30], [97, 33, 70, 19, 259, 30], [97, 36, 55, 32, 259, 30], [97, 36, 55, 32, 259, 133], [97, 33, 70, 19, 259, 133]] reasons ['pitch 150 J5 90 open: no hover with a clear way down', 'pitch 150 J5 90 narrow: no hover with a clear way down']
+  place ok True j5 259.0 j5_verified False steps [[113, 71, 46, 1, 259, 133], [124, 78, 38, 0, 259, 133], [124, 84, 5, 27, 259, 133], [124, 84, 5, 27, 259, 110], [124, 78, 38, 0, 259, 110]] reasons ['[full] 1.0 cm up: pitch 160 J5 259.0: no pose above the release (rises [0.042, 0.052, 0.062])', '[full] 1.0 cm up: pitch 165 J5 259.0: no pose above the release (rises [0.042, 0.052, 0.062])']
+  transit ok True j5 None j5_verified True steps [[90, 105, 5, 5, 92, 110]] reasons []
+FILE /root/arm-app/data/flow/board4-full-run-202514/blocks/b2/plan.json ok True task b2 {'bin': 'bin2', 'mode': 'set'}
+  pick ok True j5 96.0 j5_verified True steps [[83, 46, 61, 13, 96, 30], [83, 46, 61, 13, 96, 95], [83, 49, 35, 36, 96, 95], [83, 49, 35, 36, 96, 133], [83, 46, 61, 13, 96, 133]] reasons ['pitch 139 J5 96.5 narrow: pads +0 mm: open fingers: gripper hits bin2; pads +2 mm: open fingers: gripper hits bin2; pads +4 mm: open fingers: gripper hits bin2; pads +6 mm: open fingers: gripper hits bin2', 'pitch 139 J5 96.5 tight: pads +0 mm: open fingers: gripper hits bin2; pads +2 mm: open fingers: gripper hits bin2; pads +4 mm: open fingers: gripper hits bin2; pads +6 mm: open fingers: gripper hits b2']
+  place ok True j5 96.0 j5_verified True steps [[72, 66, 53, -2, 96, 133], [56, 79, 38, 0, 96, 133], [56, 85, 4, 27, 96, 133], [56, 85, 4, 27, 96, 110], [56, 79, 38, 0, 96, 110]] reasons ['[full] 1.0 cm up: pitch 160 J5 96.0: no pose above the release (rises [0.042, 0.052, 0.062])', '[full] 1.0 cm up: pitch 165 J5 96.0: no pose above the release (rises [0.042, 0.052, 0.062])']
+  transit ok True j5 None j5_verified True steps [[90, 105, 5, 5, 92, 110]] reasons []
+EXEC /root/arm-app/data/flow/board4-full-run-202514/blocks/b1/execution.jsonl [{'t': 1797971225.226, 'event': 'end', 'backend': 'hardware', 'steps': 5, 'done': 0, 'ok': False, 'stopped': 'RemoteError: [limit] 计划被拒绝，未发送任何指令：servo 5: target 179 outside course limit [90.0, 175.0]', 'phases': ['pick'], 'motion': 'steps'}]
+EXEC /root/arm-app/data/flow/board4-full-run-202514/blocks/b2/execution.jsonl [{'t': 1797971218.675, 'event': 'end', 'backend': 'hardware', 'steps': 6, 'done': 6, 'ok': True, 'stopped': None, 'phases': ['place', 'transit'], 'motion': 'steps'}]

@@ -1,0 +1,53 @@
+session=data/flow/board4-dryrun-carry-193340
+orchestrator_rc=0
+{"t": 1797968021.011474, "event": "step", "session": "board4-dryrun-carry-193340", "step": "flow", "state": "started", "summary": "搬运（预设动作）", "path": ""}
+{"t": 1797968021.012577, "event": "step", "session": "board4-dryrun-carry-193340", "step": "led", "state": "started", "path": "steps[0]"}
+{"t": 1797968021.0130026, "event": "step", "session": "board4-dryrun-carry-193340", "step": "led", "state": "done", "result": "done", "summary": "空跑：蓝灯", "path": "steps[0]"}
+{"t": 1797968021.0133886, "event": "step", "session": "board4-dryrun-carry-193340", "step": "scan", "state": "started", "path": "steps[1]"}
+{"t": 1797968021.1730566, "event": "step", "session": "board4-dryrun-carry-193340", "step": "scan", "state": "done", "result": "done", "summary": "找到 3 块、0 个桶；1 处只被不到 3 个视角看到、无贴纸，按扫描噪声去掉（b4）", "path": "steps[1]"}
+{"t": 1797968021.1735485, "event": "step", "session": "board4-dryrun-carry-193340", "step": "plan", "state": "started", "block": "b2", "path": "steps[2].do[0]"}
+{"t": 1797968023.7365296, "event": "step", "session": "board4-dryrun-carry-193340", "step": "plan", "state": "done", "result": "ok", "summary": "10 步，去 table", "block": "b2", "path": "steps[2].do[0]"}
+{"t": 1797968023.7369351, "event": "step", "session": "board4-dryrun-carry-193340", "step": "grasp", "state": "started", "block": "b2", "path": "steps[2].do[1]"}
+{"t": 1797968023.7444952, "event": "step", "session": "board4-dryrun-carry-193340", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b2", "path": "steps[2].do[1]"}
+{"t": 1797968023.7449117, "event": "step", "session": "board4-dryrun-carry-193340", "step": "check", "state": "started", "block": "b2", "path": "steps[2].do[2]"}
+{"t": 1797968023.746103, "event": "step", "session": "board4-dryrun-carry-193340", "step": "check", "state": "done", "result": "holding", "summary": "夹住（读回 133.0°）", "block": "b2", "path": "steps[2].do[2]"}
+{"t": 1797968023.7464879, "event": "step", "session": "board4-dryrun-carry-193340", "step": "place", "state": "started", "block": "b2", "path": "steps[2].do[3]"}
+{"t": 1797968023.958087, "event": "step", "session": "board4-dryrun-carry-193340", "step": "place", "state": "done", "result": "done", "summary": "已放到 table", "block": "b2", "path": "steps[2].do[3]"}
+{"t": 1797968023.958559, "event": "pipeline_sorted", "cube": [2.3, 16.1], "category": "kitchen", "bin": "table", "seconds": 2.8, "source": "flow"}
+{"t": 1797968023.958961, "event": "step", "session": "board4-dryrun-carry-193340", "step": "plan", "state": "started", "block": "b1", "path": "steps[2].do[0]"}
+{"t": 1797968026.3916776, "event": "step", "session": "board4-dryrun-carry-193340", "step": "plan", "state": "done", "result": "ok", "summary": "10 步，去 table", "block": "b1", "path": "steps[2].do[0]"}
+{"t": 1797968026.3920972, "event": "step", "session": "board4-dryrun-carry-193340", "step": "grasp", "state": "started", "block": "b1", "path": "steps[2].do[1]"}
+{"t": 1797968026.3994846, "event": "step", "session": "board4-dryrun-carry-193340", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b1", "path": "steps[2].do[1]"}
+{"t": 1797968026.3998811, "event": "step", "session": "board4-dryrun-carry-193340", "step": "check", "state": "started", "block": "b1", "path": "steps[2].do[2]"}
+{"t": 1797968026.4011166, "event": "step", "session": "board4-dryrun-carry-193340", "step": "check", "state": "done", "result": "holding", "summary": "夹住（读回 133.0°）", "block": "b1", "path": "steps[2].do[2]"}
+{"t": 1797968026.401511, "event": "step", "session": "board4-dryrun-carry-193340", "step": "place", "state": "started", "block": "b1", "path": "steps[2].do[3]"}
+{"t": 1797968026.6140153, "event": "step", "session": "board4-dryrun-carry-193340", "step": "place", "state": "done", "result": "done", "summary": "已放到 table", "block": "b1", "path": "steps[2].do[3]"}
+{"t": 1797968026.614966, "event": "pipeline_sorted", "cube": [9.4, 17.1], "category": "other", "bin": "table", "seconds": 2.7, "source": "flow"}
+{"t": 1797968026.6154163, "event": "step", "session": "board4-dryrun-carry-193340", "step": "plan", "state": "started", "block": "b3", "path": "steps[2].do[0]"}
+{"t": 1797968029.6576426, "event": "step", "session": "board4-dryrun-carry-193340", "step": "plan", "state": "done", "result": "ok", "summary": "10 步，去 table（爪面未对正 36.6°，靠合爪扳正）", "block": "b3", "path": "steps[2].do[0]"}
+{"t": 1797968029.6580558, "event": "step", "session": "board4-dryrun-carry-193340", "step": "grasp", "state": "started", "block": "b3", "path": "steps[2].do[1]"}
+{"t": 1797968029.6654873, "event": "step", "session": "board4-dryrun-carry-193340", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b3", "path": "steps[2].do[1]"}
+{"t": 1797968029.6658843, "event": "step", "session": "board4-dryrun-carry-193340", "step": "check", "state": "started", "block": "b3", "path": "steps[2].do[2]"}
+{"t": 1797968029.6670995, "event": "step", "session": "board4-dryrun-carry-193340", "step": "check", "state": "done", "result": "holding", "summary": "夹住（读回 133.0°）", "block": "b3", "path": "steps[2].do[2]"}
+{"t": 1797968029.667486, "event": "step", "session": "board4-dryrun-carry-193340", "step": "place", "state": "started", "block": "b3", "path": "steps[2].do[3]"}
+{"t": 1797968029.8807087, "event": "step", "session": "board4-dryrun-carry-193340", "step": "place", "state": "done", "result": "done", "summary": "已放到 table", "block": "b3", "path": "steps[2].do[3]"}
+{"t": 1797968029.88117, "event": "pipeline_sorted", "cube": [-8.9, 18.0], "category": "hazardous", "bin": "table", "seconds": 3.3, "source": "flow"}
+{"t": 1797968029.881562, "event": "step", "session": "board4-dryrun-carry-193340", "step": "home", "state": "started", "path": "steps[3]"}
+{"t": 1797968029.8819435, "event": "step", "session": "board4-dryrun-carry-193340", "step": "home", "state": "done", "result": "done", "summary": "空跑：未动", "path": "steps[3]"}
+{"t": 1797968029.8823066, "event": "step", "session": "board4-dryrun-carry-193340", "step": "led", "state": "started", "path": "steps[4]"}
+{"t": 1797968029.882684, "event": "step", "session": "board4-dryrun-carry-193340", "step": "led", "state": "done", "result": "done", "summary": "空跑：灭灯", "path": "steps[4]"}
+{"t": 1797968029.883071, "event": "step", "session": "board4-dryrun-carry-193340", "step": "flow", "state": "done", "path": "", "summary": "放好 3，夹空 0，跳过 0"}
+
+=== summary ===
+{
+ "state": "done",
+ "reason": "",
+ "seconds": 8.9,
+ "session": "/root/arm-app/data/flow/board4-dryrun-carry-193340",
+ "sorted": 3,
+ "missed": 0,
+ "skipped": 0,
+ "alarms": 0
+}
+session_path=/root/arm-app/data/flow/board4-dryrun-carry-193340
+2026-12-22T19:33:50+00:00

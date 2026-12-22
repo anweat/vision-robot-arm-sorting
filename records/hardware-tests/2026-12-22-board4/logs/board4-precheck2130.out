@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\30817\vision-robot-arm-sorting-board1-861f065\data\board1-real-20261215\site-power-20261222-153108\params3-161658\login.py", line 46, in <module>
+    Path(n+'.out').write_text(run('cd '+folder+'; '+Path(n+'.sh').read_text('utf-8-sig')),encoding='utf8')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\30817\vision-robot-arm-sorting-board1-861f065\data\board1-real-20261215\site-power-20261222-153108\params3-161658\login.py", line 31, in run
+    if o.channel.recv_exit_status():raise RuntimeError(str(b[:600]))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: b''

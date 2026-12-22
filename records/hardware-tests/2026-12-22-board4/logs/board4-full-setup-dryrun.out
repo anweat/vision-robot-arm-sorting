@@ -1,0 +1,56 @@
+up on 127.0.0.1:8766
+start_rc=0
+models_ready=1
+session=data/flow/board4-full-setup-201510
+scan_rc=0
+scan on the real arm (http://127.0.0.1:8766). Is the area around the arm clear and someone on site? [yes/no] {
+ "scan_dir": "/root/arm-app/data/flow/board4-full-setup-201510/scan",
+ "hardware": "http:
+locate_rc=0
+REG [0.25, 7.02, -1.24] 3.69 [-0.23, 8.03, -1.24]
+OBJ b1 block hazardous [-0.03, 0.2386] -0.2 5
+OBJ b2 block kitchen [0.0287, 0.2237] -5.3 6
+OBJ b3 block other [0.0936, 0.2446] 30.8 4
+OBJ b4 block None [-0.1165, 0.2662] -3.0 None
+OBJ b5 block None [0.0915, 0.2002] -36.0 2
+OBJ b6 block None [0.0475, 0.1902] -39.0 3
+OBJ b7 block recyclable [-0.0455, 0.1602] 21.0 1
+OBJ b8 block None [0.1085, 0.1222] -33.0 1
+OBJ bin2 bin kitchen [0.095, 0.14] 0.0 None
+OBJ bin3 bin hazardous [-0.095, 0.14] 0.0 None
+dryrun_session=data/flow/board4-full-dryrun-201553
+dryrun_rc=0
+step scan  done done 找到 3 块、2 个桶；5 处只被不到 3 个视角看到、无贴纸，按扫描噪声去掉（b4,b5,b6,b7,b8）
+step plan b2 done ok 11 步，去 bin2
+step grasp b2 done done 抓取 5 步完成
+step check b2 done holding 夹住（读回 133.0°）
+step place b2 done done 已放到 bin2
+pipeline_sorted kitchen bin2
+step plan b1 done ok 11 步，去 bin3
+step grasp b1 done done 抓取 5 步完成
+step check b1 done holding 夹住（读回 133.0°）
+step place b1 done done 已放到 bin3
+pipeline_sorted hazardous bin3
+step plan b3 done ok 10 步，去 bin3（爪面未对正 36.8°，靠合爪扳正）
+step grasp b3 done done 抓取 5 步完成
+step check b3 done holding 夹住（读回 133.0°）
+step place b3 done done 已放到 bin3
+pipeline_sorted other bin3
+step scan  done done 找到 7 块、2 个桶
+step verify  failed mismatch 仍在桌上：b1,b2,b3；桌上 3 → 7 块（放走 3，跳过 0，预期 0）
+step flow  done None 放好 3，夹空 0，跳过 0
+{
+ "state": "done",
+ "reason": "",
+ "seconds": 19.0,
+ "session": "/root/arm-app/data/flow/board4-full-dryrun-201553",
+ "sorted": 3,
+ "missed": 0,
+ "skipped": 0,
+ "alarms": 0
+}
+scan_path=/root/arm-app/data/flow/board4-full-setup-201510 dryrun_path=/root/arm-app/data/flow/board4-full-dryrun-201553
+stopped
+stop_rc=0
+no service ports
+2026-12-22T20:16:17+00:00

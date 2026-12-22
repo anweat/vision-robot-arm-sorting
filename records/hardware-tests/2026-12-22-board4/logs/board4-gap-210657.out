@@ -1,0 +1,6 @@
+GAP G1 x=0.030 y=0.185 yaw=30 ok False j5s [] verified [] reasons ['[full] pitches 152-167 reach it inside the joint limits']
+GAP G2 x=-0.030 y=0.185 yaw=30 ok False j5s [202.0] verified [False] reasons ['[touching] grasp 0 (pitch 162 J5 202.0): place: [touching] 0.0 cm up: pitch 162 J5 202.0: no pose above the release (rises [0.052, 0.062, 0.072])']
+GAP G3 x=0.090 y=0.185 yaw=30 ok False j5s [] verified [] reasons ['[full] pitches 146-161 reach it inside the joint limits']
+GAP G4 x=-0.090 y=0.185 yaw=30 ok False j5s [] verified [] reasons ['[full] pitches 146-161 reach it inside the joint limits']
+GAP G5 x=0.030 y=0.185 yaw=0 ok False j5s [190.5] verified [False] reasons ['[pipeline] grasp 0 (pitch 162 J5 190.5): place: [touching] 0.0 cm up: pitch 162 J5 190.5: no pose above the release (rises [0.052, 0.062, 0.072])']
+GAP G6 x=-0.030 y=0.185 yaw=0 ok False j5s [173.0] verified [True] reasons ['[pipeline] grasp 0 (pitch 162 J5 173.0): place: [touching] 0.0 cm up: pitch 162 J5 173.0: no pose above the release (rises [0.052, 0.062, 0.072])']

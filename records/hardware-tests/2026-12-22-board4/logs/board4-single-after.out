@@ -1,0 +1,52 @@
+after_session=data/flow/board4-single-after-195004
+scan_rc=0
+scan on the real arm (http://127.0.0.1:8766). Is the area around the arm clear and someone on site? [yes/no] {
+ "scan_dir": "/root/arm-app/data/flow/board4-single-after-195004/scan",
+ "hardware": "http://127.0.0.1:8766",
+ "views": 8,
+ "refine_views": 0,
+ "observe": "field",
+ "bin_views": false
+}
+ses
+locate_rc=0
+OBJ b1 block hazardous [-0.0297, 0.2384] -1.0 5
+OBJ b2 block other [0.095, 0.247] 29.2 5
+OBJ b3 block kitchen [0.0955, 0.1455] 24.5 3
+OBJ b4 block None [-0.1166, 0.2661] -3.0 None
+OBJ b5 block recyclable [0.0444, 0.1571] -15.0 4
+OBJ bin2 bin kitchen [0.095, 0.14] 0.0 None
+OBJ bin3 bin hazardous [-0.095, 0.14] 0.0 None
+=== verify ===
+{
+ "ok": false,
+ "checks": [
+  {
+   "check": "picked block left its place",
+   "ok": true,
+   "nearest_cm": 4.37
+  },
+  {
+   "check": "one block fewer on the table (it went into the bin)",
+   "ok": false,
+   "before": 4,
+   "after": 5
+  },
+  {
+   "check": "the other blocks stayed",
+   "ok": true,
+   "moved": []
+  }
+ ],
+ "tolerance_cm": 1.5,
+ "picked": "b2",
+ "to": {
+  "bin": "bin2"
+ }
+}
+session: /root/arm-app/data/flow/board4-setup2-194627
+
+=== state ===
+{"t": 1797969046.2465055, "readback_deg": [117, 105, 5, 1, 91, 29], "observed_at": 1797969045.8472307, "command_deg": [118, 106, 5, 0, 92, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "open", "command": 30, "readback": 29, "at": 1797968988.538275, "holding": false, "result": null}, "error": null}
+after_path=/root/arm-app/data/flow/board4-single-after-195004
+2026-12-22T19:50:46+00:00

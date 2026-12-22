@@ -1,0 +1,8 @@
+POS A x=-0.08 y=0.22 ok True j5s [92.0, 92.0] verified [True, True] reasons []
+POS B x=-0.06 y=0.22 ok True j5s [92.0, 92.0] verified [True, True] reasons []
+POS C x=-0.05 y=0.21 ok False j5s [] verified [] reasons ['[full] pitches 143-158 reach it inside the joint limits']
+POS D x=0.00 y=0.21 ok True j5s [124.5, 124.5] verified [True, True] reasons []
+POS E x=0.06 y=0.22 ok True j5s [90, 90.0] verified [True, True] reasons []
+POS F x=-0.03 y=0.26 ok True j5s [92.0, 92.0] verified [True, True] reasons []
+POS G x=-0.07 y=0.25 ok True j5s [270.0, 270.0] verified [False, False] reasons []
+POS H x=0.00 y=0.26 ok True j5s [92.0, 92.0] verified [True, True] reasons []

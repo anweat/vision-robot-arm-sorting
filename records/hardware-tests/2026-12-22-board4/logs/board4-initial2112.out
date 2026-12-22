@@ -1,0 +1,8 @@
+5b2e9024f4ad44e50f66f891085679273f1b02bb2d563d4c2b0386ddc1ba5a86  config/site/lab.json
+2b363e65b7fddeef5492b4990bd724507810e214f6f9844d7ef7403160885aab  config/arm_limits.json
+up on 127.0.0.1:8766
+{"t": 1797974068.9676173, "readback_deg": [90, 105, 5, 5, 92, 29], "observed_at": 1797974068.8167796, "command_deg": null, "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+{"t": 1797974069.9903817, "readback_deg": [90, 105, 5, 5, 92, 29], "observed_at": 1797974069.7059095, "command_deg": null, "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+{'node': 'board', 'protocol': '1.0', 'commit': '63009a2', 't': 1797974070.0080945, 'opencv': '4.10.0', 'numpy': '1.24.2', 'motion': {'kind': 'hardware', 'limits_deg': {'1': [0, 180], '2': [-10, 180], '3': [-10, 180], '4': [-10, 180], '5': [90.0, 175.0], '6': [0, 180]}, 'speed_deg_s': {'min': 3, 'max': 40, 'default': 20}, 'lease_s': 2.0, 'gripper': {'open_deg': 30, 'open_wide_deg': 11, 'block30_contact_readback_deg': 124, 'grip_command_deg': 133, 'holding_if_readback_below_deg': 131, 'holding_if_readback_above_deg': 100, 'empty_closes_freely_to_deg': 170, 'roll_zero_deg': 92}, 'enforce': {'enforce_platform': False, 'enforce_table': False}, 'config_sha256': '2b363e65b7fd'}, 'camera': {'kind': 'usb', 'size': [640, 480], 'seq': 54, 'stamp': 1797974069.942106, 'age_s': 0.071, 'error': ''}, 'models': [{'name': 'blocks4', 'state': 'ready', 'error': '', 'load_s': 2.18, 'about': '本组训练的四类贴纸方块模型（YOLOv8n）', 'labels': ['recyclable', 'kitchen', 'haza
+data/flow/board4-full-setup4-204939/scan/scene.json
+data/flow/board4-full-setup4-204939/scan/views.json
