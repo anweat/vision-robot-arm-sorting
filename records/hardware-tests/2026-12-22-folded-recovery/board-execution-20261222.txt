@@ -1,0 +1,65 @@
+=== before ===
+2026-12-22T17:40:01+00:00
+=== port check ===
+motion_rc=0
+=== recovery output ===
+{"t": 1797961202.932, "event": "plan", "execute": true, "current": [90, 183, -6, -3, 92, -3], "target": [90, 60, 80, 40, 92, 0], "segments": 25, "keep_out_margin_cm": 5.9, "step_deg": 5.0, "segment_ms": 800, "est_seconds": 37.5}
+{"t": 1797961204.335, "event": "segment", "index": 1, "of": 25, "command": [90, 178, -3, -1, 92, -3], "readback": [90, 180, -4, -2, 92, -3], "problems": []}
+{"t": 1797961205.635, "event": "segment", "index": 2, "of": 25, "command": [90, 173, 1, 0, 92, -3], "readback": [90, 174, 0, 0, 92, -3], "problems": []}
+{"t": 1797961206.934, "event": "segment", "index": 3, "of": 25, "command": [90, 168, 4, 2, 92, -3], "readback": [90, 169, 4, 2, 92, -3], "problems": []}
+{"t": 1797961208.233, "event": "segment", "index": 4, "of": 25, "command": [90, 163, 8, 4, 92, -3], "readback": [90, 164, 7, 4, 92, -3], "problems": []}
+{"t": 1797961209.533, "event": "segment", "index": 5, "of": 25, "command": [90, 158, 11, 6, 92, -2], "readback": [90, 159, 11, 6, 92, -3], "problems": []}
+{"t": 1797961210.832, "event": "segment", "index": 6, "of": 25, "command": [90, 153, 15, 7, 92, -2], "readback": [90, 154, 14, 6, 92, -3], "problems": []}
+{"t": 1797961212.132, "event": "segment", "index": 7, "of": 25, "command": [90, 149, 18, 9, 92, -2], "readback": [90, 150, 17, 9, 92, -3], "problems": []}
+{"t": 1797961213.431, "event": "segment", "index": 8, "of": 25, "command": [90, 144, 22, 11, 92, -2], "readback": [90, 145, 21, 10, 92, -3], "problems": []}
+{"t": 1797961214.731, "event": "segment", "index": 9, "of": 25, "command": [90, 139, 25, 12, 92, -2], "readback": [90, 140, 24, 12, 92, -3], "problems": []}
+{"t": 1797961216.03, "event": "segment", "index": 10, "of": 25, "command": [90, 134, 28, 14, 92, -2], "readback": [90, 135, 27, 14, 92, -3], "problems": []}
+{"t": 1797961217.329, "event": "segment", "index": 11, "of": 25, "command": [90, 129, 32, 16, 92, -2], "readback": [90, 130, 31, 16, 92, -3], "problems": []}
+{"t": 1797961218.629, "event": "segment", "index": 12, "of": 25, "command": [90, 124, 35, 18, 92, -2], "readback": [90, 125, 34, 18, 92, -3], "problems": []}
+{"t": 1797961219.928, "event": "segment", "index": 13, "of": 25, "command": [90, 119, 39, 19, 92, -1], "readback": [90, 120, 38, 18, 92, -1], "problems": []}
+{"t": 1797961221.228, "event": "segment", "index": 14, "of": 25, "command": [90, 114, 42, 21, 92, -1], "readback": [90, 115, 41, 21, 92, -1], "problems": []}
+{"t": 1797961222.527, "event": "segment", "index": 15, "of": 25, "command": [90, 109, 46, 23, 92, -1], "readback": [90, 109, 45, 23, 92, -1], "problems": []}
+{"t": 1797961223.827, "event": "segment", "index": 16, "of": 25, "command": [90, 104, 49, 25, 92, -1], "readback": [90, 104, 48, 25, 92, -1], "problems": []}
+{"t": 1797961225.126, "event": "segment", "index": 17, "of": 25, "command": [90, 99, 52, 26, 92, -1], "readback": [90, 99, 51, 25, 92, -1], "problems": []}
+{"t": 1797961226.426, "event": "segment", "index": 18, "of": 25, "command": [90, 94, 56, 28, 92, -1], "readback": [90, 94, 55, 27, 92, -1], "problems": []}
+{"t": 1797961227.725, "event": "segment", "index": 19, "of": 25, "command": [90, 90, 59, 30, 92, -1], "readback": [90, 90, 58, 29, 92, -1], "problems": []}
+{"t": 1797961229.025, "event": "segment", "index": 20, "of": 25, "command": [90, 85, 63, 31, 92, -1], "readback": [90, 85, 62, 31, 92, -1], "problems": []}
+{"t": 1797961230.272, "event": "segment", "index": 21, "of": 25, "command": [90, 80, 66, 33, 92, 0], "readback": [90, 80, 65, 33, 92, 0], "problems": []}
+{"t": 1797961231.52, "event": "segment", "index": 22, "of": 25, "command": [90, 75, 70, 35, 92, 0], "readback": [90, 75, 69, 35, 92, 0], "problems": []}
+{"t": 1797961232.767, "event": "segment", "index": 23, "of": 25, "command": [90, 70, 73, 37, 92, 0], "readback": [90, 70, 72, 37, 92, 0], "problems": []}
+{"t": 1797961234.015, "event": "segment", "index": 24, "of": 25, "command": [90, 65, 77, 38, 92, 0], "readback": [90, 65, 76, 38, 92, 0], "problems": []}
+{"t": 1797961235.262, "event": "segment", "index": 25, "of": 25, "command": [90, 60, 80, 40, 92, 0], "readback": [90, 60, 79, 39, 92, 0], "problems": []}
+{"t": 1797961235.406, "event": "done", "readback": [90, 60, 79, 39, 92, 0]}
+=== arm log tail ===
+{"t": 1797958979.151, "event": "plan", "execute": false, "current": [90, 183, -6, -3, 92, -3], "target": [90, 60, 80, 40, 92, 0], "segments": 25, "keep_out_margin_cm": 5.9, "step_deg": 5.0, "segment_ms": 800, "est_seconds": 37.5}
+{"t": 1797961202.932, "event": "plan", "execute": true, "current": [90, 183, -6, -3, 92, -3], "target": [90, 60, 80, 40, 92, 0], "segments": 25, "keep_out_margin_cm": 5.9, "step_deg": 5.0, "segment_ms": 800, "est_seconds": 37.5}
+{"t": 1797961204.335, "event": "segment", "index": 1, "of": 25, "command": [90, 178, -3, -1, 92, -3], "readback": [90, 180, -4, -2, 92, -3], "problems": []}
+{"t": 1797961205.635, "event": "segment", "index": 2, "of": 25, "command": [90, 173, 1, 0, 92, -3], "readback": [90, 174, 0, 0, 92, -3], "problems": []}
+{"t": 1797961206.934, "event": "segment", "index": 3, "of": 25, "command": [90, 168, 4, 2, 92, -3], "readback": [90, 169, 4, 2, 92, -3], "problems": []}
+{"t": 1797961208.233, "event": "segment", "index": 4, "of": 25, "command": [90, 163, 8, 4, 92, -3], "readback": [90, 164, 7, 4, 92, -3], "problems": []}
+{"t": 1797961209.533, "event": "segment", "index": 5, "of": 25, "command": [90, 158, 11, 6, 92, -2], "readback": [90, 159, 11, 6, 92, -3], "problems": []}
+{"t": 1797961210.832, "event": "segment", "index": 6, "of": 25, "command": [90, 153, 15, 7, 92, -2], "readback": [90, 154, 14, 6, 92, -3], "problems": []}
+{"t": 1797961212.132, "event": "segment", "index": 7, "of": 25, "command": [90, 149, 18, 9, 92, -2], "readback": [90, 150, 17, 9, 92, -3], "problems": []}
+{"t": 1797961213.431, "event": "segment", "index": 8, "of": 25, "command": [90, 144, 22, 11, 92, -2], "readback": [90, 145, 21, 10, 92, -3], "problems": []}
+{"t": 1797961214.731, "event": "segment", "index": 9, "of": 25, "command": [90, 139, 25, 12, 92, -2], "readback": [90, 140, 24, 12, 92, -3], "problems": []}
+{"t": 1797961216.03, "event": "segment", "index": 10, "of": 25, "command": [90, 134, 28, 14, 92, -2], "readback": [90, 135, 27, 14, 92, -3], "problems": []}
+{"t": 1797961217.329, "event": "segment", "index": 11, "of": 25, "command": [90, 129, 32, 16, 92, -2], "readback": [90, 130, 31, 16, 92, -3], "problems": []}
+{"t": 1797961218.629, "event": "segment", "index": 12, "of": 25, "command": [90, 124, 35, 18, 92, -2], "readback": [90, 125, 34, 18, 92, -3], "problems": []}
+{"t": 1797961219.928, "event": "segment", "index": 13, "of": 25, "command": [90, 119, 39, 19, 92, -1], "readback": [90, 120, 38, 18, 92, -1], "problems": []}
+{"t": 1797961221.228, "event": "segment", "index": 14, "of": 25, "command": [90, 114, 42, 21, 92, -1], "readback": [90, 115, 41, 21, 92, -1], "problems": []}
+{"t": 1797961222.527, "event": "segment", "index": 15, "of": 25, "command": [90, 109, 46, 23, 92, -1], "readback": [90, 109, 45, 23, 92, -1], "problems": []}
+{"t": 1797961223.827, "event": "segment", "index": 16, "of": 25, "command": [90, 104, 49, 25, 92, -1], "readback": [90, 104, 48, 25, 92, -1], "problems": []}
+{"t": 1797961225.126, "event": "segment", "index": 17, "of": 25, "command": [90, 99, 52, 26, 92, -1], "readback": [90, 99, 51, 25, 92, -1], "problems": []}
+{"t": 1797961226.426, "event": "segment", "index": 18, "of": 25, "command": [90, 94, 56, 28, 92, -1], "readback": [90, 94, 55, 27, 92, -1], "problems": []}
+{"t": 1797961227.725, "event": "segment", "index": 19, "of": 25, "command": [90, 90, 59, 30, 92, -1], "readback": [90, 90, 58, 29, 92, -1], "problems": []}
+{"t": 1797961229.025, "event": "segment", "index": 20, "of": 25, "command": [90, 85, 63, 31, 92, -1], "readback": [90, 85, 62, 31, 92, -1], "problems": []}
+{"t": 1797961230.272, "event": "segment", "index": 21, "of": 25, "command": [90, 80, 66, 33, 92, 0], "readback": [90, 80, 65, 33, 92, 0], "problems": []}
+{"t": 1797961231.52, "event": "segment", "index": 22, "of": 25, "command": [90, 75, 70, 35, 92, 0], "readback": [90, 75, 69, 35, 92, 0], "problems": []}
+{"t": 1797961232.767, "event": "segment", "index": 23, "of": 25, "command": [90, 70, 73, 37, 92, 0], "readback": [90, 70, 72, 37, 92, 0], "problems": []}
+{"t": 1797961234.015, "event": "segment", "index": 24, "of": 25, "command": [90, 65, 77, 38, 92, 0], "readback": [90, 65, 76, 38, 92, 0], "problems": []}
+{"t": 1797961235.262, "event": "segment", "index": 25, "of": 25, "command": [90, 60, 80, 40, 92, 0], "readback": [90, 60, 79, 39, 92, 0], "problems": []}
+{"t": 1797961235.406, "event": "done", "readback": [90, 60, 79, 39, 92, 0]}
+=== safe_arm read after ===
+{"t": 1797961236.198, "event": "read", "readback": [90, 60, 79, 39, 92, 0]}
+=== after ===
+2026-12-22T17:40:36+00:00

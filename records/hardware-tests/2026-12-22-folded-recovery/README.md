@@ -1,6 +1,6 @@
-# 折叠位到手势等待位的 safe_arm 恢复路径离线核对
+# 折叠位到手势等待位的 safe_arm 恢复路径：离线核对与板侧执行
 
-日期：2026-12-22。Windows，Python 3.12.10。当前语3分支 `bf1934e`；`safe_arm.py`、`arm_limits.json`、`planning/` 和 `workspace.py` 相对板侧已部署的 `63009a2` 未变，新增的只有语3的 `interact/gesture_wait.py`。**未连接设备、未发送任何指令、未加载 Arm_Lib**。
+日期：2026-12-22。离线部分在 Windows、Python 3.12.10 上完成，对应当前语3分支 `bf1934e`；`safe_arm.py`、`arm_limits.json`、`planning/` 和 `workspace.py` 相对板侧已部署的 `63009a2` 未变，新增的只有语3的 `interact/gesture_wait.py`。离线部分未连接设备、未发送指令、未加载 Arm_Lib；后续板侧执行部分另列在下面，已由用户现场安全确认。
 
 ## 输入与目标
 
@@ -36,13 +36,27 @@ segments 25, keep_out_margin_cm 5.9, step_deg 5.0, segment_ms 800, plan_rc=0
 
 这与离线结果一致，且这一步没有发送任何运动指令、没有占用硬件服务（8080/8765/8766/8090 无监听）。原始输出见 [board-plan-only.txt](board-plan-only.txt)。
 
-## 尚未做
+## 板侧执行（2026-12-22 17:40 UTC，用户现场确认后）
 
-- 这是**离线几何/软件检查**，不能证明现场安全，也不是实机验收。模型未覆盖线缆干涉、全部自碰和现场障碍；从折叠位展开还需现场清空并有人全程观察。
-- 执行需在用户现场确认后，用板上 `safe_arm`（只用六舵机批量写入、每段读回核对）走这条 `--set` 路径；每段读回偏差超过 4° 会触发保留/退避并停止。命令草稿（未执行）：
-  `cd /root/arm-app && ./venv-vision/bin/python src/adapters/safe_arm.py move --set 1=90 --set 2=60 --set 3=80 --set 4=40 --set 5=92 --set 6=0 --execute`
-  先确认 `/root/arm-hw` 的硬件服务已停止、没有其他进程占用舵机总线。
-- 若改用其他 `--step` 或 `--segment-ms`，分段会改变，需重新运行本核对。语3 现场验证和板2/板4 仍未执行。
+用户现场确认机械臂周围和上方已清空、夹爪空置、本人在场可全程观察后，在 `/root/arm-app` 用已部署的 `63009a2` 代码执行：
+
+```text
+./venv-vision/bin/python src/adapters/safe_arm.py move \
+  --set 1=90 --set 2=60 --set 3=80 --set 4=40 --set 5=92 --set 6=0 \
+  --step 5 --segment-ms 800 --execute
+```
+
+执行前确认 8766/8765/8080/8090 无监听，未启动硬件服务。板端时间 17:40:01–17:40:36：
+
+- `motion_rc=0`；plan 为 `current [90,183,-6,-3,92,-3] -> target [90,60,80,40,92,0]`，`segments=25`、`keep_out_margin_cm=5.9`、`step_deg=5.0`、`segment_ms=800`、`est_seconds=37.5`。
+- 25 段日志全部 `problems: []`，没有 `retreat` / `hold`。
+- 最后 `done` 的 readback 为 `[90,60,79,39,92,0]`（J3、J4 与目标各差 1°，在 `gesture_view ±4°` 容差内）；执行后 `safe_arm.py read` 仍是同一读数。
+- 原始输出见 [board-execution-20261222.txt](board-execution-20261222.txt)。
+
+## 后续
+
+- 这次执行只覆盖折叠位到 `gesture_view` 这一条已核对路径；模型仍未覆盖线缆干涉、全部自碰和现场障碍。其他位姿或改 `--step`/`--segment-ms` 都要重新核对并重新取得现场安全确认。
+- 本次没有启动硬件服务、相机或流程任务；语3现场手势验证、板2、板4仍未执行。
 
 ## 复现
 
