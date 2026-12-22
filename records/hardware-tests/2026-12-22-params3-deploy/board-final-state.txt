@@ -1,0 +1,68 @@
+=== date/device ===
+2026-12-22T16:45:26+00:00
+aarch64
+davinci-mini
+=== offline tests (from tested isolated run) ===
+ran=635 fail=0 err=0 skip=8
+tests_exit=0
+=== deployed files ===
+app VERSION: absent
+hw VERSION: 63009a2
+/root/arm-app/scripts/hardware_up.sh:     POSIX shell script, Unicode text, UTF-8 text executable
+/root/arm-app/scripts/board_up.sh:        POSIX shell script, Unicode text, UTF-8 text executable
+/root/arm-app/scripts/deploy.sh:          POSIX shell script, Unicode text, UTF-8 text executable
+/root/arm-app/scripts/hardware_deploy.sh: POSIX shell script, Unicode text, UTF-8 text executable
+/root/arm-hw/scripts/hardware_up.sh:      POSIX shell script, Unicode text, UTF-8 text executable
+shell_syntax_checked
+=== site layer ===
+5b2e9024f4ad44e50f66f891085679273f1b02bb2d563d4c2b0386ddc1ba5a86  /root/arm-app/config/site/lab.json
+5b2e9024f4ad44e50f66f891085679273f1b02bb2d563d4c2b0386ddc1ba5a86  /root/arm-hw/config/site/lab.json
+/root/arm-app/config/site:
+total 12
+drwxrwxr-x 2 root root 4096 Dec 22 16:43 .
+drwxrwxr-x 7 root root 4096 Dec 22 16:43 ..
+-rw-rw-r-- 1 root root 1062 Dec 22 16:43 lab.json
+
+/root/arm-hw/config/site:
+total 12
+drwxrwxr-x 2 root root 4096 Dec 22 16:43 .
+drwxrwxr-x 7 root root 4096 Dec 22 16:43 ..
+-rw-rw-r-- 1 root root 1062 Dec 22 16:43 lab.json
+=== config hashes ===
+--- /root/arm-app
+18226f68ef57a0613e87d75f9e2bb383d97ea72b82c84002046fdcd2bce6ebf7  /root/arm-app/config/motion_planning.json
+acf6498350ff50baaf257afab7fba49860c13219e95946af2d4d88db84700e47  /root/arm-app/config/planning_tuning.json
+2b363e65b7fddeef5492b4990bd724507810e214f6f9844d7ef7403160885aab  /root/arm-app/config/arm_limits.json
+5b2e9024f4ad44e50f66f891085679273f1b02bb2d563d4c2b0386ddc1ba5a86  /root/arm-app/config/site/lab.json
+--- /root/arm-hw
+18226f68ef57a0613e87d75f9e2bb383d97ea72b82c84002046fdcd2bce6ebf7  /root/arm-hw/config/motion_planning.json
+acf6498350ff50baaf257afab7fba49860c13219e95946af2d4d88db84700e47  /root/arm-hw/config/planning_tuning.json
+2b363e65b7fddeef5492b4990bd724507810e214f6f9844d7ef7403160885aab  /root/arm-hw/config/arm_limits.json
+5b2e9024f4ad44e50f66f891085679273f1b02bb2d563d4c2b0386ddc1ba5a86  /root/arm-hw/config/site/lab.json
+=== start hardware (read-only startup) ===
+up on 127.0.0.1:8766
+start_rc=0
+commit 63009a2 node board opencv 4.10.0 numpy 1.24.2
+J5_limits [90.0, 175.0]
+models [('blocks4', 'ready', 'om'), ('official', 'ready', 'om'), ('gesture', 'ready', 'om')]
+camera usb mic True
+=== board_check (params relevant) ===
+board_check_exit=1
+params {"files": {"config/motion_planning.json": "18226f68ef57a0613e87d75f9e2bb383d97ea72b82c84002046fdcd2bce6ebf7", "config/planning_tuning.json": "acf6498350ff50baaf257afab7fba49860c13219e95946af2d4d88db84700e47", "config/arm_limits.json": "2b363e65b7fddeef5492b4990bd724507810e214f6f9844d7ef7403160885aab", "config/site/lab.json": "5b2e9024f4ad44e50f66f891085679273f1b02bb2d563d4c2b0386ddc1ba5a86"}, "j5_verified_deg": [90.0, 175.0]}
+items:
+  info link.eth1 网线 eth1 192.168.137.100/24
+  warn link.phone 没有手机 USB 共享网卡（rndis_host）
+  ok beacon 广播 arm-beacon: active
+  fail camera 相机 :8080 无响应（没有进程）
+  fail console 控制台 :8765 无响应（没有进程）
+  fail gateway 没有网关进程
+  ok params.site 现场参数 config/site/lab.json sha256 5b2e9024f4ad…（重部署后应不变；电脑上 sha256sum app/config/site/lab.json 应相同）
+  info params.default 默认层 motion_planning.json 18226f68 planning_tuning.json acf64983 arm_limits.json 2b363e65
+  ok params.j5 硬件服务 :8766 J5 限位 [90.0, 175.0]，参数层 [90.0, 175.0]（8 ms）
+  warn load 负载 18.3/18.5/17.9（4 核），可用内存 1921 MB
+=== stop hardware ===
+stopped
+stop_rc=0
+no service ports
+=== done ===
+2026-12-22T16:45:36+00:00

@@ -1,0 +1,119 @@
+{
+ "node": "board",
+ "protocol": "1.0",
+ "commit": "63009a2",
+ "t": 1797957933.0206344,
+ "opencv": "4.10.0",
+ "numpy": "1.24.2",
+ "motion": {
+  "kind": "hardware",
+  "limits_deg": {
+   "1": [
+    0,
+    180
+   ],
+   "2": [
+    -10,
+    180
+   ],
+   "3": [
+    -10,
+    180
+   ],
+   "4": [
+    -10,
+    180
+   ],
+   "5": [
+    90.0,
+    175.0
+   ],
+   "6": [
+    0,
+    180
+   ]
+  },
+  "speed_deg_s": {
+   "min": 3,
+   "max": 40,
+   "default": 20
+  },
+  "lease_s": 2.0,
+  "gripper": {
+   "open_deg": 30,
+   "open_wide_deg": 11,
+   "block30_contact_readback_deg": 124,
+   "grip_command_deg": 133,
+   "holding_if_readback_below_deg": 131,
+   "holding_if_readback_above_deg": 100,
+   "empty_closes_freely_to_deg": 170,
+   "roll_zero_deg": 92
+  },
+  "enforce": {
+   "enforce_platform": false,
+   "enforce_table": false
+  },
+  "config_sha256": "2b363e65b7fd"
+ },
+ "camera": {
+  "kind": "usb",
+  "size": [
+   640,
+   480
+  ],
+  "seq": 44,
+  "stamp": 1797957932.9488266,
+  "age_s": 0.076,
+  "error": ""
+ },
+ "models": [
+  {
+   "name": "blocks4",
+   "state": "ready",
+   "error": "",
+   "load_s": 2.09,
+   "about": "本组训练的四类贴纸方块模型（YOLOv8n）",
+   "labels": [
+    "recyclable",
+    "kitchen",
+    "hazardous",
+    "other"
+   ],
+   "backend": "om"
+  },
+  {
+   "name": "official",
+   "state": "ready",
+   "error": "",
+   "load_s": 2.21,
+   "about": "课程官方垃圾模型（YOLOv5s，三类）",
+   "labels": [
+    "Fish_bone",
+    "Newspaper",
+    "Syringe"
+   ],
+   "backend": "om"
+  },
+  {
+   "name": "gesture",
+   "state": "ready",
+   "error": "",
+   "load_s": 2.08,
+   "about": "课程手势模型（HRNet，整图四分类）",
+   "labels": [
+    "fist",
+    "like",
+    "ok",
+    "palm"
+   ],
+   "backend": "om"
+  }
+ ],
+ "mic": {
+  "available": true,
+  "device": "plughw:0,0",
+  "name": "USB 2.0 Camera",
+  "rate": 16000,
+  "max_s": 14.0
+ }
+}
