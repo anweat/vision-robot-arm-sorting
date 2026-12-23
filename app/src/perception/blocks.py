@@ -20,26 +20,28 @@ from . import cubes as SQ
 from .bins import BinSet, as_objects
 from .scan import BLOCK, PICTURES, SCANS, Scan
 from block_detector import hue_label
+from params import compute
 from planning import config as PC
 
 ROOT = Path(__file__).resolve().parents[2]
 SORTING = json.loads((ROOT / "config" / "sorting.json").read_text(encoding="utf-8"))
 
 COLOURS = ("red", "green", "blue", "yellow")
-DET_MERGE_CM = 2.5       # detections of one block from different views land within this on the mid plane
-DET_MIN_CONF = 0.4
+_P = compute.perception("blocks")      # doc 55 参5: config/perception.json, site file overrides
+DET_MERGE_CM = _P["det_merge_cm"]      # detections of one block from different views land within this on the mid plane
+DET_MIN_CONF = _P["det_min_conf"]
 # 2026-12-04：类别改为按视角投票。领先类至少占这么多视角、且有这么多视角看过，才算定论；
 # 达不到就判“类别不确定”（不再兜底成 other），避免 0.22 的弱判直接进桶。
-CLASS_VOTE_SHARE = 0.6
-CLASS_VOTE_MIN_VIEWS = 2
-CLASS_MIN_CONF = 0.35
-DET_STRONG_SHARE = 0.6   # the leading category's share of the summed confidences
-DET_STRONG_SUM = 0.8
-DET_CUT_MERGE_CM = 3.5   # a box cut by the image border casts its centre off the block's
-DET_SAME_BLOCK_CM = 3.0  # a cluster this near an outline-found block is that block
-DET_SINGLE_VIEW_CONF = 0.75
-ORTHO_AGREE_CM = 1.2     # else the orthophoto square latched onto a side face (blue, 2.1 cm off, 2026-09-25)
-MIN_SEPARATION_CM = 3.2  # two 3 cm blocks cannot be nearer; a nearer pair is one block smeared on the plane
+CLASS_VOTE_SHARE = _P["class_vote_share"]
+CLASS_VOTE_MIN_VIEWS = _P["class_vote_min_views"]
+CLASS_MIN_CONF = _P["class_min_conf"]
+DET_STRONG_SHARE = _P["det_strong_share"]   # the leading category's share of the summed confidences
+DET_STRONG_SUM = _P["det_strong_sum"]
+DET_CUT_MERGE_CM = _P["det_cut_merge_cm"]   # a box cut by the image border casts its centre off the block's
+DET_SAME_BLOCK_CM = _P["det_same_block_cm"]  # a cluster this near an outline-found block is that block
+DET_SINGLE_VIEW_CONF = _P["det_single_view_conf"]
+ORTHO_AGREE_CM = _P["ortho_agree_cm"]   # else the orthophoto square latched onto a side face (blue, 2.1 cm off, 2026-09-25)
+MIN_SEPARATION_CM = _P["min_separation_cm"]  # two 3 cm blocks cannot be nearer; a nearer pair is one block smeared on the plane
 SMEAR_CM = 5.0           # an outline with no detection this near a detected block is that block's own side
 
 

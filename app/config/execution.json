@@ -1,0 +1,20 @@
+{
+  "_note": "doc 55 参5: execution and correction thresholds belong here. Geometry and formats stay in the code. Site overrides go in config/site/lab.json under the same keys.",
+  "correct": {
+    "max_error_m": 0.012,
+    "max_step_deg": 4.0,
+    "min_error_m": 0.0015,
+    "tries": 2,
+    "settle_deg": 0.4,
+    "settle_tries": 3
+  },
+  "carry": {
+    "slip_deg": 3,
+    "find_radius_m": 0.03,
+    "spot_step_m": 0.02,
+    "spot_clear_m": 0.015,
+    "spot_min_move_m": 0.06,
+    "spot_tries": 6,
+    "tower_levels": 3
+  }
+}

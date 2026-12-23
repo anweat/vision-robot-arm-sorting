@@ -9,6 +9,7 @@ APP = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(APP / "src"))
 
 from params import Params   # noqa: E402
+from params import compute  # noqa: E402
 
 
 class LayerOrderTest(unittest.TestCase):
@@ -72,6 +73,28 @@ class HashTest(unittest.TestCase):
 
     def test_a_different_value_hashes_differently(self):
         self.assertNotEqual(Params(defaults={"x": 1}).hash(), Params(defaults={"x": 2}).hash())
+
+
+class ComputeSectionsTest(unittest.TestCase):
+    """doc 55 参5: perception.json and execution.json are reachable and one threshold can be set for one run."""
+
+    def tearDown(self):
+        compute.use()                     # back to the files
+
+    def test_the_two_files_supply_the_modules_thresholds(self):
+        self.assertIn("det_merge_cm", compute.perception("blocks"))
+        self.assertIn("settle_tries", compute.execution("correct"))
+
+    def test_a_run_can_change_one_threshold(self):
+        compute.use(values={"perception.blocks.det_min_conf": 0.9})
+        self.assertEqual(compute.perception("blocks")["det_min_conf"], 0.9)
+        compute.use()
+        self.assertEqual(compute.perception("blocks")["det_min_conf"], 0.4)
+
+    def test_the_hash_follows_a_changed_threshold(self):
+        before = compute.current().hash()
+        compute.use(values={"perception.blocks.det_min_conf": 0.9})
+        self.assertNotEqual(compute.current().hash(), before)
 
 
 class SiteFileTest(unittest.TestCase):

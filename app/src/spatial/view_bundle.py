@@ -32,15 +32,17 @@ import cv2
 import numpy as np
 
 from map_registration import CameraPose, TableMap
+from params import compute
 
-SIGMA_ROT_DEG = 1.5        # per-view servo error, rotation (doc 30 §6: +-1.5 deg roll per image)
-SIGMA_T_M = 0.005          # per-view servo error, camera translation (~10 px at the table)
-SIGMA_PX = 1.0             # code corner detection (sub-pixel refinement; in-image residual 1.1-1.6 px)
-HUBER_PX = 2.0             # corners further off than this count linearly (a code partly covered, a bad view)
-SIGMA_PLACEMENT_M = 0.03   # weak prior on the map placement around the start (a map moved by ~1 cm, doc 30 §6)
-SIGMA_PLACEMENT_DEG = 5.0
-SIGMA_BIAS_ROT_DEG = 3.0   # weak prior on the scan's shared bias (fit_arm_errors bounds the hand-eye to 3 deg / 1.5 cm)
-SIGMA_BIAS_T_M = 0.015
+_P = compute.perception("bundle")   # doc 55 参5: config/perception.json, site file overrides
+SIGMA_ROT_DEG = _P["sigma_rot_deg"]        # per-view servo error, rotation (doc 30 §6: +-1.5 deg roll per image)
+SIGMA_T_M = _P["sigma_t_m"]          # per-view servo error, camera translation (~10 px at the table)
+SIGMA_PX = _P["sigma_px"]             # code corner detection (sub-pixel refinement; in-image residual 1.1-1.6 px)
+HUBER_PX = _P["huber_px"]             # corners further off than this count linearly (a code partly covered, a bad view)
+SIGMA_PLACEMENT_M = _P["sigma_placement_m"]   # weak prior on the map placement around the start (a map moved by ~1 cm, doc 30 §6)
+SIGMA_PLACEMENT_DEG = _P["sigma_placement_deg"]
+SIGMA_BIAS_ROT_DEG = _P["sigma_bias_rot_deg"]   # weak prior on the scan's shared bias (fit_arm_errors bounds the hand-eye to 3 deg / 1.5 cm)
+SIGMA_BIAS_T_M = _P["sigma_bias_t_m"]
 
 
 def _rot(rx: float, ry: float, rz: float) -> np.ndarray:
