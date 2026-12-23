@@ -1,0 +1,16 @@
+=== app redeploy site-preservation check (63009a2, LF) ===
+tar_rc=0
+lab before=5b2e9024f4ad44e50f66f891085679273f1b02bb2d563d4c2b0386ddc1ba5a86 after=5b2e9024f4ad44e50f66f891085679273f1b02bb2d563d4c2b0386ddc1ba5a86
+marker before=9e8e8642fc35cc7d5f1228ac06415a9c311f39abdc8ab7f14d01dd7998799673 after=9e8e8642fc35cc7d5f1228ac06415a9c311f39abdc8ab7f14d01dd7998799673
+lab_kept=YES marker_kept=YES
+site files:
+5b2e9024f4ad44e50f66f891085679273f1b02bb2d563d4c2b0386ddc1ba5a86  /root/arm-app/config/site/lab.json
+=== hardware redeploy site-preservation check (63009a2, LF) ===
+tar_rc=0
+lab before=5b2e9024f4ad44e50f66f891085679273f1b02bb2d563d4c2b0386ddc1ba5a86 after=5b2e9024f4ad44e50f66f891085679273f1b02bb2d563d4c2b0386ddc1ba5a86
+marker before=9e8e8642fc35cc7d5f1228ac06415a9c311f39abdc8ab7f14d01dd7998799673 after=9e8e8642fc35cc7d5f1228ac06415a9c311f39abdc8ab7f14d01dd7998799673
+lab_kept=YES marker_kept=YES
+site files:
+5b2e9024f4ad44e50f66f891085679273f1b02bb2d563d4c2b0386ddc1ba5a86  /root/arm-hw/config/site/lab.json
+=== final ===
+2026-12-22T16:46:12+00:00

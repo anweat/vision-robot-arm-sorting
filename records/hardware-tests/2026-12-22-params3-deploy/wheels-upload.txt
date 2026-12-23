@@ -1,0 +1,58 @@
+﻿=== uploaded wheel hashes ===
+9fad7dcb1aac3c7f0584a5a8133e3a43eeb2fe127f47e3632d43d677c66c102b  numpy-1.26.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+e36c187006e7a7c8b8d6d57f1a209dd63f52430dca6c282b177718ad6b841054  onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_aarch64.whl
+6efabcaa9df731f29e5ea9051776715b1bdd1845d7c9530065c7951d2a2899eb  opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+45e37dd647db9d67b757444c74060c064ace5fdaa08f42bf4fda3812275d423e  pyyaml-6.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl
+e19ebea31758fac5893a2ac360fedd00116cbb7628e650842a6691ba7ca28a21  scipy-1.17.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl
+=== existing board wheels ===
+total 33916
+-rw-r--r-- 1 root root 34727901 Sep 24 19:04 opencv_contrib_python_headless-4.10.0.84-cp37-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+=== board wheels after ===
+total 131928
+-rw-r--r-- 1 root root 13925109 Dec 22 17:14 numpy-1.26.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+-rw-r--r-- 1 root root 23196724 Dec 22 17:14 onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_aarch64.whl
+-rw-r--r-- 1 root root 34727901 Sep 24 19:04 opencv_contrib_python_headless-4.10.0.84-cp37-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+-rw-r--r-- 1 root root 29487060 Dec 22 17:14 opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+-rw-r--r-- 1 root root   814700 Dec 22 17:14 pyyaml-6.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl
+-rw-r--r-- 1 root root 32927842 Dec 22 17:14 scipy-1.17.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl
+=== manifest ===
+6efabcaa9df731f29e5ea9051776715b1bdd1845d7c9530065c7951d2a2899eb  opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+9fad7dcb1aac3c7f0584a5a8133e3a43eeb2fe127f47e3632d43d677c66c102b  numpy-1.26.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+e19ebea31758fac5893a2ac360fedd00116cbb7628e650842a6691ba7ca28a21  scipy-1.17.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl
+45e37dd647db9d67b757444c74060c064ace5fdaa08f42bf4fda3812275d423e  pyyaml-6.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl
+e36c187006e7a7c8b8d6d57f1a209dd63f52430dca6c282b177718ad6b841054  onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_aarch64.whl
+2026-12-22T17:14:26+00:00
+=== uploaded ===
+d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3  flatbuffers-26.12.11-py3-none-any.whl
+81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2  packaging-26.4-py3-none-any.whl
+368db08a4a6eacc7e49aef867bda17fb7c41cf1e96acab55dd199647717a5a9c  protobuf-7.37.0-cp310-abi3-manylinux2014_aarch64.whl
+=== manifest ===
+d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3  flatbuffers-26.12.11-py3-none-any.whl
+9fad7dcb1aac3c7f0584a5a8133e3a43eeb2fe127f47e3632d43d677c66c102b  numpy-1.26.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+e36c187006e7a7c8b8d6d57f1a209dd63f52430dca6c282b177718ad6b841054  onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_aarch64.whl
+6efabcaa9df731f29e5ea9051776715b1bdd1845d7c9530065c7951d2a2899eb  opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2  packaging-26.4-py3-none-any.whl
+368db08a4a6eacc7e49aef867bda17fb7c41cf1e96acab55dd199647717a5a9c  protobuf-7.37.0-cp310-abi3-manylinux2014_aarch64.whl
+45e37dd647db9d67b757444c74060c064ace5fdaa08f42bf4fda3812275d423e  pyyaml-6.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl
+e19ebea31758fac5893a2ac360fedd00116cbb7628e650842a6691ba7ca28a21  scipy-1.17.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl
+=== wheels dir ===
+total 132452
+-rw-r--r-- 1 root root    30962 Dec 22 17:15 flatbuffers-26.12.11-py3-none-any.whl
+-rw-r--r-- 1 root root 13925109 Dec 22 17:14 numpy-1.26.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+-rw-r--r-- 1 root root 23196724 Dec 22 17:14 onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_aarch64.whl
+-rw-r--r-- 1 root root 34727901 Sep 24 19:04 opencv_contrib_python_headless-4.10.0.84-cp37-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+-rw-r--r-- 1 root root 29487060 Dec 22 17:14 opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl
+-rw-r--r-- 1 root root   140049 Dec 22 17:15 packaging-26.4-py3-none-any.whl
+-rw-r--r-- 1 root root   359447 Dec 22 17:15 protobuf-7.37.0-cp310-abi3-manylinux2014_aarch64.whl
+-rw-r--r-- 1 root root     1047 Dec 22 17:15 python312-wheels.sha256
+-rw-r--r-- 1 root root   814700 Dec 22 17:14 pyyaml-6.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl
+-rw-r--r-- 1 root root 32927842 Dec 22 17:14 scipy-1.17.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl
+=== verify manifest ===
+flatbuffers-26.12.11-py3-none-any.whl: OK
+numpy-1.26.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl: OK
+onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_aarch64.whl: OK
+opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl: OK
+packaging-26.4-py3-none-any.whl: OK
+protobuf-7.37.0-cp310-abi3-manylinux2014_aarch64.whl: OK
+pyyaml-6.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl: OK
+scipy-1.17.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl: OK
