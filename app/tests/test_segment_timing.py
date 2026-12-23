@@ -1,4 +1,5 @@
 """doc 55 流7: a segment's wait follows its own angle; the switch is off so the console keeps its timing."""
+import json
 import sys
 import tempfile
 import unittest
@@ -24,6 +25,37 @@ class ScaledSegmentTest(unittest.TestCase):
 
     def test_a_missing_speed_does_not_divide_by_zero(self):
         self.assertEqual(core.scaled_segment_ms(5000, 2, 0), 2000)
+
+
+class ConfigEntryTest(unittest.TestCase):
+    """doc 55 流7: motion.scale_segments in arm_limits.json is the switch; the shipped file keeps it off."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.original = core.safe_arm.DEFAULT_CONFIG
+        self.source = json.loads(self.original.read_text())
+
+    def tearDown(self):
+        core.safe_arm.DEFAULT_CONFIG = self.original
+        self.tmp.cleanup()
+
+    def build(self, value):
+        data = json.loads(json.dumps(self.source))
+        data['motion']['scale_segments'] = value
+        path = Path(self.tmp.name) / 'arm_limits.json'
+        path.write_text(json.dumps(data), encoding='utf-8')
+        core.safe_arm.DEFAULT_CONFIG = path
+        return core.Controller(self.tmp.name, arm=core.SimArm(), hardware=False)
+
+    def test_the_config_entry_turns_the_switch_on(self):
+        control = self.build(True)
+        try:
+            self.assertTrue(control.scale_segments)
+        finally:
+            control.stop()
+
+    def test_the_shipped_config_keeps_it_off(self):
+        self.assertIs(self.source['motion']['scale_segments'], False)
 
 
 class ControllerSwitchTest(unittest.TestCase):
