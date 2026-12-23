@@ -16,11 +16,13 @@ import dofbot_kinematics as kin
 import fk_batch
 import platform_model
 import workspace
+from params import compute
 
 ROOT = Path(__file__).resolve().parents[2]
+_P = compute.perception("paths")   # doc 55 参5: config/perception.json, site file overrides
 HIGH_LEG = [90, 125, 0, 0]       # raised and leaning forward (the first field-scan view): the way over the bins
-OBSTACLE_MARGIN = 0.01          # the fingers keep this far from a bin wall; a bin standing 1-2 mm off its seat is nothing next to it
-FINGER_POINTS = 0.05            # the fingers start this far past the servo-5 axis (a gripper-servo housing is higher still)
+OBSTACLE_MARGIN = _P["obstacle_margin"]   # the fingers keep this far from a bin wall; a bin standing 1-2 mm off its seat is nothing next to it
+FINGER_POINTS = _P["finger_points"]       # the fingers start this far past the servo-5 axis (a gripper-servo housing is higher still)
 
 
 def _finger_points() -> np.ndarray:

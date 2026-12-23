@@ -33,7 +33,15 @@ def _defaults() -> dict:
                              bins=str(planned["bins"]),
                              grip_command_deg=float(gripper["grip_command_deg"]),
                              open_deg=float(gripper["open_deg"]),
-                             open_wide_deg=float(gripper["open_wide_deg"])))
+                             open_wide_deg=float(gripper["open_wide_deg"])),
+                perception=_section("perception.json"),
+                execution=_section("execution.json"))
+
+
+def _section(name: str) -> dict:
+    """config/<name> without the `_note` line (doc 55 参5)."""
+    return {k: v for k, v in json.loads((CONFIG / name).read_text(encoding="utf-8")).items()
+            if not k.startswith("_")}
 
 
 def load(overrides: dict | None = None) -> Params:
@@ -52,8 +60,12 @@ def current() -> Params:
 
 
 def use(map: str | None = None, tuning: str | Path | None = None, collision_debug: bool | None = None,
-        grasp_debug: bool | None = None) -> Params:
-    """What this run asks for; what is not given keeps the config's (or the site file's) value."""
+        grasp_debug: bool | None = None, values: dict | None = None) -> Params:
+    """What this run asks for; what is not given keeps the config's (or the site file's) value.
+
+    `values` takes flat keys as `compute.all()` lists them, e.g. `{"perception.blocks.det_min_conf": 0.9}`
+    (doc 55 参5): one threshold for one run without editing a file.
+    """
     overrides = {}
     if map is not None:
         overrides["compute.map"] = Path(str(map)).stem
@@ -63,6 +75,7 @@ def use(map: str | None = None, tuning: str | Path | None = None, collision_debu
         overrides["compute.debug.collision"] = bool(collision_debug)
     if grasp_debug is not None:
         overrides["compute.debug.grasp"] = bool(grasp_debug)
+    overrides.update(values or {})
     global _CURRENT
     _CURRENT = load(overrides)
     return _CURRENT
@@ -70,6 +83,23 @@ def use(map: str | None = None, tuning: str | Path | None = None, collision_debu
 
 def map_name() -> str:
     return str(current()["compute.map"])
+
+
+def perception(section: str) -> dict:
+    """config/perception.json <section>, with the site file's overrides applied (doc 55 参5)."""
+    return _leaves(f"perception.{section}")
+
+
+def execution(section: str) -> dict:
+    """config/execution.json <section>, with the site file's overrides applied (doc 55 参5)."""
+    return _leaves(f"execution.{section}")
+
+
+def _leaves(prefix: str) -> dict:
+    """The flat keys under `prefix`: what a module reads as its own constants."""
+    values = current()
+    head = prefix + "."
+    return {key[len(head):]: values.get(key) for key in values.keys() if key.startswith(head)}
 
 
 def map_path(name: str | None = None) -> Path:

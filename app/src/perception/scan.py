@@ -37,10 +37,11 @@ BLOCK = compute.block_side_m()   # doc 55 参4: one definition, motion_planning.
 # from every code corner, the servo pose as a prior (spatial/view_bundle.py); "pnp" -- the median of per-view
 # placements, then each view from its own codes when >= 2, else forward kinematics (before 2026-11-20).
 POSES = "bundle"
-FALSE_CODE_PX = 150     # a code this far from where the servos say it should show, next to one that is in its place, is
+_P = compute.perception("scan")   # doc 55 参5: config/perception.json, site file overrides
+FALSE_CODE_PX = _P["false_code_px"]     # a code this far from where the servos say it should show, next to one that is in its place, is
                         # a pattern on a block read as a code. Real codes were within 70 px in 28 scans; a false 37 on a
                         # block's sticker was 260-290 px off and moved its view by 12 cm (simulator, 2026-12-10)
-FK_VIEW_WEIGHT = 0.25   # blending weight of a view placed by forward kinematics alone (~4 mm off) next to one
+FK_VIEW_WEIGHT = _P["fk_view_weight"]   # blending weight of a view placed by forward kinematics alone (~4 mm off) next to one
                         # placed by its codes (~0.4-1.3 mm): it still fills what no other view sees
 
 

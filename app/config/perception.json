@@ -1,0 +1,68 @@
+{
+  "_note": "doc 55 参5: thresholds the debugging changes belong here. Pure geometry and formats (BLOCK, MM, pixel sizes of codes) stay in the code. Site overrides go in config/site/lab.json under the same keys.",
+  "blocks": {
+    "det_merge_cm": 2.5,
+    "det_min_conf": 0.4,
+    "class_vote_share": 0.6,
+    "class_vote_min_views": 2,
+    "class_min_conf": 0.35,
+    "det_strong_share": 0.6,
+    "det_strong_sum": 0.8,
+    "det_cut_merge_cm": 3.5,
+    "det_same_block_cm": 3.0,
+    "det_single_view_conf": 0.75,
+    "ortho_agree_cm": 1.2,
+    "min_separation_cm": 3.2
+  },
+  "stack": {
+    "det_conf": 0.3,
+    "centre_sigma": 0.08,
+    "size_sigma": 0.1,
+    "cut_weight": 0.5,
+    "min_match": 0.25,
+    "column_weight": 0.8,
+    "miss_weight": 0.3,
+    "min_score": 0.9,
+    "min_score_cut": 0.6,
+    "cut_near_cm": 3.5,
+    "raise_margin": 0.25
+  },
+  "scan": {
+    "false_code_px": 150,
+    "fk_view_weight": 0.25
+  },
+  "look": {
+    "margin_px": 20,
+    "tip_above_m": 0.04,
+    "cam_above_m": 0.1,
+    "lowest_deg": -10
+  },
+  "bins": {
+    "max_reproj_px": 3.0,
+    "max_tilt_deg": 8.0,
+    "min_side_px": 18
+  },
+  "bundle": {
+    "sigma_rot_deg": 1.5,
+    "sigma_t_m": 0.005,
+    "sigma_px": 1.0,
+    "huber_px": 2.0,
+    "sigma_placement_m": 0.03,
+    "sigma_placement_deg": 5.0,
+    "sigma_bias_rot_deg": 3.0,
+    "sigma_bias_t_m": 0.015
+  },
+  "roi": {
+    "min_score": 0.055,
+    "min_iou": 0.55,
+    "max_centre_shift_m": 0.02,
+    "min_support": 0.35,
+    "samples_per_edge": 14,
+    "bbox_weight": 0.2,
+    "prior_weight": 0.04
+  },
+  "paths": {
+    "obstacle_margin": 0.01,
+    "finger_points": 0.05
+  }
+}
