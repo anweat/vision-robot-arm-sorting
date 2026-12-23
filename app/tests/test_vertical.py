@@ -56,13 +56,20 @@ class VerticalPlanTest(unittest.TestCase):
         m.add_box(S.block(0.0, 0.20, 0, "b3"))
         m.add_box(on_top(0.0, 0.20, 5, "b4"))
         cls.m, cls.w = m, planning.world(m)
+        cls.no_tower = cls.w.without(*(m.object(n)["id"] for n in ("b3", "b4")))      # b1 lies behind it
+
+    def test_a_block_behind_a_tower_is_not_picked_through_it(self):
+        # solved before 2026-12-23 by leaving every neighbour out: the gripper 6 mm inside the tower's top block
+        target = Target.from_map(self.m, "b1", self.w.tuning.table_z)
+        self.assertEqual(list(PP.pick_plans(self.w, OBS, target)), [])
+        self.assertIsNotNone(next(PP.pick_plans(self.no_tower, OBS, target), None))
 
     def test_stack_onto_a_block_sets_it_down_on_its_top(self):
         m, t = self.m, self.w.tuning
         b2 = m.object("b2")
         dest = Destination(b2["centre_m"][0], b2["centre_m"][1], 0.0, None, "on b2", support_z=t.table_z + C.BLOCK,
                            support=m.object_box("b2", t.table_z), support_label=b2["id"])
-        pick, place = PP.plan_pick_and_place(self.w, OBS, Target.from_map(m, "b1", t.table_z), dest)
+        pick, place = PP.plan_pick_and_place(self.no_tower, OBS, Target.from_map(m, "b1", t.table_z), dest)
         self.assertTrue(place.ok, place.reasons[:3])
         s = place.summary
         self.assertEqual((s["into"], s["mode"]), ("stack", "set"))
@@ -93,7 +100,7 @@ class VerticalPlanTest(unittest.TestCase):
             cx, cy = sum(b.centre[0] for b in walls) / 4, sum(b.centre[1] for b in walls) / 4
             dest = Destination(cx, cy, None, S.bin_rim_z(), "bin2", support_z=t.table_z + 0.002 if mode == "set" else None,
                                mode=mode)
-            _, place = PP.plan_pick_and_place(self.w, OBS, Target.from_map(self.m, "b1", t.table_z), dest)
+            _, place = PP.plan_pick_and_place(self.no_tower, OBS, Target.from_map(self.m, "b1", t.table_z), dest)
             self.assertTrue(place.ok, (mode, place.reasons[:3]))
             out[mode] = place.summary["release"]["fall_cm"]
         self.assertLess(out["set"], out["drop"] - 2.0)

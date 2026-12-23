@@ -102,6 +102,8 @@ class HardwareConsole:
         self._driving = False
         self._drive_reason = ""
         self._drive_mode = None
+        self._stops = 0                               # how often stop() was asked
+        self._since: int | None = None                # _stops when the running command began (begin())
 
     @property
     def target(self) -> str:
@@ -200,6 +202,30 @@ class HardwareConsole:
     def enable(self) -> dict:
         return self._lease("claim")
 
+    def begin(self) -> None:
+        """Start of a page motion command: take the lease before anyone renews it, and remember the stops so far,
+        so a stop during the command's checks and planning also ends it."""
+        with self._lock:
+            self._since = self._stops
+        self._lease("claim")
+
+    def _stops_at_start(self) -> int:
+        with self._lock:
+            since, self._since = self._since, None
+            return self._stops if since is None else since
+
+    def _move(self, body: dict, since: int) -> dict:
+        """Claim and run, unless stop() was asked since `since`: every claim would undo a stop between two steps.
+        Checked on both sides of the claim -- a stop after the second check drops the lease and the run is refused."""
+        def check():
+            with self._lock:
+                if self._stops != since:
+                    raise HardwareConsoleError("stopped", "已按停止，后面的步骤不再执行")
+        check()
+        self._lease("claim")
+        check()
+        return self._run(body)
+
     def takeover(self) -> dict:
         return self._lease("takeover")
 
@@ -208,6 +234,7 @@ class HardwareConsole:
 
     def stop(self) -> dict:
         with self._lock:
+            self._stops += 1
             self._drive_cmd = None
             if self._driving:
                 self._drive_reason = "已停止"
@@ -280,8 +307,7 @@ class HardwareConsole:
             count = int(result.get("segments") or 0)
             # keep the old Console.goto(dry=True) shape: Handler/Console.set_joints take len(plan['segments'])
             return dict(result, target=waypoint, segments=list(range(count)), segment_count=count)
-        self._lease("claim")
-        return self._run(dict(waypoints_deg=[waypoint], speed_deg_s=self._speed_now()))
+        return self._move(dict(waypoints_deg=[waypoint], speed_deg_s=self._speed_now()), self._stops_at_start())
 
     def set_joints(self, targets, pose) -> int:
         if not isinstance(targets, (list, tuple)) or len(targets) != 6 or \
@@ -299,15 +325,17 @@ class HardwareConsole:
     def gripper(self, action: str) -> dict:
         if action not in GRIPPER_ACTIONS:
             raise ValueError("夹爪动作只允许 wide / open / grip")
-        self._lease("claim")
-        self._run(dict(gripper=action))
+        self._move(dict(gripper=action), self._stops_at_start())
         return self.status()
 
     @staticmethod
     def _chunks(total: float, steps: tuple, deadband: float) -> list[float]:
         out: list[float] = []
         while abs(total) >= deadband:
-            step = next((s for s in steps if s <= abs(total) + 1e-9), steps[-1])
+            step = next((s for s in steps if s <= abs(total) + 1e-9), None)
+            if step is None:             # a remainder between the deadband and the smallest step: that step, once
+                out.append(steps[-1] if total > 0 else -steps[-1])
+                break
             signed = step if total > 0 else -step
             out.append(signed)
             total = round(total - signed, 3)
@@ -354,16 +382,15 @@ class HardwareConsole:
                                              self.CARTESIAN_STEPS, self.CARTESIAN_DEADBAND_CM)]
         if len(moves) > self.MAX_MOVES:
             raise ValueError(f"这一步要拆 {len(moves)} 个直角点动，超过 {self.MAX_MOVES} 步上限")
-        done = 0
+        done, since = 0, self._stops_at_start()
         try:
             for axis, amount in moves:
                 base = self._base_of(self.status())
                 speed = self._speed_now()
                 goals = motion_policy.cartesian_goal(base, axis, amount, self._cfg_for_speed(speed))
                 goal = goals[-1]
-                self._lease("claim")
-                self._run(dict(waypoints_deg=[[goal[0], goal[1], goal[2], goal[3], None, None]],
-                               speed_deg_s=self._speed_now()))
+                self._move(dict(waypoints_deg=[[goal[0], goal[1], goal[2], goal[3], None, None]],
+                                speed_deg_s=self._speed_now()), since)
                 done += 1
         except ValueError as exc:
             raise HardwareMotionError(f"{exc}（已走 {done}/{len(moves)} 步，机械臂可能停在中间姿态）",

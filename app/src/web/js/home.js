@@ -26,8 +26,8 @@ async function cmd(payload, ok) {
 export function createHomeView(root, { catalog }) {
   const RUN_SCRIPT_ORDER = ["sort", "gesture_recognize", "gesture_sort", "stack", "dance"];
   const GESTURE_RECOGNIZE = {
-    name: "gesture_recognize", title: "手势识别", builtin: true, runnable: true, moves: false,
-    description: "单帧识别腕部相机前的手势（握拳/展掌/OK/点赞），只显示结果，不执行动作",
+    name: "gesture_recognize", title: "手势识别", builtin: true, runnable: true, moves: true,
+    description: "先移到平视位，再识别腕部相机前的手势（握拳/展掌/OK/点赞），只显示结果，不执行手势对应的动作",
   };
   root.innerHTML = `
     <div class="home">
@@ -129,7 +129,7 @@ export function createHomeView(root, { catalog }) {
     const script = scripts.find((s) => s.name === name);
     if (submitting) return;
     if (!script?.runnable) return toast("请先选择可运行的脚本", "bad");
-    if (script.moves && !confirm(`「${script.title}」会动机械臂。\n${script.description ?? ""}\n${name === "gesture_sort" ? "等待 OK 超时后也会自动抓取。" : ""}请确认夹爪空置、人员已撤离工作区、有人在场观察。`)) return;
+    if (script.moves && !confirm(`「${script.title}」会动机械臂。\n${script.description ?? ""}\n${name === "gesture_sort" ? "等不到 OK 会停止，不会抓取。" : ""}请确认夹爪空置、人员已撤离工作区、有人在场观察。`)) return;
     submitting = true;
     try {
       if (name === "gesture_recognize") {

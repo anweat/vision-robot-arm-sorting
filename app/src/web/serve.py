@@ -255,7 +255,10 @@ class Console:
         """把 total 拆成允许的步长序列，从大到小；不足最小步长的零头丢弃。"""
         out: list[float] = []
         while abs(total) >= deadband:
-            step = next((s for s in steps if s <= abs(total) + 1e-9), steps[-1])
+            step = next((s for s in steps if s <= abs(total) + 1e-9), None)
+            if step is None:             # a remainder between the deadband and the smallest step: that step, once
+                out.append(steps[-1] if total > 0 else -steps[-1])
+                break
             signed = step if total > 0 else -step
             out.append(signed)
             total = round(total - signed, 3)
@@ -1278,6 +1281,13 @@ class Handler(BaseHTTPRequestHandler):
                                rev=out.get("rev")))
         return self._send(out)
 
+    def _begin(self, console) -> None:
+        """一条运动指令开始：先取得操作权，再开始续租（多段运动期间续，页面停发心跳即停）。
+        反过来的话，第一次续租会因为还没有操作权而失败，续租线程随即退出，约 2 s 后动作中断。"""
+        if isinstance(console, HardwareConsole):
+            console.begin()
+        self.state.arm_on()
+
     def _cmd(self, body: dict):
         cmd = body.get("cmd")
         if cmd not in CMDS:
@@ -1415,9 +1425,9 @@ class Handler(BaseHTTPRequestHandler):
             if not self.state.motion_lock.acquire(blocking=False):
                 return self._fail("上一条运动指令还在执行，等它结束或用 stop 中止", status=409)
             self.state.client_beat()
-            self.state.arm_on()
             try:
                 try:
+                    self._begin(console)
                     result = console.gripper(action)
                     self.state.console_status = console.status()
                 except ValueError as exc:
@@ -1446,7 +1456,6 @@ class Handler(BaseHTTPRequestHandler):
         if not self.state.motion_lock.acquire(blocking=False):
             return self._fail("上一条运动指令还在执行，等它结束或用 stop 中止", status=409)
         self.state.client_beat()
-        self.state.arm_on()                            # 多段运动期间续租，页面停发心跳即停
         try:
             try:
                 status = console.status()              # 最新的回读
@@ -1455,6 +1464,7 @@ class Handler(BaseHTTPRequestHandler):
             if status.get("busy"):
                 return self._fail("控制台正在运动中，等这一步结束再下发", status=409)
             try:
+                self._begin(console)
                 if cmd == "set_joints":
                     steps = console.set_joints(joints, status.get("pose"))
                 elif cmd == "goto":

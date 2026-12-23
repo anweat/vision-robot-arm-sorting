@@ -674,8 +674,8 @@ class _FakeHardware:
     def _checked_targets(self, body):
         targets = [self._resolve(w) for w in body["waypoints_deg"]]
         for target in targets:
-            if not 90 <= target[4] <= 175:
-                raise S.RemoteError("limit", f"servo 5: target {target[4]} outside [90, 175]")
+            if not 60 <= target[4] <= 175:
+                raise S.RemoteError("limit", f"servo 5: target {target[4]} outside [60, 175]")
         return targets
 
     def json(self, path, body=None, timeout=40):
@@ -754,7 +754,7 @@ class HardwareManualConsoleTest(unittest.TestCase):
         self.assertFalse(status["armed"])
         self.assertEqual(status["speed"]["value"], 20.0)
         self.assertEqual(status["speed"]["step_deg"], 8.0)
-        self.assertEqual(status["limits"]["5"], [90.0, 175.0])
+        self.assertEqual(status["limits"]["5"], [60.0, 175.0])
         self.assertIsNotNone(status["fk"]["tip"])
         state = S.State(self.log, console=self.console)
         state.console_status = status
@@ -763,7 +763,7 @@ class HardwareManualConsoleTest(unittest.TestCase):
         self.assertEqual(arm["joints_deg"], status["pose"])
         self.assertEqual(arm["tip_cm"], [round(v * 100, 2) for v in status["fk"]["tip"]])
         self.assertEqual(arm["speed"]["value"], 20.0)
-        self.assertEqual(arm["limits"]["5"], [90.0, 175.0])
+        self.assertEqual(arm["limits"]["5"], [60.0, 175.0])
         self.assertIsNone(arm["grip_action"])
         self.assertIs(state.console, self.console)         # an explicit --console is never replaced
 
@@ -848,6 +848,47 @@ class HardwareManualConsoleTest(unittest.TestCase):
             self.console.move_to([0, "x", 2], status)
         with self.assertRaises(ValueError):
             self.console.move_to([999, 999, 999], status)  # more than MAX_MOVES: refused before any step
+
+    def test_steps_end_for_every_distance_and_land_within_the_deadband(self):
+        for chunks, steps in ((S.HardwareConsole._chunks, S.HardwareConsole.CARTESIAN_STEPS),
+                              (S.Console._chunks, S.Console.CARTESIAN_STEPS)):
+            for n in range(-600, 601):                         # 0.25 and 0.75 cm used to alternate +-0.5 for ever
+                moves = chunks(n / 100, steps, .25)
+                self.assertLessEqual(len(moves), 5)
+                self.assertLessEqual(abs(n / 100 - sum(moves)), .25 + 1e-9, n)
+
+    def test_a_stop_between_two_steps_ends_the_move(self):
+        status = self.console.status()
+        tip = [v * 100 for v in status["fk"]["tip"]]
+        run = self.console._run
+
+        def stop_after_the_first(body, timeout_s=None):
+            out = run(body, timeout_s)
+            self.console.stop()
+            return out
+        self.console._run = stop_after_the_first
+        with self.assertRaises(S.HardwareMotionError) as cm:
+            self.console.move_to([tip[0] + 1.5, tip[1], tip[2]], status)
+        self.assertIn("已按停止", str(cm.exception))
+        self.assertEqual((len(self.client.runs), cm.exception.steps_done), (1, 1))
+        self.assertIsNone(self.client.lease)                   # the stop's release was not undone
+
+    def test_a_stop_during_planning_keeps_the_move_from_starting(self):
+        self.console.begin()
+        self.console.goto(pose=[90, 100, 10, 10, 92, 30], dry=True)
+        self.console.stop()
+        with self.assertRaisesRegex(S.HardwareConsoleError, "已按停止"):
+            self.console.goto(pose=[90, 100, 10, 10, 92, 30])
+        self.assertEqual(self.client.runs, [])
+        self.console.goto(pose=[90, 100, 10, 10, 92, 30])      # the next command is a new one
+        self.assertEqual(len(self.client.runs), 1)
+
+    def test_the_lease_is_taken_before_it_is_renewed(self):
+        state = S.State(self.log, console=self.console)
+        order = []
+        state.arm_on = lambda: order.append(self.client.lease)
+        S.Handler._begin(type("H", (), dict(state=state))(), self.console)
+        self.assertEqual(order, ["web"])
 
     def test_stop_all_sends_motion_stop_and_reports_an_unconfirmed_stop(self):
         state = S.State(self.log, console=self.console)

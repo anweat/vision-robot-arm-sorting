@@ -35,6 +35,7 @@ steps:
         with: {to: by_class}
         on_result:
           rejected: [{record: skipped}, {next_block: true}]
+          class_uncertain: [{record: skipped}, {next_block: true}]
           no_destination: [{record: skipped}, {next_block: true}]
       - step: grasp
         on_result:
@@ -62,6 +63,8 @@ steps:
                     with: {to: by_class}
                     on_result:
                       rejected: [{record: skipped}, {next_block: true}]
+                      class_uncertain: [{record: skipped}, {next_block: true}]
+                      no_destination: [{record: skipped}, {next_block: true}]
                   - step: grasp
                   - step: check
                 else:
