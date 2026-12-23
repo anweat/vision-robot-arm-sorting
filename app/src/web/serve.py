@@ -639,21 +639,49 @@ class State:
         return self._spawn_flow(["--script", got["path"]], source, f"script:{name}", script=name, log=log)
 
     # ---- 语音 / 手势 ---------------------------------------------------------------------------------
-    def stop_all(self, source: str) -> None:
-        """停止：写 stopped、放开操作权、停流程、停控制台。页面、语音、手势都走这里。"""
+    def stop_all(self, source: str) -> str | None:
+        """停止：写 stopped、放开操作权、停流程、停硬件服务、停控制台。页面、语音、手势都走这里。
+
+        只杀流程进程不够：动作在硬件服务里执行，进程没了也要等操作权过期（约 2 s）才停，所以直接发 motion/stop。
+        流程退出后再发一次：第一次停止和进程退出之间，它可能又取得操作权、发出下一个动作。
+        返回硬件服务没停成的原因（没接或停成了是 None）。"""
         self.append(dict(t=time.time(), event="stopped", reason=f"{source} 下发停止"))
         self.arm_off()
-        self.stop_flow()
+        ended = self.stop_flow()
+        error = self.stop_hardware()
         if self.console is not None:
             try:
                 self.console.stop()
             except ValueError:
                 pass
+        if ended:
+            try:
+                self.flow.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                self.flow.kill()
+                self.flow.wait()
+            error = self.stop_hardware()
+        return error
+
+    def stop_hardware(self) -> str | None:
+        """硬件服务的 motion/stop：不需要操作权，已发出的那一段走完就停。返回失败原因。"""
+        if not self.hardware:
+            return None
+        req = urllib.request.Request(self.hardware.rstrip("/") + "/api/v1/motion/stop", data=b"{}",
+                                     headers={"X-Arm-Client": "1", "Content-Type": "application/json"})
+        try:
+            with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req, timeout=2) as r:
+                r.read()
+        except (OSError, ValueError) as exc:             # URLError / HTTPError 都是 OSError
+            return f"硬件服务没有确认停止：{exc}"
+        return None
 
     def run_command(self, command: str, preset: str | None, source: str = "voice") -> str:
         """intents 受理的一条语音/手势指令：在这里执行；做不了就抛 ValueError / NotImplementedError，原因回给识别端。"""
         if command == "stop":
-            self.stop_all(source)
+            error = self.stop_all(source)
+            if error:
+                raise ValueError(error)
             return "已停止"
         if command == "start":
             r = self.start_task(source=source, log=False)
@@ -1261,9 +1289,12 @@ class Handler(BaseHTTPRequestHandler):
 
         console = self.state.console
 
-        if cmd == "stop":                              # 写 stopped、放开操作权、停流程、停控制台
-            self.state.stop_all(source)
-            return self._send(dict(ok=True, stopped=True, via_console=console is not None))
+        if cmd == "stop":                              # 写 stopped、放开操作权、停流程、停硬件服务、停控制台
+            error = self.state.stop_all(source)
+            if error:
+                return self._fail(error, status=502)
+            return self._send(dict(ok=True, stopped=True, via_console=console is not None,
+                                   via_hardware=self.state.hardware is not None))
 
         if cmd == "listen":                            # 识别端开关：{on: true/false, voice: false}
             if body.get("on") is False:
@@ -1446,7 +1477,7 @@ def main(argv=None) -> int:
     parser.add_argument("--scene-image", help="最近一次扫描的重建图")
     parser.add_argument("--console", help="旧控制台地址：仿真 http://127.0.0.1:8770，或实机控制台；页面显示和操作权用")
     parser.add_argument("--hardware", default=os.environ.get("ARM_HARDWARE"),
-                        help="硬件服务地址（/api/v1，文档 54）：实机 http://<板卡>:8080，仿真 http://127.0.0.1:8770；"
+                        help="硬件服务地址（/api/v1，文档 54）：实机 http://127.0.0.1:8766（板上），仿真 http://127.0.0.1:8770；"
                              "「开始」、脚本、单步都经它执行，也可以用 ARM_HARDWARE 给")
     parser.add_argument("--timers", help="启用 W4 定时启动并把任务存在这个文件里；不传则整个功能关闭（默认关闭）")
     parser.add_argument("--archive", default="data/archive",

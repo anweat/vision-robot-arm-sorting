@@ -46,6 +46,7 @@ from flow import script as FS                   # noqa: E402
 from flow import steps as SP                    # noqa: E402
 from flow.capabilities import CAPABILITIES      # noqa: E402
 from flow.session import FlowSession, load_json  # noqa: E402
+from flow.state import FlowState                 # noqa: E402
 
 STEPS = {**SP.STEPS, **A.STEPS}
 # the console's "遇到阻力或偏差…: servo 3: expected 40, read 46" (teleop/core.py): logged as a contract `stall`
@@ -90,7 +91,8 @@ class Runner:
         self.alarm_streak = 0
         self.block_alarmed = False
         self.block_started = 0.0
-        self.counts = dict(sorted=0, missed=0, skipped=0, alarms=0)
+        self.state = FlowState(ctx.sess)                                  # <session>/state.json, doc 55 流4
+        self.counts = dict(self.state.counts)                             # a single step continues from the script's file
         self.cleared = 0
         self.stack_sorted = set()
         self.last: SP.Outcome | None = None
@@ -122,6 +124,9 @@ class Runner:
         self.emit("step", session=sid, step="flow", state=state, path="",
                   summary=reason or f"放好 {self.counts['sorted']}，夹空 {self.counts['missed']}，跳过 {self.counts['skipped']}")
         self.ctx.sess.save("flow_result.json", out)
+        self.state.capture(self.ctx)
+        design = next((o.get("design") for o in (self.ctx.scene or {}).get("objects", []) if o.get("design")), None)
+        self.state.sync_bin_counts(design, root=self.ctx.sess.path.parent)
         return out
 
     def preflight(self) -> None:
@@ -294,6 +299,8 @@ class Runner:
             self.emit("pipeline_missed", cube=cube, category=cat, reason=why, seconds=seconds)
         else:
             self.emit("pipeline_skip", cube=cube, category=cat, reason=why)
+        self.state.record(b.get("name", "?"), what, bin=b.get("bin", "table"), reason=why, counts=self.counts)
+        self.state.capture(self.ctx)
 
 
 # -------------------------------------------------------------------------------------------- sinks
