@@ -425,16 +425,18 @@ class Controller:
     def _waypoint_of(ends, n):
         return min((i for g, i in ends.items() if g >= n), default=0)
 
-    def trajectory(self, owner, waypoints, stops=None):
+    def trajectory(self, owner, waypoints, stops=None, readback_at_stops=False):
         """Go through a series of poses in one move: the whole chain is checked before the first segment, then
         sent segment after segment without the settle wait in between, except at the waypoints in `stops` (and the
         last), where the arm settles and the readback is held to the normal tolerance. In between, a segment's
         readback is held to motion.pass_tolerance_deg: a joint that falls that far behind its command is
         resistance, and the arm holds at its readback as on any other move. The path is the same joint-space
         line through the waypoints as one goto per waypoint would take; only the stops between them are gone.
+        `readback_at_stops` (a dance): the segments passed through are not read back at all, so resistance is only
+        noticed at the next stop; limits, keep-out, the lease and a stop are still checked on every segment.
         Returns the status with `trajectory`: the readback at the end of every waypoint."""
         waypoints, stops = self._waypoints(waypoints, stops)
-        flow = dict(stops=set(), ends={}, reached={})
+        flow = dict(stops=set(), ends={}, reached={}, readback_at_stops=bool(readback_at_stops))
 
         def segments(base):
             poses = self._resolve(base, waypoints)
@@ -844,6 +846,12 @@ class Controller:
                         trace['segments'].append(dict(index=n, speed_deg_s=motion.get('speed_deg_s', self.speed),
                             send_s=sent_s, wait_s=wait_s, readback_s=0., segment_ms=seg_ms, settle_ms=0,
                             readback_checked=False, preclose=True))
+                        current = list(goal)  # commanded state only; not logged or published as an observed pose
+                        continue
+                    if passing and flow.get('readback_at_stops'):
+                        trace['segments'].append(dict(index=n, speed_deg_s=motion.get('speed_deg_s', self.speed),
+                            send_s=sent_s, wait_s=wait_s, readback_s=0., segment_ms=seg_ms, settle_ms=settle_ms,
+                            readback_checked=False))
                         current = list(goal)  # commanded state only; not logged or published as an observed pose
                         continue
                     read_at = time.perf_counter()

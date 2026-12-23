@@ -32,7 +32,7 @@ def named_pose(name: str) -> list:
     return list(poses[name])
 
 
-def _move(ctx: Context, target, what: str) -> Outcome:
+def _move(ctx: Context, target, what: str, **how) -> Outcome:
     """One move of the plain actions: the caller's backend (`goto`), else `motion/run`."""
     backend, owned = arm_backend(ctx)
     if backend is not None and hasattr(backend, "goto"):
@@ -44,7 +44,7 @@ def _move(ctx: Context, target, what: str) -> Outcome:
     if backend is None:
         return Outcome("done", f"空跑：未动（{what}）")
     try:
-        backend.move(named_pose(target) if isinstance(target, str) else list(target))
+        backend.move(named_pose(target) if isinstance(target, str) else list(target), **how)
     except Exception as exc:
         return Outcome("failed", f"到 {what} 失败：{exc}")
     finally:
@@ -57,10 +57,11 @@ def pose(ctx: Context, named: str = "observe_v1", **_) -> Outcome:
     return _move(ctx, named, named)
 
 
-def joints(ctx: Context, pose=None, **_) -> Outcome:
+def joints(ctx: Context, pose=None, direct=False, **_) -> Outcome:
     """Absolute joint angles (None keeps that joint): the whole path checked before it is sent (motion/run).
     A dance is a list of these."""
-    return _move(ctx, list(pose), str(pose))
+    # direct: no readback on the way, one when the pose is reached; at the script's own speed
+    return _move(ctx, list(pose), str(pose), **(dict(readback_at_stops=True, speed_deg_s=ctx.speed) if direct else {}))
 
 
 def _signal(ctx: Context, path: str, body: dict, what: str) -> Outcome:

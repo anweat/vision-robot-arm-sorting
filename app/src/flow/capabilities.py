@@ -141,7 +141,8 @@ CAPABILITIES: dict[str, dict] = {
     "joints": dict(
         group="motion", label="到关节角", moves=True, block=False, status="ready",
         help="六轴绝对角度（null 表示该轴不动），控制台整条路径先检查再按速度分段走；舞蹈等预设动作就是一串这个",
-        params=dict(pose=P("pose", "关节角", None, required=True, help="[J1, J2, J3, J4, J5, J6]，度；null 不动")),
+        params=dict(pose=P("pose", "关节角", None, required=True, help="[J1, J2, J3, J4, J5, J6]，度；null 不动"),
+                    direct=P("bool", "途中不回读", False, help="连着走，只在到位时回读一次；中途碰到东西要到位时才发现")),
         results=["done", "failed"], success=["done"]),
     "gripper": dict(
         group="motion", label="夹爪", moves=True, block=False, status="ready",

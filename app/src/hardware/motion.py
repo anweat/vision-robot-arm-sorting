@@ -24,6 +24,7 @@ from params import compute  # noqa: E402
 KEEP = 200
 KINDS = ("waypoints_deg", "gripper", "j6_deg")
 FIELDS = {"request_id", "owner", "start_deg", "start_tolerance_deg", "stops", "speed_deg_s", "settle", "preclose_deg",
+          "readback_at_stops",
           "dry", "note", *KINDS}
 
 
@@ -179,6 +180,9 @@ class Motion:
             raise HardwareError("bad_request", f"{' / '.join(KINDS)} 必须且只能给一个")
         if body.get("j6_deg") is not None and not _number(body["j6_deg"]):
             raise HardwareError("bad_request", "j6_deg 必须是数字")
+        if not isinstance(body.get("readback_at_stops", False), bool) or \
+                body.get("readback_at_stops") and body.get("waypoints_deg") is None:
+            raise HardwareError("bad_request", "readback_at_stops 必须是 true/false，只用于 waypoints_deg")
         st = body.get("settle")
         if st is not None and (not isinstance(st, dict) or set(st) - {"threshold_deg", "extra_deg", "tries"}
                                or not all(_number(v) and v >= 0 for v in st.values())):
@@ -262,7 +266,8 @@ class Motion:
                 job.reached = [s["pose"]]
                 job.grip = (s["grip"] or {}).get("result")
             else:
-                s = add(c.trajectory(owner, self._targets(body), body.get("stops")))
+                s = add(c.trajectory(owner, self._targets(body), body.get("stops"),
+                                     **(dict(readback_at_stops=True) if body.get("readback_at_stops") else {})))
                 job.reached = [r if r is not None else s["pose"] for r in s["trajectory"]["reached"]]
                 if body.get("settle") and body.get("waypoints_deg") is not None and s["trajectory"]["poses"]:
                     self._settle(job, s["trajectory"]["poses"][-1], add)
