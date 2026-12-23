@@ -121,7 +121,7 @@ class Controller:
         self.drive_reason = ''
         self.last_touch = None  # result of the last touch probe (doc 33)
         self.time_scale = 1.0   # simulation only: segment times and waits are divided by this (sim_server --speed)
-        self.scale_segments = False   # doc 55 流7: a segment's time follows its own angle; off keeps the old timing
+        self.scale_segments = bool(self.base_cfg.get('motion', {}).get('scale_segments', False))   # doc 55 流7: config entry; off keeps the old timing
         self.led = None         # last light colour set: dict(colour, rgb, at)
         self.last_beep = None   # last beep: dict(ms, at)
         self.refresh()
