@@ -657,36 +657,40 @@ class State:
 
     # ---- 语音 / 手势 ---------------------------------------------------------------------------------
     def stop_all(self, source: str) -> None:
-        """停止：先阻断后续步骤，再请求硬件停止。收到应答不代表机械臂已静止。
+        """停止：写 stopped、放开操作权、停流程、停硬件服务、停旧控制台。页面、语音、手势都走这里。
 
-        硬件停止未确认时抛 ValueError（HTTP 层回 502）：文档 35 的“各页 · 停止”要求
-        实机联调时确认 POST /api/v1/motion/stop 成功；不能把连不上板卡说成已停止。
-        """
+        只杀流程进程不够：动作在硬件服务里执行，进程没了也要等操作权过期（约 2 s）才停，所以直接发 motion/stop。
+        流程退出后再发一次：第一次停止和进程退出之间，它可能又取得操作权、发出下一个动作。
+        硬件服务没有确认停止时抛 ValueError（HTTP 层回 502），不把连不上板卡说成已停止。"""
         self.append(dict(t=time.time(), event="stopped", reason=f"{source} 下发停止"))
         self.arm_off()
-        errors: list[str] = []
-        try:
-            self.stop_flow()
-        except OSError as exc:
-            errors.append(f"流程停止失败 {exc}")
-        adapter = self.console if isinstance(self.console, HardwareConsole) else None
-        if adapter is not None:
-            try:
-                adapter.stop()
-            except ValueError as exc:
-                errors.append(f"硬件停止未确认 {exc}")
-        elif self.console is not None:
+        ended = self.stop_flow()
+        error = self.stop_hardware()
+        if self.console is not None and not isinstance(self.console, HardwareConsole):
             try:
                 self.console.stop()
             except ValueError:
-                pass        # 旧控制台停止失败不阻断硬件停止路径（文档 35 要求的是确认硬件停止）
-        if self.device is not None and adapter is None:
+                pass
+        if ended:
             try:
+                self.flow.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                self.flow.kill()
+                self.flow.wait()
+            error = self.stop_hardware()
+        if error:
+            raise ValueError(error)
+
+    def stop_hardware(self) -> str | None:
+        """硬件服务的 motion/stop：不需要操作权，已发出的那一段走完就停。返回失败原因。"""
+        try:
+            if isinstance(self.console, HardwareConsole):
+                self.console.stop()                       # 同一个接口，另外清掉摇杆指令
+            elif self.device is not None:
                 self.device.json("motion/stop", {}, timeout=3)
-            except (RemoteError, ValueError, OSError) as exc:
-                errors.append(f"硬件停止未确认 {exc}")
-        if errors:
-            raise ValueError("，".join(errors))
+        except (RemoteError, ValueError, OSError) as exc:
+            return f"硬件停止未确认：{exc}"
+        return None
 
     def run_command(self, command: str, preset: str | None, source: str = "voice") -> str:
         """intents 受理的一条语音/手势指令：在这里执行；做不了就抛 ValueError / NotImplementedError，原因回给识别端。"""
@@ -1507,7 +1511,7 @@ def main(argv=None) -> int:
     parser.add_argument("--scene-image", help="最近一次扫描的重建图")
     parser.add_argument("--console", help="旧控制台地址：仿真 http://127.0.0.1:8770，或实机控制台；页面显示和操作权用")
     parser.add_argument("--hardware", default=os.environ.get("ARM_HARDWARE"),
-                        help="硬件服务地址（/api/v1，文档 54）：实机 http://<板卡>:8080，仿真 http://127.0.0.1:8770；"
+                        help="硬件服务地址（/api/v1，文档 54）：实机 http://127.0.0.1:8766（板上），仿真 http://127.0.0.1:8770；"
                              "「开始」、脚本、单步都经它执行，也可以用 ARM_HARDWARE 给")
     parser.add_argument("--timers", help="启用 W4 定时启动并把任务存在这个文件里；不传则整个功能关闭（默认关闭）")
     parser.add_argument("--archive", default="data/archive",

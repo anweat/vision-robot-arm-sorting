@@ -352,7 +352,7 @@ def visit(script, run_dir, hw=None, arm=None, views_file: str = "views.json", im
     """按脚本走一遍视角，每个视角拍一张；<run_dir>/<views_file> 每拍一张就写一次（半路停下也留着已拍的）。
 
     `image`：文件名模板（{i} 是 views_file 里的序号，{name} 是视角名，其他键也能用）。append：接着已有的
-    views_file 往后写。会动臂；异常时先回观察位再抛（别把臂留在某个近看姿态）。"""
+    views_file 往后写。会动臂；出错时先回观察位再抛（别把臂留在某个近看姿态），Ctrl-C 则停在原地。"""
     sc = load(script)
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -387,7 +387,7 @@ def visit(script, run_dir, hw=None, arm=None, views_file: str = "views.json", im
             if end is not None:
                 goal = _observe_pose() if end == "observe" else [int(round(x)) for x in end]
                 _go(a, guard, client.state()["readback_deg"], goal + [roll_zero()], speed_deg_s)
-        except BaseException:
+        except Exception:                         # Ctrl-C（KeyboardInterrupt）不在内：人要它停，就不再动
             try:                                  # 异常后回观察位：臂可能停在某个近看姿态
                 _go(a, guard, client.state()["readback_deg"], _observe_pose() + [roll_zero()], speed_deg_s)
             except Exception:                     # noqa: BLE001  回不去（断线）就按原异常处理
