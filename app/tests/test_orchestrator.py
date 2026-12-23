@@ -99,6 +99,20 @@ class ScriptTest(unittest.TestCase):
 
 
 class FlowRunTest(Base):
+    def test_the_session_state_file_keeps_the_round(self):
+        out, ctx = self.run_flow(Arm())
+        state = json.loads((ctx.sess.path / "state.json").read_text(encoding="utf-8"))
+        self.assertEqual(state["counts"]["sorted"], out["sorted"])
+        self.assertEqual(state["blocks"]["b1"]["result"], "sorted")
+        self.assertEqual(state["blocks"]["b1"]["bin"], "bin2")
+        self.assertTrue(state["params_sha256"], state)
+
+    def test_a_single_step_continues_from_the_same_file(self):
+        self.run_flow(Arm())
+        sess = FlowSession(self.dir / "s")                 # the directory the script wrote
+        ctx = SP.Context(sess=sess, backend=lambda: Arm(), sink=lambda e, **f: None)
+        self.assertEqual(O.Runner(ctx, dict(steps=[dict(stop="done")])).counts["sorted"], 1)
+
     def test_full_round_sorts_what_has_a_bin_and_skips_the_rest(self):
         out, ctx = self.run_flow(Arm())
         self.assertEqual(out["state"], "done", out)
