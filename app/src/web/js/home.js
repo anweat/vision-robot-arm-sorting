@@ -132,6 +132,14 @@ export function createHomeView(root, { catalog }) {
     submitting = true;
     try {
       if (name === "gesture_recognize") {
+        $("hScriptHint").textContent = "正在移动到手势观察位（镜头正对前方）…";
+        const moved = await cmd({ cmd: "goto", named: "gesture_view" }, "已回到手势观察位");
+        if (!moved) {
+          $("hScriptHint").textContent = "移动到手势观察位失败，未执行手势识别。";
+          return;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        $("hScriptHint").textContent = "已到手势观察位，正在识别镜头前的手势…";
         const r = await cmd({ cmd: "gesture_once" }, "");
         if (r?.prediction) {
           const labels = { ok: "OK", palm: "展掌", fist: "握拳", like: "点赞" };
