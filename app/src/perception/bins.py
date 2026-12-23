@@ -24,9 +24,10 @@ import numpy as np
 
 from camera_model import ArmCamera
 from map_registration import load_intrinsics
+from params import compute
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_DESIGN = "bins_acrylic_v1"
+DEFAULT_DESIGN = compute.bins_design()   # doc 55 参4: one definition, motion_planning.json bins
 DICTIONARY = cv2.aruco.DICT_5X5_50
 MAX_REPROJ_PX = 3.0         # a code set that does not fit its plane better than this is a misread
 MAX_TILT_DEG = 8.0          # a bin stands flat; a plane tilted more than this is a bad solution

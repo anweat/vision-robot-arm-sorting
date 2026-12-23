@@ -57,7 +57,9 @@ from .bins import BinSet, as_objects
 from .paths import Guard
 from .scan import Scan
 
-BLOCK = 0.03
+from params import compute  # noqa: E402
+
+BLOCK = compute.block_side_m()   # doc 55 参4: one definition, motion_planning.json block_side_m
 LEVELS = (0, 1, 2)
 DET_CONF = 0.3              # lower than the scene's 0.4: a stack's lower blocks score 0.36-0.6 (2026-11-21 sim)
 CENTRE_SIGMA = 0.08         # box centre off the predicted one, in box sizes
