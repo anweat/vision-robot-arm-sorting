@@ -1,0 +1,15 @@
+=== before ===
+2026-12-22T18:38:22+00:00
+no service ports
+execute_rc=0
+{"t": 1797964703.519, "event": "plan", "execute": true, "current": [91, 183, -6, -3, 90, -2], "target": [90, 60, 80, 40, 92, 0], "segments": 25, "keep_out_margin_cm": 5.9, "step_deg": 5.0, "segment_ms": 800, "est_seconds": 37.5}
+{"t": 1797964704.923, "event": "segment", "index": 1, "of": 25, "command": [91, 178, -3, -1, 90, -2], "readback": [91, 180, -4, -2, 90, -2], "problems": []}
+{"t": 1797964706.222, "event": "segment", "index": 2, "of": 25, "command": [91, 173, 1, 0, 90, -2], "readback": [91, 174, 0, 0, 90, -2], "problems": []}
+--- tail ---
+{"t": 1797964732.002, "event": "segment", "index": 22, "of": 25, "command": [90, 75, 70, 35, 92, 0], "readback": [90, 76, 69, 35, 91, 0], "problems": []}
+{"t": 1797964733.249, "event": "segment", "index": 23, "of": 25, "command": [90, 70, 73, 37, 92, 0], "readback": [90, 70, 72, 37, 91, 0], "problems": []}
+{"t": 1797964734.496, "event": "segment", "index": 24, "of": 25, "command": [90, 65, 77, 38, 92, 0], "readback": [90, 65, 76, 37, 91, 0], "problems": []}
+{"t": 1797964735.744, "event": "segment", "index": 25, "of": 25, "command": [90, 60, 80, 40, 92, 0], "readback": [90, 60, 79, 39, 91, 0], "problems": []}
+{"t": 1797964735.888, "event": "done", "readback": [90, 60, 79, 39, 91, 0]}
+=== after ===
+2026-12-22T18:38:55+00:00

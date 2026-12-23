@@ -1,0 +1,10 @@
+{"t": 1797965490.132, "event": "scan", "scan_dir": "/root/arm-app/data/flow/board2-new-after-c1b-185059/scan", "hardware": "http://127.0.0.1:8766", "views": 8, "refine_views": 0, "observe": "field", "bin_views": false}
+{"t": 1797965490.132, "event": "phase_timing", "phase": "scan", "seconds": 30.297283, "ok": true, "session": "/root/arm-app/data/flow/board2-new-after-c1b-185059", "details": {}}
+{"t": 1797965500.13, "event": "locate", "scan_dir": "/root/arm-app/data/flow/board2-new-after-c1b-185059/scan", "blocks": 4, "bins": 0, "placed_by": "scan registration"}
+{"t": 1797965500.13, "event": "phase_timing", "phase": "locate", "seconds": 9.094181, "ok": true, "session": "/root/arm-app/data/flow/board2-new-after-c1b-185059", "details": {}}
+{"t": 1797965509.366, "event": "map", "objects": 4, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1797965509.367, "event": "phase_timing", "phase": "map", "seconds": 0.162086, "ok": true, "session": "/root/arm-app/data/flow/board2-new-after-c1b-185059", "details": {}}
+{"t": 1797965513.105, "event": "plan", "ok": true, "steps": 10, "pick": "b2", "to": {"table_m": [-0.0041, 0.2284], "yaw_deg": 4.2}, "reasons": []}
+{"t": 1797965513.106, "event": "phase_timing", "phase": "plan", "seconds": 2.883097, "ok": true, "session": "/root/arm-app/data/flow/board2-new-after-c1b-185059", "details": {"pick_s": 2.2056662270001652, "place_s": 0.5302429989999382, "place_attempts": 1}}
+{"t": 1797965540.469, "event": "execute", "backend": "hardware", "steps": 10, "done": 10, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
+{"t": 1797965540.47, "event": "phase_timing", "phase": "execute", "seconds": 26.368268, "ok": true, "session": "/root/arm-app/data/flow/board2-new-after-c1b-185059", "details": {}}

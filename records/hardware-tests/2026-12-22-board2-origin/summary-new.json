@@ -1,0 +1,1169 @@
+{
+  "date": "2026-12-22 (evening board UTC, post-reboot new setup)",
+  "device": "Atlas 200I DK A2 (davinci-mini)",
+  "app_base": "63009a2",
+  "map": "map_a4_v4",
+  "status": "6 ok executions; not a clean fixed-map six-sample set; origin methods not yet selected",
+  "successful_ok_executions": 6,
+  "touch_calibration": {
+    "x_cm": 0.07,
+    "y_cm": 6.75,
+    "z_cm": -1.42,
+    "yaw_deg": -0.8,
+    "source": "app/config/map_a4_v4.json placement.base_from_map; yaw not applied"
+  },
+  "map_drift_note": "Median registration moved from x=-1.44/yaw0.57 at N0 through -1.8..-2.0 during right/center/left1 to -0.51/yaw3.98 after user turned the left block, then about -0.08/yaw4.5 for NRES/NGF/NF6. The final (sixth) success ran on the shifted map registration.",
+  "position_note": "Left trial 1 was at x=-10.73 cm; before the sixth trial the hazardous block had been moved by hand to x=-3.23 cm; sixth trial was run there with a deliberate place yaw 30 deg and avoid_j5=[254.5] so pick/place J5 stayed within 32-175. It is not a same-position repeat of left trial 1.",
+  "scans": [
+    {
+      "code": "N0",
+      "session": "board2-new-184247",
+      "note": "initial new-setup scan before any grip",
+      "median_x_cm": -1.44,
+      "median_y_cm": 6.63,
+      "median_yaw_deg": 0.57,
+      "bundle_x_cm": -2.0,
+      "bundle_y_cm": 7.69,
+      "bundle_yaw_deg": 0.97,
+      "blocks": [
+        {
+          "name": "b1",
+          "cls": "other",
+          "centre_m": [
+            0.0799,
+            0.2376
+          ],
+          "yaw_deg": 3.7,
+          "views": 5
+        },
+        {
+          "name": "b2",
+          "cls": "kitchen",
+          "centre_m": [
+            0.0086,
+            0.2276
+          ],
+          "yaw_deg": 7.0,
+          "views": 6
+        },
+        {
+          "name": "b3",
+          "cls": "hazardous",
+          "centre_m": [
+            -0.1034,
+            0.2465
+          ],
+          "yaw_deg": -15.3,
+          "views": 3
+        },
+        {
+          "name": "b4",
+          "cls": null,
+          "centre_m": [
+            -0.0884,
+            0.1723
+          ],
+          "yaw_deg": -42.0,
+          "views": 1
+        }
+      ]
+    },
+    {
+      "code": "NR1",
+      "session": "board2-new-after-r1-184549",
+      "note": "after right b1 trial 1",
+      "median_x_cm": -1.81,
+      "median_y_cm": 6.55,
+      "median_yaw_deg": -0.02,
+      "bundle_x_cm": -2.32,
+      "bundle_y_cm": 7.67,
+      "bundle_yaw_deg": 0.52,
+      "blocks": [
+        {
+          "name": "b1",
+          "cls": "other",
+          "centre_m": [
+            0.0724,
+            0.2335
+          ],
+          "yaw_deg": -29.3,
+          "views": 5
+        },
+        {
+          "name": "b2",
+          "cls": "kitchen",
+          "centre_m": [
+            0.0054,
+            0.2257
+          ],
+          "yaw_deg": 7.8,
+          "views": 5
+        },
+        {
+          "name": "b3",
+          "cls": "hazardous",
+          "centre_m": [
+            -0.107,
+            0.2457
+          ],
+          "yaw_deg": -7.3,
+          "views": 3
+        },
+        {
+          "name": "b4",
+          "cls": null,
+          "centre_m": [
+            0.1059,
+            0.1885
+          ],
+          "yaw_deg": -3.0,
+          "views": 1
+        }
+      ]
+    },
+    {
+      "code": "NR2",
+      "session": "board2-new-after-r2-184722",
+      "note": "after right b1 trial 2",
+      "median_x_cm": -1.88,
+      "median_y_cm": 6.62,
+      "median_yaw_deg": 0.26,
+      "bundle_x_cm": -2.37,
+      "bundle_y_cm": 7.52,
+      "bundle_yaw_deg": 0.99,
+      "blocks": [
+        {
+          "name": "b1",
+          "cls": "other",
+          "centre_m": [
+            0.0715,
+            0.2375
+          ],
+          "yaw_deg": -14.7,
+          "views": 5
+        },
+        {
+          "name": "b2",
+          "cls": "kitchen",
+          "centre_m": [
+            0.0046,
+            0.2273
+          ],
+          "yaw_deg": 4.8,
+          "views": 5
+        },
+        {
+          "name": "b3",
+          "cls": "hazardous",
+          "centre_m": [
+            -0.1078,
+            0.2462
+          ],
+          "yaw_deg": -7.5,
+          "views": 3
+        },
+        {
+          "name": "b4",
+          "cls": null,
+          "centre_m": [
+            0.1202,
+            0.1712
+          ],
+          "yaw_deg": 0.0,
+          "views": null
+        }
+      ]
+    },
+    {
+      "code": "NC1F",
+      "session": "board2-new-after-c1fail-184913",
+      "note": "after center trial 1 stalled, manual release, safe retreat and scan",
+      "median_x_cm": -2.0,
+      "median_y_cm": 6.67,
+      "median_yaw_deg": 0.08,
+      "bundle_x_cm": -2.32,
+      "bundle_y_cm": 7.63,
+      "bundle_yaw_deg": 0.66,
+      "blocks": [
+        {
+          "name": "b1",
+          "cls": "other",
+          "centre_m": [
+            0.0704,
+            0.2367
+          ],
+          "yaw_deg": -14.8,
+          "views": 5
+        },
+        {
+          "name": "b2",
+          "cls": "kitchen",
+          "centre_m": [
+            -0.0005,
+            0.2271
+          ],
+          "yaw_deg": 2.2,
+          "views": 5
+        },
+        {
+          "name": "b3",
+          "cls": "hazardous",
+          "centre_m": [
+            -0.1087,
+            0.2468
+          ],
+          "yaw_deg": -14.0,
+          "views": 3
+        },
+        {
+          "name": "b4",
+          "cls": null,
+          "centre_m": [
+            0.103,
+            0.1907
+          ],
+          "yaw_deg": 0.0,
+          "views": 1
+        }
+      ]
+    },
+    {
+      "code": "NC1",
+      "session": "board2-new-after-c1b-185059",
+      "note": "after center trial 1 retry succeeded",
+      "median_x_cm": -1.99,
+      "median_y_cm": 6.63,
+      "median_yaw_deg": 0.28,
+      "bundle_x_cm": -2.33,
+      "bundle_y_cm": 7.61,
+      "bundle_yaw_deg": 0.79,
+      "blocks": [
+        {
+          "name": "b1",
+          "cls": "other",
+          "centre_m": [
+            0.0706,
+            0.2368
+          ],
+          "yaw_deg": -15.2,
+          "views": 5
+        },
+        {
+          "name": "b2",
+          "cls": "kitchen",
+          "centre_m": [
+            -0.0041,
+            0.2284
+          ],
+          "yaw_deg": 4.2,
+          "views": 5
+        },
+        {
+          "name": "b3",
+          "cls": "hazardous",
+          "centre_m": [
+            -0.1079,
+            0.2452
+          ],
+          "yaw_deg": -13.3,
+          "views": 3
+        },
+        {
+          "name": "b4",
+          "cls": null,
+          "centre_m": [
+            -0.0669,
+            0.2433
+          ],
+          "yaw_deg": 3.0,
+          "views": 1
+        }
+      ]
+    },
+    {
+      "code": "NC2",
+      "session": "board2-new-after-c2-185220",
+      "note": "after center trial 2 succeeded",
+      "median_x_cm": -1.92,
+      "median_y_cm": 6.67,
+      "median_yaw_deg": 0.37,
+      "bundle_x_cm": -2.36,
+      "bundle_y_cm": 7.55,
+      "bundle_yaw_deg": 1.18,
+      "blocks": [
+        {
+          "name": "b1",
+          "cls": "other",
+          "centre_m": [
+            0.0713,
+            0.2368
+          ],
+          "yaw_deg": -9.5,
+          "views": 5
+        },
+        {
+          "name": "b2",
+          "cls": "kitchen",
+          "centre_m": [
+            -0.0073,
+            0.2273
+          ],
+          "yaw_deg": 3.0,
+          "views": 5
+        },
+        {
+          "name": "b3",
+          "cls": "hazardous",
+          "centre_m": [
+            -0.1073,
+            0.2461
+          ],
+          "yaw_deg": -11.8,
+          "views": 3
+        },
+        {
+          "name": "b4",
+          "cls": null,
+          "centre_m": [
+            0.1008,
+            0.1917
+          ],
+          "yaw_deg": -3.0,
+          "views": 1
+        },
+        {
+          "name": "b5",
+          "cls": null,
+          "centre_m": [
+            0.1228,
+            0.2437
+          ],
+          "yaw_deg": 0.0,
+          "views": 1
+        }
+      ]
+    },
+    {
+      "code": "NL1",
+      "session": "board2-new-after-l1-185346",
+      "note": "after left trial 1 succeeded",
+      "median_x_cm": -1.84,
+      "median_y_cm": 6.67,
+      "median_yaw_deg": 0.38,
+      "bundle_x_cm": -2.28,
+      "bundle_y_cm": 7.73,
+      "bundle_yaw_deg": 0.72,
+      "blocks": [
+        {
+          "name": "b1",
+          "cls": "other",
+          "centre_m": [
+            0.0721,
+            0.2377
+          ],
+          "yaw_deg": -16.5,
+          "views": 5
+        },
+        {
+          "name": "b2",
+          "cls": "hazardous",
+          "centre_m": [
+            -0.1059,
+            0.2419
+          ],
+          "yaw_deg": 18.8,
+          "views": 3
+        },
+        {
+          "name": "b3",
+          "cls": "kitchen",
+          "centre_m": [
+            -0.007,
+            0.2275
+          ],
+          "yaw_deg": 3.5,
+          "views": 5
+        },
+        {
+          "name": "b4",
+          "cls": "hazardous",
+          "centre_m": [
+            -0.0894,
+            0.1707
+          ],
+          "yaw_deg": 18.0,
+          "views": 1
+        }
+      ]
+    },
+    {
+      "code": "NRE",
+      "session": "board2-new-after-reorient-185837",
+      "note": "after user turned left block, scan only",
+      "median_x_cm": -1.74,
+      "median_y_cm": 6.56,
+      "median_yaw_deg": 1.13,
+      "bundle_x_cm": -2.09,
+      "bundle_y_cm": 7.43,
+      "bundle_yaw_deg": 1.94,
+      "blocks": [
+        {
+          "name": "b1",
+          "cls": "other",
+          "centre_m": [
+            0.0732,
+            0.2352
+          ],
+          "yaw_deg": -17.0,
+          "views": 5
+        },
+        {
+          "name": "b2",
+          "cls": "hazardous",
+          "centre_m": [
+            -0.105,
+            0.2381
+          ],
+          "yaw_deg": 7.3,
+          "views": 3
+        },
+        {
+          "name": "b3",
+          "cls": "kitchen",
+          "centre_m": [
+            -0.0059,
+            0.2263
+          ],
+          "yaw_deg": 3.2,
+          "views": 5
+        }
+      ]
+    },
+    {
+      "code": "NRE2",
+      "session": "board2-new-after-reorient2-190116",
+      "note": "after user turned left block again, scan only",
+      "median_x_cm": -0.51,
+      "median_y_cm": 6.94,
+      "median_yaw_deg": 3.98,
+      "bundle_x_cm": -0.6,
+      "bundle_y_cm": 7.93,
+      "bundle_yaw_deg": 4.97,
+      "blocks": [
+        {
+          "name": "b1",
+          "cls": "other",
+          "centre_m": [
+            0.0854,
+            0.2385
+          ],
+          "yaw_deg": -16.2,
+          "views": 5
+        },
+        {
+          "name": "b2",
+          "cls": "hazardous",
+          "centre_m": [
+            -0.0907,
+            0.2406
+          ],
+          "yaw_deg": -27.5,
+          "views": 3
+        },
+        {
+          "name": "b3",
+          "cls": "kitchen",
+          "centre_m": [
+            0.0071,
+            0.2303
+          ],
+          "yaw_deg": -0.2,
+          "views": 5
+        },
+        {
+          "name": "b4",
+          "cls": null,
+          "centre_m": [
+            0.1119,
+            0.1894
+          ],
+          "yaw_deg": 0.0,
+          "views": 1
+        },
+        {
+          "name": "b5",
+          "cls": null,
+          "centre_m": [
+            -0.0541,
+            0.2444
+          ],
+          "yaw_deg": 30.0,
+          "views": 1
+        }
+      ]
+    },
+    {
+      "code": "NRES",
+      "session": "board2-new-after-restore-190353",
+      "note": "after user tried to restore left block, scan only",
+      "median_x_cm": -0.08,
+      "median_y_cm": 6.97,
+      "median_yaw_deg": 4.5,
+      "bundle_x_cm": -0.42,
+      "bundle_y_cm": 8.14,
+      "bundle_yaw_deg": 5.24,
+      "blocks": [
+        {
+          "name": "b1",
+          "cls": "other",
+          "centre_m": [
+            0.0897,
+            0.2395
+          ],
+          "yaw_deg": -16.3,
+          "views": 5
+        },
+        {
+          "name": "b2",
+          "cls": "hazardous",
+          "centre_m": [
+            -0.0321,
+            0.1868
+          ],
+          "yaw_deg": -5.5,
+          "views": 5
+        },
+        {
+          "name": "b3",
+          "cls": "kitchen",
+          "centre_m": [
+            0.0109,
+            0.2307
+          ],
+          "yaw_deg": 3.2,
+          "views": 5
+        },
+        {
+          "name": "b4",
+          "cls": null,
+          "centre_m": [
+            -0.1148,
+            0.2647
+          ],
+          "yaw_deg": -12.0,
+          "views": null
+        }
+      ]
+    },
+    {
+      "code": "NGF",
+      "session": "board2-new-after-ghostfail-190557",
+      "note": "after empty grip on a ghost, safe retract, scan",
+      "median_x_cm": -0.09,
+      "median_y_cm": 6.74,
+      "median_yaw_deg": 4.55,
+      "bundle_x_cm": -0.53,
+      "bundle_y_cm": 8.19,
+      "bundle_yaw_deg": 5.45,
+      "blocks": [
+        {
+          "name": "b1",
+          "cls": "other",
+          "centre_m": [
+            0.0896,
+            0.2373
+          ],
+          "yaw_deg": -16.0,
+          "views": 5
+        },
+        {
+          "name": "b2",
+          "cls": "hazardous",
+          "centre_m": [
+            -0.0323,
+            0.1845
+          ],
+          "yaw_deg": -5.5,
+          "views": 5
+        },
+        {
+          "name": "b3",
+          "cls": "kitchen",
+          "centre_m": [
+            0.0106,
+            0.2282
+          ],
+          "yaw_deg": 3.0,
+          "views": 5
+        },
+        {
+          "name": "b4",
+          "cls": null,
+          "centre_m": [
+            -0.1149,
+            0.2634
+          ],
+          "yaw_deg": -12.0,
+          "views": null
+        },
+        {
+          "name": "b5",
+          "cls": null,
+          "centre_m": [
+            0.1381,
+            0.2374
+          ],
+          "yaw_deg": 0.0,
+          "views": 1
+        }
+      ]
+    },
+    {
+      "code": "NF6",
+      "session": "board2-new-after-final6-191727",
+      "note": "after left trial 2 (sixth success)",
+      "median_x_cm": -0.07,
+      "median_y_cm": 7.03,
+      "median_yaw_deg": 4.5,
+      "bundle_x_cm": -0.49,
+      "bundle_y_cm": 8.26,
+      "bundle_yaw_deg": 4.64,
+      "blocks": [
+        {
+          "name": "b1",
+          "cls": "other",
+          "centre_m": [
+            0.0901,
+            0.2404
+          ],
+          "yaw_deg": -15.8,
+          "views": 5
+        },
+        {
+          "name": "b2",
+          "cls": "hazardous",
+          "centre_m": [
+            -0.0327,
+            0.1823
+          ],
+          "yaw_deg": -15.0,
+          "views": 5
+        },
+        {
+          "name": "b3",
+          "cls": "kitchen",
+          "centre_m": [
+            0.0109,
+            0.2312
+          ],
+          "yaw_deg": 3.5,
+          "views": 5
+        },
+        {
+          "name": "b4",
+          "cls": null,
+          "centre_m": [
+            -0.1147,
+            0.2653
+          ],
+          "yaw_deg": -12.0,
+          "views": null
+        }
+      ]
+    }
+  ],
+  "trials": [
+    {
+      "id": "right-1",
+      "cls": "other",
+      "pre": "N0",
+      "post": "NR1",
+      "execution_session": "board2-new-184247",
+      "counted_in_ok6": true,
+      "ok": true,
+      "done": 10,
+      "stopped": null,
+      "grip": [
+        {
+          "i": 1,
+          "name": "open",
+          "result": null,
+          "readback": [
+            71.0,
+            35.0,
+            68.0,
+            21.0,
+            117.0,
+            29.0
+          ],
+          "problem": null
+        },
+        {
+          "i": 3,
+          "name": "grip",
+          "result": "holding",
+          "readback": [
+            71.0,
+            38.0,
+            50.0,
+            37.0,
+            117.0,
+            127.0
+          ],
+          "problem": null
+        },
+        {
+          "i": 7,
+          "name": "release",
+          "result": null,
+          "readback": [
+            72.0,
+            38.0,
+            54.0,
+            33.0,
+            117.0,
+            29.0
+          ],
+          "problem": null
+        }
+      ],
+      "before_centre_m": [
+        0.0799,
+        0.2376
+      ],
+      "after_centre_m": [
+        0.0724,
+        0.2335
+      ],
+      "before_yaw_deg": 3.7,
+      "after_yaw_deg": -29.3,
+      "delta_x_cm": -0.75,
+      "delta_y_cm": -0.41,
+      "shift_cm": 0.855,
+      "direction_deg": -151.34,
+      "delta_yaw_deg": -33.0
+    },
+    {
+      "id": "right-2",
+      "cls": "other",
+      "pre": "NR1",
+      "post": "NR2",
+      "execution_session": "board2-new-after-r1-184549",
+      "counted_in_ok6": true,
+      "ok": true,
+      "done": 10,
+      "stopped": null,
+      "grip": [
+        {
+          "i": 1,
+          "name": "open",
+          "result": null,
+          "readback": [
+            73.0,
+            37.0,
+            62.0,
+            22.0,
+            90.0,
+            94.0
+          ],
+          "problem": null
+        },
+        {
+          "i": 3,
+          "name": "grip",
+          "result": "holding",
+          "readback": [
+            73.0,
+            39.0,
+            50.0,
+            34.0,
+            90.0,
+            129.0
+          ],
+          "problem": null
+        },
+        {
+          "i": 7,
+          "name": "release",
+          "result": null,
+          "readback": [
+            73.0,
+            38.0,
+            52.0,
+            32.0,
+            90.0,
+            79.0
+          ],
+          "problem": null
+        }
+      ],
+      "before_centre_m": [
+        0.0724,
+        0.2335
+      ],
+      "after_centre_m": [
+        0.0715,
+        0.2375
+      ],
+      "before_yaw_deg": -29.3,
+      "after_yaw_deg": -14.7,
+      "delta_x_cm": -0.09,
+      "delta_y_cm": 0.4,
+      "shift_cm": 0.41,
+      "direction_deg": 102.68,
+      "delta_yaw_deg": 14.6
+    },
+    {
+      "id": "center-1-attempt-stalled",
+      "cls": "kitchen",
+      "pre": "NR2",
+      "post": "NC1F",
+      "execution_session": "board2-new-after-r2-184722",
+      "counted_in_ok6": false,
+      "ok": false,
+      "done": 6,
+      "stopped": "RemoteError: [stalled] 遇到阻力或偏差，已停在当前读回位置：servo 6: expected 133, read 128",
+      "grip": [
+        {
+          "i": 1,
+          "name": "open",
+          "result": null,
+          "readback": [
+            88.0,
+            45.0,
+            62.0,
+            12.0,
+            98.0,
+            30.0
+          ],
+          "problem": null
+        },
+        {
+          "i": 3,
+          "name": "grip",
+          "result": "holding",
+          "readback": [
+            88.0,
+            48.0,
+            36.0,
+            36.0,
+            98.0,
+            128.0
+          ],
+          "problem": null
+        }
+      ],
+      "before_centre_m": [
+        0.0046,
+        0.2273
+      ],
+      "after_centre_m": [
+        -0.0005,
+        0.2271
+      ],
+      "before_yaw_deg": 4.8,
+      "after_yaw_deg": 2.2,
+      "delta_x_cm": -0.51,
+      "delta_y_cm": -0.02,
+      "shift_cm": 0.51,
+      "direction_deg": -177.75,
+      "delta_yaw_deg": -2.6
+    },
+    {
+      "id": "center-1",
+      "cls": "kitchen",
+      "pre": "NC1F",
+      "post": "NC1",
+      "execution_session": "board2-new-after-c1fail-184913",
+      "counted_in_ok6": true,
+      "ok": true,
+      "done": 10,
+      "stopped": null,
+      "grip": [
+        {
+          "i": 1,
+          "name": "open",
+          "result": null,
+          "readback": [
+            90.0,
+            45.0,
+            62.0,
+            12.0,
+            93.0,
+            29.0
+          ],
+          "problem": null
+        },
+        {
+          "i": 3,
+          "name": "grip",
+          "result": "holding",
+          "readback": [
+            90.0,
+            48.0,
+            36.0,
+            36.0,
+            93.0,
+            129.0
+          ],
+          "problem": null
+        },
+        {
+          "i": 7,
+          "name": "release",
+          "result": null,
+          "readback": [
+            90.0,
+            47.0,
+            38.0,
+            34.0,
+            93.0,
+            29.0
+          ],
+          "problem": null
+        }
+      ],
+      "before_centre_m": [
+        -0.0005,
+        0.2271
+      ],
+      "after_centre_m": [
+        -0.0041,
+        0.2284
+      ],
+      "before_yaw_deg": 2.2,
+      "after_yaw_deg": 4.2,
+      "delta_x_cm": -0.36,
+      "delta_y_cm": 0.13,
+      "shift_cm": 0.383,
+      "direction_deg": 160.14,
+      "delta_yaw_deg": 2.0
+    },
+    {
+      "id": "center-2",
+      "cls": "kitchen",
+      "pre": "NC1",
+      "post": "NC2",
+      "execution_session": "board2-new-after-c1b-185059",
+      "counted_in_ok6": true,
+      "ok": true,
+      "done": 10,
+      "stopped": null,
+      "grip": [
+        {
+          "i": 1,
+          "name": "open",
+          "result": null,
+          "readback": [
+            91.0,
+            43.0,
+            65.0,
+            11.0,
+            95.0,
+            29.0
+          ],
+          "problem": null
+        },
+        {
+          "i": 3,
+          "name": "grip",
+          "result": "holding",
+          "readback": [
+            91.0,
+            47.0,
+            38.0,
+            35.0,
+            95.0,
+            129.0
+          ],
+          "problem": null
+        },
+        {
+          "i": 7,
+          "name": "release",
+          "result": null,
+          "readback": [
+            91.0,
+            47.0,
+            40.0,
+            33.0,
+            95.0,
+            29.0
+          ],
+          "problem": null
+        }
+      ],
+      "before_centre_m": [
+        -0.0041,
+        0.2284
+      ],
+      "after_centre_m": [
+        -0.0073,
+        0.2273
+      ],
+      "before_yaw_deg": 4.2,
+      "after_yaw_deg": 3.0,
+      "delta_x_cm": -0.32,
+      "delta_y_cm": -0.11,
+      "shift_cm": 0.338,
+      "direction_deg": -161.03,
+      "delta_yaw_deg": -1.2
+    },
+    {
+      "id": "left-1",
+      "cls": "hazardous",
+      "pre": "NC2",
+      "post": "NL1",
+      "execution_session": "board2-new-after-c2-185220",
+      "counted_in_ok6": true,
+      "ok": true,
+      "done": 10,
+      "stopped": null,
+      "grip": [
+        {
+          "i": 1,
+          "name": "open",
+          "result": null,
+          "readback": [
+            114.0,
+            33.0,
+            61.0,
+            36.0,
+            90.0,
+            29.0
+          ],
+          "problem": null
+        },
+        {
+          "i": 3,
+          "name": "grip",
+          "result": "holding",
+          "readback": [
+            114.0,
+            33.0,
+            49.0,
+            50.0,
+            90.0,
+            129.0
+          ],
+          "problem": null
+        },
+        {
+          "i": 7,
+          "name": "release",
+          "result": null,
+          "readback": [
+            114.0,
+            33.0,
+            51.0,
+            48.0,
+            90.0,
+            29.0
+          ],
+          "problem": null
+        }
+      ],
+      "before_centre_m": [
+        -0.1073,
+        0.2461
+      ],
+      "after_centre_m": [
+        -0.1059,
+        0.2419
+      ],
+      "before_yaw_deg": -11.8,
+      "after_yaw_deg": 18.8,
+      "delta_x_cm": 0.14,
+      "delta_y_cm": -0.42,
+      "shift_cm": 0.443,
+      "direction_deg": -71.57,
+      "delta_yaw_deg": 30.6
+    },
+    {
+      "id": "left-2-final6",
+      "cls": "hazardous",
+      "pre": "NGF",
+      "post": "NF6",
+      "execution_session": "board2-new-after-ghostfail-190557",
+      "counted_in_ok6": true,
+      "ok": true,
+      "done": 10,
+      "stopped": null,
+      "grip": [
+        {
+          "i": 1,
+          "name": "open",
+          "result": null,
+          "readback": [
+            99.0,
+            75.0,
+            26.0,
+            16.0,
+            90.0,
+            29.0
+          ],
+          "problem": null
+        },
+        {
+          "i": 3,
+          "name": "grip",
+          "result": "holding",
+          "readback": [
+            100.0,
+            75.0,
+            0.0,
+            44.0,
+            90.0,
+            129.0
+          ],
+          "problem": null
+        },
+        {
+          "i": 7,
+          "name": "release",
+          "result": null,
+          "readback": [
+            100.0,
+            76.0,
+            3.0,
+            39.0,
+            113.0,
+            109.0
+          ],
+          "problem": null
+        }
+      ],
+      "before_centre_m": [
+        -0.0323,
+        0.1845
+      ],
+      "after_centre_m": [
+        -0.0327,
+        0.1823
+      ],
+      "before_yaw_deg": -5.5,
+      "after_yaw_deg": -15.0,
+      "delta_x_cm": -0.04,
+      "delta_y_cm": -0.22,
+      "shift_cm": 0.224,
+      "direction_deg": -100.3,
+      "delta_yaw_deg": -9.5
+    }
+  ],
+  "final_arm_readback_deg": [
+    117,
+    105,
+    5,
+    1,
+    91,
+    110
+  ],
+  "hardware_service": "stopped after this data set; gateway not started / not armed",
+  "caveats": [
+    "Six ok executions exist in the new set (right x2, center x2, left x2) but map registration drifted during manual block adjustments, especially before the sixth trial; not a valid fixed-map six-trial comparison for deciding the origin method yet.",
+    "Center trial 1 first attempt stalled at step lower (servo 6 expected 133 read 128) while holding; it was manually opened/retracted, rescanned, and a retry succeeded. The stalled attempt is recorded but not counted.",
+    "One center retry and final sixth are ok; the initial empty-grip ghost attempt at b4 and plan limits rejections are not counted.",
+    "After a reboot and manual re-layout the map origin moved from the earlier (pre-reboot) placement, so the earlier 3 successes were discarded per user instruction and are not mixed into this set.",
+    "Many single-view weak detections appear in raw located.json across scans; they were not treated as confirmed blocks. The final sixth plan used avoid_j5 because aligned candidates had J5 ~254 out of the verified 90-175 range."
+  ]
+}

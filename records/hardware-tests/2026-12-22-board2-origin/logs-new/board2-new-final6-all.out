@@ -1,0 +1,40 @@
+before 2026-12-22T19:06:45+00:00
+{"t": 1797966405.926311, "readback_deg": [117, 106, 5, 0, 91, 29], "observed_at": 1797966405.8016255, "command_deg": [118, 106, 5, 0, 92, 29], "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+map_rc=0
+{
+ "objects": [
+  "b1",
+  "b2",
+  "b3",
+  "b4",
+  "b5"
+ ],
+ "shape": [
+  184,
+  240
+ ],
+ "file": "/root/arm-app/data/flow/board2-new-after-ghostfail-190557/collision_map.json"
+}
+session: /root/arm-app/data/flow/board2-new-after-ghostfail-190557
+
+plan_rc=0
+{
+ "ok": true,
+ "steps": [
+  "pick:to hover [100, 74, 28, 16, 254, 30]",
+  "pick:open [100, 74, 28, 16, 254, 30]",
+  "pick:descend [100, 73, 1, 44, 254, 30]",
+  "pick:grip [100, 73, 1, 44, 254, 133]",
+  "pick:lift [100, 74, 28, 16, 254, 133]",
+  "place:carry [100, 75, 23, 20, 254, 133]",
+  "place:lower [100, 74, 4, 40, 254, 133]",
+  "place:release [100, 74, 4, 40, 254, 30]",
+  "place:back off [100, 75, 23, 20, 254, 30]",
+  "transit:transit [117, 106, 5, 0, 91, 30]"
+ ],
+ "reasons": []
+}
+session: /root/arm-app/data/flow/board2-new-after-ghostfail-190557
+
+J5 [254, 254, 254, 254, 254, 254, 254, 254, 254, 91]
+limits_ok=NO

@@ -1,0 +1,7 @@
+=== state before ===
+{"t": 1797967506.3397994, "readback_deg": [69, 39, 45, 45, 97, 132], "observed_at": 1797967506.057026, "command_deg": [69, 38, 44, 45, 98, 133], "moving": false, "run": null, "lease": null, "grip": {"action": "grip", "command": 133, "readback": 131, "at": 1797967497.890825, "holding": false, "result": "empty"}, "error": null}
+open done None
+hover done None
+transit done None
+final {'t': 1797967514.4465241, 'readback_deg': [116, 105, 5, 2, 91, 29], 'observed_at': 1797967514.4156644, 'command_deg': [117, 105, 5, 1, 91, 30], 'moving': False, 'run': None, 'lease': None, 'grip': {'action': 'open', 'command': 30, 'readback': 29, 'at': 1797967507.5020046, 'holding': False, 'result': None}, 'error': None}
+2026-12-22T19:25:14+00:00

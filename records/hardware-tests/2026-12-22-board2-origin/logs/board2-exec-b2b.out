@@ -1,0 +1,380 @@
+=== before ===
+2026-12-22T18:07:15+00:00
+{"t": 1797962835.1308932, "readback_deg": [117, 106, 5, 1, 92, 0], "observed_at": 1797962834.7904015, "command_deg": [118, 106, 5, 0, 92, 0], "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+execute_rc=0
+execute 10 steps on the real arm (http://127.0.0.1:8766). Is the area around the arm clear and someone on site? [yes/no] {
+ "backend": "hardware",
+ "steps": 10,
+ "done": 10,
+ "ok": true,
+ "stopped": null,
+ "phases": null,
+ "motion": "steps",
+ "rows": [
+  {
+   "event": "step",
+   "i": 0,
+   "plan": "pick",
+   "name": "to hover",
+   "kind": "move",
+   "sent": [
+    96,
+    67,
+    34,
+    19,
+    92
+   ],
+   "command": [
+    96,
+    67,
+    34,
+    19,
+    92,
+    30
+   ],
+   "readback": [
+    96.0,
+    67.0,
+    33.0,
+    19.0,
+    92.0,
+    0.0
+   ],
+   "seconds": 3.17,
+   "execution_policy": "precise",
+   "speed_deg_s": 20.0,
+   "timing": {
+    "send_s": 0.009,
+    "wait_s": 2.202,
+    "readback_s": 0.721,
+    "segments": 5,
+    "total_s": 3.17
+   },
+   "deviation_deg": 1.0
+  },
+  {
+   "event": "step",
+   "i": 1,
+   "plan": "pick",
+   "name": "open",
+   "kind": "gripper",
+   "sent": "open",
+   "command": [
+    96,
+    67,
+    34,
+    19,
+    92,
+    30
+   ],
+   "readback": [
+    96.0,
+    67.0,
+    33.0,
+    19.0,
+    92.0,
+    30.0
+   ],
+   "seconds": 0.95,
+   "execution_policy": "precise",
+   "speed_deg_s": 20.0
+  },
+  {
+   "event": "step",
+   "i": 2,
+   "plan": "pick",
+   "name": "descend",
+   "kind": "move",
+   "sent": [
+    96,
+    65,
+    8,
+    47,
+    92
+   ],
+   "command": [
+    96,
+    65,
+    8,
+    47,
+    92,
+    30
+   ],
+   "readback": [
+    96.0,
+    65.0,
+    8.0,
+    47.0,
+    92.0,
+    30.0
+   ],
+   "seconds": 2.609,
+   "execution_policy": "precise",
+   "speed_deg_s": 20.0,
+   "timing": {
+    "send_s": 0.007,
+    "wait_s": 1.802,
+    "readback_s": 0.577,
+    "segments": 4,
+    "total_s": 2.609
+   },
+   "deviation_deg": 0.0
+  },
+  {
+   "event": "step",
+   "i": 3,
+   "plan": "pick",
+   "name": "grip",
+   "kind": "gripper",
+   "sent": "grip",
+   "command": [
+    96,
+    65,
+    8,
+    47,
+    92,
+    133
+   ],
+   "readback": [
+    96.0,
+    65.0,
+    8.0,
+    47.0,
+    92.0,
+    129.0
+   ],
+   "seconds": 0.96,
+   "execution_policy": "precise",
+   "speed_deg_s": 20.0,
+   "grip_result": "holding"
+  },
+  {
+   "event": "step",
+   "i": 4,
+   "plan": "pick",
+   "name": "lift",
+   "kind": "move",
+   "sent": [
+    96,
+    67,
+    34,
+    19,
+    92
+   ],
+   "command": [
+    96,
+    67,
+    34,
+    19,
+    92,
+    133
+   ],
+   "readback": [
+    96.0,
+    68.0,
+    33.0,
+    19.0,
+    92.0,
+    129.0
+   ],
+   "seconds": 3.523,
+   "execution_policy": "precise",
+   "speed_deg_s": 20.0,
+   "timing": {
+    "send_s": 0.009,
+    "wait_s": 2.403,
+    "readback_s": 0.723,
+    "segments": 5,
+    "total_s": 3.523
+   },
+   "settle": [
+    {
+     "sent_deg": [
+      96,
+      69,
+      34,
+      19,
+      92
+     ],
+     "readback_deg": [
+      96,
+      68,
+      33,
+      19,
+      92,
+      129
+     ]
+    }
+   ],
+   "deviation_deg": 1.0
+  },
+  {
+   "event": "step",
+   "i": 5,
+   "plan": "place",
+   "name": "carry",
+   "kind": "move",
+   "sent": [
+    96,
+    68,
+    28,
+    24,
+    92
+   ],
+   "command": [
+    96,
+    68,
+    28,
+    24,
+    92,
+    133
+   ],
+   "readback": [
+    96.0,
+    68.0,
+    28.0,
+    24.0,
+    92.0,
+    129.0
+   ],
+   "seconds": 0.924,
+   "execution_policy": "precise",
+   "speed_deg_s": 20.0,
+   "timing": {
+    "send_s": 0.002,
+    "wait_s": 0.601,
+    "readback_s": 0.144,
+    "segments": 1,
+    "total_s": 0.924
+   },
+   "deviation_deg": 0.0
+  },
+  {
+   "event": "step",
+   "i": 6,
+   "plan": "place",
+   "name": "lower",
+   "kind": "move",
+   "sent": [
+    96,
+    66,
+    9,
+    45,
+    92
+   ],
+   "command": [
+    96,
+    66,
+    9,
+    45,
+    92,
+    133
+   ],
+   "readback": [
+    96.0,
+    66.0,
+    9.0,
+    45.0,
+    92.0,
+    129.0
+   ],
+   "seconds": 2.049,
+   "execution_policy": "precise",
+   "speed_deg_s": 20.0,
+   "timing": {
+    "send_s": 0.005,
+    "wait_s": 1.401,
+    "readback_s": 0.433,
+    "segments": 3,
+    "total_s": 2.049
+   },
+   "correction": {
+    "first": [
+     0.02,
+     -0.21,
+     0.6
+    ],
+    "nudges": [],
+    "applied": false,
+    "reason": "within the servo tolerance",
+    "held_model": "grip readback",
+    "last_error_mm": [
+     0.02,
+     -0.21,
+     0.6
+    ],
+    "note": "held block 0.2 mm / +0.6 mm off at the readback -> 0.2 mm / +0.6 mm after 0 nudge(s)"
+   },
+   "deviation_deg": 0.0
+  },
+  {
+   "event": "step",
+   "i": 7,
+   "plan": "place",
+   "name": "release",
+   "kind": "gripper",
+   "sent": "open",
+   "command": [
+    96,
+    66,
+    9,
+    45,
+    92,
+    30
+   ],
+   "readback": [
+    96.0,
+    66.0,
+    9.0,
+    45.0,
+    92.0,
+    29.0
+   ],
+   "seconds": 0.96,
+   "execution_policy": "precise",
+   "speed_deg_s": 20.0
+  },
+  {
+   "event": "step",
+   "i": 8,
+   "plan": "place",
+   "name": "back off",
+   "kind": "move",
+   "sent": [
+    96,
+    68,
+    28,
+    24,
+    92
+   ],
+   "command": [
+    96,
+    68,
+    28,
+    24,
+    92,
+    30
+   ],
+   "readback": [
+    96.0,
+    69.0,
+    27.0,
+    25.0,
+    92.0,
+    29.0
+   ],
+   "seconds": 2.959,
+   "execution_policy": "precise",
+   "speed_deg_s": 20.0,
+   "timing": {
+    "send_s": 0.007,
+   
+=== after state ===
+{"t": 1797962857.5452037, "readback_deg": [116, 106, 5, 2, 92, 29], "observed_at": 1797962857.352405, "command_deg": [117, 106, 5, 1, 92, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "open", "command": 30, "readback": 29, "at": 1797962851.1762068, "holding": false, "result": null}, "error": null}
+=== execution tail ===
+{"t": 1797962850.236, "event": "step", "i": 6, "plan": "place", "name": "lower", "kind": "move", "sent": [96, 66, 9, 45, 92], "command": [96, 66, 9, 45, 92, 133], "readback": [96.0, 66.0, 9.0, 45.0, 92.0, 129.0], "seconds": 2.049, "execution_policy": "precise", "speed_deg_s": 20.0, "timing": {"send_s": 0.005, "wait_s": 1.401, "readback_s": 0.433, "segments": 3, "total_s": 2.049}, "correction": {"first": [0.02, -0.21, 0.6], "nudges": [], "applied": false, "reason": "within the servo tolerance", "held_model": "grip readback", "last_error_mm": [0.02, -0.21, 0.6], "note": "held block 0.2 mm / +0.6
+{"t": 1797962851.194, "event": "step", "i": 7, "plan": "place", "name": "release", "kind": "gripper", "sent": "open", "command": [96, 66, 9, 45, 92, 30], "readback": [96.0, 66.0, 9.0, 45.0, 92.0, 29.0], "seconds": 0.96, "execution_policy": "precise", "speed_deg_s": 20.0}
+{"t": 1797962854.172, "event": "step", "i": 8, "plan": "place", "name": "back off", "kind": "move", "sent": [96, 68, 28, 24, 92], "command": [96, 68, 28, 24, 92, 30], "readback": [96.0, 69.0, 27.0, 25.0, 92.0, 29.0], "seconds": 2.959, "execution_policy": "precise", "speed_deg_s": 20.0, "timing": {"send_s": 0.007, "wait_s": 2.003, "readback_s": 0.577, "segments": 4, "total_s": 2.959}, "settle": [{"sent_deg": [96, 70, 28, 24, 92], "readback_deg": [96, 69, 27, 25, 92, 29]}], "deviation_deg": 1.0}
+{"t": 1797962857.374, "event": "step", "i": 9, "plan": "transit", "name": "transit", "kind": "move", "sent": [117, 106, 5, 1, 92], "command": [117, 106, 5, 1, 92, 30], "readback": [116.0, 106.0, 5.0, 2.0, 92.0, 29.0], "seconds": 3.182, "execution_policy": "precise", "speed_deg_s": 20.0, "timing": {"send_s": 0.009, "wait_s": 2.202, "readback_s": 0.723, "segments": 5, "total_s": 3.182}, "deviation_deg": 1.0}
+{"t": 1797962857.389, "event": "end", "backend": "hardware", "steps": 10, "done": 10, "ok": true, "stopped": null, "phases": null, "motion": "steps"}
+2026-12-22T18:07:37+00:00

@@ -1,0 +1,89 @@
+=== start hardware ===
+up on 127.0.0.1:8766
+start_rc=0
+models_ready_iter=2
+ready=1
+=== state ===
+{"t": 1797964749.2281642, "readback_deg": [90, 60, 79, 39, 91, 0], "observed_at": 1797964749.0194318, "command_deg": null, "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+session=data/flow/board2-resume-183909
+scan_rc=0
+scan on the real arm (http://127.0.0.1:8766). Is the area around the arm clear and someone on site? [yes/no] {
+ "scan_dir": "/root/arm-app/data/flow/board2-resume-183909/scan",
+ "hardware": "http://127.0.0.1:8766",
+ "views": 8,
+ "refine_views": 0,
+ "observe": "field",
+ "bin_views": false
+}
+session: /root/arm-app/data/flow/board2-resume-183909
+
+locate_rc=0
+{
+ "objects": [
+  {
+   "name": "b1",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    0.0116,
+    0.1945
+   ],
+   "yaw_deg": -7.2,
+   "sigma_xy_m": 0.0061
+  },
+  {
+   "name": "b2",
+   "kind": "block",
+   "class": "kitchen",
+   "centre_m": [
+    -0.0418,
+    0.2197
+   ],
+   "yaw_deg": -13.5,
+   "sigma_xy_m": 0.0061
+  },
+  {
+   "name": "b3",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    -0.1296,
+    0.2636
+   ],
+   "yaw_deg": -12.0,
+   "sigma_xy_m": 0.0061
+  },
+  {
+   "name": "b4",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    0.1174,
+    0.2726
+   ],
+   "yaw_deg": 0.0,
+   "sigma_xy_m": 0.0061
+  },
+  {
+   "name": "b5",
+   "kind": "block",
+   "class": "recyclable",
+   "centre_m": [
+    0.1954,
+    0.2446
+   ],
+   "yaw_deg": 0.0,
+   "sigma_xy_m": 0.0061
+  }
+ ],
+ "placed_by": "scan registration"
+}
+session: /root/arm-app/data/flow/board2-resume-183909
+REG [-1.66, 6.66, -1.36] 0.26 bundle [-2.19, 7.57, -1.36]
+OBJ b1 block hazardous [0.0116, 0.1945] -7.2 7
+OBJ b2 block kitchen [-0.0418, 0.2197] -13.5 5
+OBJ b3 block None [-0.1296, 0.2636] -12.0 None
+OBJ b4 block None [0.1174, 0.2726] 0.0 None
+OBJ b5 block recyclable [0.1954, 0.2446] 0.0 1
+session_path=/root/arm-app/data/flow/board2-resume-183909
+2026-12-22T18:39:57+00:00

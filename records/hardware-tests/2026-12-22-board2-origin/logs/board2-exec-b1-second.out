@@ -1,0 +1,12 @@
+=== before ===
+2026-12-22T18:18:33+00:00
+{"t": 1797963513.219362, "readback_deg": [117, 105, 5, 1, 91, 94], "observed_at": 1797963512.8081937, "command_deg": [118, 106, 5, 0, 92, 95], "moving": false, "run": null, "lease": null, "grip": {"action": "grip", "command": 133, "readback": 129, "at": 1797963414.7000785, "holding": true, "result": "holding"}, "error": null}
+execute_rc=0
+end [{'t': 1797963524.998, 'event': 'end', 'backend': 'hardware', 'steps': 10, 'done': 3, 'ok': False, 'stopped': "step 3 grip: grip reads 'not_closed', not holding", 'phases': None, 'motion': 'steps'}]
+step 0 to hover move None [79.0, 53.0, 54.0, 12.0, 90.0, 94.0] None
+step 1 open gripper None [78.0, 53.0, 54.0, 12.0, 90.0, 29.0] None
+step 2 descend move None [78.0, 55.0, 24.0, 41.0, 90.0, 29.0] None
+step 3 grip gripper not_closed [78.0, 55.0, 24.0, 41.0, 90.0, 29.0] grip reads 'not_closed', not holding
+=== after state ===
+{"t": 1797963525.2356062, "readback_deg": [78, 55, 24, 41, 90, 29], "observed_at": 1797963524.954197, "command_deg": [79, 57, 24, 41, 90, 133], "moving": false, "run": null, "lease": null, "grip": {"action": "grip", "command": 133, "readback": 29, "at": 1797963524.9587502, "holding": false, "result": "not_closed"}, "error": null}
+2026-12-22T18:18:45+00:00

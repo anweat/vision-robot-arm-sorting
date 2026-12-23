@@ -1,0 +1,29 @@
+=== before ===
+2026-12-22T18:48:10+00:00
+{"t": 1797965290.6654882, "readback_deg": [117, 105, 5, 1, 91, 79], "observed_at": 1797965290.4381585, "command_deg": [118, 106, 5, 0, 92, 80], "moving": false, "run": null, "lease": null, "grip": {"action": "grip", "command": 133, "readback": 129, "at": 1797965226.5275576, "holding": true, "result": "holding"}, "error": null}
+map_rc=0
+plan_rc=0
+{
+ "ok": true,
+ "steps": [
+  "pick:to hover [89, 45, 63, 12, 99, 30]",
+  "pick:open [89, 45, 63, 12, 99, 30]",
+  "pick:descend [89, 48, 36, 36, 99, 30]",
+  "pick:grip [89, 48, 36, 36, 99, 133]",
+  "pick:lift [89, 45, 63, 12, 99, 133]",
+  "place:carry [89, 47, 55, 18, 99, 133]",
+  "place:lower [89, 48, 39, 33, 99, 133]",
+  "place:release [89, 48, 39, 33, 99, 30]",
+  "place:back off [89, 47, 55, 18, 99, 30]",
+  "transit:transit [117, 105, 5, 1, 91, 30]"
+ ],
+ "reasons": []
+}
+session: /root/arm-app/data/flow/board2-new-after-r2-184722
+
+plan_ok=1
+exec_cli_rc=1
+END {'t': 1797965316.735, 'event': 'end', 'backend': 'hardware', 'steps': 10, 'done': 6, 'ok': False, 'stopped': 'RemoteError: [stalled] 遇到阻力或偏差，已停在当前读回位置：servo 6: expected 133, read 128', 'phases': None, 'motion': 'steps'}
+GRIPSTEP 1 open None [88.0, 45.0, 62.0, 12.0, 98.0, 30.0] None
+GRIPSTEP 3 grip holding [88.0, 48.0, 36.0, 36.0, 98.0, 128.0] None
+exec_ok=0

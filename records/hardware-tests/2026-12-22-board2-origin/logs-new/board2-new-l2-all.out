@@ -1,0 +1,26 @@
+before 2026-12-22T18:54:35+00:00
+{"t": 1797965675.2072582, "readback_deg": [117, 105, 5, 1, 91, 29], "observed_at": 1797965675.0635216, "command_deg": [118, 106, 5, 0, 92, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "open", "command": 30, "readback": 29, "at": 1797965618.7235956, "holding": false, "result": null}, "error": null}
+map_rc=0
+plan_rc=0
+{
+ "ok": true,
+ "steps": [
+  "pick:to hover [114, 37, 62, 32, 266, 30]",
+  "pick:open [114, 37, 62, 32, 266, 30]",
+  "pick:descend [114, 36, 43, 52, 266, 30]",
+  "pick:grip [114, 36, 43, 52, 266, 133]",
+  "pick:lift [114, 37, 62, 32, 266, 133]",
+  "place:carry [114, 35, 68, 28, 266, 133]",
+  "place:lower [114, 37, 44, 50, 266, 133]",
+  "place:release [114, 37, 44, 50, 266, 30]",
+  "place:back off [114, 35, 68, 28, 266, 30]",
+  "transit:transit [117, 105, 5, 1, 91, 30]"
+ ],
+ "reasons": []
+}
+session: /root/arm-app/data/flow/board2-new-after-l1-185346
+
+plan_ok=1
+exec_cli_rc=1
+END {'t': 1797965682.137, 'event': 'end', 'backend': 'hardware', 'steps': 10, 'done': 0, 'ok': False, 'stopped': 'RemoteError: [limit] 计划被拒绝，未发送任何指令：servo 5: target 179 outside course limit [90.0, 175.0]', 'phases': None, 'motion': 'steps'}
+exec_ok=0

@@ -1,0 +1,57 @@
+scan_rc=0
+scan on the real arm (http://127.0.0.1:8766). Is the area around the arm clear and someone on site? [yes/no] {
+ "scan_dir": "/root/arm-app/data/flow/board2-after-b1-181525/scan",
+ "hardware": "http://127.0.0.1:8766",
+ "views": 8,
+ "refine_views": 0,
+ "observe": "field",
+ "bin_views": false
+}
+session: /root/arm-app/data/flow/board2-after-b1-181525
+
+locate_rc=0
+{
+ "objects": [
+  {
+   "name": "b1",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    0.0433,
+    0.214
+   ],
+   "yaw_deg": -12.2,
+   "sigma_xy_m": 0.006
+  },
+  {
+   "name": "b2",
+   "kind": "block",
+   "class": "kitchen",
+   "centre_m": [
+    -0.0177,
+    0.1993
+   ],
+   "yaw_deg": 2.5,
+   "sigma_xy_m": 0.006
+  },
+  {
+   "name": "b3",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    0.0592,
+    0.1515
+   ],
+   "yaw_deg": -27.0,
+   "sigma_xy_m": 0.006
+  }
+ ],
+ "placed_by": "scan registration"
+}
+session: /root/arm-app/data/flow/board2-after-b1-181525
+REG {"method": "bundle", "views": 6, "map_origin_base_cm": [1.02, 6.95, -1.38], "yaw_deg": 3.41, "spread_cm": [0.34, 0.22, 0.34], "bundle": {"views": 8, "with_codes": 8, "codes": 32, "reprojection_px_median": 1.18, "correction_rot_deg_median": 1.54, "correction_t_mm_median": 3.6, "bias_rot_deg": [2.4, -0.48, 0.96], "bias_t_mm": [-2.7, -3.9, -2.0], "origin_cm": [0.31, 8.19, -1.38], "yaw_deg": 3.1}}
+OBJ b1 block hazardous [0.0433, 0.214] -12.2 6
+OBJ b2 block kitchen [-0.0177, 0.1993] 2.5 5
+OBJ b3 block None [0.0592, 0.1515] -27.0 1
+session_path=/root/arm-app/data/flow/board2-after-b1-181525
+2026-12-22T18:16:05+00:00

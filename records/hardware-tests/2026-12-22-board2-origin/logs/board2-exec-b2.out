@@ -1,0 +1,34 @@
+=== before ===
+2026-12-22T18:06:51+00:00
+{"t": 1797962811.6989214, "readback_deg": [117, 106, 5, 1, 92, 0], "observed_at": 1797962811.6724498, "command_deg": [118, 106, 5, 0, 92, 0], "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+=== plan picked ===
+"pick": "b2"
+execute_rc=1
+execute 10 steps on the real arm (http://127.0.0.1:8766). Is the area around the arm clear and someone on site? [yes/no] Traceback (most recent call last):
+  File "/root/arm-app/src/flow/cli.py", line 104, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/root/arm-app/src/flow/cli.py", line 95, in main
+    out = EX.execute(sess, a.plan, url=a.hardware, really=a.really, stop_after=a.stop_after)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/arm-app/src/flow/timing.py", line 14, in measured
+    result = fn(sess, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/arm-app/src/flow/execute.py", line 277, in execute
+    raise RuntimeError(f"the arm stands at {[round(v) for v in rb[:5]]}, the plan starts at {start} "
+RuntimeError: the arm stands at [117, 106, 5, 1, 92], the plan starts at [90, 105, 5, 5, 92] (27 deg off): plan again from here
+
+=== after state ===
+{"t": 1797962812.669975, "readback_deg": [117, 106, 5, 1, 92, 0], "observed_at": 1797962812.5637162, "command_deg": [118, 106, 5, 0, 92, 0], "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+=== files ===
+total 316
+drwxr-xr-x  3 root root   4096 Dec 22 18:06 .
+drwxr-xr-x 63 root root   4096 Dec 22 18:04 ..
+-rw-r--r--  1 root root 266661 Dec 22 18:06 collision_map.json
+-rw-r--r--  1 root root    479 Dec 22 18:06 execution.jsonl
+-rw-r--r--  1 root root   1930 Dec 22 18:06 flow.jsonl
+-rw-r--r--  1 root root   2061 Dec 22 18:05 located.json
+-rw-r--r--  1 root root  23753 Dec 22 18:06 plan.json
+drwxr-xr-x  2 root root   4096 Dec 22 18:05 scan
+-rw-r--r--  1 root root    121 Dec 22 18:06 task.json
+2026-12-22T18:06:52+00:00

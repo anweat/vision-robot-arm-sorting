@@ -1,0 +1,25 @@
+before 2026-12-22T19:26:15+00:00
+{"t": 1797967575.0594862, "readback_deg": [117, 105, 5, 1, 91, 29], "observed_at": 1797967574.6368937, "command_deg": [118, 106, 5, 0, 92, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "open", "command": 30, "readback": 29, "at": 1797967507.5020046, "holding": false, "result": null}, "error": null}
+map_rc=0
+plan_rc=0
+{
+ "ok": false,
+ "steps": [
+  "pick:to hover [71, 27, 68, 44, 90, 30]",
+  "pick:open [71, 27, 68, 44, 90, 30]",
+  "pick:descend [71, 24, 53, 62, 90, 30]",
+  "pick:grip [71, 24, 53, 62, 90, 133]",
+  "pick:lift [71, 27, 68, 44, 90, 133]"
+ ],
+ "reasons": [
+  "[full] grasp 0 (pitch 131 J5 90): place: [full] pitch 131 J5 239.0: the block would come down 93 deg off level",
+  "[full] grasp 1 (pitch 131 J5 270.0): place: [full] pitch 131 J5 239.0: the block would come down 25 deg off level",
+  "[full] grasp 2 (pitch 126 J5 90): place: [full] pitch 126 J5 236.0: the block would come down 101 deg off level",
+  "[full] grasp 3 (pitch 126 J5 270.0): place: [full] pitch 126 J5 236.0: the block would come down 29 deg off level",
+  "[full] grasp 4 (pitch 121 J5 90): place: [full] pitch 121 J5 232.5: the block would come down 108 deg off level",
+  "[full] grasp 5 (pitch 121 J5 270.0): place: [full] pitch 121 J5 232.5: the block would come down 34 deg off level"
+ ]
+}
+session: /root/arm-app/data/flow/board2-clean-after-r1fail-192522
+
+plan_ok=0

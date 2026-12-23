@@ -1,0 +1,9 @@
+=== state before stop ===
+{"t": 1797964809.4391496, "readback_deg": [117, 106, 5, 1, 91, 0], "observed_at": 1797964809.260948, "command_deg": [118, 106, 5, 0, 92, 0], "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+=== after scan artifacts ===
+/root/arm-app/data/flow/board2-resume-183909
+=== stop hardware service ===
+stopped
+stop_rc=0
+no service ports
+2026-12-22T18:40:12+00:00

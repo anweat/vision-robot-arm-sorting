@@ -1,0 +1,20 @@
+=== before stop ===
+{"t": 1797966331.3362308, "readback_deg": [116, 105, 5, 2, 90, 29], "observed_at": 1797966331.3144002, "command_deg": [117, 105, 5, 1, 91, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "open", "command": 30, "readback": 29, "at": 1797966313.099093, "holding": false, "result": null}, "error": null}
+=== stop hardware ===
+stopped
+stop_rc=0
+no service ports
+=== new sessions ===
+/root/arm-app/data/flow/board2-new-184247
+/root/arm-app/data/flow/board2-new-after-c1b-185059
+/root/arm-app/data/flow/board2-new-after-c1fail-184913
+/root/arm-app/data/flow/board2-new-after-c2-185220
+/root/arm-app/data/flow/board2-new-after-l1-185346
+/root/arm-app/data/flow/board2-new-after-l1-185346-filtered
+/root/arm-app/data/flow/board2-new-after-r1-184549
+/root/arm-app/data/flow/board2-new-after-r2-184722
+/root/arm-app/data/flow/board2-new-after-reorient-185837
+/root/arm-app/data/flow/board2-new-after-reorient2-190116
+/root/arm-app/data/flow/board2-new-after-reorient2-190116-filtered
+/root/arm-app/data/flow/board2-new-after-restore-190353
+2026-12-22T19:05:36+00:00

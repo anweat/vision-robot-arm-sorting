@@ -1,0 +1,25 @@
+orig_task {"pick": "b2", "to": {"table_m": [-0.0323, 0.1845], "yaw_deg": null}, "start": [117.0, 106.0, 5.0, 0.0, 91.0], "tuning": null}
+plan_rc=0
+{
+ "ok": true,
+ "steps": [
+  "pick:to hover [100, 74, 28, 16, 254, 30]",
+  "pick:open [100, 74, 28, 16, 254, 30]",
+  "pick:descend [100, 73, 1, 44, 254, 30]",
+  "pick:grip [100, 73, 1, 44, 254, 133]",
+  "pick:lift [100, 74, 28, 16, 254, 133]",
+  "place:carry [100, 75, 23, 20, 254, 133]",
+  "place:lower [100, 74, 4, 40, 254, 133]",
+  "place:release [100, 74, 4, 40, 254, 30]",
+  "place:back off [100, 75, 23, 20, 254, 30]",
+  "transit:transit [117, 106, 5, 0, 91, 30]"
+ ],
+ "reasons": []
+}
+session: /root/arm-app/data/flow/board2-new-after-ghostfail-190557
+
+ok True
+pick True j5 254.5 pitch 152 aligned True candidate 0 reasons ['pitch 167 J5 270.0 open: pads +0 mm: fingertips too near the table; no IK', 'pitch 167 J5 270.0 narrow: pads +0 mm: fingertips too near the table; no IK', 'pitch 167 J5 270.0 tight: pads +0 mm: fingertips too near the table; no IK']
+place True j5 254.5 pitch 152 aligned None candidate None reasons ['[full] pitch 167 J5 254.5: no IK for the release']
+transit True j5 None pitch None aligned None candidate None reasons []
+top_reasons []

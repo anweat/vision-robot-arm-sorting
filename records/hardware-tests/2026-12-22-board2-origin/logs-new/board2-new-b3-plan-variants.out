@@ -1,0 +1,40 @@
+=== no_yaw ===
+rc=0
+ "ok": true,
+  "pick:to hover [113, 33, 69, 29, 90, 30]",
+  "pick:open [113, 33, 69, 29, 90, 30]",
+  "pick:descend [113, 33, 47, 51, 90, 30]",
+  "pick:grip [113, 33, 47, 51, 90, 133]",
+  "pick:lift [113, 33, 69, 29, 90, 133]",
+  "place:carry [113, 34, 62, 35, 90, 133]",
+  "place:lower [113, 34, 48, 49, 90, 133]",
+  "place:release [113, 34, 48, 49, 90, 30]",
+  "place:back off [113, 34, 62, 35, 90, 30]",
+ "reasons": []
+=== yaw0 ===
+rc=0
+ "ok": false,
+  "pick:to hover [113, 33, 69, 29, 90, 30]",
+  "pick:open [113, 33, 69, 29, 90, 30]",
+  "pick:descend [113, 33, 47, 51, 90, 30]",
+  "pick:grip [113, 33, 47, 51, 90, 133]",
+  "pick:lift [113, 33, 69, 29, 90, 133]"
+ "reasons": [
+  "[full] grasp 0 (pitch 139 J5 90): place: [full] pitch 139 J5 243.0: the block would come down 79 deg off level",
+  "[full] grasp 1 (pitch 139 J5 270.0): place: [full] pitch 139 J5 243.0: the block would come down 19 deg off level",
+  "[full] grasp 2 (pitch 134 J5 90): place: [full] pitch 134 J5 241.0: the block would come down 88 deg off level",
+  "[full] grasp 3 (pitch 134 J5 270.0): place: [full] pitch 134 J5 241.0: the block would come down 22 deg off level",
+  "[full] grasp 4 (pitch 129 J5 270.0): place: [full] pitch 129 J5 238.5: the block would come down 26 deg off level",
+=== inward ===
+rc=0
+ "ok": true,
+  "pick:to hover [113, 31, 73, 27, 270, 30]",
+  "pick:open [113, 31, 73, 27, 270, 30]",
+  "pick:descend [113, 33, 49, 50, 270, 30]",
+  "pick:grip [113, 33, 49, 50, 270, 133]",
+  "pick:lift [113, 31, 73, 27, 270, 133]",
+  "place:carry [106, 46, 51, 34, 252, 133]",
+  "place:lower [106, 44, 33, 54, 252, 133]",
+  "place:release [106, 44, 33, 54, 252, 30]",
+  "place:back off [106, 46, 51, 34, 252, 30]",
+ "reasons": []

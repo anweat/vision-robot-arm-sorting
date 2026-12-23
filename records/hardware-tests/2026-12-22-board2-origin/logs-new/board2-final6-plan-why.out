@@ -1,0 +1,13 @@
+ok True reasons_top []
+plans 3
+PLAN 0 pick ok True
+ summary_keys ['target', 'target_label', 'grasp', 'candidate', 'pitch', 'pitch_verified', 'j5', 'aligned', 'opening', 'open_j6', 'pad_above_table_cm', 'fingertips_above_table_cm', 'fk_tip_at_grasp_cm', 'room_to_neighbours_mm', 'held_block', 'route', 'table_z_cm', 'alternatives', 'grasp_tier', 'tier_note', 'j5_verified', 'j5_range', 'console_hull_min_cm', 'chosen_for_place']
+ j5 254.5 pitch 152 aligned True candidate 0 alternatives 7
+ why_tail null
+ reasons_tail ["pitch 167 J5 270.0 open: pads +0 mm: fingertips too near the table; no IK", "pitch 167 J5 270.0 narrow: pads +0 mm: fingertips too near the table; no IK", "pitch 167 J5 270.0 tight: pads +0 mm: fingertips too near the table; no IK", "pitch 167 J5 90 open: pads +0 mm: fingertips too near the table; no IK", "pitch 167 J5 90 narrow: pads +0 mm: fingertips too near the table; no IK", "pitch 167 J5 90 tight: pads +0 mm: fingertips too near the table; no IK"]
+PLAN 1 place ok True
+ summary_keys ['destination', 'release', 'target_base_cm', 'block_level_deg', 'block_bottom_above_table_cm', 'pitch', 'j5', 'into', 'mode', 'opening', 'open_j6', 'open_gap_mm', 'route', 'j5_verified', 'j5_range', 'console_hull_min_cm', 'place_tier', 'tier_note']
+ j5 254.5 pitch 152 aligned None candidate None alternatives None
+ why_tail null
+ reasons_tail ["[full] pitch 167 J5 254.5: no IK for the release"]
+map objects 5 source {'made_by': 'flow.build_map', 'located': '/root/arm-app/data/flow/board2-new-after-ghostfail-190557/located.json', 't': 1797966406.8020203}

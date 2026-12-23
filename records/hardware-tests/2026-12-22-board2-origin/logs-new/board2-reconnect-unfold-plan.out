@@ -1,0 +1,8 @@
+=== state ===
+{"t": 1797964655.4082105, "readback_deg": [91, 183, -6, -3, 90, -2], "observed_at": 1797964654.9762793, "command_deg": null, "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+=== safe_arm plan-only (no execute flag) ===
+plan_rc=2
+{"t": 1797964655.86, "event": "error", "message": "another safe_arm process holds /tmp/safe_arm.lock"}
+
+--- tail ---
+{"t": 1797964655.86, "event": "error", "message": "another safe_arm process holds /tmp/safe_arm.lock"}

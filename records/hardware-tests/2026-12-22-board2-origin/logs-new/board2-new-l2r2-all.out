@@ -1,0 +1,23 @@
+before 2026-12-22T19:02:10+00:00
+{"t": 1797966130.1583936, "readback_deg": [117, 106, 5, 1, 91, 29], "observed_at": 1797966129.7118242, "command_deg": [118, 106, 5, 0, 92, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "open", "command": 30, "readback": 29, "at": 1797965618.7235956, "holding": false, "result": null}, "error": null}
+map_rc=0
+plan_rc=0
+{
+ "ok": false,
+ "steps": [
+  "pick:to hover [111, 39, 61, 29, 270, 30]",
+  "pick:open [111, 39, 61, 29, 270, 30]",
+  "pick:descend [111, 39, 41, 50, 270, 30]",
+  "pick:grip [111, 39, 41, 50, 270, 133]",
+  "pick:lift [111, 39, 61, 29, 270, 133]"
+ ],
+ "reasons": [
+  "[pipeline] grasp 0 (pitch 141 J5 270.0): place: [touching] pitch 141 J5 270.0: release pose: gripper hits b5",
+  "[pipeline] grasp 1 (pitch 136 J5 270.0): place: [touching] pitch 136 J5 270.0: release pose: gripper hits b5",
+  "[pipeline] grasp 2 (pitch 131 J5 270.0): place: [touching] pitch 131 J5 270.0: release pose: gripper hits b5",
+  "[pipeline] grasp 3 (pitch 126 J5 270.0): place: [touching] pitch 126 J5 270.0: release pose: gripper hits b5"
+ ]
+}
+session: /root/arm-app/data/flow/board2-new-after-reorient2-190116
+
+limits_ok=NO

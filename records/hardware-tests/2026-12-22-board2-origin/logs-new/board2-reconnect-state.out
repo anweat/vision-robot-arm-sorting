@@ -1,0 +1,12 @@
+=== date ===
+2026-12-22T18:36:07+00:00
+ 18:36:07 up 5 min,  0 users,  load average: 18.91, 11.76, 5.06
+=== ports before ===
+none
+did not start:
+hardware [hardware] http://127.0.0.1:8766/api/v1/info   records: /root/arm-hw/data/hardware/20261222_183622
+hw_start_rc=1
+=== state ===
+
+=== ports after ===
+127.0.0.1:8766
