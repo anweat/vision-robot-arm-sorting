@@ -17,7 +17,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]          # app/
 REPO = ROOT.parent
-MESH_PATH = REPO / "dev" / "sim" / "assets" / "web_meshes.json"
+# The board only deploys app/, not the repo's dev/ tree. Prefer the copy packaged
+# inside app/assets (kept identical to dev/sim/assets/web_meshes.json); the dev
+# tree remains a fallback for older source checkouts.
+MESH_PATH = ROOT / "assets" / "web_meshes.json"
+DEV_MESH_PATH = REPO / "dev" / "sim" / "assets" / "web_meshes.json"
 
 _mesh_cache: dict | None = None
 _deps_cache: tuple | None = None
@@ -31,10 +35,11 @@ def mesh() -> dict:
     """课程 STL 抽稀后的网格（原样），第一次读入后缓存。"""
     global _mesh_cache
     if _mesh_cache is None:
+        path = next((p for p in (MESH_PATH, DEV_MESH_PATH) if p.is_file()), MESH_PATH)
         try:
-            _mesh_cache = json.loads(MESH_PATH.read_text(encoding="utf-8"))
+            _mesh_cache = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError) as exc:
-            raise ArmMeshUnavailable(f"没有网格文件 {MESH_PATH}：{exc}") from exc
+            raise ArmMeshUnavailable(f"没有网格文件 {path}：{exc}") from exc
     return _mesh_cache
 
 

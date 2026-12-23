@@ -36,3 +36,8 @@
 - `move_to` 用 host 的 `motion_policy.cartesian_goal` 逐 0.5–5 cm 步提交 `motion/run`，没有实机联调；J5/J6 null 沿用硬件当前值以保持夹持。
 - `status()` 的限位/速度范围来自 host 同一份配置；板卡配置若不一致，由硬件服务提交时拒绝。
 - 硬件模式下 `/api/blocks`（仿真世界）仍为空，仿真世界接口只属于旧控制台。
+
+
+## 三维视图空白修复（同日下午）
+
+板卡只部署 `/root/arm-app`，原 `arm_mesh.MESH_PATH` 指向仓库的 `dev/sim/assets/web_meshes.json`，板上有 `/api/arm/meshes` 501 导致前端 glView 未就绪、3D 空白。现在把同一网格打包到 `app/assets/web_meshes.json`，`arm_mesh.py` 优先读 app 内文件、旧开发树作为回退。部署验证：/api/arm/meshes 200，状态 frames/tip 正常。
