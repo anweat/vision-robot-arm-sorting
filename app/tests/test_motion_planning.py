@@ -6,6 +6,7 @@ import math
 import random
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -233,15 +234,15 @@ class PickTest(unittest.TestCase):
         got = GR.pad_centre(q + [C.ROLL_ZERO], GR.contact())
         self.assertLess(max(abs(a - b) for a, b in zip(got, pad)), 2e-4)
 
-    def test_a_turned_block_uses_j5_past_180_and_says_so(self):
-        # yaw -20 at J1 90 wants the jaw turned the other way from its zero: J5 ~250 (half a turn on), which
-        # is inside the course limit but past the 180 that has run on the arm
+    def test_a_block_turned_the_other_way_uses_j5_below_90(self):
+        # yaw -20 at J1 90 wants the jaw turned the other way from its zero: J5 ~69, run on the arm since
+        # 2026-12-23 (before, only ~250, half a turn on, was open to the planner and the board refused it)
         w, tgt = world(target=(0.0, 0.20, -20.0))
         plan = P.plan_pick(w, OBSERVE, tgt)
         self.assertTrue(plan.ok, plan.reasons[:3])
         self.assertTrue(plan.summary["aligned"])
-        self.assertGreater(plan.summary["j5"], 180)
-        self.assertFalse(plan.summary["j5_verified"])
+        self.assertTrue(60 <= plan.summary["j5"] < 90, plan.summary["j5"])
+        self.assertTrue(plan.summary["j5_verified"])
 
 
 class ObstacleTest(unittest.TestCase):
@@ -352,7 +353,10 @@ class PlaceTest(unittest.TestCase):
         self.assertEqual([s.name for s in plan.steps][-3:], ["lower", "release", "back off"])
 
     def test_a_yaw_the_wrist_cannot_turn_to_is_refused_with_the_reason(self):
-        plan = P.plan_place(self.wp, self.pick.end, self.pick.held, Destination(-0.06, 0.20, 0.0))
+        there = Destination(-0.06, 0.20, 0.0)
+        self.assertTrue(P.plan_place(self.wp, self.pick.end, self.pick.held, there).ok)    # J5 60-175: it can
+        with patch.dict(C.LIMITS, {5: (90.0, 175.0)}):
+            plan = P.plan_place(self.wp, self.pick.end, self.pick.held, there)
         self.assertFalse(plan.ok)
         self.assertTrue(any("J5" in r for r in plan.reasons))
 

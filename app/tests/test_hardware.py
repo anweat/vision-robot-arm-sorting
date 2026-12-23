@@ -89,7 +89,7 @@ class HardwareTest(unittest.TestCase):
         self.assertEqual([m["name"] for m in i["models"]], ["blocks4", "official", "bad"])
         self.assertFalse(i["mic"]["available"])
         self.assertEqual(i["camera"]["size"], [640, 480])
-        self.assertEqual(i["motion"]["limits_deg"]["5"], [90, 175])
+        self.assertEqual(i["motion"]["limits_deg"]["5"], [60, 175])
 
     def test_frame_after_a_time_is_newer(self):
         t = time.time()

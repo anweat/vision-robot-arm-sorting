@@ -2,7 +2,7 @@
  "_status": "2026-12-17. 现场层（doc 55 参3）：这台机械臂、这张桌子的值，覆盖 config/*.json 的默认层，单次运行再覆盖它（doc 54 §6）。每项写真值、依据、日期、状态。部署脚本不覆盖本文件（app/scripts/deploy.sh、hardware_deploy.sh）。只写当前计算或硬件链路已经在用的值，不调参；54 §6 表里还没有接进代码的旧控制台值（place_offset_m、closed_fingertip_table_m、air/slow_descend/vertical_retreat）等参4、参5 接入时按实机重标，不提前写进来，否则会话里会记成生效值而计算仍用默认值。",
  "machine": {
   "j5_verified_deg": {
-   "value": [90, 175],
+   "value": [60, 175],
    "status": "生效：硬件服务和规划都从这里读",
    "date": "2026-12-03",
    "note": "板1 比对前后这块板一直按 90-175 走。J5 送 182 停在 174，172 可用（records/hardware-tests/2026-12-03-J5-range.json）；motion_planning.json 的 joint_limits_deg.5 仍写 90-270，那是伺服和课程限位，不是这台臂验证过的范围。"

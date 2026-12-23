@@ -67,7 +67,7 @@ class DeviceServerTest(unittest.TestCase):
         self.assertEqual((i["node"], i["protocol"]), ("sim", "1.0"))
         self.assertTrue(i["camera"]["simulated"])
         self.assertEqual(i["motion"]["kind"], "simulation")
-        self.assertEqual(i["motion"]["limits_deg"]["5"], [90, 175])
+        self.assertEqual(i["motion"]["limits_deg"]["5"], [60, 175])
 
     def test_a_frame_is_newer_than_the_time_asked(self):
         t = time.time()

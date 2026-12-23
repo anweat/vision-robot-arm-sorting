@@ -100,7 +100,7 @@ class SiteFileTest(unittest.TestCase):
     def test_the_j5_range_is_decided_by_the_site_file(self):
         from params import compute
         compute.use()
-        self.assertEqual(compute.j5_verified(), (90.0, 175.0))
+        self.assertEqual(compute.j5_verified(), (60.0, 175.0))
         self.assertEqual(compute.current().explain("machine.j5_verified_deg")["layer"], "site")
 
     def test_the_two_places_that_had_their_own_number_read_the_same_one(self):
@@ -129,7 +129,7 @@ class SiteDeployTest(unittest.TestCase):
         got = board_check.params_report()
         self.assertEqual(set(got["files"]), set(board_check.PARAM_FILES))
         self.assertTrue(got["files"]["config/site/lab.json"])
-        self.assertEqual(got["j5_verified_deg"], [90.0, 175.0])
+        self.assertEqual(got["j5_verified_deg"], [60.0, 175.0])
 
 
 if __name__ == "__main__":
