@@ -43,7 +43,7 @@ for sub in ("", "spatial", "vision"):
 
 from params import compute  # noqa: E402
 
-BLOCK = 0.03                 # cube edge, metres
+BLOCK = compute.block_side_m()   # doc 55 参4: one definition, motion_planning.json block_side_m
 HALF = BLOCK / 2
 TOP_Z = BLOCK                # top face height
 _P = compute.perception("roi")   # doc 55 参5: config/perception.json, site file overrides

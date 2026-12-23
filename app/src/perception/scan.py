@@ -32,7 +32,7 @@ from params import compute  # noqa: E402
 MM = 0.001
 X_RANGE = (-0.16, 0.16)       # map metres covered by the orthophotos (the A4 map is +-0.1485 x 0..0.21)
 Y_RANGE = (-0.01, 0.22)
-BLOCK = 0.03
+BLOCK = compute.block_side_m()   # doc 55 参4: one definition, motion_planning.json block_side_m
 # How each view's camera pose is found (doc 34 §9): "bundle" -- the map placement and all views solved together
 # from every code corner, the servo pose as a prior (spatial/view_bundle.py); "pnp" -- the median of per-view
 # placements, then each view from its own codes when >= 2, else forward kinematics (before 2026-11-20).

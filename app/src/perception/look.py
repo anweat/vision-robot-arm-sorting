@@ -14,7 +14,7 @@ from params import compute
 from .paths import Guard, bearing_deg
 
 ROOT = Path(__file__).resolve().parents[2]
-BLOCK = 0.03
+BLOCK = compute.block_side_m()   # doc 55 参4: one definition, motion_planning.json block_side_m
 _P = compute.perception("look")   # doc 55 参5: config/perception.json, site file overrides
 MARGIN_PX = _P["margin_px"]       # the whole cube (all 8 corners) inside the frame by this much
 SIZE_PX = (110, 420)    # its projected box diagonal: big enough for the outline (the frame rule keeps it whole)

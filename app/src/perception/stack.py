@@ -57,9 +57,9 @@ from .bins import BinSet, as_objects
 from .paths import Guard
 from .scan import Scan
 
-from params import compute
+from params import compute  # noqa: E402
 
-BLOCK = 0.03
+BLOCK = compute.block_side_m()   # doc 55 参4: one definition, motion_planning.json block_side_m
 LEVELS = (0, 1, 2)
 _P = compute.perception("stack")     # doc 55 参5: config/perception.json, site file overrides
 DET_CONF = _P["det_conf"]            # lower than the scene's 0.4: a stack's lower blocks score 0.36-0.6 (2026-11-21 sim)

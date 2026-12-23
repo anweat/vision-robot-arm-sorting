@@ -42,7 +42,7 @@ from .session import FlowSession, load_json
 
 ROOT = Path(__file__).resolve().parents[2]
 _E = compute.execution("carry")   # doc 55 参5: config/execution.json, site file overrides
-OPEN_J6 = 30            # arm_limits.json gripper.open_deg: the fingers fully open (参4 turns this into a read)
+OPEN_J6 = compute.gripper_deg()["open"]   # arm_limits.json gripper.open_deg (doc 55 参4): the fingers fully open
 SLIP_DEG = _E["slip_deg"]            # J6 closing this much further across the lift: the block left the fingers (console_grasp)
 FIND_RADIUS_M = _E["find_radius_m"]    # a block found again after a rescan must be this close to where it was
 # to: table with no table_m -- a free spot on the page (docs/current/35 §10.1, carry.yaml)

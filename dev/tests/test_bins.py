@@ -48,7 +48,7 @@ def see(world, renderer, bias=(0, 0, 0, 0, 0)):
 @unittest.skipUnless(READY, 'needs numpy, OpenCV and data/reference/block_faces')
 class DesignTest(unittest.TestCase):
     def test_the_four_bins_load_with_their_categories_and_frame(self):
-        bins = B.BinSet()
+        bins = B.BinSet('bins_acrylic_v1')
         self.assertEqual({n: b.category for n, b in bins.bins.items()},
                          {1: 'recyclable', 2: 'kitchen', 3: 'hazardous', 4: 'other'})
         b = bins.bins[1]
@@ -62,14 +62,14 @@ class DesignTest(unittest.TestCase):
         self.assertEqual(B.parse_only('left'), (3, 4))
         self.assertIsNone(B.parse_only('all'))
         self.assertEqual(B.parse_only('4,2'), (2, 4))
-        self.assertEqual(sorted(B.BinSet(only=B.parse_only('left')).bins), [3, 4])
+        self.assertEqual(sorted(B.BinSet('bins_acrylic_v1', only=B.parse_only('left')).bins), [3, 4])
         with self.assertRaises(ValueError):
             B.parse_only('middle')
         with self.assertRaises(ValueError):
-            B.BinSet(only=(9,))
+            B.BinSet('bins_acrylic_v1', only=(9,))
 
     def test_containing_and_footprint(self):
-        bins = B.BinSet()
+        bins = B.BinSet('bins_acrylic_v1')
         b = bins.bins[2]
         self.assertIs(bins.containing(b.to_base([0.03, -0.03])), b)
         self.assertIsNone(bins.containing(b.to_base([0.05, 0.0])))            # on the wall
@@ -78,15 +78,16 @@ class DesignTest(unittest.TestCase):
 
     def test_the_planned_layout_leaves_two_millimetres_between_neighbouring_plates(self):
         """materials/bins/README §10: 1.9 mm between 1-2 and 3-4 (the check says so, and so does this)."""
-        problems = B.table_check(B.BinSet(), 5.0)
+        problems = B.table_check(B.BinSet('bins_acrylic_v1'), 5.0)
         self.assertEqual(len(problems), 2)
         self.assertTrue(all('1.' in p for p in problems))
-        self.assertEqual(B.table_check(B.BinSet(), 1.0), [])
+        self.assertEqual(B.table_check(B.BinSet('bins_acrylic_v1'), 1.0), [])
 
     def test_the_view_poses_are_the_ones_the_finder_would_pick(self):
         cfg = json.loads((ROOT / 'app' / 'config' / 'bin_views_bins_acrylic_v1.json').read_text())
         self.assertEqual(sorted(cfg['views']), ['1', '2', '3', '4'])
-        self.assertEqual(cfg['design'], B.DEFAULT_DESIGN)
+        self.assertEqual(cfg['design'], 'bins_acrylic_v1')
+        self.assertEqual(B.DEFAULT_DESIGN, 'bins_acrylic_v2_pair')   # doc 55 参4: the planned pair is the default
 
 
 @unittest.skipUnless(READY, 'needs numpy, OpenCV and data/reference/block_faces')
@@ -112,7 +113,7 @@ class LocateTest(unittest.TestCase):
 
     def test_bins_set_down_off_their_plan_are_found_from_their_stickers(self):
         world, renderer = self.stand(jitter_mm=12, jitter_deg=6, seed=3)
-        found = B.locate(see(world, renderer), B.BinSet(), self.k, self.dist, world.table_z)
+        found = B.locate(see(world, renderer), B.BinSet('bins_acrylic_v1'), self.k, self.dist, world.table_z)
         self.assertEqual(sorted(found), [1, 2, 3, 4])
         for number, (mm, deg) in self.errors(world, found).items():
             self.assertLess(mm, 1.0, number)
@@ -123,23 +124,23 @@ class LocateTest(unittest.TestCase):
         """The camera pose comes from the readback: a 1.5 deg offset on J1 moves the bins ~6 mm, which is the
         accuracy this method has on the real arm too (camera_model.py: about a centimetre)."""
         world, renderer = self.stand(jitter_mm=8, jitter_deg=4, seed=3)
-        found = B.locate(see(world, renderer, (1.5, -1, 1, -1, 0)), B.BinSet(), self.k, self.dist, world.table_z)
+        found = B.locate(see(world, renderer, (1.5, -1, 1, -1, 0)), B.BinSet('bins_acrylic_v1'), self.k, self.dist, world.table_z)
         for number, (mm, deg) in self.errors(world, found).items():
             self.assertLess(mm, 12, number)
             self.assertLess(abs(deg), 3, number)
 
     def test_a_block_over_the_floor_code_does_not_stop_the_bin_being_found(self):
         world, renderer = self.stand()
-        centre = world.table.base_to_map([*B.BinSet().bins[2].xy, 0])[:2] * 100
+        centre = world.table.base_to_map([*B.BinSet('bins_acrylic_v1').bins[2].xy, 0])[:2] * 100
         world.place('kitchen', list(centre), 10)
-        found = B.locate(see(world, renderer), B.BinSet(), self.k, self.dist, world.table_z)
+        found = B.locate(see(world, renderer), B.BinSet('bins_acrylic_v1'), self.k, self.dist, world.table_z)
         self.assertEqual(found[2]['markers'], [21, 22])
         self.assertLess(self.errors(world, found)[2][0], 1.0)
 
     def test_a_bin_no_view_shows_is_not_in_the_result_and_keeps_its_plan(self):
         world, renderer = self.stand()
         views = see(world, renderer)[:2]                      # only bins 1 and 2
-        bins = B.apply(B.BinSet(), B.locate(views, B.BinSet(), self.k, self.dist, world.table_z))
+        bins = B.apply(B.BinSet('bins_acrylic_v1'), B.locate(views, B.BinSet('bins_acrylic_v1'), self.k, self.dist, world.table_z))
         self.assertEqual([bins.bins[n].source for n in (1, 2, 3, 4)], ['markers', 'markers', 'planned', 'planned'])
 
 
@@ -149,7 +150,7 @@ class SimBinTest(unittest.TestCase):
         self.world = W.World(0, 'map_a4_v3')
         self.world.load_bins('bins_acrylic_v1')
         self.arm = W.WorldArm(self.world)
-        self.bin = B.BinSet().bins[2]
+        self.bin = B.BinSet('bins_acrylic_v1').bins[2]
 
     def release(self, local, yaw=0.0, above=0.07):
         """Hold a block over the bin at `local` (bin frame, m) `above` the table and let it go."""
@@ -228,13 +229,13 @@ class DropPlanTest(unittest.TestCase):
 
     def setUp(self):
         G.DX, G.DY = 0.0005, 0.0675
-        self.z = G.bin_drop_tip_z(B.BinSet().wall_top_m)
+        self.z = G.bin_drop_tip_z(B.BinSet('bins_acrylic_v1').wall_top_m)
 
     def test_the_drop_height_clears_the_rim_by_the_block_hanging_below_the_fingertips(self):
         self.assertAlmostEqual(self.z, (-0.0142 + 0.042 + 0.012 + 0.015), places=4)
 
     def test_every_bin_centre_can_be_dropped_over_and_the_bins_are_not_swept_on_the_way(self):
-        for number, b in B.BinSet().bins.items():
+        for number, b in B.BinSet('bins_acrylic_v1').bins.items():
             where = ','.join(str(round(v * 100 - o * 100, 2)) for v, o in zip(b.xy, (G.DX, G.DY)))
             plan = G.plan_put(150, where, self.OBSERVE + [30], self.z)
             self.assertIsNotNone(plan, number)

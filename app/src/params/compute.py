@@ -23,11 +23,17 @@ SITE = CONFIG / "site" / "lab.json"
 
 def _defaults() -> dict:
     planned = json.loads((CONFIG / "motion_planning.json").read_text(encoding="utf-8"))
+    gripper = json.loads((CONFIG / "arm_limits.json").read_text(encoding="utf-8"))["gripper"]
     limits = planned["joint_limits_deg"]
     j5 = limits.get("j5_verified_deg", limits["5"])
     return dict(compute=dict(map=planned["map"], tuning="planning_tuning.json",
                              debug=dict(collision=False, grasp=False)),
-                machine=dict(j5_verified_deg=[float(j5[0]), float(j5[1])]),
+                machine=dict(j5_verified_deg=[float(j5[0]), float(j5[1])],
+                             block_side_m=float(planned["block_side_m"]),
+                             bins=str(planned["bins"]),
+                             grip_command_deg=float(gripper["grip_command_deg"]),
+                             open_deg=float(gripper["open_deg"]),
+                             open_wide_deg=float(gripper["open_wide_deg"])),
                 perception=_section("perception.json"),
                 execution=_section("execution.json"))
 
@@ -118,3 +124,26 @@ def j5_verified() -> tuple[float, float]:
     """
     lo, hi = current()["machine.j5_verified_deg"]
     return float(lo), float(hi)
+
+
+def block_side_m() -> float:
+    """The cube edge in metres (doc 55 参4): motion_planning.json `block_side_m` is the one definition."""
+    return float(current()["machine.block_side_m"])
+
+
+def bins_design() -> str:
+    """The bin design a scene is built from unless the caller names another (doc 55 参4)."""
+    return str(current()["machine.bins"])
+
+
+def gripper_deg() -> dict:
+    """The three J6 commands the flow sends (doc 55 参4): arm_limits.json `gripper`, one definition."""
+    return dict(grip=_num(current()["machine.grip_command_deg"]),
+                open=_num(current()["machine.open_deg"]),
+                wide=_num(current()["machine.open_wide_deg"]))
+
+
+def _num(value):
+    """133.0 -> 133, so logs and comparisons keep the integers the calibration wrote."""
+    v = float(value)
+    return int(v) if v.is_integer() else v

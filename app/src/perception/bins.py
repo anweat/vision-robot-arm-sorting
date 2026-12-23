@@ -27,7 +27,7 @@ from map_registration import load_intrinsics
 from params import compute
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_DESIGN = "bins_acrylic_v1"
+DEFAULT_DESIGN = compute.bins_design()   # doc 55 参4: one definition, motion_planning.json bins
 _P = compute.perception("bins")   # doc 55 参5: config/perception.json, site file overrides
 DICTIONARY = cv2.aruco.DICT_5X5_50
 MAX_REPROJ_PX = _P["max_reproj_px"]   # a code set that does not fit its plane better than this is a misread
