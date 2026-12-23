@@ -143,6 +143,14 @@ class ServiceTest(unittest.TestCase):
                            ({'cmd': 'set_mode'}, 400),
                            ({'cmd': 'set_joints', 'joints_deg': [90] * 6}, 501),
                            ({'cmd': 'move_to', 'target_cm': [0, 16, 2]}, 501),
+                           ({'cmd': 'goto', 'pose': [90] * 6}, 501),
+                           ({'cmd': 'gripper', 'action': 'grip'}, 501),
+                           ({'cmd': 'enable'}, 501),
+                           ({'cmd': 'takeover'}, 501),
+                           ({'cmd': 'speed', 'speed': 20}, 501),
+                           ({'cmd': 'drive', 'mode': 'joint', 'v': [0, 0, 0, 0]}, 501),
+                           ({'cmd': 'led', 'colour': 'green'}, 501),
+                           ({'cmd': 'beep', 'ms': 120}, 501),
                            ({'cmd': 'run_preset', 'preset': 'wiggle'}, 400)]:
             status, reply = self._post(body)
             self.assertEqual(status, code, body)
@@ -474,10 +482,6 @@ class PerceptionEndpointTest(unittest.TestCase):
         self.assertEqual(status, 404)
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 class FlowEndpointTest(unittest.TestCase):
     """文档 32：任务页与报警红条用的 /api/flow、alarm_ack、release；不接控制台也要答得上来。"""
 
@@ -592,3 +596,280 @@ class StartTaskChoiceTest(unittest.TestCase):
         self.assertFalse(reply['ok'])
         self.assertIn('硬件服务', reply['error'])
         self.assertIsNone(state.flow)
+
+
+class _FakeHardware:
+    """In-memory subset of the /api/v1 motion protocol for adapter tests (no network)."""
+
+    url = "http://hardware.invalid"
+
+    def __init__(self):
+        self.pose = [90, 105, 5, 5, 92, 30]
+        self.command = list(self.pose)
+        self.lease = None
+        self.grip = None
+        self.runs = []
+        self.dry_runs = []
+        self.calls = []
+        self.stop_calls = 0
+        self.signals = []
+        self.fail_on = None
+        self.fail_error = None
+
+    def state(self):
+        return dict(t=1.0, readback_deg=list(self.pose), observed_at=1.0,
+                    command_deg=list(self.command), moving=False, run=None,
+                    lease=self.lease, grip=self.grip, error=None)
+
+    def _resolve(self, waypoint):
+        way = list(waypoint) + [None] * (6 - len(waypoint))
+        return [old if value is None else int(round(value)) for old, value in zip(self.command, way)]
+
+    def _checked_targets(self, body):
+        targets = [self._resolve(w) for w in body["waypoints_deg"]]
+        for target in targets:
+            if not 90 <= target[4] <= 175:
+                raise S.RemoteError("limit", f"servo 5: target {target[4]} outside [90, 175]")
+        return targets
+
+    def json(self, path, body=None, timeout=40):
+        self.calls.append((path, body))
+        if self.fail_on == path:
+            raise self.fail_error
+        if path == "motion/state":
+            return self.state()
+        if path == "motion/lease":
+            action, owner = body["action"], body["owner"]
+            if action == "claim":
+                if self.lease not in (None, owner):
+                    raise S.RemoteError("lease_held", f"{self.lease} 正在控制")
+                self.lease = owner
+            elif action == "beat":
+                if self.lease != owner:
+                    raise S.RemoteError("lease_lost", "没有操作权或已过期")
+            elif action == "takeover":
+                self.lease = owner
+            elif action == "release":
+                if self.lease == owner:
+                    self.lease = None
+            else:
+                raise S.RemoteError("bad_request", "action 只允许 claim / beat / release / takeover")
+            return self.state()
+        if path == "motion/stop":
+            self.stop_calls += 1
+            self.lease = None
+            return self.state()
+        if path == "motion/signal":
+            self.signals.append(dict(body))
+            reply = {}
+            if body.get("led") is not None:
+                reply["led"] = dict(colour=body["led"], rgb=[0, 255, 0], at=1.0)
+            if body.get("beep_ms") is not None:
+                reply["beep"] = dict(ms=int(body["beep_ms"]), at=1.0)
+            return reply
+        if path == "motion/run":
+            if body.get("dry"):
+                self.dry_runs.append(dict(body))
+                return dict(dry=True, poses_deg=self._checked_targets(body), segments=1, seconds=0.4)
+            if self.lease != body.get("owner"):
+                raise S.RemoteError("lease_lost", "没有操作权或已过期")
+            if "gripper" in body:
+                action = body["gripper"]
+                command, readback = {"open": (100, 100), "wide": (90, 90), "grip": (133, 125)}[action]
+                result = "holding" if action == "grip" else None
+                self.grip = dict(action=action, command=command, readback=readback,
+                                 holding=action == "grip", result=result)
+                self.command[5], self.pose[5] = command, readback
+                self.runs.append(dict(body))
+                return dict(id="m-1", state="done", reached_deg=[list(self.pose)], grip=result, error=None, timing={})
+            targets = self._checked_targets(body)
+            self.runs.append(dict(body))
+            for target in targets:
+                self.command, self.pose = list(target), list(target)
+            return dict(id="m-1", state="done", reached_deg=[list(self.pose)], grip=None, error=None, timing={})
+        raise AssertionError(path)
+
+
+class HardwareManualConsoleTest(unittest.TestCase):
+    """--hardware alone (no --console) now serves the old manual commands over /api/v1."""
+
+    def setUp(self):
+        self.client = _FakeHardware()
+        self.console = S.HardwareConsole(self.client)
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.log = Path(self.tmp.name) / 'log.jsonl'
+
+    def test_state_mapping_gives_the_page_pose_readback_and_fk(self):
+        status = self.console.status()
+        self.assertEqual(status["mode"], "hardware")
+        self.assertEqual(status["pose"], [90, 105, 5, 5, 92, 30])
+        self.assertEqual(status["command"], [90, 105, 5, 5, 92, 30])
+        self.assertFalse(status["armed"])
+        self.assertEqual(status["speed"]["value"], 20.0)
+        self.assertEqual(status["speed"]["step_deg"], 8.0)
+        self.assertEqual(status["limits"]["5"], [90.0, 175.0])
+        self.assertIsNotNone(status["fk"]["tip"])
+        state = S.State(self.log, console=self.console)
+        state.console_status = status
+        arm = state.arm()
+        self.assertTrue(arm["attached"])
+        self.assertEqual(arm["joints_deg"], status["pose"])
+        self.assertEqual(arm["tip_cm"], [round(v * 100, 2) for v in status["fk"]["tip"]])
+        self.assertEqual(arm["speed"]["value"], 20.0)
+        self.assertEqual(arm["limits"]["5"], [90.0, 175.0])
+        self.assertIsNone(arm["grip_action"])
+        self.assertIs(state.console, self.console)         # an explicit --console is never replaced
+
+    def test_goto_validates_pose_and_named_pose_then_leases_and_runs(self):
+        plan = self.console.goto(pose=[90, 100, 10, 10, 91], dry=True)
+        self.assertEqual(plan["segment_count"], 1)
+        self.assertEqual(len(plan["segments"]), 1)
+        self.assertIsNone(self.client.lease)              # dry planning needs no lease
+        self.assertEqual(self.client.runs, [])
+        for bad in ([90, 100], [90, 100, 10, 10, 91, "x"], "pose", [True, 100, 10, 10, 91, 30]):
+            with self.assertRaises(ValueError):
+                self.console.goto(pose=bad, dry=True)
+        with self.assertRaises(ValueError):
+            self.console.goto(named="no_such_pose", dry=True)
+        with self.assertRaises(S.HardwareConsoleError) as cm:
+            self.console.goto(pose=[90, 100, 10, 10, 180], dry=True)
+        self.assertEqual(cm.exception.code, "limit")
+        self.assertEqual(self.client.runs, [])
+        self.console.goto(named="upright")
+        self.assertEqual(self.client.lease, "web")
+        run = self.client.runs[-1]
+        self.assertEqual(run["owner"], "web")
+        self.assertEqual(run["waypoints_deg"], [[90, 90, 90, 90, None, None]])
+        self.assertEqual(run["speed_deg_s"], 20.0)
+        self.assertTrue(any(path == "motion/lease" and body["action"] == "claim"
+                            for path, body in self.client.calls))
+
+    def test_set_joints_plans_then_runs_one_absolute_pose(self):
+        self.assertEqual(self.console.set_joints([90, 100, 10, 10, 92, 30], [90, 105, 5, 5, 92, 30]), 1)
+        self.assertEqual(self.client.runs[0]["waypoints_deg"], [[90, 100, 10, 10, 92, 30]])
+        self.assertEqual(len(self.client.dry_runs), 1)
+        with self.assertRaises(ValueError):
+            self.console.set_joints([90, 100], [90, 105, 5, 5, 92, 30])
+        with self.assertRaises(ValueError):
+            self.console.set_joints([90, 100, 10, 10, 92, 30], [None] * 6)
+        before = len(self.client.runs)
+        self.assertEqual(self.console.set_joints([90, 100, 10, 10, 92, 30], [90, 100, 10, 10, 92, 30]), 0)
+        self.assertEqual(len(self.client.runs), before)
+
+    def test_gripper_speed_signal_and_status_go_through_motion_endpoints(self):
+        reply = self.console.gripper("grip")
+        self.assertEqual(self.client.runs[-1]["gripper"], "grip")
+        self.assertEqual(reply["grip"]["action"], "grip")
+        self.assertTrue(reply["grip"]["holding"])
+        with self.assertRaises(ValueError):
+            self.console.gripper("squeeze")
+        self.assertEqual(self.console.speed(25)["speed"]["value"], 25.0)
+        self.console.goto(pose=[90, 100, 10, 10, 92, 30])
+        self.assertEqual(self.client.runs[-1]["speed_deg_s"], 25.0)
+        with self.assertRaises(ValueError):
+            self.console.speed(2)
+        with self.assertRaises(ValueError):
+            self.console.speed("fast")
+        led = self.console.request("/api/led", dict(colour="green"))
+        self.assertEqual(led["led"]["colour"], "green")
+        self.assertEqual(self.client.signals[-1], dict(led="green", beep_ms=None))
+        beep = self.console.request("/api/beep", dict(ms=120))
+        self.assertEqual(beep["beep"]["ms"], 120)
+        self.assertEqual(self.client.signals[-1], dict(led=None, beep_ms=120))
+        state = S.State(self.log, console=self.console)
+        state.console_status = self.console.status()
+        arm = state.arm()
+        self.assertEqual(arm["signal"]["led"]["colour"], "green")
+        self.assertEqual(arm["signal"]["beep"]["ms"], 120)
+        self.assertEqual(arm["grip_action"], "grip")
+        self.assertTrue(arm["holding"])
+
+    def test_move_to_turns_cartesian_steps_into_checked_waypoint_runs(self):
+        status = self.console.status()
+        tip = status["fk"]["tip"]
+        target = [round(tip[0] * 100 + 1.0, 2), round(tip[1] * 100, 2), round(tip[2] * 100, 2)]
+        self.assertGreaterEqual(self.console.move_to(target, status), 1)
+        self.assertTrue(self.client.runs)
+        for run in self.client.runs:
+            waypoint = run["waypoints_deg"][0]
+            self.assertEqual(len(waypoint), 6)             # J5/J6 stay with the hardware base (grip is kept)
+            self.assertIsNone(waypoint[4])
+            self.assertIsNone(waypoint[5])
+            self.assertEqual(run["speed_deg_s"], 20.0)
+        self.assertEqual(self.client.lease, "web")
+        with self.assertRaises(ValueError):
+            self.console.move_to([0, "x", 2], status)
+        with self.assertRaises(ValueError):
+            self.console.move_to([999, 999, 999], status)  # more than MAX_MOVES: refused before any step
+
+    def test_stop_all_sends_motion_stop_and_reports_an_unconfirmed_stop(self):
+        state = S.State(self.log, console=self.console)
+        state.stop_all("web")
+        self.assertEqual(self.client.stop_calls, 1)
+        self.assertIsNone(self.client.lease)
+        self.assertTrue(any(e.get("event") == "stopped" for e in L.read(self.log)[0]))
+        self.client.fail_on = "motion/stop"
+        self.client.fail_error = S.RemoteError("offline", "连不上硬件服务")
+        with self.assertRaises(ValueError) as cm:
+            state.stop_all("web")
+        self.assertIn("硬件停止未确认", str(cm.exception))
+        self.assertIn("offline", str(cm.exception))
+        self.assertEqual(self.client.stop_calls, 1)
+
+    def test_drive_rejects_bad_sticks_and_zero_does_not_move(self):
+        for args in (("sideways", [0, 0, 0, 0], 0), ("joint", [2, 0, 0, 0], 0), ("joint", [0, 0, 0], 0)):
+            with self.assertRaises(ValueError):
+                self.console.drive(*args)
+        reply = self.console.drive("joint", [0, 0, 0, 0], 0)
+        self.assertFalse(reply["drive"]["active"])
+        self.assertEqual(self.client.runs, [])
+
+    def test_hardware_only_state_creates_the_adapter_and_http_uses_it(self):
+        with patch.object(S, "Client", return_value=self.client):
+            state = S.State(self.log, hardware="http://hardware.invalid")
+        self.assertIsInstance(state.console, S.HardwareConsole)
+        server = ThreadingHTTPServer(("127.0.0.1", 0), S.Handler)
+        server.state = state
+        port = server.server_address[1]
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+
+        def post(body):
+            req = urllib.request.Request(f"http://127.0.0.1:{port}/api/cmd",
+                                         data=json.dumps(body).encode(), method="POST",
+                                         headers={"Content-Type": "application/json"})
+            try:
+                with urllib.request.urlopen(req, timeout=5) as r:
+                    return r.status, json.loads(r.read())
+            except urllib.error.HTTPError as e:
+                return e.code, json.loads(e.read() or b"{}")
+
+        code, reply = post(dict(cmd="gripper", action="grip"))
+        self.assertEqual(code, 200, reply)
+        self.assertTrue(reply["holding"])
+        self.assertEqual(self.client.runs[-1]["gripper"], "grip")
+        code, reply = post(dict(cmd="goto", named="upright"))
+        self.assertEqual((code, reply.get("executed")), (200, True), reply)
+        code, reply = post(dict(cmd="stop"))
+        self.assertEqual(code, 200, reply)
+        self.client.fail_on = "motion/stop"
+        self.client.fail_error = S.RemoteError("offline", "gone")
+        code, reply = post(dict(cmd="stop"))
+        self.assertEqual(code, 502, reply)
+        self.assertIn("硬件停止未确认", reply["error"])
+        self.client.fail_on = "motion/state"
+        self.client.fail_error = S.RemoteError("offline", "down")
+        code, reply = post(dict(cmd="goto", named="upright"))
+        self.assertEqual(code, 502, reply)
+        self.assertIn("offline", reply["error"])
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/status", timeout=5) as r:
+            status = json.loads(r.read())
+        self.assertTrue(status["arm"]["attached"])
+        self.assertIsNotNone(status["arm"]["joints_deg"])
+        self.assertIsNone(status["joints_deg"])           # one source: the arm readback while attached
+
+
+if __name__ == '__main__':
+    unittest.main()

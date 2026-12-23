@@ -28,7 +28,8 @@ accepted/ignored/rejected 三态，口径见 25-语音手势接口.md）。受�
 这组端点（2026-11-20 起不再代理），仿真控制台自己那一份只给它的独立页面用。
 
 实机接入前用 --replay 回放样例日志：页面、事件名、字段与实机相同，可以先验收
-“条数一致、延迟 ≤ 1 s”。运动类指令需要控制台，未接控制台时按 501 返回，不假装执行。
+“条数一致、延迟 ≤ 1 s”。手动控制优先走 --console；只给 --hardware 时用
+hardware_console.HardwareConsole 经 /api/v1 的 motion/* 接口执行，两者都没有才按 501 返回。
 """
 from __future__ import annotations
 
@@ -55,6 +56,7 @@ import log_contract as L  # noqa: E402
 sys.path.insert(0, str(ROOT / "src" / "interact"))
 import intents as I  # noqa: E402
 from hardware.client import Client, RemoteError
+from hardware_console import HardwareConsole, HardwareConsoleError, HardwareMotionError  # noqa: E402  /api/v1 手动适配器（文档 54）
 from flow import script as FS  # noqa: E402   纯标准库：校验与存储，不导入 numpy
 from flow.capabilities import catalog as capability_catalog  # noqa: E402
 import arm_mesh as AM  # noqa: E402   整臂网格与每段姿态（T12）；numpy 缺失时降级为 501
@@ -435,6 +437,11 @@ class State:
         self.scene_image = scene_image
         self.console = console
         self.device = Client(hardware) if hardware else None
+        # 只配置 --hardware 时，旧页面的手动指令（set_joints/goto/move_to/gripper/speed/drive/
+        # enable/takeover/led/beep）由这个 Console 适配器经 /api/v1 的 motion/* 执行。
+        # 有 --console 时仍以旧控制台为准（它支持更全的连续运动）。
+        if self.console is None and self.device is not None:
+            self.console = HardwareConsole(self.device)
         self.flow_lock = threading.Lock()
         self.hardware = hardware                 # 新流程的执行侧（/api/v1 硬件服务），与旧控制台是两回事（文档 54）
         self.timers = timers
@@ -559,10 +566,12 @@ class State:
         # 没装 numpy 时降级为 None，页面退回线框骨架，不影响其它字段。
         pose = status.get("pose")
         frames = None
-        if pose:
+        valid_pose = (isinstance(pose, (list, tuple)) and len(pose) == 6
+                      and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in pose))
+        if valid_pose:
             try:
                 frames = AM.frames(pose)
-            except AM.ArmMeshUnavailable:
+            except (AM.ArmMeshUnavailable, TypeError, ValueError):
                 frames = None
         return dict(
             attached=True, error=self.console_error,
@@ -648,15 +657,36 @@ class State:
 
     # ---- 语音 / 手势 ---------------------------------------------------------------------------------
     def stop_all(self, source: str) -> None:
-        """停止：写 stopped、放开操作权、停流程、停控制台。页面、语音、手势都走这里。"""
+        """停止：先阻断后续步骤，再请求硬件停止。收到应答不代表机械臂已静止。
+
+        硬件停止未确认时抛 ValueError（HTTP 层回 502）：文档 35 的“各页 · 停止”要求
+        实机联调时确认 POST /api/v1/motion/stop 成功；不能把连不上板卡说成已停止。
+        """
         self.append(dict(t=time.time(), event="stopped", reason=f"{source} 下发停止"))
         self.arm_off()
-        self.stop_flow()
-        if self.console is not None:
+        errors: list[str] = []
+        try:
+            self.stop_flow()
+        except OSError as exc:
+            errors.append(f"流程停止失败 {exc}")
+        adapter = self.console if isinstance(self.console, HardwareConsole) else None
+        if adapter is not None:
+            try:
+                adapter.stop()
+            except ValueError as exc:
+                errors.append(f"硬件停止未确认 {exc}")
+        elif self.console is not None:
             try:
                 self.console.stop()
             except ValueError:
-                pass
+                pass        # 旧控制台停止失败不阻断硬件停止路径（文档 35 要求的是确认硬件停止）
+        if self.device is not None and adapter is None:
+            try:
+                self.device.json("motion/stop", {}, timeout=3)
+            except (RemoteError, ValueError, OSError) as exc:
+                errors.append(f"硬件停止未确认 {exc}")
+        if errors:
+            raise ValueError("，".join(errors))
 
     def run_command(self, command: str, preset: str | None, source: str = "voice") -> str:
         """intents 受理的一条语音/手势指令：在这里执行；做不了就抛 ValueError / NotImplementedError，原因回给识别端。"""
@@ -1275,7 +1305,10 @@ class Handler(BaseHTTPRequestHandler):
         console = self.state.console
 
         if cmd == "stop":                              # 写 stopped、放开操作权、停流程、停控制台
-            self.state.stop_all(source)
+            try:
+                self.state.stop_all(source)
+            except ValueError as exc:                 # 硬件停止未确认：502，不冒充已停止
+                return self._fail(str(exc), status=502)
             return self._send(dict(ok=True, stopped=True, via_console=console is not None))
 
         if cmd == "listen":                            # 识别端开关：{on: true/false, voice: false}
@@ -1329,9 +1362,9 @@ class Handler(BaseHTTPRequestHandler):
             self.state.client_beat()
             try:
                 console.takeover() if cmd == "takeover" else console.enable()
+                self.state.console_status = console.status()
             except ValueError as exc:
                 return self._fail(str(exc), status=409)
-            self.state.console_status = console.status()
             self.state.arm_on()
             return self._send(dict(ok=True, enabled=True))
 
@@ -1370,10 +1403,10 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 try:
                     result = console.gripper(action)
+                    self.state.console_status = console.status()
                 except ValueError as exc:
                     return self._fail(str(exc), steps_done=getattr(exc, "steps_done", None),
                                       steps_total=getattr(exc, "steps_total", None))
-                self.state.console_status = console.status()
             finally:
                 self.state.motion_lock.release()
             grip = result.get("grip") or {}
@@ -1399,7 +1432,10 @@ class Handler(BaseHTTPRequestHandler):
         self.state.client_beat()
         self.state.arm_on()                            # 多段运动期间续租，页面停发心跳即停
         try:
-            status = console.status()                  # 最新的回读
+            try:
+                status = console.status()              # 最新的回读
+            except ValueError as exc:
+                return self._fail(str(exc), status=502)
             if status.get("busy"):
                 return self._fail("控制台正在运动中，等这一步结束再下发", status=409)
             try:
@@ -1490,7 +1526,7 @@ def main(argv=None) -> int:
     state.base_url = f"http://127.0.0.1:{args.port}"
     if args.flow_python:
         state.flow_python = split_command(args.flow_python)
-    if console is not None:
+    if state.console is not None:                     # 旧控制台或 /api/v1 手动适配器，都要 ≥ 2 Hz 回读
         threading.Thread(target=state.poll_console, daemon=True).start()
     if timers is not None:
         threading.Thread(target=timers.run, daemon=True).start()
@@ -1511,10 +1547,12 @@ def main(argv=None) -> int:
     print(f"对外服务 http://{host}:{args.port}/   日志 {state.log_path}")
     if console is not None:
         print(f"控制台 {console.target}（运动指令转发过去，由它把关限位与禁区）")
+    elif state.console is not None:
+        print(f"硬件服务 {state.console.target}（手动点动经 /api/v1 motion/*；流程、相机也用它）")
     else:
         print("未接旧控制台，手动点动不可用")
     if state.device:
-        print("已配置硬件服务，流程、相机与单帧手势识别走 /api/v1")
+        print("已配置硬件服务，流程、相机、单帧手势识别与手动控制走 /api/v1")
     if timers is not None:
         print(f"定时启动 已启用 任务表 {timers.path}（默认无任务，到点前 "
               f"{Timers.LEAD:.0f} s 提示且可取消）")
