@@ -326,6 +326,40 @@ class ConsoleMoveTest(unittest.TestCase):
         self.assertEqual(self.cfg["status_calls"], 0)      # 不再为了 revision 先读状态
 
 
+class HardwareGripperTest(unittest.TestCase):
+    """评审 2026-12-17: in flow mode there is no old console, so a voice/gesture gripper command goes to /api/v1."""
+
+    def test_voice_gripper_goes_to_the_hardware_service(self):
+        from unittest import mock
+        done = []
+
+        class FakeArm:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                done.append("release")
+
+            def gripper(self, action):
+                done.append(action)
+
+        class FakeClient:
+            def __init__(self, url):
+                done.append(url)
+
+            def control(self, owner):
+                done.append(owner)
+                return FakeArm()
+
+        gw = S.State.__new__(S.State)              # no __init__: only what run_command touches
+        gw.console, gw.hardware, gw.flow = None, "http://127.0.0.1:8770", None
+        gw.motion_lock = threading.Lock()
+        with mock.patch("hardware.client.Client", FakeClient):
+            said = gw.run_command("gripper", "grip")
+        self.assertEqual(said, "夹爪 grip")
+        self.assertEqual(done, ["http://127.0.0.1:8770", "web-gripper", "grip", "release"])
+
+
 class SplitCommandTest(unittest.TestCase):
     def test_windows_paths_keep_their_backslashes(self):
         got = S.split_command(r'C:\Users\anwea\anaconda3\python.exe -m uv run --with "opencv-python<5" python', windows=True)

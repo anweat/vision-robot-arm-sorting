@@ -668,10 +668,24 @@ class State:
                 raise ValueError(r.get("error") or "启动失败")
             return f"已开始预设动作 {preset}"
         if command == "gripper":
-            if self.console is None:
-                raise ValueError("未接控制台")
             if self.flow and self.flow.poll() is None:
                 raise ValueError("流程正在运行，夹爪交给流程")
+            if self.console is None:
+                # flow 方式没有旧控制台：语音/手势的夹爪指令直接走硬件服务，租约规则与流程一致（评审 2026-12-17）
+                if not self.hardware:
+                    raise ValueError("未接控制台，也没有硬件服务（--hardware）")
+                if not self.motion_lock.acquire(blocking=False):
+                    raise ValueError("上一条运动指令还在执行")
+                try:
+                    from hardware.client import Client, RemoteError
+                    try:
+                        with Client(self.hardware).control("web-gripper") as arm:
+                            arm.gripper(preset)
+                    except RemoteError as exc:
+                        raise ValueError(f"夹爪 {preset} 失败：{exc.message}") from exc
+                finally:
+                    self.motion_lock.release()
+                return f"夹爪 {preset}"
             if not self.motion_lock.acquire(blocking=False):
                 raise ValueError("上一条运动指令还在执行")
             try:
