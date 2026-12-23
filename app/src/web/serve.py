@@ -24,7 +24,7 @@
 
 语音/手势的判定**只有一份**：本服务持有的 src/interact/intents.py（武装、连续帧、阈值、冷却、
 accepted/ignored/rejected 三态，口径见 25-语音手势接口.md）。受理的指令由本服务执行（开始、停止、
-夹爪、预设动作）并写 interaction 事件；流程脚本的「等手势」也读这里的识别记录。实机控制台没有
+夹爪、预设动作）并写 interaction 事件；流程脚本的「等手势」独立读取硬件服务的新帧。实机控制台没有
 这组端点（2026-11-20 起不再代理），仿真控制台自己那一份只给它的独立页面用。
 
 实机接入前用 --replay 回放样例日志：页面、事件名、字段与实机相同，可以先验收
@@ -693,6 +693,17 @@ class State:
         if command == "stop":
             self.stop_all(source)
             return "已停止"
+        if source == "gesture" and (self.hardware or not self.console_sim()):
+            from hardware.client import Client
+            from interact.gesture_wait import waiting
+            if not self.hardware:
+                raise ValueError("未配置手势硬件服务")
+            try:
+                ready = waiting(Client(self.hardware).state())
+            except Exception as exc:
+                raise ValueError("无法确认手势等待位") from exc
+            if not ready:
+                raise ValueError("手势指令仅在静止的 gesture_view 平视位可用")
         if command == "start":
             r = self.start_task(source=source, log=False)
             if not r.get("ok"):
@@ -729,7 +740,8 @@ class State:
         if self.listener and self.listener.poll() is None:
             return dict(ok=True, already=True, pid=self.listener.pid)
         cmd = [*self.flow_python, str(ROOT / "src" / "interact" / "bridge.py"), "--gateway", self.base_url,
-               *(["--token", self.token] if self.token else []), "listen", *(["--voice"] if voice else [])]
+               *(["--token", self.token] if self.token else []), "listen",
+               *(["--hardware", self.hardware] if self.hardware else []), *(["--voice"] if voice else [])]
         self.listener_out = ROOT / "data" / "web" / "listen.out"
         self.listener_out.parent.mkdir(parents=True, exist_ok=True)
         self.listener = subprocess.Popen(cmd, cwd=ROOT, stdout=self.listener_out.open("w"), stderr=subprocess.STDOUT)

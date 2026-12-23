@@ -1,0 +1,165 @@
+{
+  "nohand": {
+    "file": "gesture-sample-nohand.jsonl",
+    "frames": 90,
+    "labels": {
+      "fist": 84,
+      "like": 6
+    },
+    "high_conf": 0,
+    "high_conf_by_label": {},
+    "max_conf": 0.3732,
+    "correct_above_threshold": null,
+    "valid_for_accuracy": true,
+    "adopted_for_field_rate": true
+  },
+  "ok": {
+    "file": "gesture-sample-ok-attempt1.jsonl",
+    "frames": 36,
+    "labels": {
+      "palm": 7,
+      "fist": 22,
+      "ok": 1,
+      "like": 6
+    },
+    "high_conf": 12,
+    "high_conf_by_label": {
+      "palm": 3,
+      "fist": 9
+    },
+    "max_conf": 0.8564,
+    "correct_above_threshold": null,
+    "valid_for_accuracy": false,
+    "invalid_reason": "用户反馈第一次尝试姿势或位置可能不对",
+    "adopted_for_field_rate": false
+  },
+  "ok2": {
+    "file": "gesture-sample-ok.jsonl",
+    "frames": 48,
+    "labels": {
+      "ok": 48
+    },
+    "high_conf": 48,
+    "high_conf_by_label": {
+      "ok": 48
+    },
+    "max_conf": 0.9999,
+    "correct_above_threshold": null,
+    "valid_for_accuracy": true,
+    "adopted_for_field_rate": true
+  },
+  "palm": {
+    "file": "gesture-sample-palm.jsonl",
+    "frames": 36,
+    "labels": {
+      "palm": 36
+    },
+    "high_conf": 36,
+    "high_conf_by_label": {
+      "palm": 36
+    },
+    "max_conf": 0.991,
+    "correct_above_threshold": null,
+    "valid_for_accuracy": true,
+    "adopted_for_field_rate": true
+  },
+  "fist": {
+    "file": "gesture-sample-fist.jsonl",
+    "frames": 36,
+    "labels": {
+      "like": 36
+    },
+    "high_conf": 36,
+    "high_conf_by_label": {
+      "like": 36
+    },
+    "max_conf": 0.9975,
+    "correct_above_threshold": null,
+    "valid_for_accuracy": false,
+    "invalid_reason": "用户事后确认展示失误",
+    "adopted_for_field_rate": false
+  },
+  "like": {
+    "file": "gesture-sample-like.jsonl",
+    "frames": 36,
+    "labels": {
+      "like": 31,
+      "palm": 5
+    },
+    "high_conf": 1,
+    "high_conf_by_label": {
+      "like": 1
+    },
+    "max_conf": 0.6363,
+    "correct_above_threshold": null,
+    "valid_for_accuracy": true,
+    "adopted_for_field_rate": true
+  },
+  "fist_repeat": {
+    "file": "gesture-sample-fist-repeat.jsonl",
+    "frames": 36,
+    "labels": {
+      "like": 36
+    },
+    "high_conf": 32,
+    "high_conf_by_label": {
+      "like": 32
+    },
+    "max_conf": 0.8971,
+    "correct_above_threshold": null,
+    "valid_for_accuracy": false,
+    "invalid_reason": "用户事后确认展示失误（前两次握拳）",
+    "adopted_for_field_rate": false
+  },
+  "fist_other_hand": {
+    "file": "gesture-sample-fist-other-hand.jsonl",
+    "frames": 36,
+    "labels": {
+      "fist": 30,
+      "palm": 2,
+      "like": 4
+    },
+    "high_conf": 25,
+    "high_conf_by_label": {
+      "fist": 23,
+      "like": 2
+    },
+    "max_conf": 0.979,
+    "correct_above_threshold": null,
+    "valid_for_accuracy": true,
+    "adopted_for_field_rate": true
+  },
+  "fist_prep3": {
+    "file": "gesture-sample-fist-prep3.jsonl",
+    "frames": 36,
+    "labels": {
+      "palm": 5,
+      "fist": 25,
+      "like": 6
+    },
+    "high_conf": 15,
+    "high_conf_by_label": {
+      "fist": 15
+    },
+    "max_conf": 0.9116,
+    "valid_for_accuracy": null,
+    "adopted_for_field_rate": false
+  },
+  "fist_hold20": {
+    "file": "gesture-sample-fist-hold20.jsonl",
+    "frames": 36,
+    "labels": {
+      "fist": 14,
+      "like": 22
+    },
+    "high_conf": 17,
+    "high_conf_by_label": {
+      "fist": 9,
+      "like": 8
+    },
+    "max_conf": 0.908,
+    "valid_for_accuracy": null,
+    "adopted_for_field_rate": false
+  },
+  "_adoption_note": "用户指示采用正确率最高的一组：换另一只手的握拳样本为采用的 fist 现场结果；3 秒准备与长保持重测作为探索样本保留，不计入采用的识别率。"
+}

@@ -1,0 +1,86 @@
+console_step 未加载（No module named 'console_step'）；仍按死端口跑测试
+
+== app\tests  pattern=test_gesture_wait.py ==
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.064s
+
+OK
+
+== dev\tests  pattern=test_gesture_wait.py ==
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+NO TESTS RAN
+
+ran=8 fail=0 err=0 skip=0
+console_step 未加载（No module named 'console_step'）；仍按死端口跑测试
+
+== app\tests  pattern=test_hardware.py ==
+...........................
+----------------------------------------------------------------------
+Ran 27 tests in 19.851s
+
+OK
+
+== dev\tests  pattern=test_hardware.py ==
+
+
+ran=27 fail=0 err=0 skip=0
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+NO TESTS RAN
+console_step 未加载（No module named 'console_step'）；仍按死端口跑测试
+
+== app\tests  pattern=test_motion_planning.py ==
+.....................................
+----------------------------------------------------------------------
+Ran 37 tests in 9.490s
+
+OK
+
+== dev\tests  pattern=test_motion_planning.py ==
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+NO TESTS RAN
+
+ran=37 fail=0 err=0 skip=0
+console_step 未加载（No module named 'console_step'）；仍按死端口跑测试
+
+== app\tests  pattern=test_safe_arm.py ==
+...................ss.......
+----------------------------------------------------------------------
+Ran 28 tests in 1.058s
+
+OK (skipped=2)
+{"t": 1797927068.72, "event": "plan", "label": "", "execute": false, "current": [90, 104, 5, 6, 95, 11], "target": [70, 105, 5, 5, 95, 11], "segments": 4, "keep_out_margin_cm": 1.7}
+
+== dev\tests  pattern=test_safe_arm.py ==
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+NO TESTS RAN
+
+ran=28 fail=0 err=0 skip=2
+console_step 未加载（No module named 'console_step'）；仍按死端口跑测试
+
+== app\tests  pattern=test_teleop.py ==
+.......................sss......
+----------------------------------------------------------------------
+Ran 32 tests in 1.184s
+
+OK (skipped=3)
+
+== dev\tests  pattern=test_teleop.py ==
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+NO TESTS RAN
+
+ran=32 fail=0 err=0 skip=3

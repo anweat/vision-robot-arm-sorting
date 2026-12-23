@@ -1,0 +1,126 @@
+console_step 未加载（No module named 'console_step'）；仍按死端口跑测试
+
+== app\tests  pattern=test_*.py ==
+{"t": 1797493786.6856318, "event": "step", "session": "s", "step": "plan", "state": "started"}
+{"t": 1797493786.6856318, "event": "step", "session": "s", "step": "plan", "state": "done", "result": "ok", "summary": "test"}
+{"result": "ok", "summary": "test", "data": {}, "session": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-real-20261215\\g3-2956f408\\tmpmkkvh7_4\\s"}
+{"t": 1797493836.4551382, "event": "step", "session": "twice", "step": "scan", "state": "started"}
+{"t": 1797493836.479418, "event": "step", "session": "twice", "step": "scan", "state": "done", "result": "done", "summary": "找到 2 块、1 个桶"}
+{"result": "done", "summary": "找到 2 块、1 个桶", "data": {"blocks": 2, "dir": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-real-20261215\\g3-2956f408\\tmprhyzqiq6\\twice\\scan_01", "noise": []}, "session": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-real-20261215\\g3-2956f408\\tmprhyzqiq6\\twice"}
+{"t": 1797493836.4866555, "event": "step", "session": "twice", "step": "scan", "state": "started"}
+{"t": 1797493836.5106618, "event": "step", "session": "twice", "step": "scan", "state": "done", "result": "done", "summary": "找到 2 块、1 个桶"}
+{"result": "done", "summary": "找到 2 块、1 个桶", "data": {"blocks": 2, "dir": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-real-20261215\\g3-2956f408\\tmprhyzqiq6\\twice\\scan_02", "noise": []}, "session": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-real-20261215\\g3-2956f408\\tmprhyzqiq6\\twice"}
+ok
+{"t": 1797493836.5350583, "event": "step", "session": "alone", "step": "scan", "state": "started"}
+{"t": 1797493836.559349, "event": "step", "session": "alone", "step": "scan", "state": "done", "result": "done", "summary": "找到 2 块、1 个桶"}
+{"result": "done", "summary": "找到 2 块、1 个桶", "data": {"blocks": 2, "dir": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-real-20261215\\g3-2956f408\\tmphabitp_0\\alone\\scan_01", "noise": []}, "session": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-real-20261215\\g3-2956f408\\tmphabitp_0\\alone"}
+{"t": 1797493836.5673547, "event": "step", "session": "alone", "step": "plan", "state": "started", "block": "b1"}
+{"t": 1797493837.1864913, "event": "step", "session": "alone", "step": "plan", "state": "done", "result": "ok", "summary": "10 步，去 bin2", "block": "b1"}
+{"result": "ok", "summary": "10 步，去 bin2", "data": {"steps": 10, "tiers": {"grasp": "full", "place": "full"}, "aligned": true}, "session": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-real-20261215\\g3-2956f408\\tmphabitp_0\\alone"}
+{"t": 1797493837.2008817, "event": "step", "session": "alone", "step": "plan", "state": "started", "block": "b2"}
+{"t": 1797493837.2026236, "event": "step", "session": "alone", "step": "plan", "state": "failed", "result": "no_destination", "summary": "b2（other）没有对应的桶", "block": "b2"}
+{"result": "no_destination", "summary": "b2（other）没有对应的桶", "data": {}, "session": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-real-20261215\\g3-2956f408\\tmphabitp_0\\alone"}
+{"t": 1797493837.211632, "event": "step", "session": "alone", "step": "grasp", "state": "started", "block": "b1"}
+{"t": 1797493837.2176316, "event": "step", "session": "alone", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b1"}
+{"result": "done", "summary": "抓取 5 步完成", "data": {}, "session": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-real-20261215\\g3-2956f408\\tmphabitp_0\\alone"}
+{"t": 1797493837.2272203, "event": "step", "session": "alone", "step": "check", "state": "started", "block": "b1"}
+{"t": 1797493837.2284865, "event": "step", "session": "alone", "step": "check", "state": "done", "result": "holding", "summary": "夹住（读回 133.0°）", "block": "b1"}
+......................................s....................................................................................................................................................................................................................................................................................ss...................................................................................sss.......................................sss......................................E...----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 64458)
+..Traceback (most recent call last):
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\http\server.py", line 438, in handle
+    self.handle_one_request()
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+----------------------------------------
+.........----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 61647)
+.Traceback (most recent call last):
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\http\server.py", line 438, in handle
+    self.handle_one_request()
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+----------------------------------------
+......
+======================================================================
+ERROR: test_unknown_paths_still_404 (test_web_serve.PerceptionEndpointTest.test_unknown_paths_still_404)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "WORKSPACE\g3-2956f408\app\tests\test_web_serve.py", line 436, in test_unknown_paths_still_404
+    status, _ = self._post('/api/voice2', {})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "WORKSPACE\g3-2956f408\app\tests\test_web_serve.py", line 378, in _post
+    with urllib.request.urlopen(req, timeout=5) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\urllib\request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\urllib\request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\urllib\request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\urllib\request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\urllib\request.py", line 1373, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\urllib\request.py", line 1348, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\http\client.py", line 1430, in getresponse
+    response.begin()
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\http\client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\http\client.py", line 292, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+----------------------------------------------------------------------
+Ran 505 tests in 99.617s
+
+FAILED (errors=1, skipped=9)
+{"result": "holding", "summary": "夹住（读回 133.0°）", "data": {"grip_result": "holding", "j6_at_grip": 133.0, "j6_after_lift": 133.0}, "session": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-real-20261215\\g3-2956f408\\tmphabitp_0\\alone"}
+{"t": 1797493842.453, "event": "plan", "label": "", "execute": false, "current": [90, 104, 5, 6, 95, 11], "target": [70, 105, 5, 5, 95, 11], "segments": 4, "keep_out_margin_cm": 1.7}
+
+== dev\tests  pattern=test_*.py ==
+..................................................................................WORKSPACE\g3-2956f408\tmplt5fozb5\execution.jsonl:1: Expecting value: line 1 column 10 (char 9)
+joint direction passing n signed_median signed_p90 signed_max abs_p90 abs_max (deg)
+missing readbacks: 0; warnings: 1
+official garbage model unavailable: No module named 'ais_bench'
+.................................................
+----------------------------------------------------------------------
+Ran 131 tests in 23.230s
+
+OK
+
+ran=636 fail=0 err=1 skip=9

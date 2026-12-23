@@ -96,7 +96,7 @@ export function createControlView(root) {
     <section class="panel needs-debug">
       <h2>语音与手势（扩展） <small>网关的 /api/interact：武装、连续帧、阈值、冷却与三态结果都由网关的规则判定</small></h2>
       <div class="row">
-        <label class="dim"><input id="listenOn" type="checkbox"> 识别端监听（板上腕部相机逐帧手势；要 hrnet.om 与 ais_bench）</label>
+        <label class="dim"><input id="listenOn" type="checkbox"> 识别端监听（仅在平视等待位读硬件服务。流程等手势无需开启）</label>
         <label class="dim"><input id="listenVoice" type="checkbox"> 同时录音识别（板上音频输入未确认）</label>
         <span class="dim" id="listenState">—</span>
       </div>
@@ -110,7 +110,7 @@ export function createControlView(root) {
       </div>
       <p class="hint" id="voiceHint"></p>
       <div class="row" id="gestureRow">
-        <span class="dim">手势（连发 3 帧，与识别器逐帧上报等价；脚本里的「等手势」也认这里）</span>
+        <span class="dim">调试手势（连发 3 帧，不能代替脚本确认。实机开始和夹爪指令需要平视等待位）</span>
         <button data-gesture="ok">OK→开始</button>
         <button data-gesture="palm">手掌→停止</button>
         <button data-gesture="fist">握拳→合爪</button>

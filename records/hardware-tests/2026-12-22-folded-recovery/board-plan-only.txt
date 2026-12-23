@@ -1,0 +1,10 @@
+=== date ===
+2026-12-22T17:02:58+00:00
+=== safe_arm plan-only (no --execute) ===
+{"t": 1797958979.151, "event": "plan", "execute": false, "current": [90, 183, -6, -3, 92, -3], "target": [90, 60, 80, 40, 92, 0], "segments": 25, "keep_out_margin_cm": 5.9, "step_deg": 5.0, "segment_ms": 800, "est_seconds": 37.5}
+plan_rc=0
+=== recent arm logs ===
+/root/arm-logs/20261222.jsonl
+{"t": 1797958979.151, "event": "plan", "execute": false, "current": [90, 183, -6, -3, 92, -3], "target": [90, 60, 80, 40, 92, 0], "segments": 25, "keep_out_margin_cm": 5.9, "step_deg": 5.0, "segment_ms": 800, "est_seconds": 37.5}
+=== services ===
+none

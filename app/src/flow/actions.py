@@ -3,16 +3,14 @@ motion / interact / signal / flow): pose, gripper, speed, wait, wait_gesture, no
 board cannot do yet (led, buzzer, say, wait_voice), which refuse with what is missing.
 
 Same shape as src/flow/steps.py: `fn(ctx, **params) -> Outcome`. Without `ctx.really` nothing moves (a dry
-run answers "空跑"). Tests pass `ctx.backend` with the methods used here (goto / gripper / speed / interact).
+run answers "空跑"). Tests pass `ctx.backend` with the methods used here (goto / gripper / speed).
 Everything that really moves or lights up goes through the hardware service (src/hardware/client.py, doc 55
 流4): `motion/run` for the named poses and joint angles, `motion/signal` for the LED and the buzzer.
 """
 from __future__ import annotations
 
 import json
-import os
 import time
-import urllib.request
 from pathlib import Path
 
 from .capabilities import CAPABILITIES
@@ -129,48 +127,34 @@ def wait(ctx: Context, seconds: float = 2, **_) -> Outcome:
     return Outcome("done", f"等了 {seconds} s")
 
 
-def _interact(ctx: Context) -> dict:
-    """The recognitions, from the gateway that holds the voice/gesture rules (it starts the orchestrator with
-    ARM_GATEWAY / ARM_GATEWAY_TOKEN). The hardware service has no gesture route yet (doc 55 语3), so a flow
-    without a gateway cannot wait for one."""
-    backend = ctx.make_backend()
-    if backend is not None and hasattr(backend, "interact"):
-        return backend.interact()
-    gateway = os.environ.get("ARM_GATEWAY")
-    if not gateway:
-        raise Unavailable("等手势要走网关：没有 ARM_GATEWAY（硬件服务还没有手势接口，见 doc 55 语3）")
-    req = urllib.request.Request(gateway.rstrip("/") + "/api/interact",
-                                 headers={"X-Token": os.environ.get("ARM_GATEWAY_TOKEN", "")})
-    with urllib.request.urlopen(req, timeout=5) as r:
-        return json.loads(r.read())
-
-
 def wait_gesture(ctx: Context, label: str = "ok", timeout_s: float = 60, **_) -> Outcome:
-    """Wait for the recogniser to report `label` (the console's intents.py decides what counts: threshold,
-    N frames in a row). Looks at /api/interact `recent` for a gesture newer than the start: accepted (it also
-    ran the mapped command) or rejected (not armed, cooldown) both mean the hand was seen."""
-    if not ctx.really and ctx.backend is None:
-        return Outcome("matched", f"空跑：当作看到了 {label}")
-    began = time.time()
-    seen_ids: set = set()
-    try:
-        first = _interact(ctx)
-        seen_ids = {r.get("id") for r in first.get("recent", [])}
-    except Exception as exc:
-        return Outcome("failed", f"读不到手势接口：{exc}")
-    while time.time() - began < float(timeout_s):
+    """Observe only. A gateway event may be stale, rejected, or injected by a debug client."""
+    from interact.gesture_wait import Reader
+    from interact.intents import load_config
+
+    if not ctx.really:
+        if ctx.backend is None:
+            return Outcome("matched", f"空跑：当作看到了 {label}")
+        return Outcome("timeout", "模拟后端未提供手势相机")
+    deadline = time.monotonic() + float(timeout_s)
+    rules = load_config()["gesture"]
+    reader = Reader(client(ctx))
+    count = 0
+    while time.monotonic() < deadline:
         try:
-            state = _interact(ctx)
+            row = reader.read()
         except Exception as exc:
-            return Outcome("failed", f"读不到手势接口：{exc}")
-        for r in state.get("recent", []):
-            if r.get("id") in seen_ids:
-                continue
-            seen_ids.add(r.get("id"))
-            if r.get("source") == "gesture" and r.get("input") == label:
-                return Outcome("matched", f"看到手势 {label}（{r.get('status')}：{r.get('reason', '')}）")
-        time.sleep(POLL_S)
-    return Outcome("timeout", f"{timeout_s} s 内没看到手势 {label}")
+            return Outcome("failed", f"手势服务不可用：{exc}")
+        if time.monotonic() >= deadline:
+            break
+        if row and row["label"] == label and row["conf"] >= rules["threshold"]:
+            count += 1
+            if count >= rules["frames"]:
+                return Outcome("matched", f"连续 {count} 帧确认 {label}")
+        else:
+            count = 0
+        time.sleep(max(0, min(POLL_S, deadline - time.monotonic())))
+    return Outcome("timeout", f"{timeout_s} s 内未在平视等待位确认 {label}")
 
 
 def notify(ctx: Context, text: str = "", level: str = "info", **_) -> Outcome:

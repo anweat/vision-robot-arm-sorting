@@ -1,0 +1,12 @@
+2026-12-22T15:21:57+00:00
+1397.93
+/root/miniconda3/envs/ros-arm-env/lib/python3.10/site-packages/Arm_Lib-0.0.5-py3.10.egg/Arm_Lib/Arm_Lib.py     def __init__(self):
+        self.addr = 0x15
+        self.bus = smbus.SMBus(7)
+
+{"pose": [null, null, null, null, null, null], "pose_gate": false}
+Counter({('raw_angle', 209, '[Errno 5] Input/output error'): 126, ('Arm_serial_servo_read', 193, '[Errno 5] Input/output error'): 60})
+read_exit=0
+1406.09
+[ 1406.010789] hisi-i2c 82060000.i2c7: hisi_i2c_handle_errors_v400: slave address not acknowledged (7bit mode)
+[ 1406.070912] hisi-i2c 82060000.i2c7: hisi_i2c_handle_errors_v400: slave address not acknowledged (7bit mode)
