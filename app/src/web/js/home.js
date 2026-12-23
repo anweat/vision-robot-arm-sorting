@@ -227,12 +227,15 @@ export function createHomeView(root, { catalog }) {
       scripts = RUN_SCRIPT_ORDER.map((name) => byName.get(name)).filter(Boolean);
     } catch { scripts = []; }
     const sel = $("hScript"), keep = sel.value;
-    sel.innerHTML = `<option value="">— 选一份流程脚本 —</option>` + scripts.map((s) =>
-      `<option value="${esc(s.name)}"${s.runnable ? "" : " disabled"}>${esc(s.title)}${s.builtin ? "" : "（已保存）"}${s.runnable ? "" : " · 不可运行"}</option>`).join("");
+    sel.innerHTML = `<option value="" disabled selected hidden>— 选一份流程脚本 —</option>` + scripts.map((s) =>
+    `<option value="${esc(s.name)}"${s.runnable ? "" : " disabled"}>${esc(s.title)}${s.builtin ? "" : "（已保存）"}${s.runnable ? "" : " · 不可运行"}</option>`).join("");
     if (scripts.some((s) => s.name === keep)) sel.value = keep;
+    sel.classList.toggle("placeholder", !sel.value);
   }
   $("hScript").addEventListener("change", () => {
-    const s = scripts.find((x) => x.name === $("hScript").value);
+    const sel = $("hScript");
+    sel.classList.toggle("placeholder", !sel.value);
+    const s = scripts.find((x) => x.name === sel.value);
     $("hScriptHint").textContent = !s ? "" : `${s.description ?? ""}${s.partial?.length ? `；待接入：${s.partial.join("、")}` : ""}${s.moves ? "；会动机械臂" : "；不动机械臂"}`;
   });
   setInterval(() => { if (!root.hidden) refreshFlow(); }, 2000);
