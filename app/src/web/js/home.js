@@ -24,7 +24,11 @@ async function cmd(payload, ok) {
 }
 
 export function createHomeView(root, { catalog }) {
-  const RUN_SCRIPT_NAMES = ["sort", "gesture_scan", "gesture_sort", "stack", "dance"];
+  const RUN_SCRIPT_ORDER = ["sort", "gesture_recognize", "gesture_sort", "stack", "dance"];
+  const GESTURE_RECOGNIZE = {
+    name: "gesture_recognize", title: "手势识别", builtin: true, runnable: true, moves: false,
+    description: "单帧识别腕部相机前的手势（握拳/展掌/OK/点赞），只显示结果，不执行动作",
+  };
   root.innerHTML = `
     <div class="home">
       <div class="home-main">
@@ -127,6 +131,19 @@ export function createHomeView(root, { catalog }) {
     if (script.moves && !confirm(`「${script.title}」会动机械臂。\n${script.description ?? ""}\n${name === "gesture_sort" ? "等待 OK 超时后也会自动抓取。" : ""}请确认夹爪空置、人员已撤离工作区、有人在场观察。`)) return;
     submitting = true;
     try {
+      if (name === "gesture_recognize") {
+        const r = await cmd({ cmd: "gesture_once" }, "");
+        if (r?.prediction) {
+          const labels = { ok: "OK", palm: "展掌", fist: "握拳", like: "点赞" };
+          const label = labels[r.prediction.label] ?? r.prediction.label;
+          const conf = (r.prediction.confidence * 100).toFixed(1);
+          toast(`手势识别：${label}（${conf}%）`, "good");
+          $("hScriptHint").textContent = `手势识别结果：${label} · ${conf}%`;
+        } else if (r) {
+          toast("没有识别到结果", "bad");
+        }
+        return;
+      }
       const payload = name === "sort" ? { cmd: "start" } : { cmd: "run_script", name };
       if (await cmd(payload, `已提交「${script.title}」，请查看流程进度`)) await refreshFlow();
     } finally { submitting = false; }
@@ -165,7 +182,8 @@ export function createHomeView(root, { catalog }) {
   }
   async function refreshScripts() {
     try {
-      scripts = ((await fetchScripts()).scripts ?? []).filter((s) => RUN_SCRIPT_NAMES.includes(s.name));
+      const byName = new Map([...((await fetchScripts()).scripts ?? []).filter((s) => s.name !== "gesture_scan"), GESTURE_RECOGNIZE].map((s) => [s.name, s]));
+      scripts = RUN_SCRIPT_ORDER.map((name) => byName.get(name)).filter(Boolean);
     } catch { scripts = []; }
     const sel = $("hScript"), keep = sel.value;
     sel.innerHTML = `<option value="">— 选一份流程脚本 —</option>` + scripts.map((s) =>
