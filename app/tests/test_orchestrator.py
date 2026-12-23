@@ -44,6 +44,20 @@ class Arm(EX.DryRun):
         return rec
 
 
+class StopFlowArm(Arm):
+    """An outside motion/stop lands while the block is carried: hardware/motion.py reports it as lease_lost."""
+
+    def __init__(self):
+        super().__init__()
+        self.interrupted = False
+
+    def move(self, cmd5, speed_deg_s=None, settle=None):
+        if self.closed and not self.interrupted:
+            self.interrupted = True
+            raise EX.RemoteError("lease_lost", "stopped from outside the flow")
+        return super().move(cmd5, speed_deg_s=speed_deg_s, settle=settle)
+
+
 class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -99,6 +113,12 @@ class ScriptTest(unittest.TestCase):
 
 
 class FlowRunTest(Base):
+    def test_an_outside_stop_ends_the_round_without_releasing(self):
+        out, _ = self.run_flow(StopFlowArm())
+        self.assertEqual(out["state"], "stopped")
+        self.assertIn("lease_lost", out["reason"])
+        self.assertEqual([e for e in self.events if e.get("step") == "release_safely"], [])
+
     def test_the_session_state_file_keeps_the_round(self):
         out, ctx = self.run_flow(Arm())
         state = json.loads((ctx.sess.path / "state.json").read_text(encoding="utf-8"))

@@ -181,6 +181,11 @@ class Runner:
         try:
             out = STEPS[name](self.ctx, **params)
         except Exception as exc:
+            # A stop asked for outside the flow (the page, voice, another client) comes back as lease_lost or
+            # stopped: end the run where it stands instead of running the script's `failed` branch, which after a
+            # place is release_safely -- that would take the lease back and move the arm again (评审 2026-12-17).
+            if getattr(exc, "code", None) in ("stopped", "lease_lost"):
+                raise StopFlow(f"外部停止（{exc.code}）：{exc}") from exc
             out = SP.Outcome("failed", f"{type(exc).__name__}: {exc}")
         self.last = out
         branches = a.get("on_result") or {}
