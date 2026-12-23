@@ -61,11 +61,6 @@ export function createHomeView(root, { catalog }) {
             <button id="hStart" disabled class="primary big">开始分拣</button>
             <button id="hStop" class="danger big">停止</button>
           </div>
-          <div class="row">
-            <button id="hStack" disabled>叠罗汉</button>
-            <button id="hGesture" disabled>识别一次手势</button>
-          </div>
-          <p class="hint" id="hGestureResult" role="status">手势只显示分类，不控制机械臂。空画面也可能被分类。</p>
           <p class="hint" id="hStartHint">正在读取流程配置…</p>
           <div class="row">
             <span class="dim">速度</span>
@@ -136,23 +131,8 @@ export function createHomeView(root, { catalog }) {
     } finally { submitting = false; }
   }
   $("hStart").addEventListener("click", () => launch("sort"));
-  $("hStack").addEventListener("click", () => launch("stack"));
   $("hRun").addEventListener("click", () => launch($("hScript").value));
   $("hStop").addEventListener("click", () => cmd({ cmd: "stop" }, "已发送停止请求，请确认设备静止"));
-  let recognizing = false;
-  $("hGesture").addEventListener("click", async () => {
-    const out = $("hGestureResult");
-    recognizing = $("hGesture").disabled = true;
-    out.textContent = "正在识别腕部相机当前帧…";
-    try {
-      const { prediction } = await sendCmd("gesture_once");
-      const labels = { ok: "OK", palm: "张掌", fist: "握拳", like: "点赞" };
-      out.textContent = prediction
-        ? `单帧分类 · ${labels[prediction.label] ?? prediction.label} ${(prediction.confidence * 100).toFixed(1)}%（未判断有无手，不执行动作）`
-        : "没有分类结果";
-    } catch (err) { out.textContent = err.message; }
-    finally { recognizing = false; $("hGesture").disabled = false; }
-  });
   root.querySelectorAll("button[data-grip]").forEach((b) =>
     b.addEventListener("click", () => cmd({ cmd: "gripper", action: b.dataset.grip }, `夹爪：${b.textContent}`)));
   root.querySelectorAll("button[data-goto]").forEach((b) =>
@@ -209,8 +189,6 @@ export function createHomeView(root, { catalog }) {
       const configured = !!p.hardware_configured;
       const ready = (name) => configured && !busy && !submitting && scripts.some((s) => s.name === name && s.runnable);
       $("hStart").disabled = !ready("sort");
-      $("hStack").disabled = !ready("stack");
-      $("hGesture").disabled = !configured || recognizing;
       $("hRun").disabled = !ready($("hScript").value);
       root.querySelectorAll("[data-grip],[data-goto],#hSpeed").forEach((el) => el.disabled = !arm.attached || busy);
       $("hStartHint").textContent = !configured ? "网关尚未配置硬件服务（--hardware），流程和识别不可用。"
