@@ -89,6 +89,7 @@ export function createHomeView(root, { catalog }) {
             <button id="hRun" disabled class="primary">运行脚本</button>
           </div>
           <p class="hint" id="hScriptHint"></p>
+          <p class="hint" id="hGestureResult" role="status" aria-live="polite">手势识别结果会显示在这里。</p>
         </section>
         <section class="panel">
           <div class="row spread"><h2 style="margin:0">提示 <small id="hNoticeCount"></small></h2>
@@ -133,22 +134,26 @@ export function createHomeView(root, { catalog }) {
     try {
       if (name === "gesture_recognize") {
         $("hScriptHint").textContent = "正在移动到手势观察位（镜头正对前方）…";
+        $("hGestureResult").textContent = "手势识别：正在移动到观察位…";
         const moved = await cmd({ cmd: "goto", named: "gesture_view" }, "已回到手势观察位");
         if (!moved) {
           $("hScriptHint").textContent = "移动到手势观察位失败，未执行手势识别。";
+          $("hGestureResult").textContent = "手势识别失败：未能移动到观察位。";
           return;
         }
         await new Promise((resolve) => setTimeout(resolve, 800));
         $("hScriptHint").textContent = "已到手势观察位，正在识别镜头前的手势…";
+        $("hGestureResult").textContent = "手势识别：正在识别镜头前的手势…";
         const r = await cmd({ cmd: "gesture_once" }, "");
         if (r?.prediction) {
           const labels = { ok: "OK", palm: "展掌", fist: "握拳", like: "点赞" };
           const label = labels[r.prediction.label] ?? r.prediction.label;
           const conf = (r.prediction.confidence * 100).toFixed(1);
           toast(`手势识别：${label}（${conf}%）`, "good");
-          $("hScriptHint").textContent = `手势识别结果：${label} · ${conf}%`;
+          $("hGestureResult").textContent = `手势识别结果：${label} · ${r.prediction.label} · 置信度 ${conf}%`;
         } else if (r) {
           toast("没有识别到结果", "bad");
+          $("hGestureResult").textContent = "手势识别：没有识别到结果。";
         }
         return;
       }
