@@ -1,37 +1,68 @@
-# 预设动作「跳舞」（PR #7 的 config/presets.json，2026-11-19 中期演示用的保守版本）。
-# J1–J4 动，J5、J6 保持当前回读（null）：J5 一次动 >20° 会滞后，控制台把滞后判成遇阻停下（实测 expected 140 read 134）。
-# 每个姿态都在软限位内，最后回到观察位，中途停止也停在合理的地方。网关 run_preset dance 与语音“跳舞”都跑这份。
+# 预设动作「跳舞」：左右高挥、中心举高、左右大展开、低摆、收势。
+# J1–J4 动，J5、J6 保持当前回读（null）：J5 一次动 >20° 会滞后，
+# 控制台把滞后判成遇阻停下（实测 expected 140 read 134）。
+# 每个姿态都在软限位内，最后回到观察位，中途停止也停在合理的地方。
+# 网关 run_preset dance 与语音“跳舞”都跑这份。
 name: dance
 title: 跳舞（预设动作）
-description: J1–J4 七个姿态来回摆，J5/J6 不动，最后回观察位
+description: J1–J4 大幅度左右挥臂、举高与展开收势，J5/J6 不动，最后回观察位
 speed: 20
 steps:
   - step: led
     with: {color: blue}
+  # 起势：观察位 → 举高
   - step: joints
     with: {pose: [90, 105, 5, 5, null, null]}
   - step: wait
+    with: {seconds: 0.6}
+  - step: joints
+    with: {pose: [90, 90, 90, 90, null, null]}
+  - step: wait
+    with: {seconds: 0.8}
+  # 左右高挥：J1 摆幅约 ±35°
+  - step: joints
+    with: {pose: [55, 82, 75, 65, null, null]}
+  - step: wait
     with: {seconds: 0.8}
   - step: joints
-    with: {pose: [70, 112, 8, 8, null, null]}
+    with: {pose: [125, 82, 75, 65, null, null]}
   - step: wait
-    with: {seconds: 1.4}
+    with: {seconds: 0.8}
   - step: joints
-    with: {pose: [110, 112, 8, 8, null, null]}
+    with: {pose: [90, 90, 90, 90, null, null]}
   - step: wait
-    with: {seconds: 1.4}
+    with: {seconds: 0.6}
+  # 左右大展开：J3/J4 到 100/80，再回中心
   - step: joints
-    with: {pose: [90, 100, 12, 10, null, null]}
+    with: {pose: [60, 80, 100, 80, null, null]}
   - step: wait
-    with: {seconds: 1.2}
+    with: {seconds: 0.8}
   - step: joints
-    with: {pose: [80, 118, 6, 6, null, null]}
+    with: {pose: [120, 80, 100, 80, null, null]}
   - step: wait
-    with: {seconds: 1.2}
+    with: {seconds: 0.8}
   - step: joints
-    with: {pose: [105, 110, 8, 8, null, null]}
+    with: {pose: [90, 90, 90, 90, null, null]}
   - step: wait
-    with: {seconds: 1.2}
+    with: {seconds: 0.6}
+  # 左右低摆：手臂下沉并向两侧摆
+  - step: joints
+    with: {pose: [60, 110, 25, 15, null, null]}
+  - step: wait
+    with: {seconds: 0.8}
+  - step: joints
+    with: {pose: [120, 110, 25, 15, null, null]}
+  - step: wait
+    with: {seconds: 0.8}
+  - step: joints
+    with: {pose: [90, 105, 5, 5, null, null]}
+  - step: wait
+    with: {seconds: 0.6}
+  # 收势：举高后落回观察位
+  - step: joints
+    with: {pose: [90, 90, 90, 90, null, null]}
+  - step: wait
+    with: {seconds: 0.6}
   - step: joints
     with: {pose: [90, 105, 5, 5, null, null]}
   - step: wait
