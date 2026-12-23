@@ -1,0 +1,15 @@
+pose [90, 105, 5, 5, 92, 29] detections 6
+['scan_dir', 'registration', 'placed_by', 'registration_yaw_applied', 'table_z_m', 'objects', 't']
+b1 hazardous [-0.0302, 0.2498] -0.5
+b2 kitchen [0.0311, 0.2419] -3.0
+b3 None [-0.0282, 0.1964] 0.0
+bin2 kitchen [0.095, 0.14] 0.0
+bin3 hazardous [-0.095, 0.14] 0.0
+high_j1_100 direct 
+high_j1_70 direct 
+mid_j1_110 direct 
+high_j1_80 direct 
+side_j1_65 direct 
+near_j1_62 blocked path puts the fingers 0.9 cm into a bin's keep-out; refused
+near_j1_90 direct 
+near_j1_118 blocked path puts the fingers 0.9 cm into a bin's keep-out; refused

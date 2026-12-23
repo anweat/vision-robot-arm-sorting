@@ -1,0 +1,16 @@
+high_j1_100 direct 
+high_j1_70 direct 
+mid_j1_110 direct 
+high_j1_80 direct 
+side_j1_65 direct 
+near_j1_90 around 
+{'t': 1797974641.1397512, 'readback_deg': [89, 105, 4, 1, 92, 29], 'observed_at': 1797974640.7205927, 'command_deg': None, 'moving': False, 'run': None, 'lease': None, 'grip': None, 'error': None}
+data/flow/board4-inspect-2120/static/check-b1/plan.json False 5 ['[full] grasp 0 (pitch 160 J5 163.5): place: [full] 0.0 cm up: pitch 160 J5 163.5: the fingers cannot open there without touching something (down to 38 mm)', '[touching] grasp 0 (pitch 160 J5 163.5): place: [touching] 0.0 cm up: pitch 160 J5 163.5: no pose above the release (rises [0.052, 0.062, 0.
+None True 163.5 True
+None False None None
+angles [164, 164, 164, 164, 164]
+data/flow/board4-inspect-2120/static/check-b2/plan.json True 11 []
+None True 109.0 True
+None True 109.0 True
+None True None True
+angles [109, 109, 109, 109, 109, 109, 109, 109, 109, 109, 92]

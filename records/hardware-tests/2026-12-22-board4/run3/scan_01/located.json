@@ -1,0 +1,335 @@
+{
+ "scan_dir": "/root/arm-app/data/flow/board4-full-run3-205217/scan_01/scan",
+ "registration": {
+  "method": "bundle",
+  "views": 6,
+  "map_origin_base_cm": [
+   -0.02,
+   7.06,
+   -1.36
+  ],
+  "yaw_deg": 3.57,
+  "spread_cm": [
+   0.35,
+   0.17,
+   0.27
+  ],
+  "bundle": {
+   "views": 9,
+   "with_codes": 8,
+   "codes": 33,
+   "reprojection_px_median": 1.12,
+   "correction_rot_deg_median": 1.33,
+   "correction_t_mm_median": 3.4,
+   "bias_rot_deg": [
+    2.72,
+    -1.02,
+    0.79
+   ],
+   "bias_t_mm": [
+    5.2,
+    -5.8,
+    -1.2
+   ],
+   "origin_cm": [
+    0.09,
+    8.65,
+    -1.36
+   ],
+   "yaw_deg": 3.73
+  }
+ },
+ "placed_by": "scan registration",
+ "registration_yaw_applied": false,
+ "table_z_m": -0.0087,
+ "objects": [
+  {
+   "id": 1,
+   "name": "b1",
+   "kind": "block",
+   "class": "other",
+   "centre_m": [
+    0.0288,
+    0.1966
+   ],
+   "yaw_deg": 33.0,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.0061,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.701,
+   "colour": "yellow",
+   "sticker": {
+    "label": "Fish_bone",
+    "category": "kitchen",
+    "conf": 0.87,
+    "view": "view_00.jpg",
+    "views": 4
+   },
+   "views": 6,
+   "class_conf": 1.0,
+   "class_votes": {
+    "other": 2
+   },
+   "class_source": "colour, detector agrees",
+   "class_uncertain": false,
+   "map_cm": [
+    2.9,
+    12.6
+   ],
+   "source": "colour, detector agrees"
+  },
+  {
+   "id": 2,
+   "name": "b2",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    -0.0274,
+    0.2329
+   ],
+   "yaw_deg": 31.3,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.0061,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.617,
+   "colour": "red",
+   "sticker": {
+    "label": "Syringe",
+    "category": "hazardous",
+    "conf": 0.946,
+    "view": "view_06.jpg",
+    "views": 5
+   },
+   "views": 5,
+   "class_conf": 1.0,
+   "class_votes": {
+    "hazardous": 2
+   },
+   "class_source": "colour, detector agrees",
+   "class_uncertain": false,
+   "map_cm": [
+    -2.72,
+    16.23
+   ],
+   "source": "colour, detector agrees"
+  },
+  {
+   "id": 3,
+   "name": "b3",
+   "kind": "block",
+   "class": "kitchen",
+   "centre_m": [
+    0.0298,
+    0.2557
+   ],
+   "yaw_deg": 2.0,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.0061,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.548,
+   "colour": "green",
+   "sticker": {
+    "label": "Fish_bone",
+    "category": "kitchen",
+    "conf": 0.907,
+    "view": "view_00.jpg",
+    "views": 3
+   },
+   "views": 5,
+   "class_conf": 1.0,
+   "class_votes": {
+    "kitchen": 2
+   },
+   "class_source": "colour, detector agrees",
+   "class_uncertain": false,
+   "map_cm": [
+    3.0,
+    18.51
+   ],
+   "source": "colour, detector agrees"
+  },
+  {
+   "id": 4,
+   "name": "b4",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    -0.1192,
+    0.2676
+   ],
+   "yaw_deg": -3.0,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.0061,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.282,
+   "colour": null,
+   "sticker": null,
+   "views": null,
+   "class_conf": 0.0,
+   "class_votes": {},
+   "class_source": "uncertain: no detector votes over 0 views",
+   "class_uncertain": true,
+   "map_cm": [
+    -11.9,
+    19.7
+   ],
+   "source": "uncertain: no detector votes over 0 views",
+   "noise": true
+  },
+  {
+   "id": 5,
+   "name": "b5",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    0.1328,
+    0.2806
+   ],
+   "yaw_deg": 0.0,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.0061,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.25,
+   "colour": null,
+   "sticker": null,
+   "views": null,
+   "class_conf": 0.0,
+   "class_votes": {},
+   "class_source": "uncertain: no detector votes over 0 views",
+   "class_uncertain": true,
+   "map_cm": [
+    13.3,
+    21.0
+   ],
+   "source": "uncertain: no detector votes over 0 views",
+   "noise": true
+  },
+  {
+   "id": 6,
+   "name": "b6",
+   "kind": "block",
+   "class": "recyclable",
+   "centre_m": [
+    0.2038,
+    0.2326
+   ],
+   "yaw_deg": 0.0,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.0061,
+   "sigma_yaw_deg": 5.0,
+   "score": -1.0,
+   "colour": null,
+   "sticker": null,
+   "views": 1,
+   "class_conf": 1.0,
+   "class_votes": {
+    "recyclable": 1
+   },
+   "class_source": "detector {'recyclable': 0.88} over 1 views",
+   "class_uncertain": false,
+   "map_cm": [
+    20.4,
+    16.2
+   ],
+   "source": "detector",
+   "noise": true
+  },
+  {
+   "id": 7,
+   "name": "b7",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    0.1098,
+    0.1226
+   ],
+   "yaw_deg": -36.0,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.0061,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.116,
+   "colour": null,
+   "sticker": null,
+   "views": 1,
+   "class_conf": 1.0,
+   "class_votes": {
+    "hazardous": 1
+   },
+   "class_source": "detector {'hazardous': 0.82} over 1 views",
+   "class_uncertain": false,
+   "map_cm": [
+    11.0,
+    5.2
+   ],
+   "source": "detector",
+   "noise": true
+  },
+  {
+   "id": 8,
+   "name": "bin2",
+   "kind": "bin",
+   "class": "kitchen",
+   "design": "bins_acrylic_v2_pair",
+   "centre_m": [
+    0.095,
+    0.14
+   ],
+   "yaw_deg": 0.0,
+   "size_m": [
+    0.084,
+    0.084,
+    0.042
+   ],
+   "sigma_xy_m": 0.005,
+   "source": "planned"
+  },
+  {
+   "id": 9,
+   "name": "bin3",
+   "kind": "bin",
+   "class": "hazardous",
+   "design": "bins_acrylic_v2_pair",
+   "centre_m": [
+    -0.095,
+    0.14
+   ],
+   "yaw_deg": 0.0,
+   "size_m": [
+    0.084,
+    0.084,
+    0.042
+   ],
+   "sigma_xy_m": 0.005,
+   "source": "planned"
+  }
+ ],
+ "t": 1797972792.1319747
+}

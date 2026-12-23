@@ -1,0 +1,16 @@
+no-service-ports
+data/flow/board4-inspect-2113/layoutA/check-b1/plan.json True 11 []
+None True 120.0 True
+None True 120.0 True
+None True None True
+angles [120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 92]
+data/flow/board4-inspect-2113/layoutA/check-b2/plan.json True 11 []
+None True 96.5 True
+None True 96.5 True
+None True None True
+angles [96, 96, 96, 96, 96, 96, 96, 96, 96, 96, 92]
+data/flow/board4-inspect-2113/layoutA/check-b5/plan.json True 11 []
+None True 131.5 True
+None True 131.5 True
+None True None True
+angles [132, 132, 132, 132, 132, 132, 132, 132, 132, 132, 92]

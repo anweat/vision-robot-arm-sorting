@@ -1,0 +1,28 @@
+up on 127.0.0.1:8766
+start_rc=0
+state={"t": 1797972473.0931582, "readback_deg": [117, 105, 5, 1, 92, 110], "observed_at": 1797972470.977317, "command_deg": null, "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+map_rc=0
+=== plan b2 -> bin3 ===
+plan_rc=0
+ok True
+pick True j5 92.0 j5_verified True
+place True j5 92.0 j5_verified True
+transit True j5 None j5_verified True
+reasons []
+=== plan b3 -> bin2 ===
+plan_rc=0
+ok True
+pick True j5 270.0 j5_verified False
+place True j5 270.0 j5_verified False
+transit True j5 None j5_verified True
+reasons []
+=== plan b1 -> bin3 ===
+plan_rc=0
+ok False
+pick True j5 197.5 j5_verified False
+place False j5 None j5_verified None
+reasons ['[touching] grasp 0 (pitch 161 J5 197.5): place: [touching] 0.0 cm up: pitch 161 J5 197.5: no pose above the release (rises [0.052, 0.062, 0.072])', '[pipeline] grasp 0 (pitch 161 J5 197.5): place: [touching] 0.0 cm up: pitch 161 J5 197.5: no pose above the release (rises [0.052, 0.062, 0.072])']
+stopped
+stop_rc=0
+no service ports
+2026-12-22T20:48:34+00:00

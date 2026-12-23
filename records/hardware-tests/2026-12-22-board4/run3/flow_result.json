@@ -1,0 +1,10 @@
+{
+ "state": "done",
+ "reason": "",
+ "seconds": 455.7,
+ "session": "/root/arm-app/data/flow/board4-full-run3-205217",
+ "sorted": 2,
+ "missed": 0,
+ "skipped": 0,
+ "alarms": 1
+}

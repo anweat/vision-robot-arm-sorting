@@ -1,0 +1,35 @@
+up on 127.0.0.1:8766
+start_rc=0
+models_ready=1
+session=data/flow/board4-stack-run2-215623
+2026-12-22T21:56:23+00:00
+orchestrator_rc=0
+2026-12-22T21:57:49+00:00
+step led  done done 蓝灯
+step scan  done done 找到 2 块、2 个桶；5 处只被不到 3 个视角看到、无贴纸，按扫描噪声去掉（b3,b4,b5,b6,b7）
+step plan b2 failed base b2 作塔底，不动
+step plan b1 done ok 10 步，去 on b2（放置贴边；爪面未对正 28.3°，靠合爪扳正）
+step grasp b1 done done 抓取 5 步完成
+step check b1 done holding 夹住（读回 129.0°）
+step place b1 done done 已放到 on b2
+pipeline_sorted other 
+step home  done done 已回观察位
+step led  done done 灭灯
+step flow  done None 放好 1，夹空 0，跳过 0
+=== summary ===
+{
+ "state": "done",
+ "reason": "",
+ "seconds": 84.8,
+ "session": "/root/arm-app/data/flow/board4-stack-run2-215623",
+ "sorted": 1,
+ "missed": 0,
+ "skipped": 0,
+ "alarms": 0
+}
+{"t": 1797976669.7522583, "readback_deg": [89, 105, 5, 5, 92, 29], "observed_at": 1797976669.3189058, "command_deg": [90, 105, 5, 5, 92, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "open", "command": 30, "readback": 29, "at": 1797976662.4079523, "holding": false, "result": null}, "error": null}
+session_path=/root/arm-app/data/flow/board4-stack-run2-215623
+stopped
+stop_rc=0
+no service ports
+2026-12-22T21:57:55+00:00

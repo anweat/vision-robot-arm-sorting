@@ -1,0 +1,41 @@
+map_rc=0
+{
+ "objects": [
+  "bin2",
+  "bin3",
+  "b1",
+  "b2",
+  "b3",
+  "b4",
+  "b5",
+  "b6",
+  "b7"
+ ],
+ "shape": [
+  184,
+  240
+ ],
+ "file": "/root/arm-app/data/flow/board4-setup-194156/collision_map.json"
+}
+session: /root/arm-app/data/flow/board4-setup-194156
+
+plan_rc=0
+{
+ "ok": false,
+ "steps": [
+  "pick:to hover [98, 52, 55, 3, 171, 30]",
+  "pick:open [98, 52, 55, 3, 171, 30]",
+  "pick:descend [98, 55, 36, 19, 171, 30]",
+  "pick:grip [98, 55, 36, 19, 171, 133]",
+  "pick:lift [98, 52, 55, 3, 171, 133]"
+ ],
+ "reasons": [
+  "[touching] grasp 0 (pitch 160 J5 171.0): place: [touching] 0.0 cm up: pitch 160 J5 171.0: no pose above the release (rises [0.052, 0.062, 0.072])",
+  "[pipeline] grasp 0 (pitch 160 J5 171.0): place: [touching] 0.0 cm up: pitch 160 J5 171.0: no pose above the release (rises [0.052, 0.062, 0.072])"
+ ]
+}
+session: /root/arm-app/data/flow/board4-setup-194156
+
+ok False
+pick ok True reasons ["pitch 165 J5 90 open: pads +0 mm: fingertips too near the table; pads +2 mm: open fingers: gripper hits bin3; pads +4 mm: open fingers: gripper hits bin3; no IK", "pitch 165 J5 90 narrow: pads +0 mm: fingertips too near the table; pads +2 mm: open fingers: gripper hits bin3; pads +4 mm: open fingers: gripper hits bin3; no IK", "pitch 165 J5 90 tight: pads +0 mm: fingertips too near the table; pads +2 mm: open fingers: gripper hits bin3; pads +4 mm: open fingers: gripper hits bin3; no IK", "pitch 165 J5 270.0 open: pads +0 mm: fingertips too near the table; pads +2 mm: open fingers: gripper hits bin3; pads +4 mm: open fingers: gripper hits bin3; no IK", "pitch 165 J5 270.0 narrow: pads +0 mm: fingertips too near the table; pads +2 mm: open fingers: gripper hits bin3; pads +4 mm: open fingers: gripper hits bin3; no IK", "pitch 165 J5 270.0 tight: pads +0 mm: fingertips too near the table; pads +2 mm: open fingers: gripper hits bin3; pads +4 mm: open fingers: gripper hits bin3; no IK"]
+place ok False reasons ["[touching] grasp 0 (pitch 160 J5 171.0): place: [touching] 0.0 cm up: pitch 160 J5 171.0: no pose above the release (rises [0.052, 0.062, 0.072])", "[pipeline] grasp 0 (pitch 160 J5 171.0): place: [touching] 0.0 cm up: pitch 160 J5 171.0: no pose above the release (rises [0.052, 0.062, 0.072])"]

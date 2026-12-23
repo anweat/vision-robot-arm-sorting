@@ -1,0 +1,20 @@
+up on 127.0.0.1:8766
+start_rc=0
+models_ready=1
+session=data/flow/board4-full-setup3-204656
+scan_rc=0
+locate_rc=0
+REG [0.04, 7.0, -1.39] 3.4 [-0.57, 8.57, -1.39]
+OBJ b1 block other [0.0304, 0.1876] 7.0 6
+OBJ b2 block hazardous [-0.0267, 0.2319] 30.0 5
+OBJ b3 block kitchen [0.0316, 0.2556] 11.3 5
+OBJ b4 block None [-0.1186, 0.266] -3.0 None
+OBJ b5 block None [0.1294, 0.266] -3.0 None
+OBJ b6 block None [-0.0606, 0.184] 0.0 2
+OBJ bin2 bin kitchen [0.095, 0.14] 0.0 None
+OBJ bin3 bin hazardous [-0.095, 0.14] 0.0 None
+scan_path=/root/arm-app/data/flow/board4-full-setup3-204656
+stopped
+stop_rc=0
+no service ports
+2026-12-22T20:47:41+00:00

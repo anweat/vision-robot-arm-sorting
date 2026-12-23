@@ -1,0 +1,38 @@
+session=data/flow/board4-setup-dryrun-194250
+orchestrator_rc=0
+flow  started None 完整分拣（分步编排，试验）
+scan  started None None
+scan  done done 找到 3 块、2 个桶；4 处只被不到 3 个视角看到、无贴纸，按扫描噪声去掉（b4,b5,b6,b7）
+plan b1 started None None
+plan b1 failed rejected 解算不通过：[touching] grasp 0 (pitch 160 J5 171.0): place: [touching] 0.0 cm up: pitch 160 J5 171.0: no pose above the release (rises [0.052, 0.062, 0.072])；[pipeline] grasp 0 (pitch 160 J5 171.0): place: [touching] 0.0 cm up: pitch 160 J5 171.0: no pose above the release (rises [0.052, 0.062, 0.072])
+pipeline_skip 解算不通过：[touching] grasp 0 (pitch 160 J5 171.0): place: [touching] 0.0 cm up: pitch 160 J5 171.0: no pose above the release (rises [0.052, 0.062, 0.072])；[pipeline] grasp 0 (pitch 160 J5 171.0): place: [touching] 0.0 cm up: pitch 160 J5 171.0: no pose above the release (rises [0.052, 0.062, 0.072]) 
+plan b2 started None None
+plan b2 done ok 11 步，去 bin2
+grasp b2 started None None
+grasp b2 done done 抓取 5 步完成
+check b2 started None None
+check b2 done holding 夹住（读回 133.0°）
+place b2 started None None
+place b2 done done 已放到 bin2
+pipeline_sorted kitchen bin2
+plan b3 started None None
+plan b3 failed rejected 解算不通过：[full] pitches 99-143 reach it inside the joint limits；[full] pitch 143 J5 90 open: pads +0 mm: open fingers: gripper hits bin2; pads +2 mm: open fingers: gripper hits bin2; pads +4 mm: open fingers: gripper hits bin2; pads +6 mm: open fingers: gripper hits bin2
+pipeline_skip 解算不通过：[full] pitches 99-143 reach it inside the joint limits；[full] pitch 143 J5 90 open: pads +0 mm: open fingers: gripper hits bin2; pads +2 mm: open fingers: gripper hits bin2; pads +4 mm: open fingers: gripper hits bin2; pads +6 mm: open fingers: gripper hits bin2 
+scan  started None None
+scan  done done 找到 6 块、2 个桶
+verify  started None None
+verify  failed mismatch 仍在桌上：b2；桌上 3 → 6 块（放走 1，跳过 0，预期 2）
+flow  done None 放好 1，夹空 0，跳过 2
+=== summary ===
+{
+ "state": "done",
+ "reason": "",
+ "seconds": 34.1,
+ "session": "/root/arm-app/data/flow/board4-setup-dryrun-194250",
+ "sorted": 1,
+ "missed": 0,
+ "skipped": 2,
+ "alarms": 0
+}
+session_path=/root/arm-app/data/flow/board4-setup-dryrun-194250
+2026-12-22T19:43:25+00:00

@@ -1,0 +1,65 @@
+up on 127.0.0.1:8766
+start_rc=0
+models_ready=1
+before {'t': 1797972736.510135, 'readback_deg': [117, 105, 5, 1, 92, 110], 'observed_at': 1797972736.102322, 'command_deg': None, 'moving': False, 'run': None, 'lease': None, 'grip': None, 'error': None}
+open_result done None
+after {'t': 1797972737.4845605, 'readback_deg': [117, 105, 5, 1, 92, 29], 'observed_at': 1797972737.4539545, 'command_deg': [117, 105, 5, 1, 92, 30], 'moving': False, 'run': None, 'lease': None, 'grip': {'action': 'open', 'command': 30, 'readback': 29, 'at': 1797972737.4584522, 'holding': False, 'result': None}, 'error': None}
+session=data/flow/board4-full-run3-205217
+2026-12-22T20:52:17+00:00
+orchestrator_rc=0
+2026-12-22T20:59:54+00:00
+step scan  done done 找到 3 块、2 个桶；4 处只被不到 3 个视角看到、无贴纸，按扫描噪声去掉（b4,b5,b6,b7）
+step plan b1 done ok 11 步，去 bin3
+step grasp b1 done done 抓取 5 步完成
+step check b1 failed empty 空爪（读回 132.0°）
+step back_off b1 done done 已张爪退回观察位
+step scan b1 done done 找到 7 块、2 个桶
+step relocate b1 done found b1 偏移 2.2 cm
+step plan b1 done ok 11 步，去 bin3（抓取贴边；放置贴边）
+step grasp b1 failed failed RemoteError: [limit] 计划被拒绝，未发送任何指令：servo 5: target 177 outside course limit [90.0, 175.0]
+step back_off b1 failed failed 退回失败：[limit] 计划被拒绝，未发送任何指令：servo 5: target 177 outside course limit [90.0, 175.0]
+step back_off b1 failed failed 退回失败：[limit] 计划被拒绝，未发送任何指令：servo 5: target 177 outside course limit [90.0, 175.0]
+alarm   
+step plan b2 done ok 11 步，去 bin3（抓取贴边；放置贴边）
+step grasp b2 done done 抓取 5 步完成
+step check b2 failed empty 空爪（读回 132.0°）
+step back_off b2 done done 已张爪退回观察位
+step scan b2 done done 找到 6 块、2 个桶
+step relocate b2 done found b2 偏移 0.3 cm
+step plan b2 done ok 11 步，去 bin3（抓取贴边；放置贴边）
+step grasp b2 done done 抓取 5 步完成
+step check b2 failed empty 空爪（读回 132.0°）
+step back_off b2 done done 已张爪退回观察位
+step scan b2 done done 找到 7 块、2 个桶
+step relocate b2 done found b2 偏移 0.2 cm
+step plan b2 done ok 11 步，去 bin3（抓取贴边；放置贴边）
+step grasp b2 done done 抓取 5 步完成
+step check b2 done holding 夹住（读回 129.0°）
+step place b2 done done 已放到 bin3
+pipeline_sorted hazardous bin3 
+step plan b3 done ok 11 步，去 bin2
+step grasp b3 done done 抓取 5 步完成
+step check b3 done holding 夹住（读回 130.0°）
+step place b3 done done 已放到 bin2
+pipeline_sorted kitchen bin2 
+step scan  done done 找到 5 块、2 个桶
+step verify  failed mismatch 仍在桌上：b3；被碰动或不见：b1；桌上 3 → 5 块（放走 2，跳过 0，预期 1）
+step flow  done None 放好 2，夹空 0，跳过 0
+=== summary ===
+{
+ "state": "done",
+ "reason": "",
+ "seconds": 455.7,
+ "session": "/root/arm-app/data/flow/board4-full-run3-205217",
+ "sorted": 2,
+ "missed": 0,
+ "skipped": 0,
+ "alarms": 1
+}
+{"t": 1797973194.4008315, "readback_deg": [90, 105, 5, 5, 92, 29], "observed_at": 1797973194.204983, "command_deg": [90, 105, 5, 5, 92, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "open", "command": 30, "readback": 29, "at": 1797973147.200542, "holding": false, "result": null}, "error": null}
+session_path=/root/arm-app/data/flow/board4-full-run3-205217
+=== stop hardware ===
+stopped
+stop_rc=0
+no service ports
+2026-12-22T20:59:58+00:00

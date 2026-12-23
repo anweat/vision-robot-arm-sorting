@@ -1,0 +1,18 @@
+data/flow/board4-inspect-2120/layoutB/check-b1/plan.json True 11 []
+None True 131.5 True
+None True 131.5 True
+None True None True
+limits []
+angles [132, 132, 132, 132, 132, 132, 132, 132, 132, 132, 92]
+data/flow/board4-inspect-2120/layoutB/check-b2/plan.json True 10 []
+None True 92.0 True
+None True 92.0 True
+None True None True
+limits []
+angles [92, 92, 92, 92, 92, 92, 92, 92, 92, 92]
+data/flow/board4-inspect-2120/layoutB/check-b3/plan.json True 10 []
+None True 112.5 True
+None True 112.5 True
+None True None True
+limits []
+angles [112, 112, 112, 112, 112, 112, 112, 112, 112, 92]

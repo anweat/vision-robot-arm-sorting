@@ -1,0 +1,10 @@
+{
+ "state": "stopped",
+ "reason": "报警 grasp_failed：RemoteError: [limit] 计划被拒绝，未发送任何指令：servo 5: target 179 outside course limit [90.0, 175.0]",
+ "seconds": 109.5,
+ "session": "/root/arm-app/data/flow/board4-full-run-202514",
+ "sorted": 1,
+ "missed": 0,
+ "skipped": 0,
+ "alarms": 1
+}

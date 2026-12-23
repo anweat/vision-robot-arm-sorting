@@ -1,0 +1,123 @@
+state {"t": 1797968516.648194, "readback_deg": [117, 105, 5, 1, 91, 29], "observed_at": 1797968516.4507477, "command_deg": null, "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+
+session=data/flow/board4-setup-194156
+scan_rc=0
+scan on the real arm (http://127.0.0.1:8766). Is the area around the arm clear and someone on site? [yes/no] {
+ "scan_dir": "/root/arm-app/data/flow/board4-setup-194156/scan",
+ "hardware": "http://127.0.0.1:8766",
+ "views": 8,
+ "refine_views": 0,
+ "observe": "field",
+ "bin_views": false
+}
+session: /root/arm-app/data/flow/board4-setup-194156
+
+locate_rc=0
+{
+ "objects": [
+  {
+   "name": "b1",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    -0.0283,
+    0.1905
+   ],
+   "yaw_deg": -3.0,
+   "sigma_xy_m": 0.0057
+  },
+  {
+   "name": "b2",
+   "kind": "block",
+   "class": "kitchen",
+   "centre_m": [
+    0.0139,
+    0.231
+   ],
+   "yaw_deg": 0.5,
+   "sigma_xy_m": 0.0057
+  },
+  {
+   "name": "b3",
+   "kind": "block",
+   "class": "other",
+   "centre_m": [
+    0.0944,
+    0.2462
+   ],
+   "yaw_deg": 24.0,
+   "sigma_xy_m": 0.0057
+  },
+  {
+   "name": "b4",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    -0.1166,
+    0.2662
+   ],
+   "yaw_deg": -3.0,
+   "sigma_xy_m": 0.0057
+  },
+  {
+   "name": "b5",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    0.0394,
+    0.2752
+   ],
+   "yaw_deg": 0.0,
+   "sigma_xy_m": 0.0057
+  },
+  {
+   "name": "b6",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    0.0494,
+    0.1952
+   ],
+   "yaw_deg": 36.0,
+   "sigma_xy_m": 0.0057
+  },
+  {
+   "name": "b7",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    0.1084,
+    0.1222
+   ],
+   "yaw_deg": -33.0,
+   "sigma_xy_m": 0.0057
+  },
+  {
+   "name": "bin2",
+   "kind": "bin",
+   "class": "kitchen",
+   "centre_m": [
+    0.095,
+    0.14
+   ],
+   "yaw_deg": 0.0,
+   "sigma_xy_m": 0.005
+  },
+  {
+   "name": "bin3",
+   "kind": "bin",
+   "class": "hazardous",
+   "centre_m": [
+    -0.095,
+    0.14
+   ],
+   "yaw_deg": 0.0,
+   "sigma_xy_m": 0.005
+  }
+ ],
+ "placed_by": "scan registration"
+}
+session: /root/arm-app/data/flow/board4-setup-194156
+
+session_path=/root/arm-app/data/flow/board4-setup-194156
+2026-12-22T19:42:38+00:00

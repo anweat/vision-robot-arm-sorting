@@ -1,0 +1,9 @@
+{"t": 1797974182.0277424, "readback_deg": [90, 105, 5, 5, 92, 29], "observed_at": 1797974181.7136133, "command_deg": null, "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+flow.jsonl
+locate.log
+located.json
+scan
+scene.json
+scene.png
+view_00.jpg
+views.json

@@ -1,0 +1,30 @@
+session=data/flow/board4-dryrun-193326
+orchestrator_rc=0
+{"t": 1797968007.5621145, "event": "step", "session": "board4-dryrun-193326", "step": "flow", "state": "started", "summary": "完整分拣（分步编排，试验）", "path": ""}
+{"t": 1797968007.5633597, "event": "step", "session": "board4-dryrun-193326", "step": "scan", "state": "started", "path": "steps[0]"}
+{"t": 1797968007.7218864, "event": "step", "session": "board4-dryrun-193326", "step": "scan", "state": "done", "result": "done", "summary": "找到 3 块、0 个桶；1 处只被不到 3 个视角看到、无贴纸，按扫描噪声去掉（b4）", "path": "steps[0]"}
+{"t": 1797968007.7223935, "event": "step", "session": "board4-dryrun-193326", "step": "plan", "state": "started", "block": "b2", "path": "steps[1].do[0]"}
+{"t": 1797968007.7333684, "event": "step", "session": "board4-dryrun-193326", "step": "plan", "state": "failed", "result": "no_destination", "summary": "b2（kitchen）没有对应的桶", "block": "b2", "path": "steps[1].do[0]"}
+{"t": 1797968007.733836, "event": "pipeline_skip", "cube": [2.3, 16.1], "category": "kitchen", "reason": "b2（kitchen）没有对应的桶"}
+{"t": 1797968007.734254, "event": "step", "session": "board4-dryrun-193326", "step": "plan", "state": "started", "block": "b1", "path": "steps[1].do[0]"}
+{"t": 1797968007.7350001, "event": "step", "session": "board4-dryrun-193326", "step": "plan", "state": "failed", "result": "no_destination", "summary": "b1（other）没有对应的桶", "block": "b1", "path": "steps[1].do[0]"}
+{"t": 1797968007.7354162, "event": "pipeline_skip", "cube": [9.4, 17.1], "category": "other", "reason": "b1（other）没有对应的桶"}
+{"t": 1797968007.7358167, "event": "step", "session": "board4-dryrun-193326", "step": "plan", "state": "started", "block": "b3", "path": "steps[1].do[0]"}
+{"t": 1797968007.7365584, "event": "step", "session": "board4-dryrun-193326", "step": "plan", "state": "failed", "result": "no_destination", "summary": "b3（hazardous）没有对应的桶", "block": "b3", "path": "steps[1].do[0]"}
+{"t": 1797968007.7369695, "event": "pipeline_skip", "cube": [-8.9, 18.0], "category": "hazardous", "reason": "b3（hazardous）没有对应的桶"}
+{"t": 1797968007.737361, "event": "step", "session": "board4-dryrun-193326", "step": "scan", "state": "started", "path": "steps[2]"}
+{"t": 1797968007.898386, "event": "step", "session": "board4-dryrun-193326", "step": "scan", "state": "done", "result": "done", "summary": "找到 4 块、0 个桶", "path": "steps[2]"}
+{"t": 1797968007.8987894, "event": "step", "session": "board4-dryrun-193326", "step": "verify", "state": "started", "path": "steps[3]"}
+{"t": 1797968007.8993475, "event": "step", "session": "board4-dryrun-193326", "step": "verify", "state": "done", "result": "ok", "summary": "桌上 3 → 4 块（放走 0，跳过 0，预期 3）；数量不符但无可归因的丢失，按提示处理", "path": "steps[3]"}
+{"t": 1797968007.8997486, "event": "step", "session": "board4-dryrun-193326", "step": "flow", "state": "done", "path": "", "summary": "放好 0，夹空 0，跳过 3"}
+
+=== session files ===
+total 24
+drwxr-xr-x  4 root root 4096 Dec 22 19:33 .
+drwxr-xr-x 85 root root 4096 Dec 22 19:33 ..
+-rw-r--r--  1 root root 3121 Dec 22 19:33 flow.jsonl
+-rw-r--r--  1 root root  169 Dec 22 19:33 flow_result.json
+drwxr-xr-x  2 root root 4096 Dec 22 19:33 scan_01
+drwxr-xr-x  2 root root 4096 Dec 22 19:33 scan_02
+session_path=/root/arm-app/data/flow/board4-dryrun-193326
+2026-12-22T19:33:28+00:00

@@ -1,0 +1,15 @@
+{'t': 1797974245.3687782, 'readback_deg': [89, 105, 4, 1, 92, 29], 'observed_at': 1797974245.2771366, 'command_deg': [90, 105, 5, 0, 92, 29], 'moving': False, 'run': None, 'lease': None, 'grip': None, 'error': None}
+stopped
+data/flow/board4-inspect-2113/check-b1/plan.json True 10 []
+None True 263.5 False
+None True 263.5 False
+None True None True
+angles [264, 264, 264, 264, 264, 264, 264, 264, 264, 92]
+data/flow/board4-inspect-2113/check-b2/plan.json True 11 []
+None True 92.0 True
+None True 92.0 True
+None True None True
+angles [92, 92, 92, 92, 92, 92, 92, 92, 92, 92, 92]
+data/flow/board4-inspect-2113/check-b5/plan.json False 0 ['[full] pitches 148-163 reach it inside the joint limits', '[full] pitch 150 J5 260.0 open: pads +0 mm: fingertips too near the table; pads +2 mm: open fingers: gripper hits bin3; pads +4 mm: open fingers: gripper hits bin3; pads +6 mm: open fingers: gripper hits bin3', '[full] pitch 150 J5 260.0 n
+None False None None
+angles []
