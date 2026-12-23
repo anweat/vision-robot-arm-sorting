@@ -9,16 +9,18 @@ import numpy as np
 import fk_batch
 from camera_model import ArmCamera
 from map_registration import load_intrinsics
+from params import compute
 
 from .paths import Guard, bearing_deg
 
 ROOT = Path(__file__).resolve().parents[2]
-BLOCK = 0.03
-MARGIN_PX = 20          # the whole cube (all 8 corners) inside the frame by this much
+BLOCK = compute.block_side_m()   # doc 55 参4: one definition, motion_planning.json block_side_m
+_P = compute.perception("look")   # doc 55 参5: config/perception.json, site file overrides
+MARGIN_PX = _P["margin_px"]       # the whole cube (all 8 corners) inside the frame by this much
 SIZE_PX = (110, 420)    # its projected box diagonal: big enough for the outline (the frame rule keeps it whole)
-TIP_ABOVE_M = 0.04      # the closed-finger tip stays this high over the table at a look pose (block top + 1 cm)
-CAM_ABOVE_M = 0.10      # and the camera this high
-LOWEST_DEG = -10        # J3/J4 as low as the console's limits (arm_limits.json, doc 32 §1.1); a block ~13 cm
+TIP_ABOVE_M = _P["tip_above_m"]   # the closed-finger tip stays this high over the table at a look pose (block top + 1 cm)
+CAM_ABOVE_M = _P["cam_above_m"]   # and the camera this high
+LOWEST_DEG = _P["lowest_deg"]     # J3/J4 as low as the console's limits (arm_limits.json, doc 32 §1.1); a block ~13 cm
                         # from the base is only seen whole with J4 at -5 to -10, so below 0 costs 8 px a degree
 
 

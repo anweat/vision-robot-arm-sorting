@@ -24,14 +24,16 @@ from typing import Sequence
 
 import numpy as np
 
+from params import compute
 from . import gripper as GR
 
-MAX_ERROR_M = 0.012        # a larger offset is not a servo stopping short: leave the plan alone and say so
-MAX_STEP_DEG = 4.0         # the corrected set-down may move each of J1-J4 at most this far
-MIN_ERROR_M = 0.0015       # below this nothing is changed (a stack's top is 30 mm; the sim lands within 2-4 mm)
-TRIES = 2                  # nudges at one set-down pose
-SETTLE_DEG = 0.4           # each nudge is settled (flow.stages._settle) to this, past its goal by the remaining
-SETTLE_TRIES = 3           #   error as every move is: a servo that stops short does not move for a fraction of a degree
+_E = compute.execution("correct")   # doc 55 参5: config/execution.json, site file overrides
+MAX_ERROR_M = _E["max_error_m"]        # a larger offset is not a servo stopping short: leave the plan alone and say so
+MAX_STEP_DEG = _E["max_step_deg"]         # the corrected set-down may move each of J1-J4 at most this far
+MIN_ERROR_M = _E["min_error_m"]       # below this nothing is changed (a stack's top is 30 mm; the sim lands within 2-4 mm)
+TRIES = int(_E["tries"])                  # nudges at one set-down pose
+SETTLE_DEG = _E["settle_deg"]           # each nudge is settled (flow.stages._settle) to this, past its goal by the remaining
+SETTLE_TRIES = int(_E["settle_tries"])           #   error as every move is: a servo that stops short does not move for a fraction of a degree
 
 
 def held_from_summary(d: dict) -> GR.Held:

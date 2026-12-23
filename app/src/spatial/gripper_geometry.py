@@ -28,12 +28,13 @@ from typing import Iterable, Sequence
 
 import dofbot_kinematics as kin
 import gripper_model
+from params import compute
 
 ROOT = Path(__file__).resolve().parents[2]
 GEOMETRY = ROOT / "config" / "gripper_geometry.json"
 ARM = ROOT / "config" / "arm_limits.json"
 URDF_J5_OFFSET_Y = -0.00215
-BLOCK = 0.03
+BLOCK = compute.block_side_m()   # doc 55 参4: one definition, motion_planning.json block_side_m
 
 
 @lru_cache(maxsize=None)

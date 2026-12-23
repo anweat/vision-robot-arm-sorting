@@ -32,6 +32,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
 
+from params import compute
+
 from . import execute as EX
 from . import observe as OB
 from . import bins as BN
@@ -39,17 +41,18 @@ from . import stages as ST
 from .session import FlowSession, load_json
 
 ROOT = Path(__file__).resolve().parents[2]
-OPEN_J6 = 30            # arm_limits.json gripper.open_deg: the fingers fully open
-SLIP_DEG = 3            # J6 closing this much further across the lift: the block left the fingers (console_grasp)
-FIND_RADIUS_M = 0.03    # a block found again after a rescan must be this close to where it was
+_E = compute.execution("carry")   # doc 55 参5: config/execution.json, site file overrides
+OPEN_J6 = compute.gripper_deg()["open"]   # arm_limits.json gripper.open_deg (doc 55 参4): the fingers fully open
+SLIP_DEG = _E["slip_deg"]            # J6 closing this much further across the lift: the block left the fingers (console_grasp)
+FIND_RADIUS_M = _E["find_radius_m"]    # a block found again after a rescan must be this close to where it was
 # to: table with no table_m -- a free spot on the page (docs/current/35 §10.1, carry.yaml)
 TABLE_AREA_M = (-0.13, 0.09, 0.13, 0.265)   # x0, y0, x1, y1, base frame: the A4 page of map_a4_v4 (long edge across,
                                             # base = map + (0, 6.75 cm)) less 1.5-2 cm at the edges
-SPOT_STEP_M = 0.02
-SPOT_CLEAR_M = 0.015    # between the block's footprint circle and any other object's
-SPOT_MIN_MOVE_M = 0.06  # a carry that moves the block less than this is not worth the trip
-SPOT_TRIES = 6          # spots planned, nearest first, before `rejected`
-TOWER_LEVELS = 3        # stack with on: top -- the tower stops growing at this many blocks
+SPOT_STEP_M = _E["spot_step_m"]
+SPOT_CLEAR_M = _E["spot_clear_m"]    # between the block's footprint circle and any other object's
+SPOT_MIN_MOVE_M = _E["spot_min_move_m"]  # a carry that moves the block less than this is not worth the trip
+SPOT_TRIES = int(_E["spot_tries"])          # spots planned, nearest first, before `rejected`
+TOWER_LEVELS = int(_E["tower_levels"])        # stack with on: top -- the tower stops growing at this many blocks
 SUCCESS = dict(scan="done", relocate="found", plan="ok", grasp="done", check="holding", back_off="done",
                place="done", verify="ok", home="done")
 

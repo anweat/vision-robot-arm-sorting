@@ -57,21 +57,24 @@ from .bins import BinSet, as_objects
 from .paths import Guard
 from .scan import Scan
 
-BLOCK = 0.03
+from params import compute  # noqa: E402
+
+BLOCK = compute.block_side_m()   # doc 55 参4: one definition, motion_planning.json block_side_m
 LEVELS = (0, 1, 2)
-DET_CONF = 0.3              # lower than the scene's 0.4: a stack's lower blocks score 0.36-0.6 (2026-11-21 sim)
-CENTRE_SIGMA = 0.08         # box centre off the predicted one, in box sizes
-SIZE_SIGMA = 0.10           # log size ratio
-CUT_WEIGHT = 0.5            # a box cut by the frame tells less (its own centre and size are cut too)
-MIN_MATCH = 0.25            # a view lends its best box to a hypothesis when it matches this well
-COLUMN_WEIGHT = 0.8         # a box of a raised block's whole column counts this much of a box of the block
-MISS_WEIGHT = 0.3           # a view that should show the block whole and has no box for it
-MIN_SCORE = 0.9             # a block needs this much evidence (two good views, or one strong)
-MIN_SCORE_CUT = 0.6         # ... a table block seen in two views, cut by the frame in both (the map's edges and
-                            # near strip: 7 of 87 real blocks, 2026-11-21); marked approx
-CUT_NEAR_CM = 3.5           # ... unless it is this near a block seen whole (as run.DET_CUT_MERGE_CM)
-RAISE_MARGIN = 0.25         # a raised block must beat the best lower hypothesis of its boxes by this (doc 41 §5:
-                            # real table blocks at most +0.07, the closest true raise in the sim +0.34)
+_P = compute.perception("stack")     # doc 55 参5: config/perception.json, site file overrides
+DET_CONF = _P["det_conf"]            # lower than the scene's 0.4: a stack's lower blocks score 0.36-0.6 (2026-11-21 sim)
+CENTRE_SIGMA = _P["centre_sigma"]    # box centre off the predicted one, in box sizes
+SIZE_SIGMA = _P["size_sigma"]        # log size ratio
+CUT_WEIGHT = _P["cut_weight"]        # a box cut by the frame tells less (its own centre and size are cut too)
+MIN_MATCH = _P["min_match"]          # a view lends its best box to a hypothesis when it matches this well
+COLUMN_WEIGHT = _P["column_weight"]  # a box of a raised block's whole column counts this much of a box of the block
+MISS_WEIGHT = _P["miss_weight"]      # a view that should show the block whole and has no box for it
+MIN_SCORE = _P["min_score"]          # a block needs this much evidence (two good views, or one strong)
+MIN_SCORE_CUT = _P["min_score_cut"]  # ... a table block seen in two views, cut by the frame in both (the map's edges and
+                                     # near strip: 7 of 87 real blocks, 2026-11-21); marked approx
+CUT_NEAR_CM = _P["cut_near_cm"]      # ... unless it is this near a block seen whole (as run.DET_CUT_MERGE_CM)
+RAISE_MARGIN = _P["raise_margin"]    # a raised block must beat the best lower hypothesis of its boxes by this (doc 41 §5:
+                                     # real table blocks at most +0.07, the closest true raise in the sim +0.34)
 SUPPORT_CM = 2.2            # a block's support lies this near under it
 SAME_LEVEL_CM = 2.6         # two blocks of one level this near are one (3 cm cubes)
 YAWS = np.radians(np.arange(0.0, 90.0, 7.5))

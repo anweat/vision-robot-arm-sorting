@@ -41,16 +41,19 @@ for sub in ("", "spatial", "vision"):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-BLOCK = 0.03                 # cube edge, metres
+from params import compute  # noqa: E402
+
+BLOCK = compute.block_side_m()   # doc 55 参4: one definition, motion_planning.json block_side_m
 HALF = BLOCK / 2
 TOP_Z = BLOCK                # top face height
-MIN_SCORE = 0.055            # mean |grad . normal| along the silhouette (normalised gradient)
-MIN_IOU = 0.55               # projected hull box vs detector box
-MAX_CENTRE_SHIFT_M = 0.02    # a fit this far from the detector box is not trusted
-MIN_SUPPORT = 0.35           # share of outline samples with a real edge response
-SAMPLES_PER_EDGE = 14
-BBOX_WEIGHT = 0.20           # bbox match in the score: coarse prior, edge term does the yaw
-PRIOR_WEIGHT = 0.04          # cost of moving 1 cm away from the detector/blob centre
+_P = compute.perception("roi")   # doc 55 参5: config/perception.json, site file overrides
+MIN_SCORE = _P["min_score"]            # mean |grad . normal| along the silhouette (normalised gradient)
+MIN_IOU = _P["min_iou"]               # projected hull box vs detector box
+MAX_CENTRE_SHIFT_M = _P["max_centre_shift_m"]    # a fit this far from the detector box is not trusted
+MIN_SUPPORT = _P["min_support"]           # share of outline samples with a real edge response
+SAMPLES_PER_EDGE = _P["samples_per_edge"]
+BBOX_WEIGHT = _P["bbox_weight"]           # bbox match in the score: coarse prior, edge term does the yaw
+PRIOR_WEIGHT = _P["prior_weight"]          # cost of moving 1 cm away from the detector/blob centre
 
 
 # --------------------------------------------------------------------------- projection helpers

@@ -36,8 +36,9 @@ DEFAULT_MODEL = ROOT / "config" / "gripper_model.json"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import dofbot_kinematics as kin  # noqa: E402
+from params import compute  # noqa: E402
 
-BLOCK_3CM = 0.03
+BLOCK_3CM = compute.block_side_m()   # doc 55 参4: one definition, motion_planning.json block_side_m
 
 
 def load(path: Path | str = DEFAULT_MODEL) -> dict:
