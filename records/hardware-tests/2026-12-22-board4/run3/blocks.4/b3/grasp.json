@@ -1,0 +1,210 @@
+{
+ "backend": "hardware",
+ "steps": 5,
+ "done": 5,
+ "ok": true,
+ "stopped": null,
+ "phases": [
+  "pick"
+ ],
+ "motion": "steps",
+ "rows": [
+  {
+   "event": "step",
+   "i": 0,
+   "plan": "pick",
+   "name": "to hover",
+   "kind": "move",
+   "sent": [
+    83,
+    37,
+    68,
+    24,
+    104
+   ],
+   "command": [
+    83,
+    37,
+    68,
+    24,
+    104,
+    30
+   ],
+   "readback": [
+    83.0,
+    37.0,
+    67.0,
+    24.0,
+    103.0,
+    79.0
+   ],
+   "seconds": 5.424,
+   "execution_policy": "precise",
+   "speed_deg_s": 20.0,
+   "timing": {
+    "send_s": 0.016,
+    "wait_s": 3.804,
+    "readback_s": 1.301,
+    "segments": 9,
+    "total_s": 5.424
+   },
+   "deviation_deg": 1.0
+  },
+  {
+   "event": "step",
+   "i": 1,
+   "plan": "pick",
+   "name": "open",
+   "kind": "gripper",
+   "sent": "jog J6 to 95",
+   "command": [
+    83,
+    37,
+    68,
+    24,
+    104,
+    95
+   ],
+   "readback": [
+    83.0,
+    37.0,
+    67.0,
+    24.0,
+    103.0,
+    94.0
+   ],
+   "seconds": 1.52,
+   "execution_policy": "precise",
+   "speed_deg_s": 20.0
+  },
+  {
+   "event": "step",
+   "i": 2,
+   "plan": "pick",
+   "name": "descend",
+   "kind": "move",
+   "sent": [
+    83,
+    40,
+    43,
+    47,
+    104
+   ],
+   "command": [
+    83,
+    40,
+    43,
+    47,
+    104,
+    95
+   ],
+   "readback": [
+    83.0,
+    40.0,
+    43.0,
+    47.0,
+    103.0,
+    94.0
+   ],
+   "seconds": 3.53,
+   "execution_policy": "precise",
+   "speed_deg_s": 20.0,
+   "timing": {
+    "send_s": 0.009,
+    "wait_s": 2.403,
+    "readback_s": 0.723,
+    "segments": 5,
+    "total_s": 3.53
+   },
+   "settle": [
+    {
+     "sent_deg": [
+      83,
+      42,
+      43,
+      47,
+      104
+     ],
+     "readback_deg": [
+      83,
+      40,
+      43,
+      47,
+      103,
+      94
+     ]
+    }
+   ],
+   "deviation_deg": 1.0
+  },
+  {
+   "event": "step",
+   "i": 3,
+   "plan": "pick",
+   "name": "grip",
+   "kind": "gripper",
+   "sent": "grip",
+   "command": [
+    83,
+    40,
+    43,
+    47,
+    104,
+    133
+   ],
+   "readback": [
+    83.0,
+    40.0,
+    43.0,
+    47.0,
+    103.0,
+    130.0
+   ],
+   "seconds": 1.05,
+   "execution_policy": "precise",
+   "speed_deg_s": 20.0,
+   "grip_result": "holding"
+  },
+  {
+   "event": "step",
+   "i": 4,
+   "plan": "pick",
+   "name": "lift",
+   "kind": "move",
+   "sent": [
+    83,
+    37,
+    68,
+    24,
+    104
+   ],
+   "command": [
+    83,
+    37,
+    68,
+    24,
+    104,
+    133
+   ],
+   "readback": [
+    83.0,
+    37.0,
+    67.0,
+    25.0,
+    103.0,
+    130.0
+   ],
+   "seconds": 2.621,
+   "execution_policy": "precise",
+   "speed_deg_s": 20.0,
+   "timing": {
+    "send_s": 0.007,
+    "wait_s": 1.803,
+    "readback_s": 0.578,
+    "segments": 4,
+    "total_s": 2.621
+   },
+   "deviation_deg": 1.0
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{"t": 1797971115.715, "event": "speed", "value": 20.0, "what": "脚本顶层的 speed：execute 的每个动作按它发"}
+{"t": 1797971115.716, "event": "step", "session": "board4-full-run-202514", "step": "flow", "state": "started", "summary": "完整分拣（分步编排，试验）", "path": ""}
+{"t": 1797971115.735, "event": "step", "session": "board4-full-run-202514", "step": "scan", "state": "started", "path": "steps[0]"}
+{"t": 1797971118.532, "event": "scan_view", "run": "data/flow/board4-full-run-202514/scan_01/scan", "view": 0, "pose": [99, 125, 0, 1, 91, 29], "name": "high_j1_100", "detections": [["hazardous", 0.96], ["kitchen", 0.951], ["recyclable", 0.68]]}
+{"t": 1797971121.774, "event": "scan_view", "run": "data/flow/board4-full-run-202514/scan_01/scan", "view": 1, "pose": [70, 125, 0, 1, 91, 29], "name": "high_j1_70", "detections": [["other", 0.956], ["kitchen", 0.945], ["recyclable", 0.668]]}
+{"t": 1797971125.635, "event": "scan_view", "run": "data/flow/board4-full-run-202514/scan_01/scan", "view": 2, "pose": [109, 105, 14, 1, 91, 29], "name": "mid_j1_110", "detections": [["hazardous", 0.951], ["recyclable", 0.681], ["other", 0.502], ["hazardous", 0.45], ["hazardous", 0.3]]}
+{"t": 1797971128.836, "event": "scan_view", "run": "data/flow/board4-full-run-202514/scan_01/scan", "view": 3, "pose": [80, 120, 0, 1, 91, 29], "name": "high_j1_80", "detections": [["other", 0.949], ["hazardous", 0.924], ["kitchen", 0.922], ["recyclable", 0.647], ["other", 0.27]]}
+{"t": 1797971132.074, "event": "scan_view", "run": "data/flow/board4-full-run-202514/scan_01/scan", "view": 4, "pose": [65, 95, 24, 1, 91, 29], "name": "side_j1_65", "detections": [["other", 0.952], ["kitchen", 0.895], ["recyclable", 0.567], ["recyclable", 0.381]]}
+{"t": 1797971134.84, "event": "scan_view", "run": "data/flow/board4-full-run-202514/scan_01/scan", "view": 5, "pose": [62, 106, 5, 1, 91, 29], "name": "near_j1_62", "detections": [["other", 0.905], ["hazardous", 0.874], ["recyclable", 0.551], ["recyclable", 0.353]]}
+{"t": 1797971138.075, "event": "scan_view", "run": "data/flow/board4-full-run-202514/scan_01/scan", "view": 6, "pose": [89, 106, 5, 1, 91, 29], "name": "near_j1_90", "detections": [["kitchen", 0.953], ["hazardous", 0.945], ["other", 0.929], ["hazardous", 0.496]]}
+{"t": 1797971141.36, "event": "scan_view", "run": "data/flow/board4-full-run-202514/scan_01/scan", "view": 7, "pose": [117, 106, 5, 1, 91, 29], "name": "near_j1_118", "detections": [["hazardous", 0.934], ["recyclable", 0.825]]}
+{"t": 1797971156.188, "event": "refine_timing", "cube": [8.6, 13.2], "move_s": 3.1, "shot_s": 0.9}
+{"t": 1797971156.188, "event": "refine_view", "cube": [8.6, 13.2], "pose": [66, 125, 1, 1, 91, 29]}
+{"t": 1797971170.279, "event": "step", "session": "board4-full-run-202514", "step": "scan", "state": "done", "result": "done", "summary": "找到 3 块、2 个桶；4 处只被不到 3 个视角看到、无贴纸，按扫描噪声去掉（b4,b5,b6,b7）", "path": "steps[0]"}
+{"t": 1797971170.279, "event": "step", "session": "board4-full-run-202514", "step": "plan", "state": "started", "block": "b2", "path": "steps[1].do[0]"}
+{"t": 1797971178.95, "event": "step", "session": "board4-full-run-202514", "step": "plan", "state": "done", "result": "ok", "summary": "11 步，去 bin2", "block": "b2", "path": "steps[1].do[0]"}
+{"t": 1797971178.95, "event": "step", "session": "board4-full-run-202514", "step": "grasp", "state": "started", "block": "b2", "path": "steps[1].do[1]"}
+{"t": 1797971196.484, "event": "step", "session": "board4-full-run-202514", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b2", "path": "steps[1].do[1]"}
+{"t": 1797971196.485, "event": "step", "session": "board4-full-run-202514", "step": "check", "state": "started", "block": "b2", "path": "steps[1].do[2]"}
+{"t": 1797971196.486, "event": "step", "session": "board4-full-run-202514", "step": "check", "state": "done", "result": "holding", "summary": "夹住（读回 129.0°）", "block": "b2", "path": "steps[1].do[2]"}
+{"t": 1797971196.487, "event": "step", "session": "board4-full-run-202514", "step": "place", "state": "started", "block": "b2", "path": "steps[1].do[3]"}
+{"t": 1797971218.677, "event": "bin_count", "bin": "bin2", "design": "bins_acrylic_v2_pair", "count": 1}
+{"t": 1797971218.677, "event": "step", "session": "board4-full-run-202514", "step": "place", "state": "done", "result": "done", "summary": "已放到 bin2", "block": "b2", "path": "steps[1].do[3]"}
+{"t": 1797971218.678, "event": "pipeline_sorted", "cube": [2.7, 15.3], "category": "kitchen", "bin": "bin2", "seconds": 48.4, "source": "flow"}
+{"t": 1797971218.678, "event": "step", "session": "board4-full-run-202514", "step": "plan", "state": "started", "block": "b1", "path": "steps[1].do[0]"}
+{"t": 1797971224.67, "event": "step", "session": "board4-full-run-202514", "step": "plan", "state": "done", "result": "ok", "summary": "11 步，去 bin3", "block": "b1", "path": "steps[1].do[0]"}
+{"t": 1797971224.67, "event": "step", "session": "board4-full-run-202514", "step": "grasp", "state": "started", "block": "b1", "path": "steps[1].do[1]"}
+{"t": 1797971225.242, "event": "step", "session": "board4-full-run-202514", "step": "grasp", "state": "failed", "result": "failed", "summary": "RemoteError: [limit] 计划被拒绝，未发送任何指令：servo 5: target 179 outside course limit [90.0, 175.0]", "block": "b1", "path": "steps[1].do[1]"}
+{"t": 1797971225.243, "event": "alarm", "kind": "grasp_failed", "summary": "RemoteError: [limit] 计划被拒绝，未发送任何指令：servo 5: target 179 outside course limit [90.0, 175.0]", "block": "b1", "needs_ack": true}
+{"t": 1797971225.243, "event": "stopped", "reason": "报警 grasp_failed：RemoteError: [limit] 计划被拒绝，未发送任何指令：servo 5: target 179 outside course limit [90.0, 175.0]"}
+{"t": 1797971225.243, "event": "step", "session": "board4-full-run-202514", "step": "flow", "state": "stopped", "path": "", "summary": "报警 grasp_failed：RemoteError: [limit] 计划被拒绝，未发送任何指令：servo 5: target 179 outside course limit [90.0, 175.0]"}

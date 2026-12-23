@@ -1,0 +1,10 @@
+{
+ "state": "stopped",
+ "reason": "报警 scan_failed：RuntimeError: 夹爪里还夹着东西（J6 读回 110°，夹住区间 100–131°）：先张爪再运行，否则这次扫描看不到那块，开头张开夹爪会把它丢在半路",
+ "seconds": 0.0,
+ "session": "/root/arm-app/data/flow/board4-full-run2-205156",
+ "sorted": 0,
+ "missed": 0,
+ "skipped": 0,
+ "alarms": 1
+}

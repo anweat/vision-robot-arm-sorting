@@ -42,7 +42,7 @@
 2. `board4-full-run2-205156`（0.0 s）：扫描前安全检查发现 J6 读回 110° 落在夹持区间，要求先张爪；在观察位把空夹爪打开到 29° 后重跑。
 3. `board4-full-run3-205217`（20:52:17–20:59:54，455.7 s）：
    - `state=done`、`sorted=2`、`missed=0`、`skipped=0`、**alarms=1**；
-   - 黄 other b1：初始计划 j5=135.5 verified=true；`grasp` 5 步完成，但 `check` 空爪（读回 132°）；自动 back_off 后重扫、`relocate` 偏移 2.2 cm；重规划后，`grasp` 被硬件拒绝 `servo 5: target 177 outside course limit`；back_off 也同样被拒，alarm；
+   - 黄 other b1：初始计划 j5=135.5 verified=true；`grasp` 5 步完成，但 `check` 空爪（读回 132°）；自动 back_off 后重扫、`relocate` 偏移 2.2 cm；[重规划](run3/blocks.2/b1/plan.json)返回 `ok=true`，抓取和放置均为 J5 253.5°、`j5_verified=false`，`grasp` 被硬件拒绝 `servo 5: target 177 outside course limit`；back_off 也同样被拒，alarm；
    - 红 hazard b2 → bin3 成功（holding 129），此前两次合爪均判空；绿 kitchen b3 → bin2 成功（holding 130）；
    - 收尾 verify 失败：仍有 ghost/碰动，`桌上 3→5 块（放走 2，预期 1）`、仍报 b3 在桌上、b1 被碰动；
    - 因此 455.7 s 不是有效整轮通过，不能与旧基线 682 s 直接比较。日志 `board4-full-run3-result.out`；session 板端 `/root/arm-app/data/flow/board4-full-run3-205217`。
@@ -75,5 +75,5 @@
 ## 7. 证据范围
 
 - [日志目录](logs)保留板端输出、场景图和叠放照片，含[首次叠放受阻](logs/board4-stack-run-result.out)和[第二次成功](logs/board4-stack-run2-result.out)。
-- 前三次整轮保留命令输出，完整会话 JSON 未取回。板端目录为 `/root/arm-app/data/flow/` 下各次同名会话。
+- 2026-12-23 从板端只读取回前三次整轮共 49 份 JSON / JSONL（12、2、35 份），包括流程结果、事件流及已有的小型定位、规划与执行文件。按轮查看分阶段耗时与原始证据：[第 1 次](run1/README.md)、[第 2 次](run2/README.md)、[第 3 次](run3/README.md)。只选取小于 300 KiB 的指定记录，未包含原图及完整会话目录。
 - 第四次由并行会话采集，已核对并单列[运行记录](run4/README.md)。保留脚本快照、三次定位、规划、关节回读和事件流。原始图像未随会话归档。各次摆放及扫描方式有差异，不能据此推断性能变化。

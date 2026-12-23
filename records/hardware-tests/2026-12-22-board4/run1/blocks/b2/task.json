@@ -1,0 +1,7 @@
+{
+ "pick": "b2",
+ "to": {
+  "bin": "bin2",
+  "mode": "set"
+ }
+}
