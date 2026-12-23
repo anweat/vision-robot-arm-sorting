@@ -68,11 +68,6 @@ export function createHomeView(root, { catalog }) {
           <p class="hint" id="hGestureResult" role="status">手势只显示分类，不控制机械臂。空画面也可能被分类。</p>
           <p class="hint" id="hStartHint">正在读取流程配置…</p>
           <div class="row">
-            <select id="hScript" style="flex:1;min-width:0"></select>
-            <button id="hRun" disabled>运行脚本</button>
-          </div>
-          <p class="hint" id="hScriptHint"></p>
-          <div class="row">
             <span class="dim">速度</span>
             <input type="range" id="hSpeed" min="3" max="40" step="1" value="20" style="flex:1">
             <strong id="hSpeedV">—</strong>
@@ -86,6 +81,14 @@ export function createHomeView(root, { catalog }) {
             <button data-goto="observe_v1">观察位</button><button data-goto="upright">直立</button>
           </div>
           <div class="row" id="hModes"><span class="dim">模式</span></div>
+        </section>
+        <section class="panel">
+          <h2>脚本</h2>
+          <div class="row">
+            <select id="hScript" style="flex:1;min-width:0"></select>
+            <button id="hRun" disabled class="primary">运行脚本</button>
+          </div>
+          <p class="hint" id="hScriptHint"></p>
         </section>
         <section class="panel">
           <div class="row spread"><h2 style="margin:0">提示 <small id="hNoticeCount"></small></h2>
