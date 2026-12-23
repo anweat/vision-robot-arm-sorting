@@ -2,7 +2,7 @@
 // 指令一律经 POST /api/cmd 下发，字段按需求规格 ④；运动由控制台执行，本页不直接碰硬件。
 
 import { MODES, MODE_NAMES, JOINT_LIMITS, NAMED_POSES, categoryName } from "./contract.js";
-import { sendCmd, sendVoice, sendGesture, fetchInteract, armInteract, fetchBlocks } from "./api.js";
+import { sendCmd, sendVoice, sendGesture, fetchInteract, armInteract, fetchBlocks, fetchScripts } from "./api.js";
 import { toast } from "./format.js";
 import { createCamera } from "./media.js";
 
@@ -53,7 +53,7 @@ export function createControlView(root) {
     <section class="panel">
       <h2>作业模式 <small>手动 / 预设动作 / 视觉自主</small></h2>
       <div class="row" id="modeRow"></div>
-      <p class="hint" id="modeHint">当前模式由服务端持有，切换会写入运行记录。预设动作、视觉自主可以切，但执行侧和视觉侧还没接进来，切过去不会有实际动作。</p>
+      <p class="hint" id="modeHint">当前模式由服务端持有，切换会写入运行记录。切换模式不会启动动作。</p>
     </section>
     <section class="panel cam-mini">
       <h2>腕部相机 <small>拖滑块时对照着看；三维视图在作业台</small></h2>
@@ -87,10 +87,10 @@ export function createControlView(root) {
         <label>Z <input id="tz" type="number" step="0.5" value="2"></label>
         <button id="moveTo">移动到</button>
       </div>
-      <div class="needs-debug">
-        <h3>预设动作（扩展）</h3>
+      <div>
+        <h3>预设动作</h3>
         <div class="row" id="presetRow"></div>
-        <p class="hint" id="presetHint">暂不可用：动作本身由执行侧提供，尚未接入；接入后这里会放开。</p>
+        <p class="hint" id="presetHint">正在读取流程脚本…</p>
       </div>
     </section>
     <section class="panel needs-debug">
@@ -122,11 +122,9 @@ export function createControlView(root) {
 
   const $ = (id) => root.querySelector("#" + id);
   const modeRow = $("modeRow");
-  // 预设动作和视觉自主现在点得动、也会真的切换模式并写入运行记录，
-  // 但执行侧/视觉侧还没接进来，所以切过去不会有实际动作——点完补一句实话，不让人误会。
   const MODE_NOTE = {
-    preset: "预设动作还没接入，这次只切换了模式，不会真的跑动作",
-    auto: "视觉侧还没接入，这次只切换了模式，不会开始分拣",
+    preset: "请选择下方的预设动作，确认后执行",
+    auto: "请到作业台点击开始分拣，切换模式不会开始抓取",
   };
   modeRow.innerHTML = MODES.map((m) =>
     `<button data-mode="${m}" class="mode">${MODE_NAMES[m]}</button>`).join("");
@@ -138,13 +136,18 @@ export function createControlView(root) {
     if (MODE_NOTE[mode]) toast(MODE_NOTE[mode]);
   });
 
-  // 预设动作尚未接入执行侧：禁用而不是点了报错，原因写在扩展区 hint 里
   const presetRow = $("presetRow");
+  let presets = [], presetRev = -1, pending = false;
   presetRow.innerHTML = PRESETS.map(([p, label]) =>
-    `<button data-preset="${p}" disabled title="动作由执行侧提供，尚未接入">${label}</button>`).join("");
-  presetRow.addEventListener("click", (ev) => {
+    `<button data-preset="${p}" disabled>${label}</button>`).join("");
+  presetRow.addEventListener("click", async (ev) => {
     const btn = ev.target.closest("button[data-preset]");
-    if (btn && !btn.disabled) cmd({ cmd: "run_preset", preset: btn.dataset.preset }, `已下发“${btn.textContent}”`);
+    if (!btn || btn.disabled || pending) return;
+    const script = presets.find((s) => s.name === btn.dataset.preset && s.runnable);
+    if (!script || !confirm(`「${script.title}」会动机械臂。\n${script.description ?? ""}\n确认夹爪空置、工作区清空、有人在场观察？`)) return;
+    pending = true;
+    try { await cmd({ cmd: "run_preset", preset: script.name }, `已提交「${script.title}」`); }
+    finally { pending = false; }
   });
 
   const bars = $("jointBars");
@@ -185,7 +188,7 @@ export function createControlView(root) {
   });
   $("poseUpright").addEventListener("click", () => applyPose(NAMED_POSES.upright));
   $("poseObserve").addEventListener("click", () => applyPose(NAMED_POSES.observe));
-  $("stopBtn").addEventListener("click", () => cmd({ cmd: "stop" }, "已停止"));
+  $("stopBtn").addEventListener("click", () => cmd({ cmd: "stop" }, "已发送停止请求，请确认设备静止"));
   $("takeoverBtn").addEventListener("click", () => cmd({ cmd: "takeover" }, "已接管操作权"));
   // 速度：拖动时只改显示，松手才下发；运动中改也行，从下一段起生效（文档 32 §1.3）
   const speedRange = $("speedRange");
@@ -319,6 +322,18 @@ export function createControlView(root) {
 
   return {
     update(store) {
+      if (presetRev !== store.scriptRev) {
+        presetRev = store.scriptRev;
+        fetchScripts().then((r) => { presets = r.scripts; }).catch(() => { presets = []; });
+      }
+      const process = store.status.flow;
+      presetRow.querySelectorAll("button").forEach((btn) => {
+        const script = presets.find((s) => s.name === btn.dataset.preset);
+        btn.disabled = pending || !process?.hardware_configured || process.running || !script?.runnable;
+        btn.title = script?.runnable ? script.description : "脚本缺失或未通过能力校验";
+      });
+      $("presetHint").textContent = !process?.hardware_configured ? "网关未配置 --hardware，预设不可运行。"
+        : process.running ? "已有流程运行中。" : "仅开放通过校验的流程。点击后需确认，进度见作业台。";
       const mode = store.status.mode ?? "manual";
       modeRow.querySelectorAll("button").forEach((b) =>
         b.classList.toggle("on", b.dataset.mode === mode));
@@ -340,7 +355,7 @@ export function createControlView(root) {
         : `${arm.grip_action ?? "—"} · 回读 ${arm.grip_readback ?? "—"}° · ` +
           `${arm.holding ? "夹住" : arm.grip_result === "empty" ? "夹空" : arm.grip_result ?? "—"}`;
       $("opHint").textContent = !arm.attached
-        ? "未接控制台，运动类指令会返回 501。启动时加 --console http://127.0.0.1:8770 接仿真，或指向实机控制台。"
+        ? "未接控制台，手动点动不可用。启动时加 --console http://127.0.0.1:8770 接仿真，或指向实机控制台。"
         : arm.error ? `控制台错误：${arm.error}`
         : arm.busy ? "正在运动中，等这一步结束；“停止”随时有效。"
         : "直接拖滑块下发、点夹爪或输坐标即可，不需要使能。";

@@ -36,7 +36,7 @@ export function createCamera(img, hint, visible) {
   });
   img.addEventListener("error", () => {
     busy = false; fail += 1;
-    if (hint) hint.textContent = `没有相机画面：未接控制台或相机还没出图（${Math.min(BASE * 2 ** fail, MAX) / 1000} s 后重试）`;
+    if (hint) hint.textContent = `没有相机画面：请检查硬件服务或相机连接（${Math.min(BASE * 2 ** fail, MAX) / 1000} s 后重试）`;
     img.classList.add("off");
     schedule();
   });

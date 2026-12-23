@@ -392,7 +392,8 @@ export function createScriptsView(root, { catalog }) {
   $("sRun").addEventListener("click", async () => {
     if (!doc || doc.isNew) return toast("先保存，再运行", "bad");
     if (doc.dirty) return toast("有没保存的改动：先保存（运行的是网关上存的那份）", "bad");
-    if (doc.check?.moves && !confirm(`「${doc.script?.title ?? doc.name}」会动机械臂。设备周围安全、有人在场？`)) return;
+    if (!doc.check?.runnable || doc.isNew || lastStore?.status?.flow?.running) return;
+    if (doc.check.moves && !confirm(`「${doc.script?.title ?? doc.name}」会动机械臂。${doc.name === "gesture_sort" ? "等待 OK 超时后也会自动抓取。" : ""}设备周围安全、有人在场？`)) return;
     try {
       await sendCmd("run_script", { name: doc.name });
       toast("已启动；进度在作业台和这一页的结构里", "good");
@@ -439,6 +440,11 @@ export function createScriptsView(root, { catalog }) {
   }
 
   // ---- 画 ----------------------------------------------------------------------------------------------
+  function updateRunButton() {
+    const process = lastStore?.status?.flow;
+    $("sRun").disabled = !doc?.check?.runnable || doc.isNew || doc.dirty || !process?.hardware_configured || process.running;
+    $("sRun").title = !process?.hardware_configured ? "网关未配置 --hardware" : "";
+  }
   function paintHead() {
     const c = doc?.check;
     $("sTitle").textContent = doc ? (doc.script?.title ?? doc.script?.name ?? doc.name ?? "新脚本") : "选一份脚本，或新建";
@@ -451,8 +457,7 @@ export function createScriptsView(root, { catalog }) {
       c?.moves ? '<span class="badge">动臂</span>' : "",
       running && running === doc.name ? '<span class="badge good">运行中</span>' : "",
     ].join("");
-    const busy = !!lastStore?.status?.flow?.running;
-    $("sRun").disabled = !doc || doc.isNew || !c?.runnable || busy;
+    updateRunButton();
     $("sSave").disabled = !doc || !doc.dirty || (c && !c.ok);
     $("sSaveAs").disabled = !doc || (c && !c.ok);
     $("sRevert").disabled = !doc || doc.isNew || !doc.dirty;
@@ -504,6 +509,8 @@ export function createScriptsView(root, { catalog }) {
     const spec = [...FLOW_STEPS, ...FLOW_EXTRA_STEPS].find((s) => s.key === btn.dataset.step);
     const block = $("stBlock").value || null;
     if (spec.block && !block) return toast("先扫描，再选一块", "bad");
+    if ((catalog()?.capabilities?.[spec.key]?.moves ?? spec.moves) &&
+        !confirm(`「${spec.label}」会动机械臂。工作区已清空、有人在场观察？`)) return;
     try {
       await sendCmd("flow_step", { step: spec.key, block: spec.block ? block : null, session: null });
       toast(`${spec.label}已开始`, "good");
@@ -530,7 +537,7 @@ export function createScriptsView(root, { catalog }) {
       el.querySelector(".step-state").textContent = !e ? "未执行" : e.state === "started" ? (e.summary || "进行中…") : `${e.result ?? ""}${e.block ? ` · ${e.block}` : ""}`;
       el.querySelector(".step-sum").textContent = e && e.state !== "started" ? (e.summary ?? "") : "";
     }
-    stepsEl.querySelectorAll("button[data-step]").forEach((b) => { b.disabled = busy; });
+    stepsEl.querySelectorAll("button[data-step]").forEach((b) => { b.disabled = busy || !store.status.flow?.hardware_configured || store.status.flow.running || !flowInfo?.steps?.includes(b.dataset.step); });
   }
 
   refreshLib();
@@ -542,6 +549,7 @@ export function createScriptsView(root, { catalog }) {
     open,
     update(store) {
       lastStore = store;
+      updateRunButton();
       if (store.scriptRev !== scriptRev) {
         const first = scriptRev === -1;
         scriptRev = store.scriptRev;

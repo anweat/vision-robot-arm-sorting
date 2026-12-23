@@ -11,6 +11,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import Mock, patch
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -148,6 +149,42 @@ class ServiceTest(unittest.TestCase):
             self.assertIn('error', reply, body)
         after, _ = L.read(self.log)
         self.assertEqual(len(after), len(before))           # 没有写入半条事件
+
+    def test_gesture_preview_and_camera_do_not_trigger_actions(self):
+        self.assertEqual(self._post({'cmd': 'gesture_once'})[0], 501)
+        device = Mock()
+        device.frame.return_value = {'jpeg': b'camera'}
+        device.detect.return_value = {'results': [{'label': 'ok', 'conf': 0.85}]}
+        with patch.object(self.state, 'device', device), patch.object(self.state, 'interact') as interact, \
+                patch.object(S.subprocess, 'Popen') as spawn:
+            self.assertEqual(self._get('/api/frame')[1], b'camera')
+            code, r = self._post({'cmd': 'gesture_once'})
+            self.assertEqual(code, 200)
+            self.assertEqual(r['prediction'], {'label': 'ok', 'confidence': 0.85})
+            device.detect.assert_called_once_with('gesture', conf=0.0)
+            device.detect.return_value = {'results': []}
+            self.assertIsNone(self._post({'cmd': 'gesture_once'})[1]['prediction'])
+            device.detect.side_effect = S.RemoteError('unavailable', 'no model')
+            self.assertEqual(self._post({'cmd': 'gesture_once'})[0], 502)
+            interact.assert_not_called()
+            spawn.assert_not_called()
+
+    def test_home_flow_buttons_and_busy_rejection(self):
+        state = S.State(Path(self.tmp.name) / 'buttons.jsonl', hardware='http://127.0.0.1:1')
+        with patch.object(self.server, 'state', state), patch.object(S.subprocess, 'Popen') as spawn, \
+                patch.object(S, 'ROOT', Path(self.tmp.name)):
+            self.assertTrue(self._get_json('/api/flow')[1]['process']['hardware_configured'])
+            spawn.return_value.pid = 123
+            spawn.return_value.poll.return_value = None
+            for body, script in [({'cmd': 'start'}, 'sort'), ({'cmd': 'run_script', 'name': 'stack'}, 'stack'),
+                                 ({'cmd': 'run_preset', 'preset': 'carry'}, 'carry')]:
+                state.flow = None
+                self.assertEqual(self._post(body)[0], 200)
+                args = spawn.call_args.args[0]
+                self.assertEqual(Path(args[args.index('--script') + 1]).name, script + '.yaml')
+                self.assertEqual(args[args.index('--hardware') + 1], state.hardware)
+                self.assertGreaterEqual(self._post(body)[0], 400)
+            self.assertEqual(spawn.call_count, 3)
 
     def test_stop_is_accepted(self):
         status, reply = self._post({'cmd': 'stop', 'source': 'web'})

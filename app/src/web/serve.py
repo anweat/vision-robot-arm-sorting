@@ -54,6 +54,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import log_contract as L  # noqa: E402
 sys.path.insert(0, str(ROOT / "src" / "interact"))
 import intents as I  # noqa: E402
+from hardware.client import Client, RemoteError
 from flow import script as FS  # noqa: E402   纯标准库：校验与存储，不导入 numpy
 from flow.capabilities import catalog as capability_catalog  # noqa: E402
 import arm_mesh as AM  # noqa: E402   整臂网格与每段姿态（T12）；numpy 缺失时降级为 501
@@ -65,7 +66,7 @@ PRESETS = ("dance", "stack", "carry")   # 预设动作 = config/flows/<名字>.y
 SOURCES = ("web", "mobile", "voice", "gesture", "timer", "button")
 CMDS = ("start", "stop", "set_mode", "run_preset", "set_joints", "move_to", "unlock_bin",
         "enable", "gripper", "heartbeat", "takeover", "speed", "drive", "goto", "flow_step", "alarm_ack", "release",
-        "run_script", "listen", "led", "beep")
+        "run_script", "gesture_once", "listen", "led", "beep")
 FLOW_STEPS = ("scan", "relocate", "plan", "grasp", "check", "retry", "back_off", "place", "verify", "home")
 FLOW_SCRIPT = "config/flows/sort.yaml"
 MOTION_CMDS = ("start", "run_preset", "set_joints", "move_to", "unlock_bin", "gripper", "drive", "goto")
@@ -433,6 +434,8 @@ class State:
         self.scene_json = scene_json
         self.scene_image = scene_image
         self.console = console
+        self.device = Client(hardware) if hardware else None
+        self.flow_lock = threading.Lock()
         self.hardware = hardware                 # 新流程的执行侧（/api/v1 硬件服务），与旧控制台是两回事（文档 54）
         self.timers = timers
         self.archive = archive
@@ -583,6 +586,10 @@ class State:
         )
 
     def _spawn_flow(self, args: list[str], source: str, command: str, script: str = "flow", log: bool = True) -> dict:
+        with self.flow_lock:
+            return self._launch(args, source, command, script, log)
+
+    def _launch(self, args, source, command, script, log):
         """Run the task executor as a child process (文档 32 §3): src/flow/orchestrator.py on the hardware service
         (`/api/v1`, `--hardware`). The old pipeline (src/pipeline/task.py on the old console) was archived in
         doc 55 归3; `--task pipeline` and `--pipeline-args` are gone with it.
@@ -606,7 +613,8 @@ class State:
         self.flow_out = ROOT / "data" / "flow" / "gateway_last.out"
         self.flow_out.parent.mkdir(parents=True, exist_ok=True)
         env = dict(os.environ, ARM_GATEWAY=self.base_url, ARM_GATEWAY_TOKEN=self.token or "")
-        self.flow = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=self.flow_out.open("w"), stderr=subprocess.STDOUT)
+        with self.flow_out.open("w") as output:
+            self.flow = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=output, stderr=subprocess.STDOUT)
         self.flow_script = {"flow": "sort", "step": None}.get(script, script)
         if log:                                  # 语音/手势触发的由 intents 的事件记（带 confidence / detail）
             try:
@@ -753,6 +761,7 @@ class State:
             except OSError:
                 pass
         return dict(running=bool(p and p.poll() is None), exit_code=None if p is None else p.poll(),
+                    hardware_configured=bool(self.hardware),
                     pid=None if p is None else p.pid, output=tail, task=self.task, script=self.flow_script)
 
     def alarms(self) -> list[dict]:
@@ -1142,6 +1151,12 @@ class Handler(BaseHTTPRequestHandler):
         # （/api/frame/stream 已删，Z1.8：它转发控制台的 /stream.mjpg，控制台没有这条路由，实机必然 502；
         #  仿真上又按单张读一条无限流，30 s 超时。没有任何页面或 App 调用它。）
         if path == "/api/frame":
+            if self.state.device:
+                try:
+                    jpeg = self.state.device.frame()["jpeg"]
+                except (RemoteError, ValueError, KeyError, OSError) as exc:
+                    return self._fail(str(exc), status=502)
+                return self._send(jpeg, mime="image/jpeg")
             console = self.state.console
             if console is None:
                 return self._fail("未接控制台，没有画面", status=404)
@@ -1224,6 +1239,18 @@ class Handler(BaseHTTPRequestHandler):
         source = body.get("source", "web")
         if source not in SOURCES:
             return self._fail(f"source 应为 {'/'.join(SOURCES)}")
+
+        if cmd == "gesture_once":
+            # 只读分类。不要喂给 intents 或 wait_gesture，避免触发已经武装的映射。
+            if not self.state.device:
+                return self._fail("未配置硬件服务，无法识别手势", status=501)
+            try:
+                result = self.state.device.detect("gesture", conf=0.0)
+                rows = result["results"]
+                prediction = dict(label=rows[0]["label"], confidence=rows[0]["conf"]) if rows else None
+            except (RemoteError, ValueError, KeyError, TypeError, OSError) as exc:
+                return self._fail(f"手势识别失败 {exc}", status=502)
+            return self._send(dict(ok=True, prediction=prediction))
 
         if cmd == "set_mode":
             mode = body.get("mode")
@@ -1485,7 +1512,9 @@ def main(argv=None) -> int:
     if console is not None:
         print(f"控制台 {console.target}（运动指令转发过去，由它把关限位与禁区）")
     else:
-        print("未接控制台：运动类指令返回 501，只有日志与模式可用")
+        print("未接旧控制台，手动点动不可用")
+    if state.device:
+        print("已配置硬件服务，流程、相机与单帧手势识别走 /api/v1")
     if timers is not None:
         print(f"定时启动 已启用 任务表 {timers.path}（默认无任务，到点前 "
               f"{Timers.LEAD:.0f} s 提示且可取消）")

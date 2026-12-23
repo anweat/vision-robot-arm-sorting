@@ -58,13 +58,18 @@ export function createHomeView(root, { catalog }) {
         <section class="panel">
           <h2>操作</h2>
           <div class="ops-main">
-            <button id="hStart" class="primary big">开始分拣</button>
+            <button id="hStart" disabled class="primary big">开始分拣</button>
             <button id="hStop" class="danger big">停止</button>
           </div>
-          <p class="hint" id="hStartHint">「开始」跑已在实机验证的旧流水线（扫描 → 定位 → 抓放）。</p>
+          <div class="row">
+            <button id="hStack" disabled>叠罗汉</button>
+            <button id="hGesture" disabled>识别一次手势</button>
+          </div>
+          <p class="hint" id="hGestureResult" role="status">手势只显示分类，不控制机械臂。空画面也可能被分类。</p>
+          <p class="hint" id="hStartHint">正在读取流程配置…</p>
           <div class="row">
             <select id="hScript" style="flex:1;min-width:0"></select>
-            <button id="hRun">运行脚本</button>
+            <button id="hRun" disabled>运行脚本</button>
           </div>
           <p class="hint" id="hScriptHint"></p>
           <div class="row">
@@ -115,17 +120,35 @@ export function createHomeView(root, { catalog }) {
   createCamera($("hCam"), $("hCamHint"), () => !root.hidden && !document.hidden && layout !== "scene");
 
   // ---- 操作 --------------------------------------------------------------------------------------------
-  $("hStart").addEventListener("click", () => {
-    if (!confirm("开始一整轮分拣会动机械臂。设备周围安全、有人在场？")) return;
-    cmd({ cmd: "start" }, "已启动一整轮分拣");
-  });
-  $("hStop").addEventListener("click", () => cmd({ cmd: "stop" }, "已停止"));
-  $("hRun").addEventListener("click", async () => {
-    const name = $("hScript").value;
-    if (!name) return toast("先选一份脚本", "bad");
-    const s = scripts.find((x) => x.name === name);
-    if (s?.moves && !confirm(`「${s.title}」会动机械臂。设备周围安全、有人在场？`)) return;
-    if (await cmd({ cmd: "run_script", name }, `脚本「${s?.title ?? name}」已启动`)) setTimeout(refreshFlow, 400);
+  let submitting = false;
+  async function launch(name) {
+    const script = scripts.find((s) => s.name === name);
+    if (submitting) return;
+    if (!script?.runnable) return toast("请先选择可运行的脚本", "bad");
+    if (script.moves && !confirm(`「${script.title}」会动机械臂。\n${script.description ?? ""}\n${name === "gesture_sort" ? "等待 OK 超时后也会自动抓取。" : ""}请确认夹爪空置、人员已撤离工作区、有人在场观察。`)) return;
+    submitting = true;
+    try {
+      const payload = name === "sort" ? { cmd: "start" } : { cmd: "run_script", name };
+      if (await cmd(payload, `已提交「${script.title}」，请查看流程进度`)) await refreshFlow();
+    } finally { submitting = false; }
+  }
+  $("hStart").addEventListener("click", () => launch("sort"));
+  $("hStack").addEventListener("click", () => launch("stack"));
+  $("hRun").addEventListener("click", () => launch($("hScript").value));
+  $("hStop").addEventListener("click", () => cmd({ cmd: "stop" }, "已发送停止请求，请确认设备静止"));
+  let recognizing = false;
+  $("hGesture").addEventListener("click", async () => {
+    const out = $("hGestureResult");
+    recognizing = $("hGesture").disabled = true;
+    out.textContent = "正在识别腕部相机当前帧…";
+    try {
+      const { prediction } = await sendCmd("gesture_once");
+      const labels = { ok: "OK", palm: "张掌", fist: "握拳", like: "点赞" };
+      out.textContent = prediction
+        ? `单帧分类 · ${labels[prediction.label] ?? prediction.label} ${(prediction.confidence * 100).toFixed(1)}%（未判断有无手，不执行动作）`
+        : "没有分类结果";
+    } catch (err) { out.textContent = err.message; }
+    finally { recognizing = false; $("hGesture").disabled = false; }
   });
   root.querySelectorAll("button[data-grip]").forEach((b) =>
     b.addEventListener("click", () => cmd({ cmd: "gripper", action: b.dataset.grip }, `夹爪：${b.textContent}`)));
@@ -180,11 +203,16 @@ export function createHomeView(root, { catalog }) {
       const arm = store.status.arm ?? {};
       const p = flow?.process ?? store.status.flow ?? {};
       const busy = !!p.running;
-      $("hStart").disabled = busy;
-      $("hRun").disabled = busy;
-      $("hStartHint").textContent = p.task === "flow"
-        ? "「开始」按 sort.yaml 跑分步编排器（试验）。"
-        : "「开始」跑已在实机验证的旧流水线（扫描 → 定位 → 抓放）；其他流程用下面的脚本。";
+      const configured = !!p.hardware_configured;
+      const ready = (name) => configured && !busy && !submitting && scripts.some((s) => s.name === name && s.runnable);
+      $("hStart").disabled = !ready("sort");
+      $("hStack").disabled = !ready("stack");
+      $("hGesture").disabled = !configured || recognizing;
+      $("hRun").disabled = !ready($("hScript").value);
+      root.querySelectorAll("[data-grip],[data-goto],#hSpeed").forEach((el) => el.disabled = !arm.attached || busy);
+      $("hStartHint").textContent = !configured ? "网关尚未配置硬件服务（--hardware），流程和识别不可用。"
+        : busy ? "流程运行中，请查看下方进度。停止请求不会撤销已经下发的动作段。"
+        : "分拣按类别投桶，叠罗汉按 stack 脚本选塔底。两项都会动臂，启动前请核对摆放。";
 
       if (arm.speed && !speedDrag) {
         speed.min = arm.speed.min; speed.max = arm.speed.max; speed.value = arm.speed.value;
@@ -198,7 +226,8 @@ export function createHomeView(root, { catalog }) {
 
       // 设备状态
       const kv = [
-        ["控制台", !arm.attached ? "未接" : arm.error ? "出错" : arm.age_s > 2 ? "回读过期" : "在线", !arm.attached ? "mid" : arm.error || arm.age_s > 2 ? "bad" : "good"],
+        ["流程硬件", configured ? "已配置" : "未配置", ""],
+        ["手动控制台", !arm.attached ? "未接" : arm.error ? "出错" : arm.age_s > 2 ? "回读过期" : "在线", !arm.attached ? "mid" : arm.error || arm.age_s > 2 ? "bad" : "good"],
         ["操作权", !arm.attached ? "—" : arm.armed ? (arm.owner ?? "有人持有") : "空闲", ""],
         ["运动", !arm.attached ? "—" : arm.busy ? "运动中" : "静止", arm.busy ? "mid" : ""],
         ["夹爪", arm.grip_readback == null ? "—" : `${arm.grip_action ?? ""} ${arm.grip_readback}°`, ""],
