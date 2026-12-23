@@ -24,6 +24,7 @@ async function cmd(payload, ok) {
 }
 
 export function createHomeView(root, { catalog }) {
+  const RUN_SCRIPT_NAMES = ["sort", "gesture_scan", "gesture_sort", "stack", "dance"];
   root.innerHTML = `
     <div class="home">
       <div class="home-main">
@@ -163,7 +164,9 @@ export function createHomeView(root, { catalog }) {
     }
   }
   async function refreshScripts() {
-    try { scripts = (await fetchScripts()).scripts ?? []; } catch { scripts = []; }
+    try {
+      scripts = ((await fetchScripts()).scripts ?? []).filter((s) => RUN_SCRIPT_NAMES.includes(s.name));
+    } catch { scripts = []; }
     const sel = $("hScript"), keep = sel.value;
     sel.innerHTML = `<option value="">— 选一份流程脚本 —</option>` + scripts.map((s) =>
       `<option value="${esc(s.name)}"${s.runnable ? "" : " disabled"}>${esc(s.title)}${s.builtin ? "" : "（已保存）"}${s.runnable ? "" : " · 不可运行"}</option>`).join("");
