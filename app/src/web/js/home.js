@@ -2,7 +2,7 @@
 // 下方是正在跑的流程（脚本结构树里点亮当前一行）和本轮计数。日志、配置、脚本编辑都在别的页。
 
 import { MODES, MODE_NAMES, GRIPPER, alarmName } from "./contract.js";
-import { sendCmd, fetchFlow, fetchScripts, fetchScript } from "./api.js";
+import { sendCmd, fetchFlow, fetchScripts, fetchScript, fetchInteract } from "./api.js";
 import { toast, fmtRel } from "./format.js";
 import { createCamera, createScene } from "./media.js";
 import { renderNotices, bindAcks } from "./notices.js";
@@ -142,19 +142,47 @@ export function createHomeView(root, { catalog }) {
           return;
         }
         await new Promise((resolve) => setTimeout(resolve, 800));
-        $("hScriptHint").textContent = "已到手势观察位，正在识别镜头前的手势…";
-        $("hGestureResult").textContent = "手势识别：正在识别镜头前的手势…";
-        const r = await cmd({ cmd: "gesture_once" }, "");
-        if (r?.prediction) {
-          const labels = { ok: "OK", palm: "展掌", fist: "握拳", like: "点赞" };
-          const label = labels[r.prediction.label] ?? r.prediction.label;
-          const conf = (r.prediction.confidence * 100).toFixed(1);
-          toast(`手势识别：${label}（${conf}%）`, "good");
-          $("hGestureResult").textContent = `手势识别结果：${label} · ${r.prediction.label} · 置信度 ${conf}%`;
-        } else if (r) {
-          toast("没有识别到结果", "bad");
-          $("hGestureResult").textContent = "手势识别：没有识别到结果。";
+        let threshold = 0.6, need = 3;
+        try {
+          const info = await fetchInteract();
+          threshold = Number(info?.gesture?.threshold ?? threshold);
+          need = Math.max(1, Number(info?.gesture?.frames ?? need));
+        } catch { /* keep config defaults */ }
+        const labels = { ok: "OK", palm: "展掌", fist: "握拳", like: "点赞" };
+        $("hScriptHint").textContent = "已到手势观察位，正在连续识别镜头前的手势（约 30 秒）…";
+        $("hGestureResult").textContent = `等待手势…（需同一手势连续 ${need} 帧、置信度 ≥ ${(threshold * 100).toFixed(0)}%）`;
+        const deadline = performance.now() + 30000;
+        let streakLabel = null, streak = 0;
+        while (performance.now() < deadline) {
+          const reply = await cmd({ cmd: "gesture_once" }, "");
+          if (!reply) break;
+          const p = reply.prediction;
+          if (!p) {
+            streakLabel = null;
+            streak = 0;
+            await new Promise((resolve) => setTimeout(resolve, 150));
+            continue;
+          }
+          const label = labels[p.label] ?? p.label;
+          const conf = (p.confidence * 100).toFixed(1);
+          if (p.confidence >= threshold) {
+            if (streakLabel === p.label) streak += 1;
+            else { streakLabel = p.label; streak = 1; }
+            $("hGestureResult").textContent = `手势识别：看到 ${label}（${conf}%）…连续 ${streak}/${need}`;
+            if (streak >= need) {
+              toast(`手势识别：${label}（${conf}%）`, "good");
+              $("hGestureResult").textContent = `手势识别结果：${label} · ${p.label} · 置信度 ${conf}%（连续 ${streak} 帧）`;
+              $("hScriptHint").textContent = "手势识别完成，结果显示在下方。";
+              return;
+            }
+          } else {
+            streakLabel = null;
+            streak = 0;
+            $("hGestureResult").textContent = `等待手势… 当前最高 ${label} ${conf}%（低于阈值 ${(threshold * 100).toFixed(0)}%）`;
+          }
+          await new Promise((resolve) => setTimeout(resolve, 150));
         }
+        $("hGestureResult").textContent = "手势识别：30 秒内没有达到置信度阈值的稳定手势，请把手放到镜头前再点一次。";
         return;
       }
       const payload = name === "sort" ? { cmd: "start" } : { cmd: "run_script", name };
