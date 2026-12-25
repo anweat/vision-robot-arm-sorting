@@ -119,6 +119,7 @@ unzip -o /tmp/arm-assets/asr_wenet_offline_encoder.zip -d . && unzip -o /tmp/arm
 - **[现行文档总览](docs/current/README.md)** — 现在有效的全部文档，按主题分组
 - **[中期后任务清单](docs/current/37-中期后任务清单.md)**、**[中期后开发指南](docs/current/38-中期后开发指南.md)** — 接下来做什么、怎么上手
 - **[中期汇报](docs/defense/midterm/中期汇报.md)** — 2026-11-20 中期答辩的设计详述与配图
+- **[结题答辩配图](docs/defense/final/README.md)** — 2026-12-25 结题答辩的配图索引、出图脚本，可在文档里复用
 
 ## 快速开始
 
