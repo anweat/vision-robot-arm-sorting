@@ -1,0 +1,61 @@
+{
+  "mode": "host ONNX + mocked official output",
+  "python": "3.12.15",
+  "numpy": "1.26.4",
+  "opencv": "4.10.0",
+  "model_sha256": "bb39115d21e8c4329dd396284ced6981acab1308fd3e9d9b77e7f5c77c983e05",
+  "source_sha256": {
+    "blocks_detector.py": "89f4cb43363a52867713dac168e1598a43323a6cc94d16d9435e708ab2a0797d",
+    "official_garbage.py": "4646751c788144a3c735a5cc4521d364ef683169127a3c4a35d30cd58d1cd9b5"
+  },
+  "matched_frames": [
+    {
+      "scan": "2026-12-01-known-level_runs_known-level-camera-v2_registration_scan",
+      "file": "view_00.jpg",
+      "sha256": "dacc4687c3c8a6e1175c2649cf805b2daf4762058f59dce0cfa62152df99f783",
+      "blocks4_boxes": 2
+    },
+    {
+      "scan": "2026-12-01-round-audit_runs_ca1-final-scan_hazardous_scan",
+      "file": "view_00.jpg",
+      "sha256": "0e615c5a1c0b02a7c6685e8493accea1f46e5092aa3c7546ee82e2d441e2bc81",
+      "blocks4_boxes": 1
+    },
+    {
+      "scan": "2026-12-01-round-audit_runs_ca1-final-scan_kitchen_scan",
+      "file": "view_00.jpg",
+      "sha256": "da8d3a20ec2044431a3e17690058af5eb77bf99cf535a36976ab0f22635d4989",
+      "blocks4_boxes": 2
+    },
+    {
+      "scan": "2026-12-01-round-audit_runs_ca1-final-scan_other_scan",
+      "file": "view_00.jpg",
+      "sha256": "3c24ab935c3f3754081250a5a22935451faef0ded4acd20efed252f753023e62",
+      "blocks4_boxes": 1
+    },
+    {
+      "scan": "2026-12-01-round-audit_runs_ca1-final-scan_recyclable_scan",
+      "file": "view_00.jpg",
+      "sha256": "b3f25d0bf185c17e6fec3d4f5de5eca77f2dbac6765c920633e663c7d56e27a3",
+      "blocks4_boxes": 3
+    },
+    {
+      "scan": "2026-12-02-uncovered-sim_runs_bounded-observation-v3_bounded_scan_01_scan",
+      "file": "view_00.jpg",
+      "sha256": "47b181b7dfeb7ad8d937d47e80ca36c50f7e525b3050509ede687a4853467888",
+      "blocks4_boxes": 2
+    },
+    {
+      "scan": "2026-12-02-uncovered-sim_runs_stack-look-v3_normal_registration_scan",
+      "file": "view_00.jpg",
+      "sha256": "18e385c70f49550b86a2017ed09612825bfc489c4ae709180fa1dc957f3d684d",
+      "blocks4_boxes": 2
+    },
+    {
+      "scan": "2026-12-02-uncovered-sim_runs_stack-look-v3_removed_registration_scan",
+      "file": "view_00.jpg",
+      "sha256": "d25f6d9a5cc90d469ce4d3d3dc716ee66878bf756cf65d85c2dae2968ab7f585",
+      "blocks4_boxes": 2
+    }
+  ]
+}
