@@ -6,16 +6,17 @@
 
 ## 当前状态
 
-| 功能 | 状态 | 实测 |
-|---|---|---|
-| 视觉识别 | 已跑通，板上 NPU | 自训四类模型 mAP@0.5 **0.952**，**12.9 ms/帧** |
-| 任意位置分拣 | 已跑通 | 最好一轮 **4/4**、99 秒，每块中位 **22 秒** |
-| 管理看板与手机端 | 板载网关 + 网页（作业/控制/任务/历史/定时、报警）+ 安卓 App（跳板、双摇杆、任务页） | 网关与跳板 2026-11-18 上板；分步流程与网页任务页只在仿真里整轮跑通，**未上实机** |
-| 兜底机制 | 代码已实现 7 条失败路径 | 待按课程口径量化 |
-| 实体容器 | 桶的图纸与地图 v3 已出，**未切割、未到货** | 设计值，未测量 |
-| 工程基础 | — | **490 项测试**（应用 386 + 仿真/离线 104），开发机全部通过、2 项因需板上环境而跳过（2026-11-20） |
+结题提交版本，2026-12-26。`main` 与集成分支 `dual/host-board` 是同一份代码。
 
-离线评分（15 轮手摆 60 块）：**100% 找到、100% 类别正确**，中心误差中位 0.0 cm、p90 1.04 cm。
+| 功能 | 状态 | 依据 |
+|---|---|---|
+| 视觉识别 | 实机，板上 NPU | 自训四类模型 mAP@0.5 **0.952**，**12.9 ms/帧** |
+| 分拣入桶 | 实机可用，整轮还不稳定 | 旧流水线最好一轮 **4/4**、99 秒；现行分步流程 2026-12-22 单块投放成功，[整轮 4 次均未通过](records/hardware-tests/2026-12-22-board4/README.md) |
+| 多层叠放 | 实机两层；三层为扩展脚本 | 两层见[板4 记录](records/hardware-tests/2026-12-22-board4/README.md)；三层 `stack3` 于 2026-12-23 实机叠成 4 次（见提交 `2e00323` 与演示视频），此后改过避让规则，改后只做过空跑 |
+| 网页 | 网关 + 网页，板上可用 | 作业、手动操作、流程脚本、历史、定时与报警；手动控制经硬件服务的[实机记录](records/hardware-tests/2026-12-23-web-hardware-manual/README.md) |
+| 手势、语音 | 已上板 | [手势现场采样](records/hardware-tests/2026-12-22-gesture-field/README.md)；语音见[硬件实测](docs/current/05-板卡连接与硬件实测.md) |
+| 手机 App | 跳板已上板，双摇杆只做过仿真联调 | [App 说明](app/mobile/android/README.md) |
+| 离线测试 | **698 项**：0 失败、0 错误、8 项跳过 | 2026-12-26，Mac，全新克隆；`app/tests` 567 项 + `dev/tests` 131 项 |
 
 ## 仓库结构
 
@@ -41,11 +42,12 @@
 |---|---|---|---|
 | 看懂整个项目做什么、不做什么、怎么验收 | — | [需求规格](docs/current/10-需求规格.md) | 2026-10-09 需求审查用 |
 | 更精确的物块中心/夹取角（不换模型） | `app/src/vision/roi_pose.py`（已接入定位）；`dev/tasks/grip_solver.py`（离线，未接入） | [ROI 棱边解算与腕部角度审计](docs/current/28-ROI棱边解算与腕部角度审计.md) | 合成/离线验证，实机未测 |
-| 知道接下来该做哪几项 | — | [中期后任务清单](docs/current/37-中期后任务清单.md)（中期前的分工见归档的 [17](docs/archive/stage2-midterm/17-分工与任务量.md)） | 2026-11-20 起 |
+| 看任务完成情况与遗留项 | — | [剩余整理任务与分工](docs/current/55-剩余整理任务与分工.md)（更早的见 [37](docs/current/37-中期后任务清单.md)） | 2026-12-26 |
 | 开发前端或手机端 | `app/src/web/`（网关与网页）、`app/mobile/android/`；`dev/sim/`（仿真后端，三维视图用课程 STL 网格） | [接口文档](docs/current/15-接口文档.md)、[仿真模块](docs/current/16-仿真模块.md)、[32](docs/current/32-操作逻辑简化与分步任务.md)、[34](docs/current/34-仓库结构与应用版本.md) | 仿真联调；网关与跳板已上板 |
 | 做日志页、统计页、导出 | `app/src/tools/log_contract.py`；`app/samples/`（实机与仿真日志样例） | [日志契约](docs/current/18-日志契约.md) | 契约 v1；实机样例 0 处不符 |
 | 遥控机械臂、采样、标定 | `app/src/teleop/`、`app/src/adapters/safe_arm.py` | [遥控与场景标定工作台](docs/archive/stage1-research/08-遥控与场景标定工作台.md) | 实机实测 |
-| 自动分拣一轮 | `app/src/pipeline/run.py`、`app/src/pipeline/loop.py`、`app/src/tasks/` | [探索记录](docs/archive/stage1-research/11-探索记录.md) | 实机实测，累计 18/22 块 |
+| 自动分拣、叠放一轮 | `app/src/flow/`（编排与步骤）、`app/config/flows/*.yaml`（流程脚本） | [流程脚本](docs/current/35-流程脚本与前端整理.md)、[两侧结构和接口](docs/current/54-主机与板卡两侧结构和接口设计.md) | 实机：单块与两层成功，整轮不稳定 |
+| 看旧流水线 | `archive/legacy_pipeline/` | [探索记录](docs/archive/stage1-research/11-探索记录.md) | 已归档；实机累计 18/22 块 |
 | 识别四类物块 | `app/src/vision/blocks_detector.py`；训练与合成 `dev/vision/train_blocks.py`、`synth_blocks.py` | [物块与贴纸类别](docs/current/07-物块与贴纸类别.md)、[资产清单](docs/archive/stage2-midterm/09-资产清单.md) | 实机实测，板上 NPU |
 | 正逆解、相机位姿、地图定位 | `app/src/spatial/` | [硬件实测](docs/current/05-板卡连接与硬件实测.md) 2026-09-25 触点标定与手眼 | 实机实测 |
 | 限位、禁入区、夹爪判定 | `app/config/arm_limits.json`、`app/src/spatial/workspace.py` | [硬件实测](docs/current/05-板卡连接与硬件实测.md) | 实机实测 |
@@ -76,7 +78,7 @@
 
 所以上表前两行现在只在重训、或想用本机另一版模型时才需要从 Release 取。换模型时发新的 Release，**同时**更新入库的副本。
 
-**Windows 一键跑仿真**：克隆后双击 `dev\sim\start_windows.cmd`（要有带 uv 的 Python；没有就 `python -m pip install uv`）。它会修好下面说的 `app\data`、找到装了 uv 的 Python、开两个窗口（仿真控制台 8771、网关 8093），等仿真起来后打开 <http://127.0.0.1:8093/>；关掉两个窗口即停止。首次运行 uv 要下载 opencv / numpy / onnxruntime（约 70 MB）。2026-11-20 在 Windows（Anaconda Python 3.14 + uv 0.13）上从干净克隆跑通，网页上的「夹爪自检」脚本整轮完成。
+**Windows 一键跑仿真**：克隆后双击 `dev\sim\start_windows.cmd`（要有带 uv 的 Python；没有就 `python -m pip install uv`）。它会修好下面说的 `app\data`、找到装了 uv 的 Python、开三个窗口（仿真控制台 8771、仿真硬件服务 8772、网关 8093），等仿真起来后打开 <http://127.0.0.1:8093/>；关掉这些窗口即停止。首次运行 uv 要下载 opencv / numpy / onnxruntime（约 70 MB）。2026-11-20 在 Windows（Anaconda Python 3.14 + uv 0.13）上从干净克隆跑通，网页上的「夹爪自检」脚本整轮完成。
 
 手动处理时注意：`app/data` 在仓库里是指向 `../data` 的符号链接，Windows 默认把它检出成一个写着 `../data` 的小文本文件，网关的日志、流程会话会写不进去。在仓库根目录执行：
 
@@ -119,32 +121,76 @@ unzip -o /tmp/arm-assets/asr_wenet_offline_encoder.zip -d . && unzip -o /tmp/arm
 - **[现行文档总览](docs/current/README.md)** — 现在有效的全部文档，按主题分组
 - **[中期后任务清单](docs/current/37-中期后任务清单.md)**、**[中期后开发指南](docs/current/38-中期后开发指南.md)** — 接下来做什么、怎么上手
 - **[中期汇报](docs/defense/midterm/中期汇报.md)** — 2026-11-20 中期答辩的设计详述与配图
+- **[剩余整理任务与分工](docs/current/55-剩余整理任务与分工.md)** — 每项任务的完成记录、证据与遗留问题
 - **[结题答辩配图](docs/defense/final/README.md)** — 2026-12-25 结题答辩的配图索引、出图脚本，可在文档里复用
 
 ## 快速开始
 
+三种运行方式：离线测试和仿真只要一台电脑，实机要有开发板和机械臂。
+
+### 1. 准备
+
+需要 Git、Python 3.12 和 [uv](https://docs.astral.sh/uv/)（没有就 `python3 -m pip install uv`）。依赖由 uv 在首次运行时下载，约 70 MB。检测模型、物块贴面和机械臂网格已在仓库里，测试和仿真不用另外下载。
+
+`data/` 不入库，克隆后先在仓库根目录建一个空的（`app/data` 是指向它的符号链接）：
+
 ```sh
-uv run --with 'opencv-python<5' --with numpy --with onnxruntime --with pyyaml python -m unittest discover -s app/tests   # 应用 386 项
+mkdir -p data
+```
+
+Windows 上符号链接要另外处理，用下面的一键脚本即可，它会自动修好。
+
+### 2. 离线测试
+
+```sh
+uv run --no-project --python 3.12 --with 'opencv-python<5' --with numpy --with onnxruntime --with pyyaml python app/run_offline_tests.py
+```
+
+约 2 分钟，最后一行应是 `ran=698 fail=0 err=0 skip=8`。跳过的是缺本机模型或录制数据的用例。中途打印的 `ConnectionResetError` 是用例主动断开连接造成的，不算失败。
+
+### 3. 仿真（不需要硬件）
+
+Mac / Linux：
+
+```sh
+DEVICE=1 sh dev/sim/start_local.sh
+```
+
+启动后打开网页 <http://127.0.0.1:8093/>，点「开始」会在仿真里跑一轮分拣；仿真三维视图在 <http://127.0.0.1:8771/sim/>。`DEVICE=1` 会同时启动仿真的硬件服务（:8772），不加它「开始」不可用。停止：
+
+```sh
+sh dev/sim/start_local.sh stop
+```
+
+Windows：双击 `dev\sim\start_windows.cmd`，关掉它开的窗口即停止。
+
+随机摆放的物块有些够不着或离桶太近，规划器会跳过并在日志里写明原因，所以一轮不一定放完全部物块。仿真只说明几何与接口自洽，不代表实机精度。细节见[仿真模块](docs/current/16-仿真模块.md)。
+
+### 4. 实机（Atlas 200I DK A2 + Dofbot）
+
+**任何动作前先读[硬件安全边界](docs/current/05-板卡连接与硬件实测.md)，并人工确认设备周围安全。** 「停止」不是急停。
+
+电脑用网线直连板卡（`root@192.168.137.100`），在仓库根目录部署：
+
+```sh
+app/scripts/deploy.sh
+```
+
+在板上启动硬件服务和网关，再做只读自检：
+
+```sh
+sh /root/arm-app/scripts/board_up.sh flow
 ```
 
 ```sh
-uv run --with 'opencv-python<5' --with numpy --with onnxruntime --with pyyaml python -m unittest discover -s dev/tests   # 仿真与离线 104 项
+python3 /root/arm-app/scripts/board_check.py
 ```
 
-都不需要硬件。下表是 2026-10-11 整理前（当时共 237 项）逐种核对的结果，跳过的类别不变：
+浏览器打开 `http://<板卡 IP>:8090/`，口令在板上的 `/root/arm-app/data/gateway_token`。启动服务不会让机械臂动，点「开始」或运行脚本才会动。
 
-| 环境 | 结果 |
-|---|---|
-| 持有全部 `data/` 的开发机 | 237 项全部通过 |
-| 全新克隆 + 取回 Release 资产（见下文） | 231 项通过，6 项跳过（需要 `data/captures/` 里的实机采集画面） |
-| 全新克隆、没有取回资产 | 通过其余部分，29 项跳过（仿真和贴面相关） |
-| 没有 numpy / OpenCV（直接 `python3 -m unittest`） | 6 个测试文件导入失败，属预期；请用上面的 `uv run` 命令 |
-
-```sh
-python3 app/src/pipeline/run.py --dry-run --scan <扫描目录>   # 用已有扫描重建场景，不动机械臂
-```
-
-实机运行需要连接开发板与机械臂，**任何动作前先阅读[硬件安全边界](docs/current/05-板卡连接与硬件实测.md)并人工确认设备周围安全**。
+- 流程脚本在 `app/config/flows/`：`sort` 分拣入桶、`stack` 叠放、`stack3` 叠三层（要先拿走两个桶）、`dance` 预设动作。
+- 语音和手势要另取两个模型，见[取回模型与贴面](#取回模型与贴面)。
+- 手机跳板、链路检查和常见故障见[启动与链路检测指南](docs/current/36-启动与链路检测指南.md)。
 
 ## 遥控与几何预演
 
@@ -154,26 +200,22 @@ python3 app/src/pipeline/run.py --dry-run --scan <扫描目录>   # 用已有扫
 
 ## 仿真后端（给前端联调）
 
-```sh
-uv run --with 'opencv-python<5' --with numpy --with onnxruntime dev/sim/sim_server.py --map map_a4_v3 --bins bins_acrylic_v1
-```
+启动方式见[快速开始](#3-仿真不需要硬件)。`dev/sim/` 是独立模块：与实机控制台同一套 `/api/*`（同一个 `Controller`），并用 `device_server.py` 提供与板上相同的 `/api/v1`，外加合成的腕部相机画面、可抓放的物块、可更换的地图和垃圾桶。不导入 `Arm_Lib`，不可能驱动实机。
 
-打开 <http://127.0.0.1:8770/sim/>（三维视图要先 `uv run --with numpy python dev/sim/web_meshes.py` 从 `资料/` 的课程 STL 生成网格，否则画规划采样点）。独立模块 `dev/sim/`：与实机控制台同一套 `/api/*`（同一个 `Controller`），外加合成的腕部相机画面、可抓放的物块、可更换的地图和垃圾桶、检测模型与真值的对照，以及列出全部接口的壳子页面。允许跨域，`--lan` 可供手机和局域网访问。不导入 `Arm_Lib`，不可能驱动实机。
-
-[接口、参数来源、未建模的部分和 2026-10-11 的评估结果](docs/current/16-仿真模块.md)。仿真结果不是实机精度。
+[接口、参数来源、未建模的部分和评估结果](docs/current/16-仿真模块.md)。
 
 ## 开发入口
 
 - [文档索引](docs/README.md)
 - 早期资料盘点（2026-09，已归档）：[软硬件资源](docs/archive/stage0-course-inventory/01-软硬件资源.md)、[现有代码与接口](docs/archive/stage0-course-inventory/02-代码与接口.md)、[空间定位与组合任务方案](docs/archive/stage0-course-inventory/03-空间定位与任务组合.md)、[摄像头与机械臂模块审计](docs/archive/stage0-course-inventory/04-摄像头识别与机械臂模块审计.md)
 - [板卡连接与硬件实测](docs/current/05-板卡连接与硬件实测.md)
-- [官方指南与机械臂依赖归档](资料/官方资料/Atlas-200I-DK-A2-机械臂/README.md)
+- 官方指南与机械臂依赖归档：`资料/官方资料/Atlas-200I-DK-A2-机械臂/README.md`（不入库，只在本机）
 - [官方 ROS 2 工程固定源码与导入审计](docs/current/06-官方源码导入审计.md)
 - [全部文件清单](records/inventory/全部资源.csv)
 
 ## 原始资料
 
 - [资料归档导航](README-资料导航.md)
-- [第二阶段离线图文说明](资料/课程说明/第二阶段-机械臂基础控制/index.html)
+- 第二阶段离线图文说明：`资料/课程说明/第二阶段-机械臂基础控制/index.html`（不入库，只在本机）
 
 原始资料保持原样。运行 `python dev/scripts/inventory_resources.py` 可重新生成清单，不执行模型或机械臂动作。不要直接批量执行课程片段或 Notebook：其中包含顶层运动指令。实机限位按指定的第二阶段课程说明执行，测试状态与未通过项见硬件实测文档。
