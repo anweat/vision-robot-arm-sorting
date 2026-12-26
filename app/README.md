@@ -49,7 +49,7 @@ sh scripts/hardware_up.sh
 uv run --with 'opencv-python<5' --with numpy --with onnxruntime --with pyyaml python -m unittest discover -s app/tests
 ```
 
-2026-12-26，Mac，全新克隆（先 `mkdir -p data`）：`app/run_offline_tests.py` 一条命令跑两套，`ran=698 fail=0 err=0 skip=8`（`app/tests` 567、`dev/tests` 131；跳过的是需要板上环境的项）。旧流水线的 81 项测试已随代码归档在仓库 `archive/legacy_pipeline/tests/`，不在默认两套里。
+2026-12-26，Mac，全新克隆（先 `mkdir -p data`）：`app/run_offline_tests.py` 一条命令跑两套，`ran=703 fail=0 err=0 skip=8`（`app/tests` 572、`dev/tests` 131；跳过的是需要板上环境的项）。旧流水线的 81 项测试已随代码归档在仓库 `archive/legacy_pipeline/tests/`，不在默认两套里。
 
 ## 状态（区分仿真与实机）
 

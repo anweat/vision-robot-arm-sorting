@@ -16,7 +16,7 @@
 | 网页 | 网关 + 网页，板上可用 | 作业、手动操作、流程脚本、历史、定时与报警；手动控制经硬件服务的[实机记录](records/hardware-tests/2026-12-23-web-hardware-manual/README.md) |
 | 手势、语音 | 已上板 | [手势现场采样](records/hardware-tests/2026-12-22-gesture-field/README.md)；语音见[硬件实测](docs/current/05-板卡连接与硬件实测.md) |
 | 手机 App | 跳板已上板，双摇杆只做过仿真联调 | [App 说明](app/mobile/android/README.md) |
-| 离线测试 | **698 项**：0 失败、0 错误、8 项跳过 | 2026-12-26，Mac，全新克隆；`app/tests` 567 项 + `dev/tests` 131 项 |
+| 离线测试 | **703 项**：0 失败、0 错误、8 项跳过 | 2026-12-26，Mac，全新克隆；`app/tests` 572 项 + `dev/tests` 131 项 |
 
 ## 仓库结构
 
@@ -148,7 +148,7 @@ Windows 上符号链接要另外处理，用下面的一键脚本即可，它会
 uv run --no-project --python 3.12 --with 'opencv-python<5' --with numpy --with onnxruntime --with pyyaml python app/run_offline_tests.py
 ```
 
-约 2 分钟，最后一行应是 `ran=698 fail=0 err=0 skip=8`。跳过的是缺本机模型或录制数据的用例。中途打印的 `ConnectionResetError` 是用例主动断开连接造成的，不算失败。
+约 2 分钟，最后一行应是 `ran=703 fail=0 err=0 skip=8`。跳过的是缺本机模型或录制数据的用例。中途打印的 `ConnectionResetError` 是用例主动断开连接造成的，不算失败。
 
 ### 3. 仿真（不需要硬件）
 
