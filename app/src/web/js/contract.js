@@ -42,7 +42,7 @@ export const GRIPPER = { open: 30, openWide: 11, grip: 133, holdingBelow: 131, h
 
 export const NAMED_POSES = {
   upright: [90, 90, 90, 90, null, null],
-  observe: [90, 125, 5, 5, null, null],
+  observe: [90, 105, 5, 5, null, null],
 };
 
 // 事件表：与 log_contract.EVENTS 对应。record 非空的事件各产生一条逐块记录。

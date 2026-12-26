@@ -223,6 +223,13 @@ class Runner:
                 self._each_blocks(blocks, a, path)
             except stack_order.StackBlocked as exc:
                 raise StopFlow(str(exc)) from exc
+        elif a.get("order") == "stack_auto":
+            from flow import stack_auto
+            scan = next((s for s in self.script["steps"] if s.get("step") == "scan"), None)
+            rescan = (lambda: self.step(dict(step="scan", **{"with": scan.get("with") or {}}), False, path + ".rescan").result) \
+                if scan else (lambda: "none")
+            levels = int((a["do"][0].get("with") or {}).get("levels", SP.TOWER_LEVELS))
+            self._each_blocks(stack_auto.blocks(self.ctx, levels, rescan), a, path)
         else:
             self._each_blocks(SP.order_blocks(self.ctx.scene, a.get("order", "reach")), a, path)
         self.ctx.block = None

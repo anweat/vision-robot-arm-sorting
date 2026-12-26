@@ -1,0 +1,80 @@
+validated 11 [126.0, 126.0]
+validated 11 [112.0, 112.0]
+validated 10 [100.0, 100.0]
+{"t": 1797975532.2012572, "event": "step", "session": "board4-full-run4-2136", "step": "flow", "state": "started", "summary": "完整分拣（分步编排，试验）", "path": ""}
+1797975532.2103171 scan
+{"t": 1797975532.2108972, "event": "step", "session": "board4-full-run4-2136", "step": "scan", "state": "started", "path": "steps[0]"}
+guard [{'view': 0, 'name': 'high_j1_100', 'pose': [100, 125, 0, 0, 92], 'ok': True, 'path': 'direct', 'note': '', 'platform_cm': 1.64}, {'view': 1, 'name': 'high_j1_70', 'pose': [70, 125, 0, 0, 92], 'ok': True, 'path': 'direct', 'note': '', 'platform_cm': 1.64}, {'view': 2, 'name': 'mid_j1_110', 'pose': [110, 105, 15, 0, 92], 'ok': True, 'path': 'direct', 'note': '', 'platform_cm': 3.18}, {'view': 3, 'name': 'high_j1_80', 'pose': [80, 120, 0, 0, 92], 'ok': True, 'path': 'direct', 'note': '', 'platform_cm': 1.04}, {'view': 4, 'name': 'side_j1_65', 'pose': [65, 95, 25, 0, 92], 'ok': True, 'path': 'direct', 'note': '', 'platform_cm': 3.72}, {'view': 5, 'name': 'near_j1_90', 'pose': [90, 105, 5, 0, 92], 'ok': True, 'path': 'around', 'note': '', 'platform_cm': 0.68}]
+{"t": 1797975535.6272569, "event": "scan_view", "run": "data/flow/board4-full-run4-2136/scan_01/scan", "view": 0, "pose": [99, 125, 0, 1, 92, 29], "name": "high_j1_100", "detections": [["other", 0.973], ["kitchen", 0.944], ["hazardous", 0.936], ["recyclable", 0.495]]}
+{"t": 1797975539.452959, "event": "scan_view", "run": "data/flow/board4-full-run4-2136/scan_01/scan", "view": 1, "pose": [70, 125, 0, 1, 92, 29], "name": "high_j1_70", "detections": [["other", 0.956], ["kitchen", 0.942]]}
+{"t": 1797975543.8612726, "event": "scan_view", "run": "data/flow/board4-full-run4-2136/scan_01/scan", "view": 2, "pose": [109, 105, 14, 1, 92, 29], "name": "mid_j1_110", "detections": [["hazardous", 0.945], ["recyclable", 0.87], ["other", 0.728]]}
+{"t": 1797975547.7570884, "event": "scan_view", "run": "data/flow/board4-full-run4-2136/scan_01/scan", "view": 3, "pose": [80, 120, 0, 1, 92, 29], "name": "high_j1_80", "detections": [["other", 0.959], ["kitchen", 0.949], ["hazardous", 0.911], ["recyclable", 0.351]]}
+{"t": 1797975551.586252, "event": "scan_view", "run": "data/flow/board4-full-run4-2136/scan_01/scan", "view": 4, "pose": [65, 95, 24, 1, 92, 29], "name": "side_j1_65", "detections": [["other", 0.893], ["recyclable", 0.666], ["other", 0.471]]}
+{"t": 1797975559.3866842, "event": "scan_view", "run": "data/flow/board4-full-run4-2136/scan_01/scan", "view": 5, "pose": [89, 105, 4, 1, 92, 29], "name": "near_j1_90", "detections": [["other", 0.966], ["hazardous", 0.908], ["kitchen", 0.78], ["recyclable", 0.697], ["recyclable", 0.531]]}
+{"t": 1797975568.5179021, "event": "step", "session": "board4-full-run4-2136", "step": "scan", "state": "done", "result": "done", "summary": "找到 3 块、2 个桶；3 处只被不到 3 个视角看到、无贴纸，按扫描噪声去掉（b4,b5,b6）", "path": "steps[0]"}
+1797975568.5181396 plan
+{"t": 1797975568.5185149, "event": "step", "session": "board4-full-run4-2136", "step": "plan", "state": "started", "block": "b1", "path": "steps[1].do[0]"}
+{"t": 1797975582.7915847, "event": "step", "session": "board4-full-run4-2136", "step": "plan", "state": "done", "result": "ok", "summary": "11 步，去 bin3（抓取贴边；放置贴边）", "block": "b1", "path": "steps[1].do[0]"}
+1797975582.7917027 grasp
+validated 11 [126.0, 126.0]
+{"t": 1797975582.8019755, "event": "step", "session": "board4-full-run4-2136", "step": "grasp", "state": "started", "block": "b1", "path": "steps[1].do[1]"}
+{"t": 1797975593.340044, "event": "step", "session": "board4-full-run4-2136", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b1", "path": "steps[1].do[1]"}
+1797975593.3401675 check
+{"t": 1797975593.3405886, "event": "step", "session": "board4-full-run4-2136", "step": "check", "state": "started", "block": "b1", "path": "steps[1].do[2]"}
+{"t": 1797975593.3437822, "event": "step", "session": "board4-full-run4-2136", "step": "check", "state": "failed", "result": "empty", "summary": "空爪（读回 132.0°）", "block": "b1", "path": "steps[1].do[2]"}
+{"t": 1797975593.3442729, "event": "step", "session": "board4-full-run4-2136", "step": "retry", "state": "started", "summary": "第 1/2 次重试", "path": "steps[1].do[2].on_result.default[0]", "block": "b1"}
+1797975593.344373 back_off
+{"t": 1797975593.344747, "event": "step", "session": "board4-full-run4-2136", "step": "back_off", "state": "started", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[0]"}
+{"t": 1797975598.755139, "event": "step", "session": "board4-full-run4-2136", "step": "back_off", "state": "done", "result": "done", "summary": "已张爪退回观察位", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[0]"}
+1797975598.7552598 scan
+{"t": 1797975598.7556775, "event": "step", "session": "board4-full-run4-2136", "step": "scan", "state": "started", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[1]"}
+guard [{'view': 0, 'name': 'high_j1_100', 'pose': [100, 125, 0, 0, 92], 'ok': True, 'path': 'direct', 'note': '', 'platform_cm': 1.64}, {'view': 1, 'name': 'high_j1_70', 'pose': [70, 125, 0, 0, 92], 'ok': True, 'path': 'direct', 'note': '', 'platform_cm': 1.64}, {'view': 2, 'name': 'mid_j1_110', 'pose': [110, 105, 15, 0, 92], 'ok': True, 'path': 'direct', 'note': '', 'platform_cm': 3.18}, {'view': 3, 'name': 'high_j1_80', 'pose': [80, 120, 0, 0, 92], 'ok': True, 'path': 'direct', 'note': '', 'platform_cm': 1.04}, {'view': 4, 'name': 'side_j1_65', 'pose': [65, 95, 25, 0, 92], 'ok': True, 'path': 'direct', 'note': '', 'platform_cm': 3.72}, {'view': 5, 'name': 'near_j1_90', 'pose': [90, 105, 5, 0, 92], 'ok': True, 'path': 'around', 'note': '', 'platform_cm': 0.68}]
+{"t": 1797975602.2843702, "event": "scan_view", "run": "data/flow/board4-full-run4-2136/scan_02/scan", "view": 0, "pose": [99, 125, 0, 1, 92, 29], "name": "high_j1_100", "detections": [["other", 0.949], ["kitchen", 0.941], ["hazardous", 0.934], ["recyclable", 0.773], ["other", 0.433]]}
+{"t": 1797975606.1086144, "event": "scan_view", "run": "data/flow/board4-full-run4-2136/scan_02/scan", "view": 1, "pose": [70, 125, 0, 1, 92, 29], "name": "high_j1_70", "detections": [["kitchen", 0.941], ["other", 0.938]]}
+{"t": 1797975610.5864468, "event": "scan_view", "run": "data/flow/board4-full-run4-2136/scan_02/scan", "view": 2, "pose": [109, 105, 14, 1, 92, 29], "name": "mid_j1_110", "detections": [["hazardous", 0.953], ["recyclable", 0.823], ["other", 0.795], ["recyclable", 0.26]]}
+{"t": 1797975614.433748, "event": "scan_view", "run": "data/flow/board4-full-run4-2136/scan_02/scan", "view": 3, "pose": [80, 120, 0, 1, 92, 29], "name": "high_j1_80", "detections": [["other", 0.965], ["kitchen", 0.924], ["hazardous", 0.919], ["other", 0.727], ["recyclable", 0.652], ["recyclable", 0.266]]}
+{"t": 1797975618.282052, "event": "scan_view", "run": "data/flow/board4-full-run4-2136/scan_02/scan", "view": 4, "pose": [65, 95, 24, 1, 92, 29], "name": "side_j1_65", "detections": [["hazardous", 0.724], ["recyclable", 0.567], ["other", 0.513], ["recyclable", 0.306]]}
+{"t": 1797975626.0817842, "event": "scan_view", "run": "data/flow/board4-full-run4-2136/scan_02/scan", "view": 5, "pose": [89, 105, 4, 1, 92, 29], "name": "near_j1_90", "detections": [["other", 0.947], ["hazardous", 0.918], ["kitchen", 0.898]]}
+{"t": 1797975635.119291, "event": "blocks_archived", "to": "blocks.1"}
+{"t": 1797975635.306507, "event": "step", "session": "board4-full-run4-2136", "step": "scan", "state": "done", "result": "done", "summary": "找到 7 块、2 个桶", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[1]"}
+1797975635.3066254 relocate
+{"t": 1797975635.3069766, "event": "step", "session": "board4-full-run4-2136", "step": "relocate", "state": "started", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[2]"}
+{"t": 1797975635.3075705, "event": "step", "session": "board4-full-run4-2136", "step": "relocate", "state": "done", "result": "found", "summary": "b1 偏移 1.4 cm", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[2]"}
+1797975635.3076947 plan
+{"t": 1797975635.3080323, "event": "step", "session": "board4-full-run4-2136", "step": "plan", "state": "started", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[3]"}
+{"t": 1797975656.2888348, "event": "step", "session": "board4-full-run4-2136", "step": "plan", "state": "failed", "result": "rejected", "summary": "解算不通过：[full] grasp 0 (pitch 162 J5 179.5): place: [full] 0.0 cm up: pitch 162 J5 179.5: the fingers cannot open there without touching something (down to 38 mm)；[touching] grasp 0 (pitch 162 J5 179.5): place: [touching] 0.0 cm up: pitch 162 J5 179.5: no pose above the release (rises [0.052, 0.062, 0.072])", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[3]"}
+{"t": 1797975656.2893279, "event": "pipeline_skip", "cube": [2.2, 11.4], "category": "other", "reason": "解算不通过：[full] grasp 0 (pitch 162 J5 179.5): place: [full] 0.0 cm up: pitch 162 J5 179.5: the fingers cannot open there without touching something (down to 38 mm)；[touching] grasp 0 (pitch 162 J5 179.5): place: [touching] 0.0 cm up: pitch 162 J5 179.5: no pose above the release (rises [0.052, 0.062, 0.072])"}
+1797975656.2895088 plan
+{"t": 1797975656.2898629, "event": "step", "session": "board4-full-run4-2136", "step": "plan", "state": "started", "block": "b2", "path": "steps[1].do[0]"}
+{"t": 1797975664.369351, "event": "step", "session": "board4-full-run4-2136", "step": "plan", "state": "done", "result": "ok", "summary": "10 步，去 bin3（抓取贴边；放置贴边；爪面未对正 16.2°，靠合爪扳正）", "block": "b2", "path": "steps[1].do[0]"}
+1797975664.3694656 grasp
+validated 10 [92.0, 92.0]
+{"t": 1797975664.38149, "event": "step", "session": "board4-full-run4-2136", "step": "grasp", "state": "started", "block": "b2", "path": "steps[1].do[1]"}
+{"t": 1797975676.061088, "event": "step", "session": "board4-full-run4-2136", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b2", "path": "steps[1].do[1]"}
+1797975676.0612113 check
+{"t": 1797975676.061571, "event": "step", "session": "board4-full-run4-2136", "step": "check", "state": "started", "block": "b2", "path": "steps[1].do[2]"}
+{"t": 1797975676.064906, "event": "step", "session": "board4-full-run4-2136", "step": "check", "state": "failed", "result": "empty", "summary": "空爪（读回 132.0°）", "block": "b2", "path": "steps[1].do[2]"}
+{"t": 1797975676.0653622, "event": "step", "session": "board4-full-run4-2136", "step": "retry", "state": "started", "summary": "第 1/2 次重试", "path": "steps[1].do[2].on_result.default[0]", "block": "b2"}
+1797975676.0654626 back_off
+{"t": 1797975676.065798, "event": "step", "session": "board4-full-run4-2136", "step": "back_off", "state": "started", "block": "b2", "path": "steps[1].do[2].on_result.default[0].retry.do[0]"}
+{"t": 1797975682.610855, "event": "step", "session": "board4-full-run4-2136", "step": "back_off", "state": "done", "result": "done", "summary": "已张爪退回观察位", "block": "b2", "path": "steps[1].do[2].on_result.default[0].retry.do[0]"}
+1797975682.610979 scan
+{"t": 1797975682.6113963, "event": "step", "session": "board4-full-run4-2136", "step": "scan", "state": "started", "block": "b2", "path": "steps[1].do[2].on_result.default[0].retry.do[1]"}
+guard [{'view': 0, 'name': 'high_j1_100', 'pose': [100, 125, 0, 0, 92], 'ok': True, 'path': 'direct', 'note': '', 'platform_cm': 1.64}, {'view': 1, 'name': 'high_j1_70', 'pose': [70, 125, 0, 0, 92], 'ok': True, 'path': 'direct', 'note': '', 'platform_cm': 1.64}, {'view': 2, 'name': 'mid_j1_110', 'pose': [110, 105, 15, 0, 92], 'ok': True, 'path': 'direct', 'note': '', 'platform_cm': 3.18}, {'view': 3, 'name': 'high_j1_80', 'pose': [80, 120, 0, 0, 92], 'ok': True, 'path': 'direct', 'note': '', 'platform_cm': 1.04}, {'view': 4, 'name': 'side_j1_65', 'pose': [65, 95, 25, 0, 92], 'ok': True, 'path': 'direct', 'note': '', 'platform_cm': 3.72}, {'view': 5, 'name': 'near_j1_90', 'pose': [90, 105, 5, 0, 92], 'ok': True, 'path': 'around', 'note': '', 'platform_cm': 0.68}]
+{"t": 1797975686.1324089, "event": "scan_view", "run": "data/flow/board4-full-run4-2136/scan_03/scan", "view": 0, "pose": [99, 125, 0, 1, 92, 29], "name": "high_j1_100", "detections": [["other", 0.958], ["hazardous", 0.931], ["recyclable", 0.734], ["kitchen", 0.711]]}
+{"t": 1797975689.952561, "event": "scan_view", "run": "data/flow/board4-full-run4-2136/scan_03/scan", "view": 1, "pose": [70, 125, 0, 1, 92, 29], "name": "high_j1_70", "detections": [["other", 0.936], ["kitchen", 0.934]]}
+{"t": 1797975694.4107888, "event": "scan_view", "run": "data/flow/board4-full-run4-2136/scan_03/scan", "view": 2, "pose": [109, 105, 14, 1, 92, 29], "name": "mid_j1_110", "detections": [["hazardous", 0.926], ["recyclable", 0.752], ["other", 0.717]]}
+{"t": 1797975698.2459216, "event": "scan_view", "run": "data/flow/board4-full-run4-2136/scan_03/scan", "view": 3, "pose": [80, 120, 0, 1, 92, 29], "name": "high_j1_80", "detections": [["other", 0.965], ["hazardous", 0.927], ["recyclable", 0.88], ["recyclable", 0.632], ["other", 0.442]]}
+{"t": 1797975702.113078, "event": "scan_view", "run": "data/flow/board4-full-run4-2136/scan_03/scan", "view": 4, "pose": [65, 95, 24, 1, 92, 29], "name": "side_j1_65", "detections": [["hazardous", 0.682], ["recyclable", 0.641], ["recyclable", 0.485]]}
+{"t": 1797975709.9054627, "event": "scan_view", "run": "data/flow/board4-full-run4-2136/scan_03/scan", "view": 5, "pose": [89, 105, 4, 1, 92, 29], "name": "near_j1_90", "detections": [["other", 0.953], ["hazardous", 0.939], ["hazardous", 0.727], ["kitchen", 0.26]]}
+{"t": 1797975718.7298243, "event": "blocks_archived", "to": "blocks.2"}
+{"t": 1797975718.9133222, "event": "step", "session": "board4-full-run4-2136", "step": "scan", "state": "done", "result": "done", "summary": "找到 6 块、2 个桶", "block": "b2", "path": "steps[1].do[2].on_result.default[0].retry.do[1]"}
+1797975718.9134433 relocate
+{"t": 1797975718.9137995, "event": "step", "session": "board4-full-run4-2136", "step": "relocate", "state": "started", "block": "b2", "path": "steps[1].do[2].on_result.default[0].retry.do[2]"}
+{"t": 1797975718.9143763, "event": "step", "session": "board4-full-run4-2136", "step": "relocate", "state": "done", "result": "found", "summary": "b2 偏移 0.3 cm", "block": "b2", "path": "steps[1].do[2].on_result.default[0].retry.do[2]"}
+1797975718.914475 plan
+{"t": 1797975718.9148037, "event": "step", "session": "board4-full-run4-2136", "step": "plan", "state": "started", "block": "b2", "path": "steps[1].do[2].on_result.default[0].retry.do[3]"}
+{"t": 1797975733.5967963, "event": "step", "session": "board4-full-run4-2136", "step": "plan", "state": "done", "result": "ok", "summary": "11 步，去 bin3", "block": "b2", "path": "steps[1].do[2].on_result.default[0].retry.do[3]"}
+1797975733.5969183 grasp
+{"t": 1797975733.5991924, "event": "stopped", "reason": "RuntimeError: unverified J5 263.0"}
+{"t": 1797975733.5997992, "event": "step", "session": "board4-full-run4-2136", "step": "flow", "state": "failed", "path": "", "summary": "RuntimeError: unverified J5 263.0"}

@@ -1,0 +1,11 @@
+=== state ===
+{"t": 1797965325.1755967, "readback_deg": [89, 47, 39, 33, 98, 127], "observed_at": 1797965324.9122193, "command_deg": [89, 47, 39, 33, 98, 128], "moving": false, "run": null, "lease": null, "grip": {"action": "grip", "command": 133, "readback": 128, "at": 1797965307.0646298, "holding": true, "result": "holding"}, "error": "遇到阻力或偏差，已停在当前读回位置：servo 6: expected 133, read 128"}
+=== precise ===
+{"pose": [89, 47, 39, 33, 98, 127], "precise": [89.18, 46.31, 38.7, 32.48, 98.24, 127.96], "raw": true, "t": 1797965325.4927719}
+=== last execution events ===
+bash: line 5: ./venv312/bin/python: No such file or directory
+=== recent hardware events ===
+{"t": 1797965315.7265418, "event": "command", "mode": "hardware", "config_sha256": "2b363e65b7fddeef5492b4990bd724507810e214f6f9844d7ef7403160885aab", "speed": 20.0, "current": [89, 47, 39, 33, 98, 129], "target": [89, 48, 39, 33, 98, 133], "margin_cm": 95.5625394637114, "kind": "trajectory"}
+{"t": 1797965316.473866, "event": "readback", "mode": "hardware", "config_sha256": "2b363e65b7fddeef5492b4990bd724507810e214f6f9844d7ef7403160885aab", "speed": 20.0, "target": [89, 48, 39, 33, 98, 133], "observed": [89, 47, 39, 33, 98, 128], "problems": ["servo 6: expected 133, read 128"], "kind": "trajectory", "timing": {"index": 0, "speed_deg_s": 20.0, "send_s": 0.0018295620000117196, "wait_s": 0.6006292280001162, "readback_s": 0.14425372899995637, "segment_ms": 400, "settle_ms": 200, "waypoint": 0}, "passing": false}
+{"t": 1797965316.4761336, "event": "hold_at_readback", "mode": "hardware", "config_sha256": "2b363e65b7fddeef5492b4990bd724507810e214f6f9844d7ef7403160885aab", "speed": 20.0, "hold": [89, 47, 39, 33, 98, 128]}
+{"t": 1797965316.4764118, "event": "fault", "mode": "hardware", "config_sha256": "2b363e65b7fddeef5492b4990bd724507810e214f6f9844d7ef7403160885aab", "speed": 20.0, "error": "遇到阻力或偏差，已停在当前读回位置：servo 6: expected 133, read 128", "motion_timing": {"clock": "controller perf_counter", "time_scale": 1.0, "segments": [{"index": 0, "speed_deg_s": 20.0, "send_s": 0.0018295620000117196, "wait_s": 0.6006292280001162, "readback_s": 0.14425372899995637, "segment_ms": 400, "settle_ms": 200, "waypoint": 0}]}}

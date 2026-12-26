@@ -1,0 +1,5 @@
+{"t": 1797973186.238, "event": "scan", "scan_dir": "/root/arm-app/data/flow/board4-full-run3-205217/scan_05/scan", "views": 8, "refine_views": 0, "observe": "field", "bin_views": false}
+{"t": 1797973193.913, "event": "locate", "scan_dir": "/root/arm-app/data/flow/board4-full-run3-205217/scan_05/scan", "blocks": 7, "bins": 2, "placed_by": "scan registration"}
+{"t": 1797973193.913, "event": "phase_timing", "phase": "locate", "seconds": 7.674606, "ok": true, "session": "/root/arm-app/data/flow/board4-full-run3-205217/scan_05", "details": {}}
+{"t": 1797973194.1, "event": "map", "objects": 9, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1797973194.1, "event": "phase_timing", "phase": "map", "seconds": 0.18513, "ok": true, "session": "/root/arm-app/data/flow/board4-full-run3-205217/scan_05", "details": {}}

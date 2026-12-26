@@ -1,0 +1,27 @@
+state={"t": 1797972630.5837505, "readback_deg": [117, 105, 5, 1, 92, 110], "observed_at": 1797972630.475275, "command_deg": [118, 106, 5, 0, 92, 110], "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+map_rc=0
+=== plan b2 -> bin3 ===
+plan_rc=0
+ok True
+pick True j5 120.0 j5_verified True
+place True j5 120.0 j5_verified True
+transit True j5 None j5_verified True
+reasons []
+=== plan b3 -> bin2 ===
+plan_rc=0
+ok True
+pick True j5 106.5 j5_verified True
+place True j5 106.5 j5_verified True
+transit True j5 None j5_verified True
+reasons []
+=== plan b1 -> bin3 ===
+plan_rc=0
+ok True
+pick True j5 133.0 j5_verified True
+place True j5 133.0 j5_verified True
+transit True j5 None j5_verified True
+reasons []
+stopped
+stop_rc=0
+no service ports
+2026-12-22T20:51:11+00:00

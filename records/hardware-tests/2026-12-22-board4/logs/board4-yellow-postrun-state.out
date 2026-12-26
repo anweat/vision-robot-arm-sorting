@@ -1,0 +1,57 @@
+=== dirs ===
+/root/arm-app/data/flow/board4-full-run3-205217
+/root/arm-app/data/flow/board4-full-run3-205217/blocks.1
+/root/arm-app/data/flow/board4-full-run3-205217/blocks.1/b1
+/root/arm-app/data/flow/board4-full-run3-205217/blocks.2
+/root/arm-app/data/flow/board4-full-run3-205217/blocks.2/b1
+/root/arm-app/data/flow/board4-full-run3-205217/blocks.2/b2
+/root/arm-app/data/flow/board4-full-run3-205217/blocks.3
+/root/arm-app/data/flow/board4-full-run3-205217/blocks.3/b2
+/root/arm-app/data/flow/board4-full-run3-205217/blocks.4
+/root/arm-app/data/flow/board4-full-run3-205217/blocks.4/b2
+/root/arm-app/data/flow/board4-full-run3-205217/blocks.4/b3
+/root/arm-app/data/flow/board4-full-run3-205217/scan_01
+/root/arm-app/data/flow/board4-full-run3-205217/scan_01/scan
+/root/arm-app/data/flow/board4-full-run3-205217/scan_02
+/root/arm-app/data/flow/board4-full-run3-205217/scan_02/scan
+/root/arm-app/data/flow/board4-full-run3-205217/scan_03
+/root/arm-app/data/flow/board4-full-run3-205217/scan_03/scan
+/root/arm-app/data/flow/board4-full-run3-205217/scan_04
+/root/arm-app/data/flow/board4-full-run3-205217/scan_04/scan
+/root/arm-app/data/flow/board4-full-run3-205217/scan_05
+/root/arm-app/data/flow/board4-full-run3-205217/scan_05/scan
+=== flow events around b1 ===
+{"t": 1797972738.458, "event": "step", "session": "board4-full-run3-205217", "step": "scan", "state": "started", "path": "steps[0]"}
+{"t": 1797972792.316, "event": "step", "session": "board4-full-run3-205217", "step": "scan", "state": "done", "result": "done", "summary": "找到 3 块、2 个桶；4 处只被不到 3 个视角看到、无贴纸，按扫描噪声去掉（b4,b5,b6,b7）", "path": "steps[0]"}
+{"t": 1797972792.316, "event": "step", "session": "board4-full-run3-205217", "step": "plan", "state": "started", "block": "b1", "path": "steps[1].do[0]"}
+{"t": 1797972801.263, "event": "step", "session": "board4-full-run3-205217", "step": "plan", "state": "done", "result": "ok", "summary": "11 步，去 bin3", "block": "b1", "path": "steps[1].do[0]"}
+{"t": 1797972801.263, "event": "step", "session": "board4-full-run3-205217", "step": "grasp", "state": "started", "block": "b1", "path": "steps[1].do[1]"}
+{"t": 1797972812.592, "event": "step", "session": "board4-full-run3-205217", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b1", "path": "steps[1].do[1]"}
+{"t": 1797972812.592, "event": "step", "session": "board4-full-run3-205217", "step": "check", "state": "started", "block": "b1", "path": "steps[1].do[2]"}
+{"t": 1797972812.595, "event": "step", "session": "board4-full-run3-205217", "step": "check", "state": "failed", "result": "empty", "summary": "空爪（读回 132.0°）", "block": "b1", "path": "steps[1].do[2]"}
+{"t": 1797972812.596, "event": "step", "session": "board4-full-run3-205217", "step": "retry", "state": "started", "summary": "第 1/2 次重试", "path": "steps[1].do[2].on_result.default[0]", "block": "b1"}
+{"t": 1797972812.596, "event": "step", "session": "board4-full-run3-205217", "step": "back_off", "state": "started", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[0]"}
+{"t": 1797972818.011, "event": "step", "session": "board4-full-run3-205217", "step": "back_off", "state": "done", "result": "done", "summary": "已张爪退回观察位", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[0]"}
+{"t": 1797972818.011, "event": "step", "session": "board4-full-run3-205217", "step": "scan", "state": "started", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[1]"}
+{"t": 1797972875.42, "event": "step", "session": "board4-full-run3-205217", "step": "scan", "state": "done", "result": "done", "summary": "找到 7 块、2 个桶", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[1]"}
+{"t": 1797972875.421, "event": "step", "session": "board4-full-run3-205217", "step": "relocate", "state": "started", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[2]"}
+{"t": 1797972875.421, "event": "step", "session": "board4-full-run3-205217", "step": "relocate", "state": "done", "result": "found", "summary": "b1 偏移 2.2 cm", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[2]"}
+{"t": 1797972875.422, "event": "step", "session": "board4-full-run3-205217", "step": "plan", "state": "started", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[3]"}
+{"t": 1797972888.575, "event": "step", "session": "board4-full-run3-205217", "step": "plan", "state": "done", "result": "ok", "summary": "11 步，去 bin3（抓取贴边；放置贴边）", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[3]"}
+{"t": 1797972888.576, "event": "step", "session": "board4-full-run3-205217", "step": "grasp", "state": "started", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[4]"}
+{"t": 1797972889.043, "event": "step", "session": "board4-full-run3-205217", "step": "grasp", "state": "failed", "result": "failed", "summary": "RemoteError: [limit] 计划被拒绝，未发送任何指令：servo 5: target 177 outside course limit [90.0, 175.0]", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[4]"}
+{"t": 1797972889.043, "event": "step", "session": "board4-full-run3-205217", "step": "retry", "state": "started", "summary": "第 2/2 次重试", "path": "steps[1].do[2].on_result.default[0]", "block": "b1"}
+{"t": 1797972889.043, "event": "step", "session": "board4-full-run3-205217", "step": "back_off", "state": "started", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[0]"}
+{"t": 1797972890.373, "event": "step", "session": "board4-full-run3-205217", "step": "back_off", "state": "failed", "result": "failed", "summary": "退回失败：[limit] 计划被拒绝，未发送任何指令：servo 5: target 177 outside course limit [90.0, 175.0]", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.do[0]"}
+{"t": 1797972890.373, "event": "step", "session": "board4-full-run3-205217", "step": "back_off", "state": "started", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.else[0]"}
+{"t": 1797972891.704, "event": "step", "session": "board4-full-run3-205217", "step": "back_off", "state": "failed", "result": "failed", "summary": "退回失败：[limit] 计划被拒绝，未发送任何指令：servo 5: target 177 outside course limit [90.0, 175.0]", "block": "b1", "path": "steps[1].do[2].on_result.default[0].retry.else[0]"}
+{"t": 1797972891.705, "event": "alarm", "kind": "back_off_failed", "summary": "退回失败：[limit] 计划被拒绝，未发送任何指令：servo 5: target 177 outside course limit [90.0, 175.0]", "block": "b1", "needs_ack": true}
+{"t": 1797972921.898, "event": "step", "session": "board4-full-run3-205217", "step": "scan", "state": "started", "block": "b2", "path": "steps[1].do[2].on_result.default[0].retry.do[1]"}
+{"t": 1797972980.36, "event": "step", "session": "board4-full-run3-205217", "step": "scan", "state": "done", "result": "done", "summary": "找到 6 块、2 个桶", "block": "b2", "path": "steps[1].do[2].on_result.default[0].retry.do[1]"}
+{"t": 1797973012.061, "event": "step", "session": "board4-full-run3-205217", "step": "scan", "state": "started", "block": "b2", "path": "steps[1].do[2].on_result.default[0].retry.do[1]"}
+{"t": 1797973069.179, "event": "step", "session": "board4-full-run3-205217", "step": "scan", "state": "done", "result": "done", "summary": "找到 7 块、2 个桶", "block": "b2", "path": "steps[1].do[2].on_result.default[0].retry.do[1]"}
+{"t": 1797973153.06, "event": "step", "session": "board4-full-run3-205217", "step": "scan", "state": "started", "path": "steps[2]"}
+{"t": 1797973194.102, "event": "step", "session": "board4-full-run3-205217", "step": "scan", "state": "done", "result": "done", "summary": "找到 5 块、2 个桶", "path": "steps[2]"}
+{"t": 1797973194.102, "event": "step", "session": "board4-full-run3-205217", "step": "verify", "state": "started", "path": "steps[3]"}
+{"t": 1797973194.103, "event": "step", "session": "board4-full-run3-205217", "step": "verify", "state": "failed", "result": "mismatch", "summary": "仍在桌上：b3；被碰动或不见：b1；桌上 3 → 5 块（放走 2，跳过 0，预期 1）", "path": "steps[3]"}
+=== b1 located objects ===

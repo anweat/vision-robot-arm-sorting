@@ -141,7 +141,8 @@ CAPABILITIES: dict[str, dict] = {
     "joints": dict(
         group="motion", label="到关节角", moves=True, block=False, status="ready",
         help="六轴绝对角度（null 表示该轴不动），控制台整条路径先检查再按速度分段走；舞蹈等预设动作就是一串这个",
-        params=dict(pose=P("pose", "关节角", None, required=True, help="[J1, J2, J3, J4, J5, J6]，度；null 不动")),
+        params=dict(pose=P("pose", "关节角", None, required=True, help="[J1, J2, J3, J4, J5, J6]，度；null 不动"),
+                    direct=P("bool", "途中不回读", False, help="连着走，只在到位时回读一次；中途碰到东西要到位时才发现")),
         results=["done", "failed"], success=["done"]),
     "gripper": dict(
         group="motion", label="夹爪", moves=True, block=False, status="ready",
@@ -156,8 +157,7 @@ CAPABILITIES: dict[str, dict] = {
     # ---- interaction -----------------------------------------------------------------------------------
     "wait_gesture": dict(
         group="interact", label="等手势", moves=False, block=False, status="ready",
-        help="等识别端报来指定手势（连续帧、阈值、冷却由网关的 intents 判）；识别端是 src/interact/bridge.py "
-             "（板上 hrnet.om，网页「手动操作」里可开关），也可在调试面板代发。没人比划就到点给 timeout",
+        help="仅在静止的 gesture_view 平视位，通过硬件服务连续确认新帧。不会自动移臂或执行映射指令。超时不放行",
         params=dict(label=P("enum", "手势", "ok", enum=["ok", "palm", "fist", "like"], required=True),
                     timeout_s=P("num", "超时", 60, min=1, max=3600, unit="s")),
         results=["matched", "timeout", "failed"], success=["matched"]),
@@ -205,7 +205,8 @@ CAPABILITIES: dict[str, dict] = {
 CONTROL = {
     "step": dict(keys=["step", "with", "on_result", "note"], label="执行一项能力"),
     "for_each": dict(keys=["for_each", "order", "do", "note"], label="对每一块",
-                       help="对扫描到的每一块依次执行 do；order：reach 由近及远 / scene 按扫描顺序 / stack_plan 离线候选：重排完整可行规划，受阻时最多中转两次塔顶，中转后恢复两层即收尾（需 plan/grasp/check/place 叠塔循环，未实机验证）"),
+                       help="对扫描到的每一块依次执行 do；order：reach 由近及远 / scene 按扫描顺序 / stack_plan 离线候选：重排完整可行规划，受阻时最多中转两次塔顶，中转后恢复两层即收尾（需 plan/grasp/check/place 叠塔循环，未实机验证）"
+                            " / stack_auto 扩展：自动选塔底和顺序，挑最容易夹住的抓法；还没叠起来时抓空会重扫重选，最多 2 次（2026-12-23 实机叠成 4 次）"),
     "retry": dict(keys=["retry", "note"], label="重试",
                   help="retry: {times, until, do, else}：do 最多做 times 次，最后一步结果是 until 就停；都不行做 else"),
     "repeat": dict(keys=["repeat", "note"], label="重复",
@@ -221,7 +222,7 @@ TOP_KEYS = ["name", "title", "description", "version", "speed", "motion", "stop_
 MOTIONS = ["steps", "continuous"]   # top-level `motion`: how grasp / place send their steps (flow/moves.py)
 RECORDS = ["sorted", "missed", "skipped"]
 THEN = ["skip_block", "stop", "continue"]
-ORDERS = ["reach", "scene", "stack_plan"]
+ORDERS = ["reach", "scene", "stack_plan", "stack_auto"]
 
 
 def catalog() -> dict:

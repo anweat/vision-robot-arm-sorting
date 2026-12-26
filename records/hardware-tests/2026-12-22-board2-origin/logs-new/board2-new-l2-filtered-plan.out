@@ -1,0 +1,38 @@
+before [('b1', 5, 'other'), ('b2', 3, 'hazardous'), ('b3', 5, 'kitchen'), ('b4', 1, 'hazardous')]
+kept [('b1', 5, 'other'), ('b2', 3, 'hazardous'), ('b3', 5, 'kitchen')]
+=== state ===
+{"t": 1797965818.0668023, "readback_deg": [117, 105, 5, 1, 91, 29], "observed_at": 1797965817.632676, "command_deg": [118, 106, 5, 0, 92, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "open", "command": 30, "readback": 29, "at": 1797965618.7235956, "holding": false, "result": null}, "error": null}
+map_rc=0
+{
+ "objects": [
+  "b1",
+  "b2",
+  "b3"
+ ],
+ "shape": [
+  184,
+  240
+ ],
+ "file": "/root/arm-app/data/flow/board2-new-after-l1-185346-filtered/collision_map.json"
+}
+session: /root/arm-app/data/flow/board2-new-after-l1-185346-filtered
+
+plan_rc=0
+{
+ "ok": true,
+ "steps": [
+  "pick:to hover [114, 37, 62, 32, 266, 30]",
+  "pick:open [114, 37, 62, 32, 266, 30]",
+  "pick:descend [114, 36, 43, 52, 266, 30]",
+  "pick:grip [114, 36, 43, 52, 266, 133]",
+  "pick:lift [114, 37, 62, 32, 266, 133]",
+  "place:carry [114, 35, 68, 28, 266, 133]",
+  "place:lower [114, 37, 44, 50, 266, 133]",
+  "place:release [114, 37, 44, 50, 266, 30]",
+  "place:back off [114, 35, 68, 28, 266, 30]",
+  "transit:transit [117, 105, 5, 1, 91, 30]"
+ ],
+ "reasons": []
+}
+session: /root/arm-app/data/flow/board2-new-after-l1-185346-filtered
+

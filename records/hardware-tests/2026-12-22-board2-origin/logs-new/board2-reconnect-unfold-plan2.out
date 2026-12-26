@@ -1,0 +1,10 @@
+=== stop hardware service (releases safe_arm lock) ===
+stopped
+stop_rc=0
+no ports
+=== safe_arm plan-only ===
+plan_rc=0
+{"t": 1797964678.403, "event": "plan", "execute": false, "current": [92, 183, -6, -3, 90, -2], "target": [90, 60, 80, 40, 92, 0], "segments": 25, "keep_out_margin_cm": 5.9, "step_deg": 5.0, "segment_ms": 800, "est_seconds": 37.5}
+
+{"t": 1797964678.403, "event": "plan", "execute": false, "current": [92, 183, -6, -3, 90, -2], "target": [90, 60, 80, 40, 92, 0], "segments": 25, "keep_out_margin_cm": 5.9, "step_deg": 5.0, "segment_ms": 800, "est_seconds": 37.5}
+2026-12-22T18:37:58+00:00

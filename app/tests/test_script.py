@@ -9,10 +9,12 @@ import sys
 import tempfile
 import threading
 import unittest
+import unittest.mock
 import urllib.error
 import urllib.request
 from http.server import ThreadingHTTPServer
 from pathlib import Path
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -191,10 +193,33 @@ class RunTest(unittest.TestCase):
         self.assertEqual(out["state"], "done", out)
         self.assertEqual(arm.calls[0], ("/api/led", dict(colour="blue")))
         poses = [c[1] for c in arm.calls if c[0] == "goto"]
-        self.assertEqual(len(poses), 7)
-        self.assertEqual(poses[0], [90, 105, 5, 5, None, None])
-        self.assertTrue(all(p[4] is None and p[5] is None for p in poses))      # J5/J6 stay where they are
+        self.assertEqual(len(poses), 20)
+        self.assertEqual(poses[-1], [90, 105, 5, 5, None, None])
+        self.assertTrue(all(p[4] is None for p in poses))                       # J5 stays where it is
+        self.assertEqual({p[5] for p in poses}, {None, 90, 125})                # an empty jaw is shut at 132
         self.assertEqual(arm.calls[-1], ("/api/led", dict(colour="off")))
+
+    def test_the_gripper_of_a_pose_reaches_the_hardware(self):
+        from flow import execute as EX
+        sent = []
+        backend = EX.Hardware.__new__(EX.Hardware)
+        backend._run = lambda body: sent.append(body["waypoints_deg"]) or {}
+        backend.move([90, 90, 90, 20, None, 150])
+        backend.move([90, 105, 5, 5, 92])
+        self.assertEqual(sent, [[[90, 90, 90, 20, None, 150]], [[90, 105, 5, 5, 92, None]]])
+
+    def test_only_the_dance_moves_without_reading_back_on_the_way(self):
+        from flow import actions as AC
+        asked = []
+        class Backend:
+            def move(self, pose, **how):
+                asked.append(how)
+        with unittest.mock.patch.object(AC, "arm_backend", lambda ctx: (Backend(), False)):
+            AC.joints(None, [90] * 6)
+            AC.joints(SimpleNamespace(speed=35.0), [90] * 6, direct=True)
+        self.assertEqual(asked, [{}, dict(readback_at_stops=True, speed_deg_s=35.0)])
+        for p in sorted((ROOT / "config" / "flows").glob("*.yaml")):
+            self.assertEqual("direct: true" in p.read_text(encoding="utf-8"), p.name == "dance.yaml", p.name)
 
     def test_resistance_is_logged_as_stall(self):
         class Stuck(Arm):

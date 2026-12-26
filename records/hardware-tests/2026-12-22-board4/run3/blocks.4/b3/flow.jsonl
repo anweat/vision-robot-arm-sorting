@@ -1,0 +1,6 @@
+{"t": 1797973121.132, "event": "plan", "ok": true, "steps": 11, "pick": "b2", "to": {"bin": "bin2", "mode": "set"}, "reasons": []}
+{"t": 1797973121.133, "event": "phase_timing", "phase": "plan", "seconds": 9.15244, "ok": true, "session": "/root/arm-app/data/flow/board4-full-run3-205217/blocks/b3", "details": {"pick_s": 4.923986308000167, "place_s": 4.033062828999391, "place_attempts": 1}}
+{"t": 1797973135.4, "event": "execute", "backend": "hardware", "steps": 5, "done": 5, "ok": true, "stopped": null, "phases": ["pick"], "motion": "steps"}
+{"t": 1797973135.401, "event": "phase_timing", "phase": "execute", "seconds": 14.266631, "ok": true, "session": "/root/arm-app/data/flow/board4-full-run3-205217/blocks/b3", "details": {}}
+{"t": 1797973153.057, "event": "execute", "backend": "hardware", "steps": 6, "done": 6, "ok": true, "stopped": null, "phases": ["place", "transit"], "motion": "steps"}
+{"t": 1797973153.057, "event": "phase_timing", "phase": "execute", "seconds": 17.65092, "ok": true, "session": "/root/arm-app/data/flow/board4-full-run3-205217/blocks/b3", "details": {}}

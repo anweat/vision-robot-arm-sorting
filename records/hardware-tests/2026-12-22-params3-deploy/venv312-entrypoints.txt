@@ -1,0 +1,16 @@
+=== gateway --help in venv312 ===
+rc=0
+usage: serve.py [-h] [--log LOG] [--replay REPLAY] [--speed SPEED] [--loop]
+                [--scene-json SCENE_JSON] [--scene-image SCENE_IMAGE]
+                [--console CONSOLE] [--hardware HARDWARE] [--timers TIMERS]
+=== flow cli --help in venv312 ===
+rc=0
+usage: cli.py [-h] {scan,locate,map,plan,execute,verify} ...
+
+Run one flow stage from the shell. Each stage reads the previous stage's file from the session directory
+=== orchestrator import in venv312 ===
+    import arm_mesh as AM  # noqa: E402   整臂网格与每段姿态（T12）；numpy 缺失时降级为 501
+    ^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'arm_mesh'
+=== tests still running ===
+RUNNING

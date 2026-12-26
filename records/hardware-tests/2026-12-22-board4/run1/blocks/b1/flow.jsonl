@@ -1,0 +1,5 @@
+{"t": 1797971218.882, "event": "map", "objects": 4, "shape": [184, 240], "cell_m": 0.0025}
+{"t": 1797971218.883, "event": "phase_timing", "phase": "map", "seconds": 0.166892, "ok": true, "session": "/root/arm-app/data/flow/board4-full-run-202514/blocks/b1", "details": {}}
+{"t": 1797971224.669, "event": "plan", "ok": true, "steps": 11, "pick": "b1", "to": {"bin": "bin3", "mode": "set"}, "reasons": []}
+{"t": 1797971224.669, "event": "phase_timing", "phase": "plan", "seconds": 5.785741, "ok": true, "session": "/root/arm-app/data/flow/board4-full-run-202514/blocks/b1", "details": {"pick_s": 1.8202009359993099, "place_s": 3.716767850999531, "place_attempts": 1}}
+{"t": 1797971225.241, "event": "phase_timing", "phase": "execute", "seconds": 0.570145, "ok": false, "session": "/root/arm-app/data/flow/board4-full-run-202514/blocks/b1", "details": {}}

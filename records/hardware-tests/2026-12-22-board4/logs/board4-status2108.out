@@ -1,0 +1,23 @@
+Tue Dec 22 21:09:50 UTC 2026
+davinci-mini
+ 21:09:50 up  2:39,  0 users,  load average: 18.72, 18.63, 18.58
+/dev/i2c-7
+/dev/video0
+/dev/video1
+data/flow/board4-full-run3-205217
+data/flow/board4-full-run2-205156
+data/flow/board4-full-run-202514
+5b2e9024f4ad44e50f66f891085679273f1b02bb2d563d4c2b0386ddc1ba5a86  config/site/lab.json
+a487895b61fa63049e717001948802b925b3dec38cfd4991db56689451dab0df  src/planning/grasp.py
+hardware_deploy.sh
+blocks.1
+blocks.2
+blocks.3
+blocks.4
+flow.jsonl
+flow_result.json
+scan_01
+scan_02
+scan_03
+scan_04
+scan_05

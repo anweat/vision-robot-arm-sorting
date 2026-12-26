@@ -1,0 +1,11 @@
+=== before ===
+2026-12-22T18:18:57+00:00
+{"t": 1797963537.3525143, "readback_deg": [78, 55, 24, 41, 90, 29], "observed_at": 1797963536.950365, "command_deg": [79, 57, 24, 41, 90, 133], "moving": false, "run": null, "lease": null, "grip": {"action": "grip", "command": 133, "readback": 29, "at": 1797963524.9587502, "holding": false, "result": "not_closed"}, "error": null}
+lift done None
+transit done None
+state {'t': 1797963544.5444455, 'readback_deg': [116, 105, 5, 2, 90, 29], 'observed_at': 1797963544.5138304, 'command_deg': [117, 105, 5, 1, 91, 30], 'moving': False, 'run': None, 'lease': None, 'grip': {'action': 'grip', 'command': 133, 'readback': 29, 'at': 1797963524.9587502, 'holding': False, 'result': 'not_closed'}, 'error': None}
+=== stop hardware ===
+stopped
+stop_rc=0
+no service ports
+2026-12-22T18:19:06+00:00

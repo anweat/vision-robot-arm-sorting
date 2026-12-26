@@ -1,0 +1,14 @@
+=== start hardware (read-only checks) ===
+up on 127.0.0.1:8766
+start_rc=0
+models_ready=1
+=== board_check --json ===
+board_check_rc=1
+{"t": 1797967996.5, "host": "davinci-mini", "items": [{"level": "info", "key": "link.eth1", "text": "网线 eth1 192.168.137.100/24", "hint": null}, {"level": "warn", "key": "link.phone", "text": "没有手机 USB 共享网卡（rndis_host）", "hint": "手机插板卡 Type-A 口并开 USB 网络共享（31 §2.1d）；经网线检查时可忽略"}, {"level": "ok", "key": "beacon", "text": "广播 arm-beacon: active", "hint": null}, {"level": "fail", "key": "camera", "text": "相机 :8080 无响应（没有进程）", "hint": "sh scripts/board_up.sh"}, {"level": "fail", "key": "console", "text": "控制台 :8765 无响应（没有进程）", "hint": "sh scripts/board_up.sh；日志 /tmp/teleop.log"}, {"level": "fail", "key": "gateway", "text": "没有网关进程", "hint": "sh scripts/board_up.sh（起在 :8090，口令 data/gateway_token）"}, {"level": "ok", "key": "params.site", "text": "现场参数 config/site/lab.json sha256 5b2e9024f4ad…（重部署后应不变；电脑上 sha256sum app/config/site/lab.json 应相同）", "hint": null}, {"level": "info", "key": "params.default", "text": "默认层 motion_planning.json 18226f68 planning_tuning.json acf64983 arm_limits.json 2b363e65", "hint": null}, {"level": "ok", "key": "params.j5", "text": "硬件服务 :8766 J5 限位 [90.0, 175.0]，参数层 [90.0, 175.0]（8 ms）", "hint": null}, {"level": "warn", "key": "load", "text": "负载 18.2/18.2/18.0（4 核），可用内存 1948 MB", "hint": null}], "gateways": [], "params": {"files": {"config/motion_planning.json": "18226f68ef57a0613e87d75f9e2bb383d97ea72b82c84002046fdcd2bce6ebf7", "config/planning_tuning.json": "acf6498350ff50baaf257afab7fba49860c13219e95946af2d4d88db84700e47", "config/arm_limits.json": "2b363e65b7fddeef5492b4990bd724507810e214f6f9844d7ef7403160885aab", "config/site/lab.json": "5b2e9024f4ad44e50f66f891085679273f1b02bb2d563d4c2b0386ddc1ba5a86"}, "j5_verified_deg": [90.0, 175.0]}, "processes": [{"pid": 1253, "role": "beacon", "port": null, "cwd": "/", "cmd": "/usr/bin/python3 /root/arm-app/scripts/board_beacon.py --gateway 8090 --ssh 22"}, {"pid": 8733, "role": "hw", "port": 8766, "cwd": "/root/arm-hw", "cmd": "/root/arm-app/venv-vision/bin/python src/hardware/server.py --hardware"}], "listening": [22, 53, 8766], "links": [{"name": "eth0", "state": "DOWN", "ipv4": [], "driver": "hns3-platform"}, {"name": "eth1", "state": "UP", "ipv4": ["192.168.137.100/24"], "driver": "hns3-platform"}, {"name": "usb0", "state": "DOWN", "ipv4": ["192.168.0.2/24"], "driver": null}], "relay_default_port": 8090, "tokens": null}
+
+=== flow script check sort ===
+sort_check_rc=0
+ok
+=== flow script check stack ===
+stack_check_rc=0
+ok

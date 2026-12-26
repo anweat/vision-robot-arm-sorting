@@ -1,0 +1,10 @@
+up on 127.0.0.1:8766
+{"t": 1797974958.5308475, "readback_deg": [89, 105, 4, 1, 92, 29], "observed_at": 1797974958.1860912, "command_deg": null, "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+63009a2 [('blocks4', 'ready'), ('official', 'ready'), ('gesture', 'ready')]
+pose [89, 105, 4, 1, 92, 29] detections 3
+['scan_dir', 'registration', 'placed_by', 'registration_yaw_applied', 'table_z_m', 'objects', 't']
+b1 other [0.0282, 0.1967] 24.0
+b2 hazardous [-0.0248, 0.2317] 21.0
+bin2 kitchen [0.095, 0.14] 0.0
+bin3 hazardous [-0.095, 0.14] 0.0
+stopped

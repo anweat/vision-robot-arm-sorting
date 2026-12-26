@@ -1,0 +1,14 @@
+2026-12-22T16:00:45+00:00
+355.11
+/root/miniconda3/envs/ros-arm-env/lib/python3.10/site-packages/Arm_Lib-0.0.5-py3.10.egg/Arm_Lib/Arm_Lib.py     def __init__(self):
+        self.addr = 0x15
+        self.bus = smbus.SMBus(7)
+
+{"pose": [90, 183, -6, -3, 92, -3], "pose_gate": false}
+Counter()
+{"pose": [90, 183, -6, -3, 92, -3], "pose_gate": false}
+Counter()
+read_exit=0
+366.48
+[   33.077126] hisi-i2c 82060000.i2c7: hisi_i2c_probe start
+[   33.077313] hisi-i2c 82060000.i2c7: hisi_i2c_probe end

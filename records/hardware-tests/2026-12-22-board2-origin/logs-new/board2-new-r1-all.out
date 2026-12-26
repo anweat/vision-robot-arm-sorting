@@ -1,0 +1,103 @@
+=== state before ===
+{"t": 1797965119.4400432, "readback_deg": [117, 106, 5, 1, 91, 0], "observed_at": 1797965119.1656835, "command_deg": [118, 106, 5, 0, 92, 0], "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+start=117 106 5 1 91
+plan_rc=0
+{
+ "ok": true,
+ "steps": [
+  "pick:to hover [71, 35, 69, 21, 118, 30]",
+  "pick:open [71, 35, 69, 21, 118, 30]",
+  "pick:descend [71, 38, 50, 37, 118, 30]",
+  "pick:grip [71, 38, 50, 37, 118, 133]",
+  "pick:lift [71, 35, 69, 21, 118, 133]",
+  "place:carry [72, 36, 68, 21, 118, 133]",
+  "place:lower [72, 38, 53, 34, 118, 133]",
+  "place:release [72, 38, 53, 34, 118, 30]",
+  "place:back off [72, 36, 68, 21, 118, 30]",
+  "transit:transit [117, 106, 5, 1, 91, 30]"
+ ],
+ "reasons": []
+}
+session: /root/arm-app/data/flow/board2-new-184247
+
+plan_ok=1
+exec_cli_rc=0
+end {'t': 1797965149.052, 'event': 'end', 'backend': 'hardware', 'steps': 10, 'done': 10, 'ok': True, 'stopped': None, 'phases': None, 'motion': 'steps'}
+STEP 0 to hover move None [71.0, 35.0, 68.0, 21.0, 117.0, 0.0] None
+STEP 1 open gripper None [71.0, 35.0, 68.0, 21.0, 117.0, 29.0] None
+STEP 2 descend move None [70.0, 38.0, 50.0, 37.0, 117.0, 30.0] None
+STEP 3 grip gripper holding [71.0, 38.0, 50.0, 37.0, 117.0, 127.0] None
+STEP 4 lift move None [71.0, 35.0, 68.0, 22.0, 117.0, 128.0] None
+STEP 5 carry move None [71.0, 35.0, 68.0, 22.0, 117.0, 128.0] None
+STEP 6 lower move None [72.0, 38.0, 54.0, 33.0, 117.0, 129.0] None
+STEP 7 release gripper None [72.0, 38.0, 54.0, 33.0, 117.0, 29.0] None
+STEP 8 back off move None [72.0, 36.0, 67.0, 22.0, 117.0, 29.0] None
+STEP 9 transit move None [116.0, 106.0, 5.0, 2.0, 91.0, 29.0] None
+exec_ok=1
+=== state after exec ===
+{"t": 1797965149.3023784, "readback_deg": [116, 106, 5, 2, 91, 29], "observed_at": 1797965149.2628524, "command_deg": [117, 106, 5, 1, 91, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "open", "command": 30, "readback": 29, "at": 1797965142.0708692, "holding": false, "result": null}, "error": null}
+after_session=data/flow/board2-new-after-r1-184549
+scan_rc=0
+scan on the real arm (http://127.0.0.1:8766). Is the area around the arm clear and someone on site? [yes/no] {
+ "scan_dir": "/root/arm-app/data/flow/board2-new-after-r1-184549/scan",
+ "hardware": "http://127.0.0.1:8766",
+ "views": 8,
+ "refine_views": 0,
+ "observe": "field",
+ "bin_views": false
+}
+session: /root/arm-app/data/flow/board2-new-after-r1-184549
+
+locate_rc=0
+{
+ "objects": [
+  {
+   "name": "b1",
+   "kind": "block",
+   "class": "other",
+   "centre_m": [
+    0.0724,
+    0.2335
+   ],
+   "yaw_deg": -29.3,
+   "sigma_xy_m": 0.006
+  },
+  {
+   "name": "b2",
+   "kind": "block",
+   "class": "kitchen",
+   "centre_m": [
+    0.0054,
+    0.2257
+   ],
+   "yaw_deg": 7.8,
+   "sigma_xy_m": 0.006
+  },
+  {
+   "name": "b3",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    -0.107,
+    0.2457
+   ],
+   "yaw_deg": -7.3,
+   "sigma_xy_m": 0.006
+  },
+  {
+   "name": "b4",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    0.1059,
+    0.1885
+   ],
+   "yaw_deg": -3.0,
+   "sigma_xy_m": 0.006
+  }
+ ],
+ "placed_by": "scan registration"
+}
+session: /root/arm-app/data/flow/board2-new-after-r1-184549
+after_path=/root/arm-app/data/flow/board2-new-after-r1-184549
+2026-12-22T18:46:30+00:00

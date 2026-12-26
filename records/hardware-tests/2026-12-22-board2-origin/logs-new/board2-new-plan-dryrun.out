@@ -1,0 +1,81 @@
+state={"t": 1797965019.736106, "readback_deg": [117, 106, 5, 1, 91, 0], "observed_at": 1797965019.5488987, "command_deg": [118, 106, 5, 0, 92, 0], "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+start=117 106 5 1 91
+map_rc=0
+{
+ "objects": [
+  "b1",
+  "b2",
+  "b3",
+  "b4"
+ ],
+ "shape": [
+  184,
+  240
+ ],
+ "file": "/root/arm-app/data/flow/board2-new-184247/collision_map.json"
+}
+session: /root/arm-app/data/flow/board2-new-184247
+
+=== plan b1 ===
+rc=0
+{
+ "ok": true,
+ "steps": [
+  "pick:to hover [71, 35, 69, 21, 118, 30]",
+  "pick:open [71, 35, 69, 21, 118, 30]",
+  "pick:descend [71, 38, 50, 37, 118, 30]",
+  "pick:grip [71, 38, 50, 37, 118, 133]",
+  "pick:lift [71, 35, 69, 21, 118, 133]",
+  "place:carry [72, 36, 68, 21, 118, 133]",
+  "place:lower [72, 38, 53, 34, 118, 133]",
+  "place:release [72, 38, 53, 34, 118, 30]",
+  "place:back off [72, 36, 68, 21, 118, 30]",
+  "transit:transit [117, 106, 5, 1, 91, 30]"
+ ],
+ "reasons": []
+}
+session: /root/arm-app/data/flow/board2-new-184247
+
+=== plan b2 ===
+rc=0
+{
+ "ok": true,
+ "steps": [
+  "pick:to hover [88, 44, 64, 12, 102, 30]",
+  "pick:open [88, 44, 64, 12, 102, 30]",
+  "pick:descend [88, 48, 37, 35, 102, 30]",
+  "pick:grip [88, 48, 37, 35, 102, 133]",
+  "pick:lift [88, 44, 64, 12, 102, 133]",
+  "place:carry [88, 46, 56, 18, 102, 133]",
+  "place:lower [88, 48, 39, 33, 102, 133]",
+  "place:release [88, 48, 39, 33, 102, 30]",
+  "place:back off [88, 46, 56, 18, 102, 30]",
+  "transit:transit [117, 106, 5, 1, 91, 30]"
+ ],
+ "reasons": []
+}
+session: /root/arm-app/data/flow/board2-new-184247
+
+=== plan b3 ===
+rc=0
+{
+ "ok": false,
+ "steps": [
+  "pick:to hover [113, 33, 69, 29, 90, 30]",
+  "pick:open [113, 33, 69, 29, 90, 30]",
+  "pick:descend [113, 33, 47, 51, 90, 30]",
+  "pick:grip [113, 33, 47, 51, 90, 133]",
+  "pick:lift [113, 33, 69, 29, 90, 133]"
+ ],
+ "reasons": [
+  "[full] grasp 0 (pitch 139 J5 90): place: [full] pitch 139 J5 226.0: the block would come down 74 deg off level",
+  "[full] grasp 1 (pitch 139 J5 270.0): place: [full] pitch 139 J5 226.0: the block would come down 30 deg off level",
+  "[full] grasp 2 (pitch 134 J5 90): place: [full] pitch 134 J5 223.5: the block would come down 82 deg off level",
+  "[full] grasp 3 (pitch 134 J5 270.0): place: [full] pitch 134 J5 223.5: the block would come down 34 deg off level",
+  "[full] grasp 4 (pitch 129 J5 270.0): place: [full] pitch 129 J5 221.0: the block would come down 39 deg off level",
+  "[full] grasp 5 (pitch 124 J5 270.0): place: [full] pitch 124 J5 217.5: the block would come down 45 deg off level"
+ ]
+}
+session: /root/arm-app/data/flow/board2-new-184247
+
+2026-12-22T18:44:13+00:00

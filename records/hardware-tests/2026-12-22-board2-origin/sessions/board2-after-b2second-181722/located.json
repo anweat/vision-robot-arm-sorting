@@ -1,0 +1,291 @@
+{
+ "scan_dir": "/root/arm-app/data/flow/board2-after-b2second-181722/scan",
+ "registration": {
+  "method": "bundle",
+  "views": 6,
+  "map_origin_base_cm": [
+   1.01,
+   6.95,
+   -1.3
+  ],
+  "yaw_deg": 3.39,
+  "spread_cm": [
+   0.33,
+   0.18,
+   0.24
+  ],
+  "bundle": {
+   "views": 8,
+   "with_codes": 8,
+   "codes": 32,
+   "reprojection_px_median": 1.04,
+   "correction_rot_deg_median": 1.6,
+   "correction_t_mm_median": 3.2,
+   "bias_rot_deg": [
+    2.43,
+    -0.48,
+    0.8
+   ],
+   "bias_t_mm": [
+    -3.2,
+    -4.1,
+    -2.7
+   ],
+   "origin_cm": [
+    0.32,
+    8.19,
+    -1.3
+   ],
+   "yaw_deg": 3.25
+  }
+ },
+ "placed_by": "scan registration",
+ "registration_yaw_applied": false,
+ "table_z_m": -0.0087,
+ "objects": [
+  {
+   "id": 1,
+   "name": "b1",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    0.0431,
+    0.2141
+   ],
+   "yaw_deg": -12.5,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.006,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.671,
+   "colour": "red",
+   "sticker": {
+    "label": "Syringe",
+    "category": "hazardous",
+    "conf": 0.952,
+    "view": "view_03.jpg",
+    "views": 6
+   },
+   "views": 6,
+   "class_conf": 1.0,
+   "class_votes": {
+    "hazardous": 3
+   },
+   "class_source": "colour, detector agrees",
+   "class_uncertain": false,
+   "map_cm": [
+    3.3,
+    14.46
+   ],
+   "source": "colour, detector agrees"
+  },
+  {
+   "id": 2,
+   "name": "b2",
+   "kind": "block",
+   "class": "kitchen",
+   "centre_m": [
+    -0.0141,
+    0.2002
+   ],
+   "yaw_deg": 2.8,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.006,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.632,
+   "colour": "green",
+   "sticker": {
+    "label": "Newspaper",
+    "category": "recyclable",
+    "conf": 0.846,
+    "view": "view_00.jpg",
+    "views": 2
+   },
+   "views": 6,
+   "class_conf": 1.0,
+   "class_votes": {
+    "kitchen": 2
+   },
+   "class_source": "colour, detector agrees",
+   "class_uncertain": false,
+   "map_cm": [
+    -2.42,
+    13.07
+   ],
+   "source": "colour, detector agrees"
+  },
+  {
+   "id": 3,
+   "name": "b3",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    0.0341,
+    0.3055
+   ],
+   "yaw_deg": 0.0,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.006,
+   "sigma_yaw_deg": 5.0,
+   "score": -1.0,
+   "colour": null,
+   "sticker": null,
+   "views": 1,
+   "class_conf": 1.0,
+   "class_votes": {
+    "other": 1
+   },
+   "class_source": "uncertain: no detector votes over 1 views, conf sum 0.77",
+   "class_uncertain": true,
+   "map_cm": [
+    2.4,
+    23.6
+   ],
+   "source": "detector"
+  },
+  {
+   "id": 4,
+   "name": "b4",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    -0.1459,
+    0.2235
+   ],
+   "yaw_deg": 0.0,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.006,
+   "sigma_yaw_deg": 5.0,
+   "score": -1.0,
+   "colour": null,
+   "sticker": null,
+   "views": 1,
+   "class_conf": 1.0,
+   "class_votes": {
+    "hazardous": 1
+   },
+   "class_source": "uncertain: no detector votes over 1 views, conf sum 0.76",
+   "class_uncertain": true,
+   "map_cm": [
+    -15.6,
+    15.4
+   ],
+   "source": "detector"
+  },
+  {
+   "id": 5,
+   "name": "b5",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    0.0521,
+    0.1545
+   ],
+   "yaw_deg": -27.0,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.006,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.082,
+   "colour": null,
+   "sticker": null,
+   "views": 1,
+   "class_conf": 1.0,
+   "class_votes": {
+    "hazardous": 1
+   },
+   "class_source": "uncertain: no detector votes over 1 views, conf sum 0.76",
+   "class_uncertain": true,
+   "map_cm": [
+    4.2,
+    8.5
+   ],
+   "source": "detector"
+  },
+  {
+   "id": 6,
+   "name": "b6",
+   "kind": "block",
+   "class": "other",
+   "centre_m": [
+    -0.0129,
+    0.3005
+   ],
+   "yaw_deg": 0.0,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.006,
+   "sigma_yaw_deg": 5.0,
+   "score": -1.0,
+   "colour": null,
+   "sticker": null,
+   "views": 2,
+   "class_conf": 1.0,
+   "class_votes": {
+    "other": 2
+   },
+   "class_source": "detector {'other': 1.14} over 2 views",
+   "class_uncertain": false,
+   "map_cm": [
+    -2.3,
+    23.1
+   ],
+   "source": "detector"
+  },
+  {
+   "id": 7,
+   "name": "b7",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    0.1331,
+    0.1165
+   ],
+   "yaw_deg": 9.0,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.006,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.044,
+   "colour": null,
+   "sticker": null,
+   "views": 1,
+   "class_conf": 1.0,
+   "class_votes": {
+    "hazardous": 1
+   },
+   "class_source": "detector {'hazardous': 0.94} over 1 views",
+   "class_uncertain": false,
+   "map_cm": [
+    12.3,
+    4.7
+   ],
+   "source": "detector"
+  }
+ ],
+ "t": 1797963484.5618637
+}

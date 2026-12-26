@@ -1,0 +1,58 @@
+session=data/flow/board2-afterfail-181342
+scan_rc=0
+scan on the real arm (http://127.0.0.1:8766). Is the area around the arm clear and someone on site? [yes/no] {
+ "scan_dir": "/root/arm-app/data/flow/board2-afterfail-181342/scan",
+ "hardware": "http://127.0.0.1:8766",
+ "views": 8,
+ "refine_views": 0,
+ "observe": "field",
+ "bin_views": false
+}
+session: /root/arm-app/data/flow/board2-afterfail-181342
+
+locate_rc=0
+{
+ "objects": [
+  {
+   "name": "b1",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    0.0386,
+    0.214
+   ],
+   "yaw_deg": -3.0,
+   "sigma_xy_m": 0.006
+  },
+  {
+   "name": "b2",
+   "kind": "block",
+   "class": "kitchen",
+   "centre_m": [
+    -0.0169,
+    0.1999
+   ],
+   "yaw_deg": 2.8,
+   "sigma_xy_m": 0.006
+  },
+  {
+   "name": "b3",
+   "kind": "block",
+   "class": "other",
+   "centre_m": [
+    -0.0146,
+    0.302
+   ],
+   "yaw_deg": 0.0,
+   "sigma_xy_m": 0.006
+  }
+ ],
+ "placed_by": "scan registration"
+}
+session: /root/arm-app/data/flow/board2-afterfail-181342
+REG {"method": "bundle", "views": 6, "map_origin_base_cm": [1.14, 7.0, -1.38], "yaw_deg": 2.86, "spread_cm": [0.33, 0.19, 0.25], "bundle": {"views": 8, "with_codes": 8, "codes": 34, "reprojection_px_median": 1.14, "correction_rot_deg_median": 1.45, "correction_t_mm_median": 2.4, "bias_rot_deg": [2.24, -0.49, 0.62], "bias_t_mm": [-2.4, -2.8, -1.6], "origin_cm": [0.5, 8.07, -1.38], "yaw_deg": 2.83}}
+OBJ b1 block hazardous [0.0386, 0.214] -3.0 6 colour, detector agrees
+OBJ b2 block kitchen [-0.0169, 0.1999] 2.8 5 colour, detector agrees
+OBJ b3 block other [-0.0146, 0.302] 0.0 1 detector {'other': 0.88} over 1 views
+session_path=/root/arm-app/data/flow/board2-afterfail-181342
+2026-12-22T18:14:22+00:00

@@ -86,7 +86,7 @@ window.addEventListener("hashchange", route);
 
 // ---- 一键停止：任何页面都在页头 ---------------------------------------------------------------------------
 document.getElementById("globalStop").addEventListener("click", async () => {
-  try { await sendCmd("stop"); toast("已停止：流程与机械臂都停了，不会自动恢复", "good"); }
+  try { await sendCmd("stop"); toast("已发送停止请求，请确认设备静止", "good"); }
   catch (err) { toast(err.message, "bad"); }
 });
 

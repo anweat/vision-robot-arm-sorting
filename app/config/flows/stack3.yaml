@@ -1,0 +1,51 @@
+# 扩展功能「叠三层」：在两层叠放（stack.yaml）上加一层，尽力而为，不保证成功；2026-12-23 新写，实机未验收。
+# 三块随意摆，扫描后自动识别；order: stack_auto（src/flow/stack_auto.py）把塔底和顺序的组合都算一遍，
+# 挑最容易夹住的一种，J5 偏太多时换一种抓法。
+# 先把两个桶拿走：本脚本不把桶告诉规划器，桶留在桌上会被手臂碰到；桶也会占掉两侧的空间。块之间留 3 cm 以上更容易成功。
+# 抓空：塔还没叠起来就退回、重扫、重选，最多 2 次；已经叠了一层就收尾，不再冒险碰倒它。
+name: stack3
+title: 叠三层（扩展，未验收）
+description: 先拿走两个桶。三块随意摆、块间留 3 cm 以上，扫描后自动选塔底并逐块叠到三层。扩展功能，不保证成功
+speed: 15
+stop_after_alarms: 1
+steps:
+  - step: led
+    with: {color: blue}
+  - step: scan
+    with: {refine: true, refine_max: 3, min_views: 3, min_score: 0.3, speed: 30}
+    on_result:
+      empty: [{step: led, with: {color: "off"}}, {stop: 桌上没有找到物块}]
+  - for_each: blocks
+    order: stack_auto
+    do:
+      - step: plan
+        with: {to: stack, "on": top, levels: 3}   # "on" 加引号：PyYAML 会把裸的 on 读成 True
+        on_result:
+          base: [{next_block: true}]
+          no_destination: [{record: skipped, reason: 塔已经三层}, {next_block: true}]
+          rejected: [{record: skipped}, {next_block: true}]
+      - step: grasp
+        on_result:
+          failed: [{step: led, with: {color: red}}, {alarm: grasp_failed, then: stop}]
+      - step: check
+        on_result:
+          holding: []
+          jammed: [{step: back_off}, {step: led, with: {color: red}}, {alarm: jammed, then: stop}]
+          default:            # 抓空、滑脱：退回后由 stack_auto 决定重扫还是收尾
+            - step: back_off
+              on_result:
+                failed: [{step: led, with: {color: red}}, {alarm: back_off_failed, then: stop}]
+            - {record: missed, reason: 空爪或滑脱}
+            - {next_block: true}
+      - step: place
+        on_result:
+          failed:             # 块可能还在夹爪里：先安全放下，再停
+            - step: release_safely
+            - step: led
+              with: {color: red}
+            - alarm: place_failed
+              then: stop
+      - record: sorted
+  - step: home
+  - step: led
+    with: {color: "off"}

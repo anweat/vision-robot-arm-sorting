@@ -17,6 +17,8 @@ steps:
           with: {to: by_class}
           on_result:
             rejected: [{stop: 重新解算不通过}]
+            class_uncertain: [{stop: 重扫后类别不确定，不做按类分桶}]
+            no_destination: [{stop: 没有可放的桶}]
         - step: grasp
         - step: check
           on_result:

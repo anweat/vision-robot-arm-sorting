@@ -1,0 +1,60 @@
+=== yaw188 ===
+rc=0
+ "ok": true,
+ "steps": [
+  "pick:to hover [114, 37, 62, 32, 266, 30]",
+  "pick:open [114, 37, 62, 32, 266, 30]",
+  "pick:descend [114, 36, 43, 52, 266, 30]",
+  "pick:grip [114, 36, 43, 52, 266, 133]",
+  "pick:lift [114, 37, 62, 32, 266, 133]",
+  "place:carry [114, 35, 68, 28, 266, 133]",
+  "place:lower [114, 37, 44, 50, 266, 133]",
+  "place:release [114, 37, 44, 50, 266, 30]",
+=== yaw0 ===
+rc=0
+ "ok": false,
+ "steps": [
+  "pick:to hover [114, 37, 62, 32, 266, 30]",
+  "pick:open [114, 37, 62, 32, 266, 30]",
+  "pick:descend [114, 36, 43, 52, 266, 30]",
+  "pick:grip [114, 36, 43, 52, 266, 133]",
+  "pick:lift [114, 37, 62, 32, 266, 133]"
+ "reasons": [
+  "[full] grasp 0 (pitch 139 J5 265.5): place: [full] pitch 139 J5 242.0: the block would come down 20 deg off level",
+  "[full] grasp 1 (pitch 134 J5 265.0): place: [full] pitch 134 J5 240.0: the block would come down 23 deg off level",
+=== yaw45 ===
+rc=0
+ "ok": false,
+ "steps": [
+  "pick:to hover [114, 37, 62, 32, 266, 30]",
+  "pick:open [114, 37, 62, 32, 266, 30]",
+  "pick:descend [114, 36, 43, 52, 266, 30]",
+  "pick:grip [114, 36, 43, 52, 266, 133]",
+  "pick:lift [114, 37, 62, 32, 266, 133]"
+ "reasons": [
+  "[full] grasp 0 (pitch 139 J5 265.5): place: [full] pitch 139 J5 119.5: the block would come down 79 deg off level",
+  "[full] grasp 1 (pitch 134 J5 265.0): place: [full] pitch 134 J5 121.5: the block would come down 88 deg off level",
+=== yawm30 ===
+rc=0
+ "ok": false,
+ "steps": [
+  "pick:to hover [114, 37, 62, 32, 266, 30]",
+  "pick:open [114, 37, 62, 32, 266, 30]",
+  "pick:descend [114, 36, 43, 52, 266, 30]",
+  "pick:grip [114, 36, 43, 52, 266, 133]",
+  "pick:lift [114, 37, 62, 32, 266, 133]"
+ "reasons": [
+  "[full] grasp 0 (pitch 139 J5 265.5): place: [full] pitch 139 J5 136.0: the block would come down 75 deg off level",
+  "[full] grasp 1 (pitch 134 J5 265.0): place: [full] pitch 134 J5 138.5: the block would come down 83 deg off level",
+=== yawm15 ===
+rc=0
+ "ok": false,
+ "steps": [
+  "pick:to hover [114, 37, 62, 32, 266, 30]",
+  "pick:open [114, 37, 62, 32, 266, 30]",
+  "pick:descend [114, 36, 43, 52, 266, 30]",
+  "pick:grip [114, 36, 43, 52, 266, 133]",
+  "pick:lift [114, 37, 62, 32, 266, 133]"
+ "reasons": [
+  "[full] grasp 0 (pitch 139 J5 265.5): place: [full] pitch 139 J5 225.5: the block would come down 30 deg off level",
+  "[full] grasp 1 (pitch 134 J5 265.0): place: [full] pitch 134 J5 223.0: the block would come down 35 deg off level",

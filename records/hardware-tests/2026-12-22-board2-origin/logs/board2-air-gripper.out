@@ -1,0 +1,12 @@
+=== before ===
+2026-12-22T18:13:18+00:00
+{"t": 1797963198.6634655, "readback_deg": [116, 106, 5, 2, 92, 29], "observed_at": 1797963198.6079824, "command_deg": [117, 106, 5, 1, 92, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "grip", "command": 133, "readback": 29, "at": 1797963094.269313, "holding": false, "result": "not_closed"}, "error": null}
+open done None [] 
+ state_grip= {'action': 'open', 'command': 30, 'readback': 30, 'at': 1797963199.9640567, 'holding': False, 'result': None} rb= [116, 106, 5, 2, 92, 30]
+grip done None [] 
+ state_grip= {'action': 'grip', 'command': 133, 'readback': 132, 'at': 1797963200.896971, 'holding': False, 'result': 'empty'} rb= [116, 106, 5, 2, 92, 132]
+open done None [] 
+ state_grip= {'action': 'open', 'command': 30, 'readback': 29, 'at': 1797963201.8301919, 'holding': False, 'result': None} rb= [116, 106, 5, 2, 92, 29]
+final {'t': 1797963201.8640614, 'readback_deg': [116, 106, 5, 2, 92, 29], 'observed_at': 1797963201.825711, 'command_deg': [117, 106, 5, 1, 92, 30], 'moving': False, 'run': None, 'lease': None, 'grip': {'action': 'open', 'command': 30, 'readback': 29, 'at': 1797963201.8301919, 'holding': False, 'result': None}, 'error': None}
+=== after ===
+2026-12-22T18:13:21+00:00

@@ -1,0 +1,15 @@
+63009a2 (LF, git archive with core.autocrlf=false / core.eol=lf)
+
+18226f68ef57a0613e87d75f9e2bb383d97ea72b82c84002046fdcd2bce6ebf7  config/motion_planning.json
+acf6498350ff50baaf257afab7fba49860c13219e95946af2d4d88db84700e47  config/planning_tuning.json
+2b363e65b7fddeef5492b4990bd724507810e214f6f9844d7ef7403160885aab  config/arm_limits.json
+5b2e9024f4ad44e50f66f891085679273f1b02bb2d563d4c2b0386ddc1ba5a86  config/site/lab.json
+
+1f4cac834308c746348e15fb64d71a50386bebb3d749848db949ac74168876ac  scripts/hardware_up.sh
+9884749680baab8516bc86e050655f2005c9f7ec71966ba007fca63d8ccb1f65  scripts/board_up.sh
+da8dec2c68358d803b87135a3f76774e7312f2bf95f364eac32fe6aa7bff4258  scripts/deploy.sh
+76ad2017eb75bb15bfb9f995653672c29dbf8d82194eb8a3c01ffd0feb7d63eb  scripts/hardware_deploy.sh
+960337332ce576526a66ee1ac49378d57f220e089781ba77901100f44b8d012c  src/params/compute.py
+
+Board /root/arm-app and /root/arm-hw config files after deployment match the four config hashes above.
+Windows working tree (core.autocrlf=true) hashes are different for text files; e.g. site/lab.json = d377595aff275808227a07c360a00abbb78124e8b3cbbbc3477717b416312ead.

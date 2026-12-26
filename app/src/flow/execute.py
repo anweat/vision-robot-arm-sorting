@@ -73,7 +73,7 @@ class DryRun:
             out.append(dict(sent_deg=[round(v, 1) for v in nxt], readback_deg=list(self.pose)))
         return out
 
-    def move(self, cmd5, speed_deg_s=None, settle: dict | None = None) -> dict:
+    def move(self, cmd5, speed_deg_s=None, settle: dict | None = None, readback_at_stops: bool = False) -> dict:
         self._go(cmd5)
         return dict(reached=[list(self.pose)], settle=self._settle(cmd5, settle), grip=self._grip, timing={})
 
@@ -137,8 +137,12 @@ class Hardware:
             self._grip = r.get("grip")
         return r
 
-    def move(self, cmd5, speed_deg_s: float | None = None, settle: dict | None = None) -> dict:
-        return self._run(dict(waypoints_deg=[list(cmd5[:5]) + [None]], speed_deg_s=speed_deg_s, settle=settle))
+    def move(self, cmd5, speed_deg_s: float | None = None, settle: dict | None = None,
+             readback_at_stops: bool = False) -> dict:
+        """`cmd5`: J1-J5, or six angles when the gripper is to move along (a dance pose); None keeps a joint."""
+        pose = list(cmd5)[:6]
+        return self._run(dict(waypoints_deg=[pose + [None] * (6 - len(pose))], speed_deg_s=speed_deg_s, settle=settle,
+                              readback_at_stops=readback_at_stops or None))
 
     def gripper(self, action: str | None, j6: float, preclose_j6=None, speed_deg_s: float | None = None) -> str:
         if action == "grip" and preclose_j6 is not None:
@@ -442,7 +446,7 @@ def _correct_held(backend, p: dict, cmd, rb, grip_rb=None) -> tuple[list, dict]:
         if r["goal"] is None:
             record["reason"] = r["reason"]
             break
-        rec = backend.move(r["goal"], settle=dict(tight))
+        rec = backend.move(r["goal"][:5], settle=dict(tight))
         rb = backend.readback()
         record["nudges"].append(dict(goal=[round(v, 2) for v in r["goal"]], moved_deg=r["moved_deg"],
                                      settle=list(rec.get("settle") or []), readback=rb))

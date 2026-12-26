@@ -1,0 +1,17 @@
+data/flow/board4-inspect-2120/check-b1/plan.json False 5 ['[full] grasp 0 (pitch 160 J5 162.5): place: [full] 0.0 cm up: pitch 160 J5 162.5: the fingers cannot open there without touching something (down to 38 mm)', '[touching] grasp 0 (pitch 160 J5 162.5): place: [touching] 0.0 cm up: pitch 160 J5 162.5: no pose above the release (rises [0.052, 0.062, 0.
+None True 162.5 True
+None False None None
+limits []
+angles [162, 162, 162, 162, 162]
+data/flow/board4-inspect-2120/check-b2/plan.json True 10 []
+None True 270.0 False
+None True 270.0 False
+None True None True
+limits [(0, 4, 270), (1, 4, 270), (2, 4, 270), (3, 4, 270), (4, 4, 270), (5, 4, 270), (6, 4, 270), (7, 4, 270), (8, 4, 270)]
+angles [270, 270, 270, 270, 270, 270, 270, 270, 270, 92]
+data/flow/board4-inspect-2120/check-b3/plan.json True 11 []
+None True 111.5 True
+None True 111.5 True
+None True None True
+limits []
+angles [112, 112, 112, 112, 112, 112, 112, 112, 112, 112, 92]

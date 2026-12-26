@@ -1,0 +1,165 @@
+{
+ "scan_dir": "/root/arm-app/data/flow/board2-new-after-reorient2-190116/scan",
+ "registration": {
+  "method": "bundle",
+  "views": 4,
+  "map_origin_base_cm": [
+   -0.51,
+   6.94,
+   -1.28
+  ],
+  "yaw_deg": 3.98,
+  "spread_cm": [
+   0.29,
+   0.1,
+   0.18
+  ],
+  "bundle": {
+   "views": 8,
+   "with_codes": 6,
+   "codes": 18,
+   "reprojection_px_median": 0.85,
+   "correction_rot_deg_median": 0.9,
+   "correction_t_mm_median": 2.5,
+   "bias_rot_deg": [
+    2.62,
+    -1.55,
+    0.21
+   ],
+   "bias_t_mm": [
+    3.7,
+    -2.1,
+    -1.3
+   ],
+   "origin_cm": [
+    -0.6,
+    7.93,
+    -1.28
+   ],
+   "yaw_deg": 4.97
+  }
+ },
+ "placed_by": "scan registration",
+ "registration_yaw_applied": false,
+ "table_z_m": -0.0087,
+ "objects": [
+  {
+   "id": 1,
+   "name": "b1",
+   "kind": "block",
+   "class": "other",
+   "centre_m": [
+    0.0854,
+    0.2385
+   ],
+   "yaw_deg": -16.2,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.0058,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.742,
+   "colour": "yellow",
+   "sticker": {
+    "label": "Fish_bone",
+    "category": "kitchen",
+    "conf": 0.905,
+    "view": "view_04.jpg",
+    "views": 4
+   },
+   "views": 5,
+   "class_conf": 1.0,
+   "class_votes": {
+    "other": 3
+   },
+   "class_source": "colour, detector agrees",
+   "class_uncertain": false,
+   "map_cm": [
+    9.05,
+    16.91
+   ],
+   "source": "colour, detector agrees"
+  },
+  {
+   "id": 2,
+   "name": "b2",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    -0.0907,
+    0.2406
+   ],
+   "yaw_deg": -27.5,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.0058,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.586,
+   "colour": "red",
+   "sticker": {
+    "label": "Syringe",
+    "category": "hazardous",
+    "conf": 0.931,
+    "view": "view_00.jpg",
+    "views": 3
+   },
+   "views": 3,
+   "class_conf": 1.0,
+   "class_votes": {
+    "hazardous": 1
+   },
+   "class_source": "colour",
+   "class_uncertain": false,
+   "map_cm": [
+    -8.56,
+    17.12
+   ],
+   "source": "colour"
+  },
+  {
+   "id": 3,
+   "name": "b3",
+   "kind": "block",
+   "class": "kitchen",
+   "centre_m": [
+    0.0071,
+    0.2303
+   ],
+   "yaw_deg": -0.2,
+   "size_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "sigma_xy_m": 0.0058,
+   "sigma_yaw_deg": 5.0,
+   "score": 0.563,
+   "colour": "green",
+   "sticker": {
+    "label": "Fish_bone",
+    "category": "kitchen",
+    "conf": 0.841,
+    "view": "view_06.jpg",
+    "views": 4
+   },
+   "views": 5,
+   "class_conf": 1.0,
+   "class_votes": {
+    "kitchen": 2
+   },
+   "class_source": "colour, detector agrees",
+   "class_uncertain": false,
+   "map_cm": [
+    1.22,
+    16.09
+   ],
+   "source": "colour, detector agrees"
+  }
+ ],
+ "t": 1797966117.8167205
+}

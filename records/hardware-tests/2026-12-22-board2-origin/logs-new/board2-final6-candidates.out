@@ -1,0 +1,25 @@
+ncands 10 why_count 13
+0 pitch 152 j5 254.5 aligned True tilt 8.1 resid 0.10679352588908841 gap 61.4 room None
+1 pitch 157 j5 255.5 aligned True tilt 6.4 resid 0.21815111560368905 gap 61.4 room None
+2 pitch 162 j5 256.0 aligned True tilt 4.9 resid 0.2157455038191074 gap 61.4 room None
+3 pitch 152 j5 90 aligned False tilt 0.9 resid 13.68394674732096 gap 61.4 room None
+4 pitch 152 j5 270.0 aligned False tilt 0.9 resid 13.683946747320931 gap 61.4 room None
+5 pitch 157 j5 90 aligned False tilt 0.8 resid 13.62887615037996 gap 61.4 room None
+6 pitch 157 j5 270.0 aligned False tilt 0.8 resid 13.628876150379938 gap 61.4 room None
+7 pitch 162 j5 90 aligned False tilt 0.6 resid 13.567813207734446 gap 61.4 room None
+8 pitch 162 j5 270.0 aligned False tilt 0.6 resid 13.567813207734417 gap 61.4 room None
+9 pitch 162 j5 167.5 aligned False tilt 17.4 resid 0.2575880718784447 gap 61.4 room None
+why_tail:
+pitches 152-167 reach it inside the joint limits
+pitch 167 J5 256.0 open: pads +0 mm: fingertips too near the table; no IK
+pitch 167 J5 256.0 narrow: pads +0 mm: fingertips too near the table; no IK
+pitch 167 J5 256.0 tight: pads +0 mm: fingertips too near the table; no IK
+pitch 167 J5 167.0 open: pads +0 mm: fingertips too near the table; no IK
+pitch 167 J5 167.0 narrow: pads +0 mm: fingertips too near the table; no IK
+pitch 167 J5 167.0 tight: pads +0 mm: fingertips too near the table; no IK
+pitch 167 J5 270.0 open: pads +0 mm: fingertips too near the table; no IK
+pitch 167 J5 270.0 narrow: pads +0 mm: fingertips too near the table; no IK
+pitch 167 J5 270.0 tight: pads +0 mm: fingertips too near the table; no IK
+pitch 167 J5 90 open: pads +0 mm: fingertips too near the table; no IK
+pitch 167 J5 90 narrow: pads +0 mm: fingertips too near the table; no IK
+pitch 167 J5 90 tight: pads +0 mm: fingertips too near the table; no IK

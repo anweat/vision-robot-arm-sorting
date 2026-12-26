@@ -1,0 +1,7 @@
+{"t": 1797972717.754, "event": "speed", "value": 20.0, "what": "脚本顶层的 speed：execute 的每个动作按它发"}
+{"t": 1797972717.754, "event": "step", "session": "board4-full-run2-205156", "step": "flow", "state": "started", "summary": "完整分拣（分步编排，试验）", "path": ""}
+{"t": 1797972717.773, "event": "step", "session": "board4-full-run2-205156", "step": "scan", "state": "started", "path": "steps[0]"}
+{"t": 1797972717.782, "event": "step", "session": "board4-full-run2-205156", "step": "scan", "state": "failed", "result": "failed", "summary": "RuntimeError: 夹爪里还夹着东西（J6 读回 110°，夹住区间 100–131°）：先张爪再运行，否则这次扫描看不到那块，开头张开夹爪会把它丢在半路", "path": "steps[0]"}
+{"t": 1797972717.783, "event": "alarm", "kind": "scan_failed", "summary": "RuntimeError: 夹爪里还夹着东西（J6 读回 110°，夹住区间 100–131°）：先张爪再运行，否则这次扫描看不到那块，开头张开夹爪会把它丢在半路", "needs_ack": true}
+{"t": 1797972717.783, "event": "stopped", "reason": "报警 scan_failed：RuntimeError: 夹爪里还夹着东西（J6 读回 110°，夹住区间 100–131°）：先张爪再运行，否则这次扫描看不到那块，开头张开夹爪会把它丢在半路"}
+{"t": 1797972717.783, "event": "step", "session": "board4-full-run2-205156", "step": "flow", "state": "stopped", "path": "", "summary": "报警 scan_failed：RuntimeError: 夹爪里还夹着东西（J6 读回 110°，夹住区间 100–131°）：先张爪再运行，否则这次扫描看不到那块，开头张开夹爪会把它丢在半路"}

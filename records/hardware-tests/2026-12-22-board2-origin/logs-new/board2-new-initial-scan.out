@@ -1,0 +1,76 @@
+=== start ===
+up on 127.0.0.1:8766
+start_rc=0
+ready_iter=2
+ready=1
+{"t": 1797964967.843408, "readback_deg": [117, 106, 5, 1, 91, 0], "observed_at": 1797964967.653496, "command_deg": null, "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+session=data/flow/board2-new-184247
+scan_rc=0
+scan on the real arm (http://127.0.0.1:8766). Is the area around the arm clear and someone on site? [yes/no] {
+ "scan_dir": "/root/arm-app/data/flow/board2-new-184247/scan",
+ "hardware": "http://127.0.0.1:8766",
+ "views": 8,
+ "refine_views": 0,
+ "observe": "field",
+ "bin_views": false
+}
+session: /root/arm-app/data/flow/board2-new-184247
+
+locate_rc=0
+{
+ "objects": [
+  {
+   "name": "b1",
+   "kind": "block",
+   "class": "other",
+   "centre_m": [
+    0.0799,
+    0.2376
+   ],
+   "yaw_deg": 3.7,
+   "sigma_xy_m": 0.0055
+  },
+  {
+   "name": "b2",
+   "kind": "block",
+   "class": "kitchen",
+   "centre_m": [
+    0.0086,
+    0.2276
+   ],
+   "yaw_deg": 7.0,
+   "sigma_xy_m": 0.0055
+  },
+  {
+   "name": "b3",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    -0.1034,
+    0.2465
+   ],
+   "yaw_deg": -15.3,
+   "sigma_xy_m": 0.0055
+  },
+  {
+   "name": "b4",
+   "kind": "block",
+   "class": null,
+   "centre_m": [
+    -0.0884,
+    0.1723
+   ],
+   "yaw_deg": -42.0,
+   "sigma_xy_m": 0.0055
+  }
+ ],
+ "placed_by": "scan registration"
+}
+session: /root/arm-app/data/flow/board2-new-184247
+REG [-1.44, 6.63, -1.5] 0.57 bundle [-2.0, 7.69, -1.5] 0.97
+OBJ b1 block other [0.0799, 0.2376] 3.7 5 colour, detector agrees
+OBJ b2 block kitchen [0.0086, 0.2276] 7.0 6 colour, detector agrees
+OBJ b3 block hazardous [-0.1034, 0.2465] -15.3 3 colour, detector agrees
+OBJ b4 block None [-0.0884, 0.1723] -42.0 1 uncertain: no detector votes over 1 views, conf sum 0.77
+session_path=/root/arm-app/data/flow/board2-new-184247
+2026-12-22T18:43:29+00:00

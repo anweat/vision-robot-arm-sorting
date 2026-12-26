@@ -2,7 +2,7 @@
 // 下方是正在跑的流程（脚本结构树里点亮当前一行）和本轮计数。日志、配置、脚本编辑都在别的页。
 
 import { MODES, MODE_NAMES, GRIPPER, alarmName } from "./contract.js";
-import { sendCmd, fetchFlow, fetchScripts, fetchScript } from "./api.js";
+import { sendCmd, fetchFlow, fetchScripts, fetchScript, fetchInteract } from "./api.js";
 import { toast, fmtRel } from "./format.js";
 import { createCamera, createScene } from "./media.js";
 import { renderNotices, bindAcks } from "./notices.js";
@@ -24,6 +24,11 @@ async function cmd(payload, ok) {
 }
 
 export function createHomeView(root, { catalog }) {
+  const RUN_SCRIPT_ORDER = ["sort", "gesture_recognize", "gesture_sort", "stack", "dance"];
+  const GESTURE_RECOGNIZE = {
+    name: "gesture_recognize", title: "手势识别", builtin: true, runnable: true, moves: true,
+    description: "先移到平视位，再识别腕部相机前的手势（握拳/展掌/OK/点赞），只显示结果，不执行手势对应的动作",
+  };
   root.innerHTML = `
     <div class="home">
       <div class="home-main">
@@ -58,15 +63,10 @@ export function createHomeView(root, { catalog }) {
         <section class="panel">
           <h2>操作</h2>
           <div class="ops-main">
-            <button id="hStart" class="primary big">开始分拣</button>
+            <button id="hStart" disabled class="primary big">开始分拣</button>
             <button id="hStop" class="danger big">停止</button>
           </div>
-          <p class="hint" id="hStartHint">「开始」跑已在实机验证的旧流水线（扫描 → 定位 → 抓放）。</p>
-          <div class="row">
-            <select id="hScript" style="flex:1;min-width:0"></select>
-            <button id="hRun">运行脚本</button>
-          </div>
-          <p class="hint" id="hScriptHint"></p>
+          <p class="hint" id="hStartHint">正在读取流程配置…</p>
           <div class="row">
             <span class="dim">速度</span>
             <input type="range" id="hSpeed" min="3" max="40" step="1" value="20" style="flex:1">
@@ -81,6 +81,15 @@ export function createHomeView(root, { catalog }) {
             <button data-goto="observe_v1">观察位</button><button data-goto="upright">直立</button>
           </div>
           <div class="row" id="hModes"><span class="dim">模式</span></div>
+        </section>
+        <section class="panel">
+          <h2>脚本</h2>
+          <div class="row">
+            <select id="hScript" style="flex:1;min-width:0"></select>
+            <button id="hRun" disabled class="primary">运行脚本</button>
+          </div>
+          <p class="hint" id="hScriptHint"></p>
+          <p class="hint" id="hGestureResult" role="status" aria-live="polite">手势识别结果会显示在这里。</p>
         </section>
         <section class="panel">
           <div class="row spread"><h2 style="margin:0">提示 <small id="hNoticeCount"></small></h2>
@@ -115,18 +124,74 @@ export function createHomeView(root, { catalog }) {
   createCamera($("hCam"), $("hCamHint"), () => !root.hidden && !document.hidden && layout !== "scene");
 
   // ---- 操作 --------------------------------------------------------------------------------------------
-  $("hStart").addEventListener("click", () => {
-    if (!confirm("开始一整轮分拣会动机械臂。设备周围安全、有人在场？")) return;
-    cmd({ cmd: "start" }, "已启动一整轮分拣");
-  });
-  $("hStop").addEventListener("click", () => cmd({ cmd: "stop" }, "已停止"));
-  $("hRun").addEventListener("click", async () => {
-    const name = $("hScript").value;
-    if (!name) return toast("先选一份脚本", "bad");
-    const s = scripts.find((x) => x.name === name);
-    if (s?.moves && !confirm(`「${s.title}」会动机械臂。设备周围安全、有人在场？`)) return;
-    if (await cmd({ cmd: "run_script", name }, `脚本「${s?.title ?? name}」已启动`)) setTimeout(refreshFlow, 400);
-  });
+  let submitting = false;
+  async function launch(name) {
+    const script = scripts.find((s) => s.name === name);
+    if (submitting) return;
+    if (!script?.runnable) return toast("请先选择可运行的脚本", "bad");
+    if (script.moves && !confirm(`「${script.title}」会动机械臂。\n${script.description ?? ""}\n${name === "gesture_sort" ? "等不到 OK 会停止，不会抓取。" : ""}请确认夹爪空置、人员已撤离工作区、有人在场观察。`)) return;
+    submitting = true;
+    try {
+      if (name === "gesture_recognize") {
+        $("hScriptHint").textContent = "正在移动到手势观察位（镜头正对前方）…";
+        $("hGestureResult").textContent = "手势识别：正在移动到观察位…";
+        const moved = await cmd({ cmd: "goto", named: "gesture_view" }, "已回到手势观察位");
+        if (!moved) {
+          $("hScriptHint").textContent = "移动到手势观察位失败，未执行手势识别。";
+          $("hGestureResult").textContent = "手势识别失败：未能移动到观察位。";
+          return;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        let threshold = 0.6, need = 3;
+        try {
+          const info = await fetchInteract();
+          threshold = Number(info?.gesture?.threshold ?? threshold);
+          need = Math.max(1, Number(info?.gesture?.frames ?? need));
+        } catch { /* keep config defaults */ }
+        const labels = { ok: "OK", palm: "展掌", fist: "握拳", like: "点赞" };
+        $("hScriptHint").textContent = "已到手势观察位，正在连续识别镜头前的手势（约 30 秒）…";
+        $("hGestureResult").textContent = `等待手势…（需同一手势连续 ${need} 帧、置信度 ≥ ${(threshold * 100).toFixed(0)}%）`;
+        const deadline = performance.now() + 30000;
+        let streakLabel = null, streak = 0;
+        while (performance.now() < deadline) {
+          const reply = await cmd({ cmd: "gesture_once" }, "");
+          if (!reply) break;
+          const p = reply.prediction;
+          if (!p) {
+            streakLabel = null;
+            streak = 0;
+            await new Promise((resolve) => setTimeout(resolve, 150));
+            continue;
+          }
+          const label = labels[p.label] ?? p.label;
+          const conf = (p.confidence * 100).toFixed(1);
+          if (p.confidence >= threshold) {
+            if (streakLabel === p.label) streak += 1;
+            else { streakLabel = p.label; streak = 1; }
+            $("hGestureResult").textContent = `手势识别：看到 ${label}（${conf}%）…连续 ${streak}/${need}`;
+            if (streak >= need) {
+              toast(`手势识别：${label}（${conf}%）`, "good");
+              $("hGestureResult").textContent = `手势识别结果：${label} · ${p.label} · 置信度 ${conf}%（连续 ${streak} 帧）`;
+              $("hScriptHint").textContent = "手势识别完成，结果显示在下方。";
+              return;
+            }
+          } else {
+            streakLabel = null;
+            streak = 0;
+            $("hGestureResult").textContent = `等待手势… 当前最高 ${label} ${conf}%（低于阈值 ${(threshold * 100).toFixed(0)}%）`;
+          }
+          await new Promise((resolve) => setTimeout(resolve, 150));
+        }
+        $("hGestureResult").textContent = "手势识别：30 秒内没有达到置信度阈值的稳定手势，请把手放到镜头前再点一次。";
+        return;
+      }
+      const payload = name === "sort" ? { cmd: "start" } : { cmd: "run_script", name };
+      if (await cmd(payload, `已提交「${script.title}」，请查看流程进度`)) await refreshFlow();
+    } finally { submitting = false; }
+  }
+  $("hStart").addEventListener("click", () => launch("sort"));
+  $("hRun").addEventListener("click", () => launch($("hScript").value));
+  $("hStop").addEventListener("click", () => cmd({ cmd: "stop" }, "已发送停止请求，请确认设备静止"));
   root.querySelectorAll("button[data-grip]").forEach((b) =>
     b.addEventListener("click", () => cmd({ cmd: "gripper", action: b.dataset.grip }, `夹爪：${b.textContent}`)));
   root.querySelectorAll("button[data-goto]").forEach((b) =>
@@ -157,14 +222,20 @@ export function createHomeView(root, { catalog }) {
     }
   }
   async function refreshScripts() {
-    try { scripts = (await fetchScripts()).scripts ?? []; } catch { scripts = []; }
+    try {
+      const byName = new Map([...((await fetchScripts()).scripts ?? []).filter((s) => s.name !== "gesture_scan"), GESTURE_RECOGNIZE].map((s) => [s.name, s]));
+      scripts = RUN_SCRIPT_ORDER.map((name) => byName.get(name)).filter(Boolean);
+    } catch { scripts = []; }
     const sel = $("hScript"), keep = sel.value;
-    sel.innerHTML = `<option value="">— 选一份流程脚本 —</option>` + scripts.map((s) =>
-      `<option value="${esc(s.name)}"${s.runnable ? "" : " disabled"}>${esc(s.title)}${s.builtin ? "" : "（已保存）"}${s.runnable ? "" : " · 不可运行"}</option>`).join("");
+    sel.innerHTML = `<option value="" disabled selected hidden>— 选一份流程脚本 —</option>` + scripts.map((s) =>
+    `<option value="${esc(s.name)}"${s.runnable ? "" : " disabled"}>${esc(s.title)}${s.builtin ? "" : "（已保存）"}${s.runnable ? "" : " · 不可运行"}</option>`).join("");
     if (scripts.some((s) => s.name === keep)) sel.value = keep;
+    sel.classList.toggle("placeholder", !sel.value);
   }
   $("hScript").addEventListener("change", () => {
-    const s = scripts.find((x) => x.name === $("hScript").value);
+    const sel = $("hScript");
+    sel.classList.toggle("placeholder", !sel.value);
+    const s = scripts.find((x) => x.name === sel.value);
     $("hScriptHint").textContent = !s ? "" : `${s.description ?? ""}${s.partial?.length ? `；待接入：${s.partial.join("、")}` : ""}${s.moves ? "；会动机械臂" : "；不动机械臂"}`;
   });
   setInterval(() => { if (!root.hidden) refreshFlow(); }, 2000);
@@ -180,11 +251,14 @@ export function createHomeView(root, { catalog }) {
       const arm = store.status.arm ?? {};
       const p = flow?.process ?? store.status.flow ?? {};
       const busy = !!p.running;
-      $("hStart").disabled = busy;
-      $("hRun").disabled = busy;
-      $("hStartHint").textContent = p.task === "flow"
-        ? "「开始」按 sort.yaml 跑分步编排器（试验）。"
-        : "「开始」跑已在实机验证的旧流水线（扫描 → 定位 → 抓放）；其他流程用下面的脚本。";
+      const configured = !!p.hardware_configured;
+      const ready = (name) => configured && !busy && !submitting && scripts.some((s) => s.name === name && s.runnable);
+      $("hStart").disabled = !ready("sort");
+      $("hRun").disabled = !ready($("hScript").value);
+      root.querySelectorAll("[data-grip],[data-goto],#hSpeed").forEach((el) => el.disabled = !arm.attached || busy);
+      $("hStartHint").textContent = !configured ? "网关尚未配置硬件服务（--hardware），流程和识别不可用。"
+        : busy ? "流程运行中，请查看下方进度。停止请求不会撤销已经下发的动作段。"
+        : "分拣按类别投桶，叠罗汉按 stack 脚本选塔底。两项都会动臂，启动前请核对摆放。";
 
       if (arm.speed && !speedDrag) {
         speed.min = arm.speed.min; speed.max = arm.speed.max; speed.value = arm.speed.value;
@@ -198,7 +272,8 @@ export function createHomeView(root, { catalog }) {
 
       // 设备状态
       const kv = [
-        ["控制台", !arm.attached ? "未接" : arm.error ? "出错" : arm.age_s > 2 ? "回读过期" : "在线", !arm.attached ? "mid" : arm.error || arm.age_s > 2 ? "bad" : "good"],
+        ["流程硬件", configured ? "已配置" : "未配置", ""],
+        ["手动控制台", !arm.attached ? "未接" : arm.error ? "出错" : arm.age_s > 2 ? "回读过期" : "在线", !arm.attached ? "mid" : arm.error || arm.age_s > 2 ? "bad" : "good"],
         ["操作权", !arm.attached ? "—" : arm.armed ? (arm.owner ?? "有人持有") : "空闲", ""],
         ["运动", !arm.attached ? "—" : arm.busy ? "运动中" : "静止", arm.busy ? "mid" : ""],
         ["夹爪", arm.grip_readback == null ? "—" : `${arm.grip_action ?? ""} ${arm.grip_readback}°`, ""],

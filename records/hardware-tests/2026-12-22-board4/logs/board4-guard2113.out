@@ -1,0 +1,9 @@
+{'view': 0, 'name': 'high_j1_100', 'pose': [100, 125, 0, 0, 92], 'ok': True, 'path': 'around', 'note': '', 'platform_cm': 1.64}
+{'view': 1, 'name': 'high_j1_70', 'pose': [70, 125, 0, 0, 92], 'ok': False, 'path': 'blocked', 'note': "path puts the fingers 0.0 cm into a bin's keep-out; refused", 'platform_cm': 1.64}
+{'view': 2, 'name': 'mid_j1_110', 'pose': [110, 105, 15, 0, 92], 'ok': False, 'path': 'blocked', 'note': "path puts the fingers 0.2 cm into a bin's keep-out; refused", 'platform_cm': 3.18}
+{'view': 3, 'name': 'high_j1_80', 'pose': [80, 120, 0, 0, 92], 'ok': False, 'path': 'blocked', 'note': "path puts the fingers 0.3 cm into a bin's keep-out; refused", 'platform_cm': 1.04}
+{'view': 4, 'name': 'side_j1_65', 'pose': [65, 95, 25, 0, 92], 'ok': True, 'path': 'direct', 'note': '', 'platform_cm': 3.72}
+{'view': 5, 'name': 'near_j1_62', 'pose': [62, 106, 5, 0, 92], 'ok': False, 'path': 'blocked', 'note': "path puts the fingers 2.5 cm into a bin's keep-out; refused", 'platform_cm': 0.3}
+{'view': 6, 'name': 'near_j1_90', 'pose': [90, 105, 5, 0, 92], 'ok': False, 'path': 'blocked', 'note': "path puts the fingers 1.1 cm into a bin's keep-out; refused", 'platform_cm': 0.68}
+{'view': 7, 'name': 'near_j1_118', 'pose': [118, 106, 5, 0, 92], 'ok': False, 'path': 'blocked', 'note': "path puts the fingers 2.5 cm into a bin's keep-out; refused", 'platform_cm': 0.3}
+[('blocks4', 'ready'), ('official', 'ready'), ('gesture', 'ready')]

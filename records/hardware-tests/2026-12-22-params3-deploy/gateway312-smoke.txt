@@ -1,0 +1,15 @@
+=== date ===
+2026-12-22T17:29:28+00:00
+up on 127.0.0.1:8766
+hw_rc=0
+gateway_pid=8852
+attempt=1 code=200
+=== /api/health ===
+{"ok": true, "contract_version": 1, "mode": "manual", "console": null, "console_ready": false, "console_sim": false, "console_error": null}
+=== gateway log tail ===
+=== stop gateway ===
+=== stop hardware ===
+stopped
+=== ports ===
+none
+2026-12-22T17:29:42+00:00

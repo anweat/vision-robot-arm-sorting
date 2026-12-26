@@ -1,0 +1,55 @@
+state {"t": 1797965917.3877714, "readback_deg": [117, 105, 5, 1, 91, 29], "observed_at": 1797965917.1891055, "command_deg": [118, 106, 5, 0, 92, 30], "moving": false, "run": null, "lease": null, "grip": {"action": "open", "command": 30, "readback": 29, "at": 1797965618.7235956, "holding": false, "result": null}, "error": null}
+
+scan_rc=0
+scan on the real arm (http://127.0.0.1:8766). Is the area around the arm clear and someone on site? [yes/no] {
+ "scan_dir": "/root/arm-app/data/flow/board2-new-after-reorient-185837/scan",
+ "hardware": "http://127.0.0.1:8766",
+ "views": 8,
+ "refine_views": 0,
+ "observe": "field",
+ "bin_views": false
+}
+session: /root/arm-app/data/flow/board2-new-after-reorient-185837
+
+locate_rc=0
+{
+ "objects": [
+  {
+   "name": "b1",
+   "kind": "block",
+   "class": "other",
+   "centre_m": [
+    0.0732,
+    0.2352
+   ],
+   "yaw_deg": -17.0,
+   "sigma_xy_m": 0.0058
+  },
+  {
+   "name": "b2",
+   "kind": "block",
+   "class": "hazardous",
+   "centre_m": [
+    -0.105,
+    0.2381
+   ],
+   "yaw_deg": 7.3,
+   "sigma_xy_m": 0.0058
+  },
+  {
+   "name": "b3",
+   "kind": "block",
+   "class": "kitchen",
+   "centre_m": [
+    -0.0059,
+    0.2263
+   ],
+   "yaw_deg": 3.2,
+   "sigma_xy_m": 0.0058
+  }
+ ],
+ "placed_by": "scan registration"
+}
+session: /root/arm-app/data/flow/board2-new-after-reorient-185837
+session_path=/root/arm-app/data/flow/board2-new-after-reorient-185837
+2026-12-22T18:59:17+00:00

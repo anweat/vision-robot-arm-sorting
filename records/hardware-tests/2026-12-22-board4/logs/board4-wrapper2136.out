@@ -1,0 +1,6 @@
+validated 11 [126.0, 126.0]
+validated 11 [112.0, 112.0]
+validated 10 [100.0, 100.0]
+ok
+(ctx: 'Context', run: 'Path', bins: 'str | None' = None, refine=False, near=None, observe: 'str' = 'field', refine_max: 'int' = 0, speed: 'float | None' = None) -> 'int'
+(script, run_dir, hw=None, arm=None, views_file: 'str' = 'views.json', image: 'str' = 'view_{i:02d}.jpg', append: 'bool' = False, rel_to: 'Path' = PosixPath('/root/arm-app'), obstacles=(), speed_deg_s: 'float | None' = None, sink=None) -> 'list[dict]'

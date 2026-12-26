@@ -1,0 +1,14 @@
+ERR blocks.1/b1/located.json [Errno 2] No such file or directory: '/root/arm-app/data/flow/board4-full-run3-205217/blocks.1/b1/located.json'
+ERR blocks.2/b1/located.json [Errno 2] No such file or directory: '/root/arm-app/data/flow/board4-full-run3-205217/blocks.2/b1/located.json'
+
+FILE scan_02/located.json KEYS ['scan_dir', 'registration', 'placed_by', 'registration_yaw_applied', 'table_z_m', 'objects', 't']
+objects <class 'list'>
+B1-ish [{'name': 'b1', 'class': 'hazardous', 'centre_m': [-0.0265, 0.2322], 'yaw_deg': 30.0, 'views': 6}, {'name': 'b2', 'class': 'other', 'centre_m': [0.009, 0.2055], 'yaw_deg': -19.5, 'views': 6}]
+
+FILE scan_03/located.json KEYS ['scan_dir', 'registration', 'placed_by', 'registration_yaw_applied', 'table_z_m', 'objects', 't']
+objects <class 'list'>
+B1-ish [{'name': 'b1', 'class': 'hazardous', 'centre_m': [-0.0279, 0.2355], 'yaw_deg': 21.4, 'views': 7}, {'name': 'b5', 'class': 'other', 'centre_m': [-0.0048, 0.2009], 'yaw_deg': 36.5, 'views': 8}]
+
+FILE scan_05/located.json KEYS ['scan_dir', 'registration', 'placed_by', 'registration_yaw_applied', 'table_z_m', 'objects', 't']
+objects <class 'list'>
+B1-ish [{'name': 'b1', 'class': 'hazardous', 'centre_m': [-0.1061, 0.1413], 'yaw_deg': -45.0, 'views': 2}, {'name': 'b6', 'class': 'other', 'centre_m': [-0.0051, 0.1973], 'yaw_deg': 36.0, 'views': 6}]

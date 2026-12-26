@@ -1,0 +1,23 @@
+=== start hardware ===
+up on 127.0.0.1:8766
+start_rc=0
+ready_iter=2
+ready=1
+state {"t": 1797967433.026906, "readback_deg": [117, 105, 5, 1, 91, 110], "observed_at": 1797967432.8454618, "command_deg": null, "moving": false, "run": null, "lease": null, "grip": null, "error": null}
+
+session=data/flow/board2-clean-192353
+scan_rc=0
+scan on the real arm (http://127.0.0.1:8766). Is the area around the arm clear and someone on site? [yes/no] {
+ "scan_dir": "/root/arm-app/data/flow/board2-clean-192353/scan",
+ "hardware": "http://127.0.0.1:8766",
+ "views": 8,
+ "refine_views": 0,
+ "o
+locate_rc=0
+REG [0.06, 6.89, -1.11] 5.02 [-0.43, 8.07, -1.11] 5.75
+OBJ b1 other [0.091, 0.2379] -15.8 5
+OBJ b2 hazardous [-0.0299, 0.1891] -2.5 5
+OBJ b3 kitchen [0.0122, 0.2287] 2.8 5
+OBJ b4 None [-0.1134, 0.2659] -12.0 None
+session_path=/root/arm-app/data/flow/board2-clean-192353
+2026-12-22T19:24:33+00:00

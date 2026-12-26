@@ -1,0 +1,12 @@
+2026-12-22T15:59:57+00:00
+davinci-mini
+5.10.0+
+ 15:59:57 up 5 min,  0 users,  load average: 19.61, 11.93, 5.09
+HiSilicon I2C Controller 82060000.i2c7
+/sys/bus/platform/drivers/hisi-i2c
+/sys/kernel/debug/pinctrl/82320800.pinmux-pinctrl-single/pinmux-pins:pin 10 (PIN10): 82060000.i2c7 (GPIO UNCLAIMED) function scl7_cfg_func group scl7_cfg_func
+/sys/kernel/debug/pinctrl/82320800.pinmux-pinctrl-single/pinmux-pins:pin 11 (PIN11): 82060000.i2c7 (GPIO UNCLAIMED) function sda7_cfg_func group sda7_cfg_func
+crw-rw---- 1 root i2c 89, 7 Dec 22 15:55 /dev/i2c-7
+arm-beacon.service
+[   33.077126] hisi-i2c 82060000.i2c7: hisi_i2c_probe start
+[   33.077313] hisi-i2c 82060000.i2c7: hisi_i2c_probe end

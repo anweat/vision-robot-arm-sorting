@@ -46,6 +46,31 @@ class TimingTest(unittest.TestCase):
             total = t['other_s'] + sum(s[k] for s in t['segments'] for k in ('send_s', 'wait_s', 'readback_s'))
             self.assertAlmostEqual(total, t['total_s'], places=8)
 
+    def test_a_dance_move_reads_back_only_where_it_stops_and_still_notices_resistance(self):
+        class Arm(SimArm):
+            reads, stuck = 0, False
+
+            def read(self):
+                self.reads += 1
+                pose = super().read()
+                return [pose[0], 105, *pose[2:]] if self.stuck else pose
+
+        def move(stuck, **kw):
+            with tempfile.TemporaryDirectory() as tmp, patch('core.time.sleep', return_value=None):
+                arm = Arm()
+                c = Controller(tmp, arm)
+                arm.reads, arm.stuck = 0, stuck
+                return arm, c.trajectory('dance', [[90, 60, 5, 5, None, None]], **kw)
+        arm, every = move(False)
+        segments = every['motion_timing']['segments']
+        self.assertEqual(arm.reads, 1 + len(segments))                       # the start, then every segment
+        arm, ends = move(False, readback_at_stops=True)
+        self.assertEqual(arm.reads, 2)                                       # the start, then the pose reached
+        self.assertEqual(len(ends['motion_timing']['segments']), len(segments))
+        self.assertEqual(ends['pose'][1], 60)
+        with self.assertRaisesRegex(Exception, '遇到阻力'):
+            move(True, readback_at_stops=True)
+
     def test_speed_change_during_wait_does_not_relabel_the_previous_segment(self):
         with tempfile.TemporaryDirectory() as tmp:
             c = Controller(tmp, SimArm())

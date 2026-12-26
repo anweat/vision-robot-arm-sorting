@@ -321,6 +321,30 @@ def _find(scene: dict, near: dict) -> dict | None:
     return best
 
 
+WEAK_SCORE = 0.3    # stack3/sort's min_score
+
+
+def _weak(o: dict) -> bool:
+    """A detection that may be the printed page: no sticker read, a low score and few views. Rescans keep these
+    (_noise_gate: from the whole field a real block can be weak too), so they stay obstacles, but one of them is
+    no evidence of where a known block is. 2026-12-23, four real rescans: every phantom but one scored under 0.24
+    without a sticker; each real block had its sticker read or scored over 0.5."""
+    score, views = o.get("score"), o.get("views")
+    return not o.get("sticker") and score is not None and score < WEAK_SCORE and (views is None or views < SCORE_VIEWS)
+
+
+def _find_again(scene: dict, near: dict, others: list[dict] = ()) -> dict | None:
+    """`near` in a rescan: the nearest sure block in reach of where it was; else the only sure one of its class that
+    is not where another known block (`others`) stood -- a grasp that closed on nothing can push a block 10 cm."""
+    sure = [o for o in blocks(scene) if not _weak(o)]
+    best = min(sure, key=lambda o: math.dist(o["centre_m"], near["centre_m"]), default=None)
+    if best is not None and math.dist(best["centre_m"], near["centre_m"]) <= FIND_RADIUS_M:
+        return best
+    same = [o for o in sure if near.get("class") and o.get("class") == near["class"] and not o.get("class_uncertain")
+            and all(math.dist(o["centre_m"], k["centre_m"]) > FIND_RADIUS_M for k in others)]
+    return same[0] if len(same) == 1 else None
+
+
 def free_spots(scene: dict, block: dict, area=TABLE_AREA_M, step: float = SPOT_STEP_M,
                clear: float = SPOT_CLEAR_M, min_move: float = SPOT_MIN_MOVE_M) -> list[list[float]]:
     """Spots on the page where `block` could be set down: its footprint circle `clear` away from every other
@@ -487,9 +511,10 @@ def scan(ctx: Context, bins: str | None = None, source: str | None = None, refin
 def relocate(ctx: Context, **_) -> Outcome:
     """Find the current block again in the latest scene (it may have been nudged by a missed grasp)."""
     ctx.load_latest()
-    found = _find(ctx.scene, ctx.block)
+    others = [b for b in blocks(ctx.first_scene or ctx.scene) if b["name"] != ctx.block["name"]]
+    found = _find_again(ctx.scene, ctx.block, others)
     if not found:
-        return Outcome("gone", f"重扫后在 {FIND_RADIUS_M * 100:.0f} cm 内找不到 {ctx.block['name']}")
+        return Outcome("gone", f"重扫后在 {FIND_RADIUS_M * 100:.0f} cm 内找不到 {ctx.block['name']}，桌上也没有唯一的同类块")
     moved = math.dist(found["centre_m"], ctx.block["centre_m"])
     keep = {k: ctx.block[k] for k in ("failed_j5", "bin") if k in ctx.block}     # what the attempts learnt
     ctx.block = dict(found, name=ctx.block["name"], **keep)
@@ -760,13 +785,19 @@ def verify(ctx: Context, scope: str = "round", tolerance_m: float = 0.015, **_) 
     before, after = blocks(ctx.first_scene), blocks(ctx.scene)
     placed = {b["name"] for b in ctx.sorted}
     skipped = list(ctx.skipped)
-    left = [b["name"] for b in before if b["name"] in placed and _find(ctx.scene, b)]
+    sure = dict(ctx.scene, objects=[o for o in ctx.scene.get("objects", []) if not (o.get("kind") == "block" and _weak(o))])
+    left = [b["name"] for b in before if b["name"] in placed and _find(sure, b)]
     # 跳过/夹空的块可能被碰动或被手指推走，它们的位置变化不是流程失败（2026-12-04 一轮的误报）
     moved = [b["name"] for b in before if b["name"] not in placed and not _find(ctx.scene, b)
              and not any(math.dist(b["centre_m"], s["centre_m"]) < 0.05 for s in skipped if "centre_m" in s)]
+    after, unsure = blocks(sure), len(after) - len(blocks(sure))
     expected = len(before) - len(placed)
     ok = not left and not moved
     note = f"桌上 {len(before)} → {len(after)} 块（放走 {len(placed)}，跳过 {len(skipped)}，预期 {expected}）"
+    if unsure:
+        note += f"；另有 {unsure} 处疑似纸面花纹，不计"
+    if before and not placed:
+        note += "；注意：这一轮一块都没有放走"
     if ok and len(after) != expected:
         note += "；数量不符但无可归因的丢失，按提示处理"
     summary = "通过" if ok else "；".join(filter(None, [
