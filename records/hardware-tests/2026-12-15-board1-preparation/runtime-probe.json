@@ -1,0 +1,1 @@
+{"python": "3.10.6", "opencv": "4.5.4", "aruco_detector": false, "detector_parameters": false, "free_tmp_bytes": 26380808192, "python_bins": {"python3.12": null, "python3.11": null, "pip3": "/usr/bin/pip3", "uv": null}, "kernel": "5.10.0+", "libc": ["glibc", "2.35"]}

@@ -1,0 +1,220 @@
+{
+  "date": "2026-12-14",
+  "role": "independent_windows_local_reproduction_not_board",
+  "commit": "861f065dbb4ded1955da28e09467744934d8f755",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10 (main, May 30 2025, 05:39:07) [MSC v.1943 64 bit (AMD64)]",
+  "expected_scans": 8,
+  "processed_scans": 8,
+  "replay_errors": 0,
+  "compare_exit": 0,
+  "pass_local_reproduction": true,
+  "hardware_runs": 0,
+  "scans": [
+    {
+      "scan": "2026-12-01-known-level_runs_known-level-camera-v2_registration_scan",
+      "views": 8,
+      "objects": 2,
+      "plans_ok": 2,
+      "plans_total": 2,
+      "host_plans_ok": 2,
+      "map_hash_equal": true,
+      "took_local_s": {
+        "locate": 1.491,
+        "map": 0.02,
+        "plan": 1.885,
+        "look_pose": 0.066,
+        "stack_measure": 0.591,
+        "stack_plan_views": 2.338
+      },
+      "took_host_s": {
+        "locate": 1.797,
+        "map": 0.019,
+        "plan": 1.863,
+        "look_pose": 0.086,
+        "stack_measure": 0.583,
+        "stack_plan_views": 1.893
+      }
+    },
+    {
+      "scan": "2026-12-01-round-audit_runs_ca1-final-scan_hazardous_scan",
+      "views": 8,
+      "objects": 3,
+      "plans_ok": 3,
+      "plans_total": 3,
+      "host_plans_ok": 3,
+      "map_hash_equal": true,
+      "took_local_s": {
+        "locate": 1.608,
+        "map": 0.021,
+        "plan": 1.582,
+        "look_pose": 0.091,
+        "stack_measure": 1.619,
+        "stack_plan_views": 3.63
+      },
+      "took_host_s": {
+        "locate": 1.803,
+        "map": 0.02,
+        "plan": 1.384,
+        "look_pose": 0.07,
+        "stack_measure": 1.122,
+        "stack_plan_views": 2.565
+      }
+    },
+    {
+      "scan": "2026-12-01-round-audit_runs_ca1-final-scan_kitchen_scan",
+      "views": 8,
+      "objects": 4,
+      "plans_ok": 4,
+      "plans_total": 4,
+      "host_plans_ok": 4,
+      "map_hash_equal": true,
+      "took_local_s": {
+        "locate": 2.004,
+        "map": 0.036,
+        "plan": 3.07,
+        "look_pose": 0.078,
+        "stack_measure": 1.866,
+        "stack_plan_views": 4.283
+      },
+      "took_host_s": {
+        "locate": 1.859,
+        "map": 0.073,
+        "plan": 2.154,
+        "look_pose": 0.07,
+        "stack_measure": 1.239,
+        "stack_plan_views": 3.249
+      }
+    },
+    {
+      "scan": "2026-12-01-round-audit_runs_ca1-final-scan_other_scan",
+      "views": 8,
+      "objects": 3,
+      "plans_ok": 3,
+      "plans_total": 3,
+      "host_plans_ok": 3,
+      "map_hash_equal": true,
+      "took_local_s": {
+        "locate": 1.607,
+        "map": 0.022,
+        "plan": 0.934,
+        "look_pose": 0.092,
+        "stack_measure": 0.785,
+        "stack_plan_views": 3.014
+      },
+      "took_host_s": {
+        "locate": 1.721,
+        "map": 0.027,
+        "plan": 0.892,
+        "look_pose": 0.077,
+        "stack_measure": 0.618,
+        "stack_plan_views": 2.31
+      }
+    },
+    {
+      "scan": "2026-12-01-round-audit_runs_ca1-final-scan_recyclable_scan",
+      "views": 8,
+      "objects": 4,
+      "plans_ok": 4,
+      "plans_total": 4,
+      "host_plans_ok": 4,
+      "map_hash_equal": true,
+      "took_local_s": {
+        "locate": 2.218,
+        "map": 0.035,
+        "plan": 3.646,
+        "look_pose": 0.092,
+        "stack_measure": 1.926,
+        "stack_plan_views": 4.062
+      },
+      "took_host_s": {
+        "locate": 1.828,
+        "map": 0.038,
+        "plan": 2.438,
+        "look_pose": 0.073,
+        "stack_measure": 1.489,
+        "stack_plan_views": 3.281
+      }
+    },
+    {
+      "scan": "2026-12-02-uncovered-sim_runs_bounded-observation-v3_bounded_scan_01_scan",
+      "views": 15,
+      "objects": 6,
+      "plans_ok": 2,
+      "plans_total": 6,
+      "host_plans_ok": 2,
+      "map_hash_equal": true,
+      "took_local_s": {
+        "locate": 3.686,
+        "map": 0.028,
+        "plan": 10.387,
+        "look_pose": 0.067,
+        "stack_measure": 6.956,
+        "stack_plan_views": 7.021
+      },
+      "took_host_s": {
+        "locate": 3.094,
+        "map": 0.021,
+        "plan": 9.23,
+        "look_pose": 0.063,
+        "stack_measure": 6.36,
+        "stack_plan_views": 6.356
+      }
+    },
+    {
+      "scan": "2026-12-02-uncovered-sim_runs_stack-look-v3_normal_registration_scan",
+      "views": 8,
+      "objects": 2,
+      "plans_ok": 2,
+      "plans_total": 2,
+      "host_plans_ok": 2,
+      "map_hash_equal": true,
+      "took_local_s": {
+        "locate": 1.654,
+        "map": 0.027,
+        "plan": 0.738,
+        "look_pose": 0.075,
+        "stack_measure": 0.776,
+        "stack_plan_views": 2.635
+      },
+      "took_host_s": {
+        "locate": 1.689,
+        "map": 0.019,
+        "plan": 0.604,
+        "look_pose": 0.064,
+        "stack_measure": 0.6,
+        "stack_plan_views": 1.876
+      }
+    },
+    {
+      "scan": "2026-12-02-uncovered-sim_runs_stack-look-v3_removed_registration_scan",
+      "views": 8,
+      "objects": 2,
+      "plans_ok": 2,
+      "plans_total": 2,
+      "host_plans_ok": 2,
+      "map_hash_equal": true,
+      "took_local_s": {
+        "locate": 1.59,
+        "map": 0.025,
+        "plan": 0.634,
+        "look_pose": 0.069,
+        "stack_measure": 0.62,
+        "stack_plan_views": 2.361
+      },
+      "took_host_s": {
+        "locate": 1.532,
+        "map": 0.02,
+        "plan": 0.589,
+        "look_pose": 0.061,
+        "stack_measure": 0.505,
+        "stack_plan_views": 1.841
+      }
+    }
+  ],
+  "limits": [
+    "Not the original 28 real-arm scans.",
+    "No board execution, board timing or physical motion validation.",
+    "Failed plans are retained and compared; reproducibility does not imply all placements are feasible."
+  ]
+}

@@ -1,0 +1,8 @@
+2026-12-01-known-level_runs_known-level-camera-v2_registration_scan 2 objects, 2/2 plans {'locate': 1.286, 'map': 0.024, 'plan': 1.889, 'look_pose': 0.072, 'stack_measure': 0.667, 'stack_plan_views': 1.226}
+2026-12-01-round-audit_runs_ca1-final-scan_hazardous_scan 3 objects, 3/3 plans {'locate': 1.042, 'map': 0.02, 'plan': 1.195, 'look_pose': 0.062, 'stack_measure': 1.103, 'stack_plan_views': 1.697}
+2026-12-01-round-audit_runs_ca1-final-scan_kitchen_scan 4 objects, 4/4 plans {'locate': 1.064, 'map': 0.03, 'plan': 2.045, 'look_pose': 0.07, 'stack_measure': 1.265, 'stack_plan_views': 2.179}
+2026-12-01-round-audit_runs_ca1-final-scan_other_scan 3 objects, 3/3 plans {'locate': 0.987, 'map': 0.039, 'plan': 0.809, 'look_pose': 0.071, 'stack_measure': 0.605, 'stack_plan_views': 1.985}
+2026-12-01-round-audit_runs_ca1-final-scan_recyclable_scan 4 objects, 4/4 plans {'locate': 1.44, 'map': 0.021, 'plan': 2.023, 'look_pose': 0.062, 'stack_measure': 1.427, 'stack_plan_views': 2.359}
+2026-12-02-uncovered-sim_runs_bounded-observation-v3_bounded_scan_01_scan 6 objects, 2/6 plans {'locate': 2.829, 'map': 0.024, 'plan': 8.345, 'look_pose': 0.062, 'stack_measure': 6.332, 'stack_plan_views': 5.641}
+2026-12-02-uncovered-sim_runs_stack-look-v3_normal_registration_scan 2 objects, 2/2 plans {'locate': 1.036, 'map': 0.33, 'plan': 0.504, 'look_pose': 0.068, 'stack_measure': 0.618, 'stack_plan_views': 1.213}
+2026-12-02-uncovered-sim_runs_stack-look-v3_removed_registration_scan 2 objects, 2/2 plans {'locate': 0.982, 'map': 0.022, 'plan': 0.919, 'look_pose': 0.064, 'stack_measure': 0.51, 'stack_plan_views': 1.132}

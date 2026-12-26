@@ -1,0 +1,6 @@
+3.12.10 (main, May 30 2025, 05:26:00) [GCC 6.3.0 20170516] aarch64 1.26.4 4.11.0
+onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 0
+ort 1.32.0
+inputs OK
+ran=630 fail=0 err=0 skip=8
+compare_exit=0

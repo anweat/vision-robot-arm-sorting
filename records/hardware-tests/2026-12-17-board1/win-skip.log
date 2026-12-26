@@ -1,0 +1,93 @@
+console_step 未加载（No module named 'console_step'）；仍按死端口跑测试
+
+== app\tests  pattern=test_*.py ==
+SKIP_DETAIL test_board_beacon.ProcTest.test_finds_running_gateway_in_proc reads /proc (board, Linux)
+{"t": 1797490389.9615135, "event": "step", "session": "s", "step": "plan", "state": "started"}
+{"t": 1797490389.9615135, "event": "step", "session": "s", "step": "plan", "state": "done", "result": "ok", "summary": "test"}
+{"result": "ok", "summary": "test", "data": {}, "session": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-1216\\code\\tmpw0d1d_d6\\s"}
+{"t": 1797490439.8048215, "event": "step", "session": "twice", "step": "scan", "state": "started"}
+{"t": 1797490439.824792, "event": "step", "session": "twice", "step": "scan", "state": "done", "result": "done", "summary": "找到 2 块、1 个桶"}
+{"result": "done", "summary": "找到 2 块、1 个桶", "data": {"blocks": 2, "dir": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-1216\\code\\tmp12zov2o8\\twice\\scan_01", "noise": []}, "session": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-1216\\code\\tmp12zov2o8\\twice"}
+{"t": 1797490439.829791, "event": "step", "session": "twice", "step": "scan", "state": "started"}
+{"t": 1797490439.8513157, "event": "step", "session": "twice", "step": "scan", "state": "done", "result": "done", "summary": "找到 2 块、1 个桶"}
+{"result": "done", "summary": "找到 2 块、1 个桶", "data": {"blocks": 2, "dir": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-1216\\code\\tmp12zov2o8\\twice\\scan_02", "noise": []}, "session": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-1216\\code\\tmp12zov2o8\\twice"}
+ok
+{"t": 1797490439.8815196, "event": "step", "session": "alone", "step": "scan", "state": "started"}
+{"t": 1797490439.9020326, "event": "step", "session": "alone", "step": "scan", "state": "done", "result": "done", "summary": "找到 2 块、1 个桶"}
+{"result": "done", "summary": "找到 2 块、1 个桶", "data": {"blocks": 2, "dir": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-1216\\code\\tmpb4c3spm2\\alone\\scan_01", "noise": []}, "session": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-1216\\code\\tmpb4c3spm2\\alone"}
+{"t": 1797490439.909445, "event": "step", "session": "alone", "step": "plan", "state": "started", "block": "b1"}
+{"t": 1797490440.4907095, "event": "step", "session": "alone", "step": "plan", "state": "done", "result": "ok", "summary": "10 步，去 bin2", "block": "b1"}
+{"result": "ok", "summary": "10 步，去 bin2", "data": {"steps": 10, "tiers": {"grasp": "full", "place": "full"}, "aligned": true}, "session": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-1216\\code\\tmpb4c3spm2\\alone"}
+{"t": 1797490440.5007045, "event": "step", "session": "alone", "step": "plan", "state": "started", "block": "b2"}
+{"t": 1797490440.5017052, "event": "step", "session": "alone", "step": "plan", "state": "failed", "result": "no_destination", "summary": "b2（other）没有对应的桶", "block": "b2"}
+{"result": "no_destination", "summary": "b2（other）没有对应的桶", "data": {}, "session": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-1216\\code\\tmpb4c3spm2\\alone"}
+{"t": 1797490440.510212, "event": "step", "session": "alone", "step": "grasp", "state": "started", "block": "b1"}
+{"t": 1797490440.5164626, "event": "step", "session": "alone", "step": "grasp", "state": "done", "result": "done", "summary": "抓取 5 步完成", "block": "b1"}
+{"result": "done", "summary": "抓取 5 步完成", "data": {}, "session": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-1216\\code\\tmpb4c3spm2\\alone"}
+{"t": 1797490440.5264716, "event": "step", "session": "alone", "step": "check", "state": "started", "block": "b1"}
+{"t": 1797490440.5284731, "event": "step", "session": "alone", "step": "check", "state": "done", "result": "holding", "summary": "夹住（读回 133.0°）", "block": "b1"}
+{"result": "holding", "summary": "夹住（读回 133.0°）", "data": {"grip_result": "holding", "j6_at_grip": 133.0, "j6_after_lift": 133.0}, "session": "D:\\30817\\vision-robot-arm-sorting-board1-861f065\\data\\board1-1216\\code\\tmpb4c3spm2\\alone"}
+SKIP_DETAIL test_safe_arm.SafeArmTest.test_execute_writes_six_values_in_small_steps Execution requires the POSIX fcntl process lock
+SKIP_DETAIL test_safe_arm.SafeArmTest.test_resistance_retreats_to_last_verified_pose Execution requires the POSIX fcntl process lock
+{"t": 1797490445.206, "event": "plan", "label": "", "execute": false, "current": [90, 104, 5, 6, 95, 11], "target": [70, 105, 5, 5, 95, 11], "segments": 4, "keep_out_margin_cm": 1.7}
+SKIP_DETAIL test_teleop.HTTPTest.test_cross_site_and_missing_token_rejected needs the recorded frame under data/captures (not in the repository)
+SKIP_DETAIL test_teleop.HTTPTest.test_freeze_calibration_measure_sample_export needs the recorded frame under data/captures (not in the repository)
+SKIP_DETAIL test_teleop.HTTPTest.test_simulation_does_not_import_hardware_library needs the recorded frame under data/captures (not in the repository)
+SKIP_DETAIL test_teleop_localization.BoardPerHueTest.test_red_next_to_yellow_and_background_is_found needs the recorded frames under data/captures (not in the repository)
+SKIP_DETAIL test_teleop_localization.BoardSplitTest.test_board_localization_terminates_on_real_frames needs the recorded frames under data/captures (not in the repository)
+SKIP_DETAIL test_teleop_localization.PhoneParallaxTest.test_blocks_on_marker_centres_within_a_centimetre needs the recorded frames under data/captures (not in the repository)
+......................................s..............................................................................................................................................................................................................................................................................ss...................................................................................sss.......................................sss..........................................----------------------------------------
+.Exception occurred during processing of request from ('127.0.0.1', 61609)
+..Traceback (most recent call last):
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\http\server.py", line 438, in handle
+    self.handle_one_request()
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+----------------------------------------
+........----------------------------------------
+.Exception occurred during processing of request from ('127.0.0.1', 65108)
+Traceback (most recent call last):
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\socketserver.py", line 766, in __init__
+    self.handle()
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\http\server.py", line 438, in handle
+    self.handle_one_request()
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\http\server.py", line 404, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "%USERPROFILE%\AppData\Roaming\uv\python\cpython-3.12.10-windows-x86_64-none\Lib\socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+----------------------------------------
+......
+----------------------------------------------------------------------
+Ran 499 tests in 98.816s
+
+OK (skipped=9)
+
+== dev\tests  pattern=test_*.py ==
+..................................................................................D:\30817\vision-robot-arm-sorting-board1-861f065\data\board1-1216\code\tmpp8wdsbrn\execution.jsonl:1: Expecting value: line 1 column 10 (char 9)
+.................................................
+----------------------------------------------------------------------
+Ran 131 tests in 22.989s
+
+OK
+joint direction passing n signed_median signed_p90 signed_max abs_p90 abs_max (deg)
+missing readbacks: 0; warnings: 1
+
+ran=630 fail=0 err=0 skip=9

@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-15",
+  "commit": "861f065dbb4ded1955da28e09467744934d8f755",
+  "python_source": "https://github.com/astral-sh/python-build-standalone/releases/download/20250529/cpython-3.12.10%2B20250529-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "1.26.4",
+    "opencv-python-headless": "4.11.0.86",
+    "scipy": "1.17.1",
+    "PyYAML": "6.0.4"
+  },
+  "archives": {
+    "full-pinned-repo.tar.gz": {
+      "bytes": 57060455,
+      "sha256": "81921137290d415e27bedfdda5b81ab8101962f3a47794b639245427b7345931"
+    },
+    "inputs.tar.gz": {
+      "bytes": 2343705,
+      "sha256": "6f8f47fb0085fd8fa92d29ae7cdeed82afda3c6d5351053f996c1a0d31c6fe6c"
+    },
+    "packages.tar.gz": {
+      "bytes": 76349872,
+      "sha256": "b21f6ae8d251588ce22774fc88e9af7a8aa4f793b200c9c0ada97684b1109ae9"
+    },
+    "pinned-code.tar": {
+      "bytes": 1536000,
+      "sha256": "95c193371b00b2f7a23f450bc449bdc9c49398a8e767d6e31ec28a7235efe3a7"
+    },
+    "python-aarch64.tar.gz": {
+      "bytes": 27092008,
+      "sha256": "235d0666528a8e948896f68c08964dc8dd14a54c68e5cbd4924594d2e20f81b9"
+    },
+    "test-app-extra.tar.gz": {
+      "bytes": 16703,
+      "sha256": "4a87f7bc721a0e4a0e367059c428ddcce7ff8c7c4a201e5096d85cf6cc27e6cf"
+    },
+    "test-support.tar.gz": {
+      "bytes": 56166206,
+      "sha256": "fda304f320255f154fc890cbc8b03837fdd68a408fac820d093aad434f91a480"
+    }
+  }
+}
