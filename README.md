@@ -88,7 +88,7 @@ del app\data && mklink /J app\data data && git update-index --skip-worktree app/
 
 ### 取回模型与贴面
 
-压缩包里的路径都从仓库根目录算起，在仓库根目录解压即落到正确位置。[Release 页面](https://github.com/anweat/vision-robot-arm-sorting/releases/tag/assets-v4)上可以直接点下载，或者：
+检测模型和贴面的包，路径从仓库根目录算起，在根目录解压即可；语音和手势的包要解压到 `data/models/` 并改成代码读取的目录名。[Release 页面](https://github.com/anweat/vision-robot-arm-sorting/releases/tag/assets-v4)上可以直接点下载，或者：
 
 ```sh
 gh release download assets-v4 -R anweat/vision-robot-arm-sorting -D /tmp/arm-assets
@@ -100,10 +100,12 @@ cd /tmp/arm-assets && shasum -a 256 -c SHA256SUMS.txt
 
 ```sh
 unzip -o /tmp/arm-assets/blocks4_v3_models.zip -d . && unzip -o /tmp/arm-assets/block_faces.zip -d .
-unzip -o /tmp/arm-assets/asr_wenet_offline_encoder.zip -d . && unzip -o /tmp/arm-assets/gesture_hrnet_4cls.zip -d .
+mkdir -p data/models
+unzip -o /tmp/arm-assets/asr_wenet_offline_encoder.zip -d data/models && mv data/models/asr_wenet_offline_encoder data/models/wenet_asr
+unzip -o /tmp/arm-assets/gesture_hrnet_4cls.zip -d data/models && mv data/models/gesture_hrnet_4cls data/models/gesture_hrnet
 ```
 
-最后两条在仓库根目录执行。完成后 `dev/tests/test_sim.py` 不再跳过，仿真后端可以启动。
+解压命令都在仓库根目录执行。完成后 `dev/tests/test_sim.py` 不再跳过，仿真后端可以启动。
 
 两个新模型的**可用性已于 2026-10-16 上板验证**：语音 10 轮识别文本一致（推理中位 121.0 ms）、手势输出 `[1,4]` 且与 ONNX argmax 一致（中位 9.07 ms）。**识别率与端到端时延仍未测**；来源与芯片核对见[语音与手势模型调研](docs/archive/stage2-midterm/19-语音与手势模型调研.md)，实测条件与原始数据见[硬件实测](docs/current/05-板卡连接与硬件实测.md)。`assets-v3` 仍然保留，只含前两项资产。
 
