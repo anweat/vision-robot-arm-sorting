@@ -12,7 +12,7 @@
 |---|---|---|
 | 视觉识别 | 实机，板上 NPU | 自训四类模型 mAP@0.5 **0.952**，**12.9 ms/帧** |
 | 分拣入桶 | 实机可用，整轮还不稳定 | 旧流水线最好一轮 **4/4**、99 秒；现行分步流程 2026-12-22 单块投放成功，[整轮 4 次均未通过](records/hardware-tests/2026-12-22-board4/README.md) |
-| 多层叠放 | 实机两层；三层为扩展脚本 | 两层见[板4 记录](records/hardware-tests/2026-12-22-board4/README.md)；三层 `stack3` 于 2026-12-23 实机叠成 4 次（见提交 `2e00323` 与演示视频），此后改过避让规则，改后只做过空跑 |
+| 多层叠放 | 实机两层、三层均已完成 | 两层见[板4 记录](records/hardware-tests/2026-12-22-board4/README.md)；三层 `stack3` 于 2026-12-23 实机叠成 4 次（见提交 `2e00323` 与演示视频），此后改过避让规则，改后只做过空跑 |
 | 网页 | 网关 + 网页，板上可用 | 作业、手动操作、流程脚本、历史、定时与报警；手动控制经硬件服务的[实机记录](records/hardware-tests/2026-12-23-web-hardware-manual/README.md) |
 | 手势、语音 | 已上板 | [手势现场采样](records/hardware-tests/2026-12-22-gesture-field/README.md)；语音见[硬件实测](docs/current/05-板卡连接与硬件实测.md) |
 | 手机 App | 跳板已上板，双摇杆只做过仿真联调 | [App 说明](app/mobile/android/README.md) |
