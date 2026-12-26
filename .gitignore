@@ -15,5 +15,11 @@ __pycache__/
 *.pyc
 .DS_Store
 
+# 答辩材料与文档生成脚本：随提交包单独交付，不进代码仓库
+/docs/defense/
+/dev/scripts/build_print_docs.js
+/dev/scripts/organize_course_guides.py
+/dev/scripts/organize_stage2.py
+
 # 课程材料（他人版权），保留在本地不入库
 *.pptx

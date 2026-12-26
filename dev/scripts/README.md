@@ -61,9 +61,6 @@
 | 脚本名 | 用途 | 怎么跑 | 依赖 | 是否需要板卡 | 输出 |
 |---|---|---|---|---|---|
 | [`inventory_resources.py`](inventory_resources.py) | 只读盘点工作区：文件清单、大小、SHA-256、Python/Notebook 结构；不执行模型或机械臂代码 | `python3 dev/scripts/inventory_resources.py` | Python 标准库 | **否** | `records/inventory/全部资源.csv`、`代码结构.json`、`盘点统计.json` |
-| [`organize_course_guides.py`](organize_course_guides.py) | 把浏览器导出的课程 JSON 整理成离线图文归档 | `python3 -I dev/scripts/organize_course_guides.py <export.json> <输出目录> [旧导出.json]` | Python 标准库 | **否** | 输出目录里的 `README.md`、`index.html`、图文/代码片段 |
-| [`organize_stage2.py`](organize_stage2.py) | 整理第二阶段课程导出：图片本地化、代码片段拆分、生成 HTML/TXT | `python3 dev/scripts/organize_stage2.py`（先有 `资料/课程说明/第二阶段-机械臂基础控制/课程原始内容.json`） | `beautifulsoup4`、Python 标准库、可访问 `10.126.59.136` | **否** | `资料/课程说明/第二阶段-机械臂基础控制/` 下的 HTML/TXT/MD/图片 |
-| [`build_print_docs.js`](build_print_docs.js) | 把 `docs/atlas-200i-dk-a2/` 里指定的几份 Markdown 生成为可打印 `.docx`/`.pdf` | `NODE_PATH=<node_modules> node dev/scripts/build_print_docs.js` | Node.js；`docx`、`marked@12`、`image-size`；PDF 需要本机 Google Chrome | **否** | `docs/defense/requirement-review/print/*.docx`，有 Chrome 时另有 `*.pdf` |
 
 ## 常见用法
 
@@ -83,9 +80,8 @@ python3 dev/scripts/gesture_val_eval.py --images val/gesture_val --dir /root/mod
 python3 dev/scripts/npu_concurrency_test.py --dir /root/model-smoke --seconds 6
 python3 dev/scripts/npu_thread_variants.py --dir /root/model-smoke --seconds 5
 
-# 本机：资料盘点 / 打印件
+# 本机：资料盘点
 python3 dev/scripts/inventory_resources.py
-NODE_PATH="$HOME/node_modules" node dev/scripts/build_print_docs.js
 ```
 
 ## 约束
